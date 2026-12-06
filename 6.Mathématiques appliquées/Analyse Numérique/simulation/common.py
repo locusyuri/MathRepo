@@ -104,3 +104,36 @@ def write_table(
     md_path.write_text(md, encoding="utf-8")
     print(md)
     return csv_path, md_path
+
+
+def _num_tex(a: float, sig: int) -> str:
+    """把正数写成 LaTeX 友好形式：普通量级用定长小数，过大/过小转成 m\\times10^{e}。"""
+    txt = f"{a:.{sig}g}"
+    if "e" in txt:  # Python 的 %g 在这里给了科学计数法，转成 LaTeX
+        mant, exp = txt.split("e")
+        return f"{mant}\\times10^{{{int(exp)}}}"
+    return txt
+
+
+def poly_tex(c, var: str = "t", sig: int = 3) -> str:
+    """把降幂系数写成 mathtext / LaTeX 都能用的多项式字符串。
+
+    ``c`` 从最高次到常数项；``sig`` 是每个系数的有效数字位数；
+    ``\,`` 是 LaTeX 的细空格，mathtext 也认，贴进正文不用再改。
+    """
+    c = list(c)
+    n = len(c) - 1
+    terms = []  # (是否正, 该项文本)
+    for i, v in enumerate(c):
+        if abs(v) < 1e-12:
+            continue
+        p = n - i
+        mant = _num_tex(abs(v), sig)
+        term = f"{var}^{{{p}}}" if p > 1 else (var if p == 1 else "")
+        terms.append((v > 0, mant if not term else f"{mant}\\,{term}"))
+    if not terms:
+        return "0"
+    out = ("" if terms[0][0] else "-") + terms[0][1]
+    for positive, text in terms[1:]:
+        out += (" + " if positive else " - ") + text
+    return out
