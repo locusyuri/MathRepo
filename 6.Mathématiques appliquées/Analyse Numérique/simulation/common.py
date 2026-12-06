@@ -83,7 +83,8 @@ def write_table(
 
     d = out_dir(exp)
     csv_path = d / f"{name}.csv"
-    with csv_path.open("w", newline="", encoding="utf-8") as f:
+    # utf-8-sig：带 BOM，Windows 版 Excel 双击打开时中文列头才不会乱码
+    with csv_path.open("w", newline="", encoding="utf-8-sig") as f:
         writer = csv.writer(f)
         writer.writerow(header)
         writer.writerows(rows)

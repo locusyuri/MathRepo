@@ -113,6 +113,8 @@ def main() -> None:
              "rk4": "4 级 4 阶 Runge-Kutta 公式"}
 
     # ---- 主表：列头与报告 3.3 逐字一致 ----
+    # 显式 Euler 的放大因子直接从特征值算，别手写（曾经把 h=0.25 的 2.50 写成 2.93）
+    amp = [float(np.abs(1 + h * np.linalg.eigvals(system(MAIN_XI)[0])).max()) for h in HS]
     rows = []
     for method in ("explicit", "implicit", "rk4"):
         row = [names[method]]
@@ -129,7 +131,7 @@ def main() -> None:
             "其余 3 个 $\\xi$ 见 `y3-detail`）。\n"
             f"> 精确解 $y(3)={exact_y3[MAIN_XI]:.6f}$。$\\omega_n=10$，故 $h|\\lambda|=$"
             " $10/5/2.5$（$h=1/0.5/0.25$）：显式 Euler 三档全部发散"
-            "（放大因子 $|1+h\\lambda|$ 分别为 9.85、4.90、2.93，都大于 1），"
+            f"（放大因子 $|1+h\\lambda|$ 分别为 {amp[0]:.2f}、{amp[1]:.2f}、{amp[2]:.2f}，都大于 1），"
             "RK4 只有 $h=0.25$ 可用，隐式 Euler 三档都收敛。"
         ),
         float_fmt=None,
@@ -151,9 +153,9 @@ def main() -> None:
         note=(
             "> 误差一列只在稳定时才有意义：发散档的"
             "误差等于爆炸值本身（$10^{2}$–$10^{7}$ 量级）。\n"
-            "> 有意思的一点：$h=0.25$ 时隐式 Euler 的误差($\\sim10^{-3}$)"
-            "反而小于 RK4($1.5\\times10^{-3}$)——因为 RK4 此时 $h|\\lambda|=2.5$ 已贴近稳定边界，"
-            "误差常数被放得很大，四阶精度还没兑现。"
+            "> 值得写进分析的一点：$h=0.25$ 时 RK4 的误差 $1.53\\times10^{-3}$ 与一阶的隐式 "
+            "Euler $1.54\\times10^{-3}$ 几乎相同。原因是 RK4 此刻 $h|\\lambda|=2.5$ 已贴近稳定边界 "
+            "$2.785$，误差常数被放大，四阶优势还没兑现——不能因为它是四阶就默认更准。"
         ),
         float_fmt=None,
     )
