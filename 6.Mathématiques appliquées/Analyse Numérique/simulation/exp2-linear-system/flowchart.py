@@ -40,13 +40,13 @@ JACOBI = dict(
                     "$y_i=\\left(b_i-\\sum_{j\\neq i}a_{ij}x_j\\right)/a_{ii}$\n"
                     "（每个 $y_i$ 都只用 $x$ 的旧值）",
         },
-        {"kind": "if", "text": "$\\Vert y-x\\Vert_\\infty<\\varepsilon$ ?"},
+        {"kind": "if", "text": "$\\Vert y-x\\Vert_\\infty<\\varepsilon$ ?", "label": "否"},
         {"kind": "if", "text": "$k\\geq N$ ?", "label": "否"},
         {"kind": "proc", "h": 1.05, "text": "$x\\leftarrow y$，$k\\leftarrow k+1$"},
     ],
     sides=[
-        {"row": 4, "kind": "end", "text": "输出 $x^{(k+1)}=y$\n迭代次数 $n=k+1$"},
-        {"row": 5, "kind": "end", "text": "未收敛\n输出 $x$ 并标注"},
+        {"row": 4, "kind": "end", "text": "输出 $x^{(k+1)}=y$\n迭代次数 $n=k+1$", "label": "是"},
+        {"row": 5, "kind": "end", "text": "未收敛\n输出 $x$ 并标注", "label": "是"},
     ],
     back_target=3,
 )
@@ -68,13 +68,13 @@ GAUSS_SEIDEL = dict(
                     "$j<i$ 用新值，$j>i$ 用旧值 $\\overline{x}_j$\n"
                     "$x_i=\\left(b_i-\\sum_{j<i}a_{ij}x_j-\\sum_{j>i}a_{ij}\\overline{x}_j\\right)/a_{ii}$",
         },
-        {"kind": "if", "text": "$\\Vert x-\\bar x\\Vert_\\infty<\\varepsilon$ ?"},
+        {"kind": "if", "text": "$\\Vert x-\\overline{x}\\Vert_\\infty<\\varepsilon$ ?", "label": "否"},
         {"kind": "if", "text": "$k\\geq N$ ?", "label": "否"},
         {"kind": "proc", "h": 1.05, "text": "$k\\leftarrow k+1$"},
     ],
     sides=[
-        {"row": 4, "kind": "end", "text": "输出 $x$\n迭代次数 $n=k+1$"},
-        {"row": 5, "kind": "end", "text": "未收敛\n输出 $x$ 并标注"},
+        {"row": 4, "kind": "end", "text": "输出 $x$\n迭代次数 $n=k+1$", "label": "是"},
+        {"row": 5, "kind": "end", "text": "未收敛\n输出 $x$ 并标注", "label": "是"},
     ],
     back_target=3,
 )

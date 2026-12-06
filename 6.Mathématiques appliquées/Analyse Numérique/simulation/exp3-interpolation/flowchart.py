@@ -30,11 +30,11 @@ LAGRANGE = dict(
          "text": "对当前求值点 $t$：\n"
                  "$l_i(t)=\\prod_{j\\neq i}\\frac{t-t_j}{t_i-t_j}$\n"
                  "$L(t)\\leftarrow\\sum_{i=0}^{n}y_i\\,l_i(t)$"},
-        {"kind": "if", "text": "求值点已全部算完 ?", "label": "否"},
+        {"kind": "if", "text": "求值点已全部算完 ?", "label": "是"},
         {"kind": "out", "text": "输出 $L(t)$ 与\n多项式系数"},
     ],
     sides=[
-        {"row": 4, "kind": "proc", "text": "取下一个求值点 $t$", "label": "是",
+        {"row": 4, "kind": "proc", "text": "取下一个求值点 $t$", "label": "否",
          "back": True, "fs": 8.6},
     ],
     back_target=3,
@@ -73,11 +73,11 @@ LEAST_SQUARES = dict(
          "text": "解方程得系数 $a_0,\\dots,a_d$\n（或直接用 SVD 分解）"},
         {"kind": "proc", "h": 1.10, "fs": 8.6,
          "text": "计算残差平方和 SSE 与 $R^{2}$"},
-        {"kind": "if", "text": "所有次数都试完 ?", "label": "否"},
+        {"kind": "if", "text": "所有次数都试完 ?", "label": "是"},
         {"kind": "out", "text": "输出 $d$、系数、SSE、$R^{2}$"},
     ],
     sides=[
-        {"row": 5, "kind": "proc", "text": "换下一个次数 $d$", "label": "是",
+        {"row": 5, "kind": "proc", "text": "换下一个次数 $d$", "label": "否",
          "back": True, "fs": 8.6},
     ],
     back_target=2,
