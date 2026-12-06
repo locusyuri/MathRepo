@@ -1,12 +1,13 @@
-"""实验一 3.1.1 程序流程图（含 3.2 方程组 Newton）。
+"""实验一程序流程图：3.1.1 的二分法与 Newton 法 + 3.2 的方程组 Newton。
 
-四个面板（2x2）：
-  (a) 二分法           while (b-a)/2 >= eps
-  (b) Newton 法        x_{k+1}=x_k-f/f'，|dx|<eps 终止，f'≈0 保护
-  (c) 割线法           两点差商，分母近零保护
-  (d) 非线性方程组 Newton  J*dX=-F，||dX||_inf<eps 终止（对应 3.2 悬链线）
+割线法按指导老师要求删除，故 3.1.1 只剩两个面板（左右并排）：
+  (a) 二分法     while (b-a)/2 >= eps，f(a)f(m) 定号更新
+  (b) Newton 法  x_{k+1}=x_k-f/f'，|dx|<eps 终止，f'≈0 保护
+另外单独一张 3.2 用的面板：
+  (c) 非线性方程组 Newton  J*dX=-F，||dX||_inf<eps 终止
 
-产物：output/exp1/flowcharts.{svg,png}
+产物：output/exp1/flowcharts.{svg,png}          → 贴 3.1.1
+      output/exp1/catenary-flowchart.{svg,png}  → 贴 3.2（可选附录）
 
 每个面板都画齐：输入、判定菱形、更新框、循环回边（左侧蓝线）、终止输出。
 """
@@ -113,7 +114,7 @@ def _panel(ax, title: str, spine, sides=(), back_target=None, back_label="k ← 
         _bus(ax, starts, y_bus, ys[back_target], x_entry, back_label)
 
 
-# ---------------------------------------------------------------- 四个面板
+# ---------------------------------------------------------------- 面板定义
 BISECT = dict(
     title="（a）二分法",
     spine=[
@@ -148,31 +149,8 @@ NEWTON = dict(
     back_target=2,
 )
 
-SECANT = dict(
-    title="（c）割线法",
-    spine=[
-        {"kind": "start", "text": "开始"},
-        {"kind": "in", "text": "输入 $x_0,x_1$ 与精度 $\\varepsilon$"},
-        {"kind": "if", "text": "$|f(x_k)-f(x_{k-1})|<\\delta$ ?"},
-        {
-            "kind": "proc",
-            "text": "$x_{k+1}=x_k-f(x_k)\\,d_k$\n"
-            "$d_k=\\dfrac{x_k-x_{k-1}}{f(x_k)-f(x_{k-1})}$",
-            "fs": 8.6,
-            "h": 1.80,
-        },
-        {"kind": "if", "text": "$|x_{k+1}-x_k|<\\varepsilon$ ?"},
-        {"kind": "proc", "text": "$k\\leftarrow k+1$", "label": "否"},
-    ],
-    sides=[
-        {"row": 2, "kind": "end", "text": "差商分母近零\n终止并标注"},
-        {"row": 4, "kind": "end", "text": "输出 $x_{k+1}$\n与迭代次数 $n$"},
-    ],
-    back_target=2,
-)
-
 SYSTEM = dict(
-    title="（d）非线性方程组 Newton（3.2 用）",
+    title="（c）非线性方程组 Newton 法（实验 3.2）",
     spine=[
         {"kind": "start", "text": "开始"},
         {"kind": "in", "text": "输入 $X_0=(x_0,y_0)^{T}$ 与 $\\varepsilon$"},
@@ -190,19 +168,30 @@ SYSTEM = dict(
 )
 
 
+def _draw(ax, spec) -> None:
+    _panel(
+        ax,
+        spec["title"],
+        spec["spine"],
+        sides=spec["sides"],
+        back_target=spec["back_target"],
+        back_label="k ← k+1，返回判定",
+    )
+
+
 def main() -> None:
-    fig, axes = plt.subplots(2, 2, figsize=(11, 13.2))
-    for ax, spec in zip(axes.ravel(), (BISECT, NEWTON, SECANT, SYSTEM)):
-        _panel(
-            ax,
-            spec["title"],
-            spec["spine"],
-            sides=spec["sides"],
-            back_target=spec["back_target"],
-            back_label="k ← k+1，返回判定",
-        )
-    fig.subplots_adjust(left=0.01, right=0.99, top=0.965, bottom=0.01, wspace=0.04, hspace=0.10)
+    # 3.1.1：二分法 + Newton 法左右并排
+    fig, axes = plt.subplots(1, 2, figsize=(11.6, 7.6))
+    for ax, spec in zip(axes, (BISECT, NEWTON)):
+        _draw(ax, spec)
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.945, bottom=0.01, wspace=0.03)
     save(fig, 1, "flowcharts")
+
+    # 3.2：方程组 Newton 单独一张（可选附录）
+    fig, ax = plt.subplots(figsize=(5.9, 8.6))
+    _draw(ax, SYSTEM)
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.955, bottom=0.01)
+    save(fig, 1, "catenary-flowchart")
 
 
 if __name__ == "__main__":
