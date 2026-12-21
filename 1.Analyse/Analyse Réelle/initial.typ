@@ -433,20 +433,80 @@ $
 
 == Other Measure // 其他测度, 包括 Hausdorff measure, Packing measure, Jordan measure, etc.
 
+// 本节介绍 Lebesgue 测度之外的其他测度; 目前只展开了 Hausdorff 测度, Packing 测度与 Jordan 测度留待后续补充.
+Beyond Lebesgue measure, several other constructions measure the "size" of sets from different geometric viewpoints.
+This section develops the Hausdorff measure, which is defined on any metric space and is the basic tool for measuring fractal sets.
+
 === Hausdorff Measure // Hausdorff 测度
 
-// Hausdorff 测度是 Lebesgue 测度在任意度量空间上的推广, 通过覆盖的直径来衡量集合的 s 维"大小".
-For $s >= 0$ and $delta > 0$, the *$s$-dimensional Hausdorff content* of a set $E subset bb(R)^n$ is defined by
-$
-  cal(H)_delta^s (E) = inf{ sum_(k=1)^oo ("diam"(E_k))^s : E subset union.big_(k=1)^oo E_k, "diam"(E_k) < delta },
-$
-and the *$s$-dimensional Hausdorff measure* of $E$ is
-$
-  cal(H)^s (E) = lim_(delta -> 0^+) cal(H)_delta^s (E) = sup_(delta > 0) cal(H)_delta^s (E).
-$
+// Hausdorff 测度把 Lebesgue 测度推广到任意度量空间, 用覆盖的直径衡量集合的 s 维"大小".
+// 它先构造外测度 H^s, 再限制在 Carathéodory 可测集上得到真正的测度.
+#definition(name: "Hausdorff Measure")[
+  Let $(X, rho)$ be a metric space.
+  For a subset $U subset X$, its *diameter* is
+  $
+    "diam"(U) = sup { rho(x, y) : x, y in U },
+  $
+  with the convention $"diam"(emptyset) = 0$.
+
+  Let $E subset X$, $s >= 0$ and $delta > 0$.
+  The *$s$-dimensional Hausdorff content* of $E$ is
+  $
+    cal(H)_delta^s (E) = inf { sum_(k=1)^oo ("diam"(E_k))^s : E subset union.big_(k=1)^oo E_k, "diam"(E_k) < delta },
+  $
+  where the infimum is taken over all countable covers ${E_k}$ of $E$ with $"diam"(E_k) < delta$.
+  The *$s$-dimensional Hausdorff measure* of $E$ is
+  $
+    cal(H)^s (E) = lim_(delta -> 0^+) cal(H)_delta^s (E) = sup_(delta > 0) cal(H)_delta^s (E).
+  $
+] <def:hausdorff-measure>
+
+As $delta$ decreases, the family of admissible covers shrinks, so $cal(H)_delta^s (E)$ increases as $delta$ decreases; hence the limit above exists in $[0, oo]$.
+
+#property(name: "Properties of Hausdorff Measure")[
+  Let $(X, rho)$ be a metric space and $s >= 0$.
+  + *Outer measure*: $cal(H)^s (emptyset) = 0$; if $E subset F$, then $cal(H)^s (E) <= cal(H)^s (F)$; and for any sequence ${E_n}$,
+    $
+      cal(H)^s (union.big_(n=1)^oo E_n) <= sum_(n=1)^oo cal(H)^s (E_n).
+    $
+  + *Monotonicity in $s$*: If $s <= t$, then $cal(H)^s (E) >= cal(H)^t (E)$ for every $E subset X$.
+  + *Scaling*: On $bb(R)^n$, for $c > 0$, $cal(H)^s (c E) = c^s cal(H)^s (E)$.
+  + *Borel measurability*: Every Borel set in $X$ satisfies the #link(<def:caratheodory-measurable-condition>)[Carathéodory Measurable Condition] with respect to $cal(H)^s$, so the restriction of $cal(H)^s$ to the Borel $sigma$-algebra is a measure.
+  + *$s = 0$*: $cal(H)^0$ is the counting measure, i.e., $cal(H)^0 (E)$ equals the number of points of $E$ (and is $oo$ if $E$ is infinite).
+  + *Comparison with Lebesgue measure*: On $bb(R)^n$, $cal(H)^n$ coincides with the Lebesgue measure up to a constant factor depending only on $n$.
+] <prop:properties-of-hausdorff-measure>
+
+For most sets, $cal(H)^s (E)$ is either $0$ or $oo$, and the threshold value of $s$ at which the transition occurs is a dimension.
+
+#definition(name: "Hausdorff Dimension")[
+  Let $(X, rho)$ be a metric space and $E subset X$.
+  The *Hausdorff dimension* of $E$ is
+  $
+    "dim"_H (E) = inf { s >= 0 : cal(H)^s (E) = 0 }.
+  $
+] <def:hausdorff-dimension>
+
+By monotonicity in $s$, $cal(H)^s (E) = oo$ for $s < "dim"_H (E)$ and $cal(H)^s (E) = 0$ for $s > "dim"_H (E)$; at $s = "dim"_H (E)$ the value may be $0$, $oo$, or a finite positive number.
+
+On $bb(R)^n$, Hausdorff dimension recovers the familiar integer dimensions: a smooth $k$-dimensional submanifold has Hausdorff dimension $k$, a rectifiable curve has Hausdorff dimension $1$ with $cal(H)^1$ equal to its length, and a countable set has Hausdorff dimension $0$.
+
+#example(name: "Hausdorff Dimension of the Cantor Set")[
+  Let $C$ be the middle-thirds Cantor set and set $s = log 2 / log 3$.
+  At the $n$-th stage of its construction, $C$ is covered by $2^n$ intervals of diameter $3^(-n)$.
+  For every $t > s$,
+  $
+    cal(H)^t (C) <= lim_(n -> oo) 2^n 3^(-n t) = lim_(n -> oo) (2 / 3^t)^n = 0.
+  $
+  Conversely, a mass distribution argument gives $cal(H)^s (C) > 0$, so by monotonicity $cal(H)^t (C) > 0$ for every $t < s$.
+  Hence
+  $
+    "dim"_H (C) = frac(log 2, log 3).
+  $
+]
 
 #note[
-  For $s = n$, $cal(H)^n$ coincides with the Lebesgue measure on $bb(R)^n$ up to a constant factor. Hausdorff measures are the basic tool for measuring "fractal" sets; the full theory, together with Hausdorff dimension, is outside the scope of this note.
+  The full theory of Hausdorff measures is developed in specialized texts: the mass distribution principle, Frostman's lemma, and the comparison with packing measure are beyond the scope of this note.
+  Packing measure and Jordan measure, also listed in the section title, have not been written yet.
 ]
 
 = Measurable Function // 可测函数
@@ -2024,11 +2084,16 @@ Some common functions of bounded variation include:
 ] <thm:jordan-decomposition>
 
 #proof[
-  *($<=$)* Suppose $f = g - h$ with $g, h$ monotonically increasing on $[a, b]$. For any partition $a = x_0 < x_1 < dots < x_n = b$,
+  *($<=$)* Suppose $f = g - h$ with $g, h$ monotonically increasing on $[a, b]$.
+  For any partition $a = x_0 < x_1 < dots < x_n = b$,
   $
-    sum_(k=1)^n abs(f(x_k) - f(x_(k-1))) <= sum_(k=1)^n abs(g(x_k) - g(x_(k-1))) + sum_(k=1)^n abs(h(x_k) - h(x_(k-1))) = (g(b) - g(a)) + (h(b) - h(a)) < oo,
+    sum_(k=1)^n abs(f(x_k) - f(x_(k-1)))
+    &<= sum_(k=1)^n abs(g(x_k) - g(x_(k-1))) \
+    &quad + sum_(k=1)^n abs(h(x_k) - h(x_(k-1))) \
+    &= (g(b) - g(a)) + (h(b) - h(a)) < oo,
   $
-  because $g$ and $h$ are increasing. Hence $f in "BV"([a, b])$.
+  because $g$ and $h$ are increasing.
+  Hence $f in "BV"([a, b])$.
 
   *($=>$)* Suppose $f in "BV"([a, b])$ and let $V(x) = V_a^(x)(f)$ be the total variation function, i.e. the supremum of $V(f, P)$ over the partitions $P$ of $[a, x]$. Then $V$ is monotonically increasing with $V(a) = 0$, and the definition of variation gives, for $a <= y <= x$,
   $
@@ -2055,12 +2120,6 @@ $
 $
   The collection of all absolutely continuous functions on $[a, b]$ is denoted $"AC"([a, b])$.
 ] <def:absolutely-continuous-function>
-
-#note(title: "Comparison of Function Classes")[
-  - *Lipschitz $=>$ AC*: If $abs(f(x) - f(y)) <= L abs(x - y)$ for all $x, y$, then $sum abs(f(b_k) - f(a_k)) <= L sum(b_k - a_k) < L delta$. Choosing $delta = epsilon / L$ verifies the AC condition.
-  - *AC $=>$ uniformly continuous*: Take $n = 1$ in the definition. Given $epsilon > 0$, choose $delta$ from the AC condition; then $abs(x - y) < delta$ implies $abs(f(x) - f(y)) < epsilon$.
-  - *Strictness*: $f(x) = sqrt(x)$ on $[0, 1]$ is AC but not Lipschitz (unbounded derivative near $0$). The function $f(x) = x sin(1/x)$ (with $f(0) = 0$) on $[0, 1]$ is uniformly continuous but *not* AC, and not BV either.
-]
 
 #example(name: "Cantor Function")[
   The *Cantor function* $c: [0, 1] -> [0, 1]$ is defined as follows. For $x in [0, 1]$, write $x$ in ternary: $x = sum_(k=1)^oo a_k 3^(-k)$ with $a_k in {0, 1, 2}$. Let $N$ be the smallest index with $a_N = 1$ (if no such index exists, set $N = oo$). Define $b_k = a_k / 2$ for $k < N$ and $b_N = 1$. Then
@@ -2217,9 +2276,11 @@ $
 $
   Each inclusion is strict:
   - $C^1 subset.eq "Lip"$: Mean value theorem. Strict: $f(x) = abs(x)$ is Lipschitz but not $C^1$.
-  - $"Lip" subset.eq "AC"$: Direct from definitions. Strict: $f(x) = sqrt(x)$ on $[0, 1]$ is AC but not Lipschitz.
+  - $"Lip" subset.eq "AC"$: If $abs(f(x) - f(y)) <= L abs(x - y)$, then $sum abs(f(b_k) - f(a_k)) <= L sum(b_k - a_k) < L delta$, so taking $delta = epsilon / L$ verifies the AC condition. Strict: $f(x) = sqrt(x)$ on $[0, 1]$ is AC but not Lipschitz.
   - $"AC" subset.eq "BV"$: Proposition *Properties of Absolutely Continuous Functions*. Strict: the Cantor function is BV but not AC.
   - $"BV" subset.eq {f' "exists a.e."}$: BV functions are differences of monotone functions; apply Lebesgue's theorem. Strict: $f(x) = x^2 sin(1/x^2)$ (with $f(0) = 0$) is differentiable everywhere but not BV.
+
+  Separately, AC implies uniform continuity (take $n = 1$ in the definition), but the converse fails: $f(x) = x sin(1/x)$ with $f(0) = 0$ is uniformly continuous on $[0, 1]$ yet neither AC nor BV.
 
   The Fundamental Theorem of Calculus characterizes the class $"AC"$ as exactly those functions that can be recovered from their derivatives via integration.
 ]
@@ -2259,12 +2320,14 @@ $
 ] <def:linfty-space>
 
 #note[
-  The quotient by a.e. equivalence is essential: without it, $||f||_p = 0$ would only imply $f = 0$ a.e., not $f = 0$ everywhere, so the norm axioms would fail. By identifying functions that agree a.e., we ensure that $||f||_p = 0 => f = 0$ in $L^p$.
+  The passage to the quotient is forced by the norm axioms: on $cal(L)^p (X, mu)$, the expression $||f||_p = (integral_X abs(f)^p dif mu)^(1/p)$ vanishes whenever $f = 0$ a.e., not only when $f = 0$ everywhere. Without identifying a.e. equal functions, the axiom "$||f||_p = 0 => f = 0$" would fail. Passing to equivalence classes makes the zero of $L^p$ the class of functions vanishing a.e., so that $||f||_p = 0 => f = 0$ in $L^p$.
 
   The norm descends to the quotient: if $f = g$ a.e., then $integral_X abs(f)^p dif mu = integral_X abs(g)^p dif mu$, so $||[f]||_p := ||f||_p$ is independent of the chosen representative.
 
   In practice, we write "$f in L^p$" and work with representatives freely, keeping in mind that equalities hold a.e.
 ]
+
+The quotient construction also illustrates the general meaning of quotients: it *packages* into a single object all the elements that are indistinguishable from the viewpoint of the structure under study. In this example, all $f in cal(L)^p (X, mu)$ with $integral_X abs(f)^p dif mu = 0$ are gathered into one element of $L^p$, namely the zero class. Quotient groups and quotient topologies express the same idea: in a quotient group a normal subgroup is collapsed into the identity element, and in a quotient topology points that cannot be separated by open sets are identified. In each case the quotient discards the distinctions the structure cannot detect and keeps exactly the properties that are well defined on classes.
 
 === Vector Space Structure // 向量空间结构
 
@@ -2743,6 +2806,8 @@ $
 - *#link(<thm:ftc-lebesgue-integrals>)[Fundamental Theorem of Calculus for Lebesgue Integrals]*
 
 == H
+- *#link(<def:hausdorff-dimension>)[Hausdorff Dimension]*
+- *#link(<def:hausdorff-measure>)[Hausdorff Measure]*
 - *#link(<thm:holder-inequality>)[Hölder's Inequality]*
 
 == I
@@ -2803,6 +2868,7 @@ $
 - *#link(<prop:properties-of-absolutely-continuous-functions>)[Properties of Absolutely Continuous Functions]*
 - *#link(<prop:properties-of-convergence-in-measure>)[Properties of Convergence in Measure]*
 - *#link(<prop:bv-properties>)[Properties of Functions of Bounded Variation]*
+- *#link(<prop:properties-of-hausdorff-measure>)[Properties of Hausdorff Measure]*
 - *#link(<prop:properties-of-lebesgue-outer-measure>)[Properties of Lebesgue Outer Measure]*
 - *#link(<prop:properties-of-measures>)[Properties of Measures]*
 
@@ -2900,7 +2966,8 @@ $
 // 本部分尚未撰写，仅有“Scope of This Part”一节说明其范围。规划中的章节如下：
 //   Chapter 6: Differentiation of Measures (测度的微分)
 //     Signed Measures (有号测度), Hahn Decomposition (Hahn 分解),
-//     Jordan Decomposition (Jordan 分解), Radon-Nikodym Theorem (Radon-Nikodym 定理)
+//     Jordan Decomposition (Jordan 分解), Absolute Continuity of Measures (测度的绝对连续),
+//     Radon-Nikodym Theorem (Radon-Nikodym 定理), Radon-Nikodym Derivative (RN 导数)
 //   Chapter 7: Differentiation of Functions (函数的微分)
 //     Lebesgue Decomposition of BV Functions (BV 函数的勒贝格分解),
 //     Density Points and Lebesgue Points (密度点与勒贝格点),
