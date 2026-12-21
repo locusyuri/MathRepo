@@ -139,7 +139,7 @@
 //   本笔记只取 Fourier 变换所需的 S'(R) 最小片段，不重建分布论
 // - Laplace 变换：EDO 笔记已将"收敛类 + 反演公式"抵押给本 Part（EDO:37, 1652），
 //   故 §5.3 必须包含反演公式与收敛半平面，不能只列性质表
-// - FFT（数值算法）不属于调和分析理论 → 移入附录，仅作注记
+// - FFT（数值算法）不属于调和分析理论 → 作为 Ch 3 末节，仅作注记
 
 // --- Chapter 3: The Fourier Transform on R (实轴上的 Fourier 变换) ---
 
@@ -210,15 +210,11 @@
 //     - 基本性质（线性性、微分性质、卷积定理）
 //     - 与 Fourier 变换的关系（s = sigma + i omega）
 //     - 反演公式（Bromwich 积分）——为 EDO 笔记提供被抵押的完整理论
-//     - 常见变换表移至附录 B
+//     - 常见变换表移至附录
 
 // --- Appendices (附录) ---
 //
-//   Appendix A: Fast Fourier Transform (快速 Fourier 变换)
-//     - 算法思想（分治）与计算复杂度
-//     - 与 EDP 笔记谱方法的关系（仅注记，不展开证明）
-//
-//   Appendix B: Tables of Fourier and Laplace Transforms (Fourier 与 Laplace 变换表)
+//   Appendix: Tables of Fourier and Laplace Transforms (Fourier 与 Laplace 变换表)
 //     - 常见 Fourier 变换对
 //     - 常见 Laplace 变换对（原 §4.7 的表格迁入此处）
 //
@@ -233,8 +229,8 @@
 // - 旧 §4.4 "Fourier Inversion Theorem"（1479）→ §3.4。
 // - 旧 §4.5 "The Dichotomy"（1481）→ §4.1 + §4.2（二分拆为两节，标题不再用 Dichotomy）。
 // - 旧 §4.6 "Heisenberg"（1483-1494）→ §4.4，公式需修复。
-// - 旧 §4.7 "Laplace Transform"（1496-1550）→ §5.3，补反演公式；表 1533-1550 迁入附录 B。
-// - 旧 §4.8 "Fast Fourier Transform"（1552）→ 附录 A。
+// - 旧 §4.7 "Laplace Transform"（1496-1550）→ §5.3，补反演公式；表 1533-1550 迁入附录。
+// - 旧 §4.8 "Fast Fourier Transform"（1552）→ Ch 3 末节（§3.5）。
 
 // ==========================================================================
 // Part III — Sobolev Spaces (Sobolev 空间)
@@ -290,7 +286,7 @@
 // | Stein Ch 4   | 等周不等式、Weyl 等分布、热方程的应用                          | Ch 2, §2.6                       | 仅取等分布；其余交叉引用   |
 // | Stein Ch 5   | R 上 Fourier 变换：反演、Plancherel、Paley-Wiener、Poisson 求和、Heisenberg | Ch 3-5, §3.4, §4.2-4.4, §5.2 | 直接对应（原表误记为 Ch 4）|
 // | Stein Ch 6   | R^d 上 Fourier 变换：Radon 变换、波方程                        | Ch 5, §5.1                       | 原表遗漏，现补齐          |
-// | Stein Ch 7   | 有限 Fourier 分析（Z/NZ）                                     | 附录 A                           | 仅作 FFT 的代数背景       |
+// | Stein Ch 7   | 有限 Fourier 分析（Z/NZ）                                     | Ch 3, §3.5                       | 仅作 FFT 的代数背景       |
 // | 于品 Ch 1-3  | 经典理论与收敛性                                              | Ch 1-2                           | 直接对应                 |
 // | 于品 Ch 4-5  | 变换与现代理论                                                | Ch 3-5                           | 直接对应                 |
 // | Evans Ch 5   | Sobolev 空间                                                  | Ch 6                             | 只取 H^s 的 Fourier 刻画；W^{k,p}、嵌入、迹见 AF/EDP |
@@ -298,25 +294,25 @@
 // | 等分布理论    | Weyl 准则                                                     | Ch 2, §2.6                       | 补充内容                 |
 // | Plancherel   | L² 等距延拓与酉性                                             | Ch 4, §4.2                       | 补充内容（Riesz-Thorin → Analyse Réelle）|
 // | 缓增分布      | S'(R) 上的 Fourier 变换                                       | Ch 3, §3.2                       | 补充内容，填补三方互推的空白 |
-// | Laplace 变换  | 收敛半平面、反演公式、变换表                                   | Ch 5, §5.3 + 附录 B              | 兑现 EDO 笔记的抵押        |
-// | FFT          | 分治算法与复杂度                                              | 附录 A                           | 数值内容，不入理论主体     |
+// | Laplace 变换  | 收敛半平面、反演公式、变换表                                   | Ch 5, §5.3 + 附录                | 兑现 EDO 笔记的抵押        |
+// | FFT          | 分治算法与复杂度                                              | Ch 3, §3.5                       | 数值内容，不入理论主体     |
 //
 // ==========================================================================
 // 结构说明 (Structure Note)
 // ==========================================================================
 // 本笔记遵循"经典级数 → 变换与现代理论 → Sobolev 空间"的三段式主线，
-// 共 3 Part、6 Chapter、2 Appendix。
+// 共 3 Part、6 Chapter、1 Appendix。
 //
 // Part I（Ch 1-2）：经典 Fourier 级数理论，从 Euler-Fourier 公式到逐点收敛与平方平均收敛；
 //                   以 Carleson-Hunt 定理的陈述收尾（不单独成章）。
 // Part II（Ch 3-5）：变换本体（Schwartz 空间 → 基本性质 → 反演）→ L¹/L² 延拓（Plancherel）
-//                   → 补充与应用（R^d、Paley-Wiener、Laplace）；FFT 与变换表移入附录。
+//                   → 补充与应用（R^d、Paley-Wiener、Laplace）；变换表移入附录，FFT 并入 Ch 3 末节。
 //                   L²(T) 上的 Parseval 与平方平均收敛已在 Part I 完成，此处不重复。
 // Part III（Ch 6）：Sobolev 空间，以 H^s 的 Fourier 刻画为核心；
 //                   W^(k,p) 定义与基本性质以 AF Ch12 为准，有界域嵌入与迹定理
 //                   以 EDP Ch9 为准，本笔记只保留 R^d 上的 Fourier 视角与插值/对偶。
 //
-// 教材覆盖：Stein & Shakarchi Ch 1-7（Ch 7 仅作附录背景）、于品 Ch 1-5、Evans Ch 5，
+// 教材覆盖：Stein & Shakarchi Ch 1-7（Ch 7 仅作 §3.5 背景）、于品 Ch 1-5、Evans Ch 5，
 // 并补充 Poisson 核、等分布、缓增分布的 Fourier 变换、Laplace 反演等内容。
 //
 // 正文进度：Part I 已完成；Part II 正文仍为旧 Ch 3-4 结构，须按上方迁移状态逐节改写；
@@ -347,6 +343,16 @@ $
 $
 so square integrability implies absolute integrability.
 
+#note(title: "Riemann Integrable Classes and $L^1$")[
+  Both classes defining $cal(R)[-pi, pi]$ belong to the Lebesgue space $L^1[-pi, pi]$ up to equality almost everywhere: a properly Riemann integrable function is bounded and continuous almost everywhere, hence Lebesgue integrable, and an absolutely convergent improper Riemann integral coincides with the Lebesgue integral.
+  Likewise $cal(R)^2[-pi, pi] subset.eq L^2[-pi, pi]$.
+  The inclusions are in general strict: not every $L^1$ function is Riemann integrable, nor is every $L^2$ function.
+
+  Consequently one could define the two spaces directly as $L^1[-pi, pi]$ and $L^2[-pi, pi]$, and the statements of the present Part remain true in that setting.
+  We keep the Riemann classes because their proofs use only Riemann integration and require no measure theory, and because the pointwise convergence tests below are naturally stated for such functions.
+  The Lebesgue framework takes over only in the Part _Fourier Transform and Modern Theory_; throughout the classical Part, what is actually used is precisely $cal(R)[-pi, pi]$ and $cal(R)^2[-pi, pi]$.
+]
+
 On these spaces we use the normalized integral
 $
   ⟨ f, g ⟩ = (1) / (2pi) integral_(-pi)^(pi) f(x) overline(g(x)) dif x, quad
@@ -373,7 +379,7 @@ the one-dimensional torus, also known as the unit circle in the complex plane.
 
 For any $theta in bb(R)$ we may set
 $
-  f(theta) = F(e^("i" theta)),
+  f(theta) = F(e^("i"theta)),
 $
 where $F: bb(T) -> bb(C)$ is the corresponding *function defined on the unit circle*.
 The periodic function $f(x)$ may thus be studied through $F(z)$ on $bb(T)$: the set of all such $F$ is a function space over the circle, _isomorphic_ to the space of $2pi$-periodic functions $f(x)$.
@@ -401,6 +407,26 @@ Moreover, since $bb(T)$ is a multiplicative group of complex numbers, it makes t
   ] in the same space.
 ] <thm:orthonormal-system>
 
+#note(title: "Orthogonal Systems on Other Intervals")[
+  On an interval other than $[-pi, pi]$ the normalization changes and the trigonometric families split into half-range systems.
+
+  - *Sine system on $(0, pi)$.* The family $(sin(n x))_(n >= 1)$ is orthogonal:
+    $
+      integral_(0)^(pi) sin(m x) sin(n x) dif x = (pi) / (2) delta_(m n), quad m, n >= 1,
+    $
+    and it is complete in $L^2$ on $(0, pi)$.
+  - *Cosine system on $(0, pi)$.* The family $(cos(n x))_(n >= 0)$, with $cos(0 x) = 1$, is orthogonal:
+    $
+      integral_(0)^(pi) cos(m x) cos(n x) dif x = (pi) / (2) delta_(m n) quad (m, n >= 1), quad integral_(0)^(pi) cos(n x) dif x = 0 quad (n >= 1),
+    $
+    and it is also complete in $L^2$ on $(0, pi)$.
+
+  The two families are not orthogonal to each other: for instance $integral_(0)^(pi) sin(2 x) cos x dif x = (4) / (3) != 0$.
+  Rescaling $x$ to $[0, T]$ replaces $n x$ by $n (pi) / (T) x$: the families $(sin(n (pi) / (T) x))_(n >= 1)$ and $(cos(n (pi) / (T) x))_(n >= 0)$ are orthogonal on $(0, T)$, with squared norms $T \/ 2$ and $T \/ 2$ (and $T$ for $n = 0$).
+  For a periodic exponential system the shift of the interval is immaterial: with the normalized inner product $(1) / (2pi) integral_(a)^(a + 2pi)$, the family $(e^("i"n x))_(n in bb(Z))$ is orthonormal on every interval of length $2pi$.
+  Non-trigonometric examples include the Legendre polynomials $P_n$ on $[-1, 1]$, orthogonal with weight $1$: $integral_(-1)^(1) P_(m)(x) P_(n)(x) dif x = (2) / (2 n + 1) delta_(m n)$.
+]
+
 Completeness of $cal(E)$ — the fact that it is a _basis_ and not merely an orthonormal system — is precisely the content of #link(<thm:parseval-identity>)[*Parseval's Identity*], and it holds for the square integrable space $cal(R)^2[-pi, pi]$.
 For a merely integrable $f in cal(R)[-pi, pi]$ the expansion need not converge in norm, so no basis statement is available at this stage.
 
@@ -413,6 +439,7 @@ For a merely integrable $f in cal(R)[-pi, pi]$ the expansion need not converge i
   $
     f(x) ~ sum_(n=-oo)^(+oo) hat(f)(n) e^("i"n x).
   $
+  In operator form we also write $cal(F)[f](n) = hat(f)(n)$.
   In real form it reads
   $
     f(x) ~ (a_0) / (2) + sum_(n=1)^(+oo) [ a_n cos(n x) + b_n sin(n x) ],
@@ -443,7 +470,7 @@ In particular, a real and even $f$ has real coefficients, a real and odd $f$ has
 #note[
   Using Euler's formula,
   $
-    cos n x = (e^("i"n x) + e^(-"i"n x)) / (2), quad sin n x = (e^("i"n x) - e^(-"i"n x)) / (2i),
+    cos n x = (e^("i"n x) + e^(-"i"n x)) / (2), quad sin n x = (e^("i"n x) - e^(-"i"n x)) / (2"i"),
   $
   the coefficients in the two forms are related by
   $
@@ -453,7 +480,7 @@ In particular, a real and even $f$ has real coefficients, a real and odd $f$ has
   and conversely
   $
     a_0 = 2hat(f)(0), quad a_n = hat(f)(n) + hat(f)(-n) = 2Re hat(f)(n), \
-    b_n = "i" [ hat(f)(n) - hat(f)(-n) ] = -2Im hat(f)(n), quad n = 1, 2, dots.
+    b_n = "i"[ hat(f)(n) - hat(f)(-n) ] = -2Im hat(f)(n), quad n = 1, 2, dots.
   $
 ]
 
@@ -492,13 +519,13 @@ $
 $
 where $a_0, a_n, b_n$ are given by the formulas above with $(1) / (pi)$ replaced by $(1) / (T)$ and $[-pi, pi]$ by $[-T, T]$.
 
-When $f(x)$ is even, all sine terms vanish and the Fourier series reduces to a cosine series,
+When $f(x)$ is even, all sine terms vanish and the Fourier series reduces to a cosine series on $[0, T]$,
 $
-  f(x) ~ (a_0) / (2) + sum_(n=1)^(+oo) a_n cos(n x), quad a_n = (2) / (pi) integral_(0)^(pi) f(x) cos(n x) dif x.
+  f(x) ~ (a_0) / (2) + sum_(n=1)^(+oo) a_n cos(n (pi) / (T) x), quad a_n = (2) / (T) integral_(0)^(T) f(x) cos(n (pi) / (T) x) dif x.
 $
-When $f(x)$ is odd, all cosine terms vanish and it reduces to a sine series,
+When $f(x)$ is odd, all cosine terms vanish and it reduces to a sine series on $[0, T]$,
 $
-  f(x) ~ sum_(n=1)^(+oo) b_n sin(n x), quad b_n = (2) / (pi) integral_(0)^(pi) f(x) sin(n x) dif x.
+  f(x) ~ sum_(n=1)^(+oo) b_n sin(n (pi) / (T) x), quad b_n = (2) / (T) integral_(0)^(T) f(x) sin(n (pi) / (T) x) dif x.
 $
 
 == Dirichlet Kernel and Convolution // Dirichlet 核与卷积
@@ -638,7 +665,7 @@ This is a special case of the following general statement.
 #theorem(name: "Convolution Theorem")[
   Let $f, g in cal(R)[-pi, pi]$. Then the Fourier coefficients of the convolution are the products of the Fourier coefficients:
   $
-    hat(f * g)(n) = hat(f)(n) dot hat(g)(n), quad n in bb(Z).
+    cal(F)[f * g](n) = cal(F)[f](n) dot cal(F)[g](n), quad n in bb(Z).
   $
 ] <thm:convolution>
 
@@ -647,11 +674,11 @@ In other words, convolution in the time domain corresponds to multiplication in 
 #proof(name: "of the Convolution Theorem")[
   By the definition of convolution and the Euler-Fourier formula,
   $
-    hat(f * g)(n) = (1) / (2pi) integral_(-pi)^(pi) ( (1) / (2pi) integral_(-pi)^(pi) f(t) g(x - t) dif t ) e^(-"i"n x) dif x.
+    cal(F)[f * g](n) = (1) / (2pi) integral_(-pi)^(pi) ( (1) / (2pi) integral_(-pi)^(pi) f(t) g(x - t) dif t ) e^(-"i"n x) dif x.
   $
   Both $f$ and $g$ are bounded, so Fubini's theorem applies to the double integral; the substitution $x = t + u$ together with the $2pi$-periodicity of $g$ gives
   $
-    hat(f * g)(n) = (1) / (2pi) integral_(-pi)^(pi) f(t) e^(-"i"n t) ( (1) / (2pi) integral_(-pi)^(pi) g(u) e^(-"i"n u) dif u ) dif t = hat(f)(n) dot hat(g)(n).
+    cal(F)[f * g](n) = (1) / (2pi) integral_(-pi)^(pi) f(t) e^(-"i"n t) ( (1) / (2pi) integral_(-pi)^(pi) g(u) e^(-"i"n u) dif u ) dif t = cal(F)[f](n) dot cal(F)[g](n).
   $
 ]
 
@@ -1403,7 +1430,7 @@ The averaging device that produced the Fejér kernel also works when the truncat
 ]
 
 #note(title: "Harmonic functions")[
-  For $f in cal(R)[-pi, pi]$ the function $u(r e^("i" theta)) = A_(r)(f; theta)$ is harmonic in the open unit disc, and by the theorem above it tends to $f$ at every point where $f$ has one-sided limits.
+  For $f in cal(R)[-pi, pi]$ the function $u(r e^("i"theta)) = A_(r)(f; theta)$ is harmonic in the open unit disc, and by the theorem above it tends to $f$ at every point where $f$ has one-sided limits.
   This is the Poisson integral formula for the Dirichlet problem on the disc; its use in PDEs belongs to the Équations aux Dérivées Partielles note.
 ]
 
@@ -1479,7 +1506,7 @@ Every function considered in Part I was periodic, so its spectrum was a discrete
 
 Let $f$ have period $2T$. By #link(<def:fourier-coefficients>)[the Euler–Fourier formula] in the form given in §1.2,
 $
-  f(x) ~ sum_(n in bb(Z)) hat(f)_(T)(n) e^("i" omega_n x), quad omega_n = n pi / T, quad hat(f)_(T)(n) = (1) / (2T) integral_(-T)^(T) f(t) e^(-"i" omega_n t) dif t.
+  f(x) ~ sum_(n in bb(Z)) hat(f)_(T)(n) e^("i"omega_n x), quad omega_n = n pi / T, quad hat(f)_(T)(n) = (1) / (2T) integral_(-T)^(T) f(t) e^(-"i"omega_n t) dif t.
 $
 The frequencies form an arithmetic grid, of spacing
 $
@@ -1487,15 +1514,15 @@ $
 $
 and since $1 \/ (2T) = Delta omega \/ (2 pi)$, the series reads
 $
-  f(x) ~ (1) / (2 pi) sum_(n in bb(Z)) ( integral_(-T)^(T) f(t) e^(-"i" omega_n t) dif t ) e^("i" omega_n x) Delta omega,
+  f(x) ~ (1) / (2 pi) sum_(n in bb(Z)) ( integral_(-T)^(T) f(t) e^(-"i"omega_n t) dif t ) e^("i"omega_n x) Delta omega,
 $
 which is a Riemann sum, over the grid $(omega_n)$, for the function
 $
-  omega |-> ( integral_(-oo)^(oo) f(t) e^(-"i" omega t) dif t ) e^("i" omega x).
+  omega |-> ( integral_(-oo)^(oo) f(t) e^(-"i"omega t) dif t ) e^("i"omega x).
 $
 Letting $T -> +oo$ sends $Delta omega -> 0$ and the sum to the integral of that function:
 $
-  f(x) = (1) / (2 pi) integral_(-oo)^(oo) ( integral_(-oo)^(oo) f(t) e^(-"i" omega t) dif t ) e^("i" omega x) dif omega.
+  f(x) = (1) / (2 pi) integral_(-oo)^(oo) ( integral_(-oo)^(oo) f(t) e^(-"i"omega t) dif t ) e^("i"omega x) dif omega.
 $
 
 #caution[
@@ -1505,21 +1532,21 @@ $
 #definition(name: "Fourier Transform")[
   Let $f$ be absolutely integrable on $bb(R)$. Its *Fourier transform* is the function
   $
-    hat(f)(omega) = cal(F)[f](omega) = integral_(-oo)^(oo) f(x) e^(-"i" omega x) dif x, quad omega in bb(R).
+    hat(f)(omega) = cal(F)[f](omega) = integral_(-oo)^(oo) f(x) e^(-"i"omega x) dif x, quad omega in bb(R).
   $ <eq:fourier-transform>
   Whenever the integral below converges, the *inverse Fourier transform* of $g$ is
   $
-    cal(F)^(-1)[g](x) = (1) / (2 pi) integral_(-oo)^(oo) g(omega) e^("i" omega x) dif omega, quad x in bb(R).
+    cal(F)^(-1)[g](x) = (1) / (2 pi) integral_(-oo)^(oo) g(omega) e^("i"omega x) dif omega, quad x in bb(R).
   $ <eq:inverse-fourier-transform>
 ] <def:fourier-transform>
 
-The variable $omega$ is the *angular frequency*: it counts the number of radians of oscillation per unit length, and $e^("i" omega x)$ has period $2 pi \/ abs(omega)$. Thus $hat(f)(omega)$ measures how much of $f$ oscillates at that rate. The number of cycles per unit length is $\xi = omega \/ (2 pi)$, the variable of the ordinary convention recorded below.
-Under this convention the forward integral carries no constant and the inverse carries $1 \/ (2 pi)$. The asymmetry is the price of keeping the exponent free of $2 pi$, and it is the same price paid by the Laplace transform of §5.3, where $s = sigma + "i" omega$ and the exponent is $e^("i" omega t)$.
+The variable $omega$ is the *angular frequency*: it counts the number of radians of oscillation per unit length, and $e^("i"omega x)$ has period $2 pi \/ abs(omega)$. Thus $hat(f)(omega)$ measures how much of $f$ oscillates at that rate. The number of cycles per unit length is $\xi = omega \/ (2 pi)$, the variable of the ordinary convention recorded below.
+Under this convention the forward integral carries no constant and the inverse carries $1 \/ (2 pi)$. The asymmetry is the price of keeping the exponent free of $2 pi$, and it is the same price paid by the Laplace transform of §5.3, where $s = sigma + "i"omega$ and the exponent is $e^("i"omega t)$.
 
 #caution[
-  Several normalizations circulate in the literature, and a formula copied from a source that uses another one is false as it stands. Three are common: the present one, with $e^(-"i" omega x)$ and the factor $1 \/ (2 pi)$ on the inverse; the unitary one, with the factor $1 \/ sqrt(2 pi)$ in both directions; and the *ordinary frequency* convention, with $e^(-2 pi"i" xi x)$ and no constant in either direction. The last one is the same transform read on $xi = omega \/ (2 pi)$:
+  Several normalizations circulate in the literature, and a formula copied from a source that uses another one is false as it stands. Three are common: the present one, with $e^(-"i"omega x)$ and the factor $1 \/ (2 pi)$ on the inverse; the unitary one, with the factor $1 \/ sqrt(2 pi)$ in both directions; and the *ordinary frequency* convention, with $e^(-2 pi"i"xi x)$ and no constant in either direction. The last one is the same transform read on $xi = omega \/ (2 pi)$:
   $
-    hat(f)(xi) = integral_(-oo)^(oo) f(x) e^(-2 pi"i" xi x) dif x, quad f(x) = integral_(-oo)^(oo) hat(f)(xi) e^(2 pi"i" xi x) dif xi.
+    hat(f)(xi) = integral_(-oo)^(oo) f(x) e^(-2 pi"i"xi x) dif x, quad f(x) = integral_(-oo)^(oo) hat(f)(xi) e^(2 pi"i"xi x) dif xi.
   $ <eq:freq-dictionary>
   Conversion is mechanical once the variable is matched: replace $omega$ by $2 pi xi$, or equivalently substitute $xi = omega \/ (2 pi)$ and carry the resulting $2 pi$ into the measure $dif xi = dif omega \/ (2 pi)$. The ordinary frequency counts cycles and is the variable of signal processing; the angular one is the variable of the Laplace transform.
 ]
@@ -1527,7 +1554,7 @@ Under this convention the forward integral carries no constant and the inverse c
 #example(name: "Fourier transform of the box function")[
   Let $f = bold(1)_([-a, a])$ with $a > 0$. For $omega != 0$,
   $
-    hat(f)(omega) = integral_(-a)^(a) e^(-"i" omega x) dif x = (e^("i" omega a) - e^(-"i" omega a)) / ("i" omega) = (2 sin(a omega)) / (omega),
+    hat(f)(omega) = integral_(-a)^(a) e^(-"i"omega x) dif x = (e^("i"omega a) - e^(-"i"omega a)) / ("i"omega) = (2 sin(a omega)) / (omega),
   $
   while $hat(f)(0) = 2a$. The transform is continuous and decays like $1 \/ abs(omega)$, so it is _not_ absolutely integrable on $bb(R)$: already for this harmless $f$ the inversion formula cannot be justified by an absolutely convergent integral. This is the obstruction taken up in §4.1.
 ] <ex:box-fourier>
@@ -1604,7 +1631,7 @@ Every statement below is made for $f, g in cal(S)(bb(R))$, the space introduced 
 
   2. *Translation and modulation.*
     $
-      cal(F)[f(x - x_0)](omega) = e^(-"i" omega x_0) cal(F)[f](omega), quad cal(F)[e^("i" omega_0 x) f(x)](omega) = cal(F)[f](omega - omega_0).
+      cal(F)[f(x - x_0)](omega) = e^(-"i"omega x_0) cal(F)[f](omega), quad cal(F)[e^("i"omega_0 x) f(x)](omega) = cal(F)[f](omega - omega_0).
     $
 
   3. *Scaling.*
@@ -1615,7 +1642,7 @@ Every statement below is made for $f, g in cal(S)(bb(R))$, the space introduced 
 
   5. *Differentiation and multiplication.* For every $n >= 0$,
     $
-      cal(F)[f^((n))](omega) = ("i" omega)^n cal(F)[f](omega), quad cal(F)[x^n f(x)](omega) = "i"^n (cal(F)[f])^((n))(omega).
+      cal(F)[f^((n))](omega) = ("i"omega)^n cal(F)[f](omega), quad cal(F)[x^n f(x)](omega) = "i"^n (cal(F)[f])^((n))(omega).
     $
 
   6. *Multiplication formula.*
@@ -1623,10 +1650,10 @@ Every statement below is made for $f, g in cal(S)(bb(R))$, the space introduced 
 ] <prop:fourier-transform-rules>
 
 #proof[
-  (1) is the linearity of the integral, on $cal(S)(bb(R))$ as on $L^1(bb(R))$. In (2) the substitution $u = x - x_0$ produces the factor $e^(-"i" omega x_0)$, and the modulation statement is the same computation written with the frequencies shifted.
+  (1) is the linearity of the integral, on $cal(S)(bb(R))$ as on $L^1(bb(R))$. In (2) the substitution $u = x - x_0$ produces the factor $e^(-"i"omega x_0)$, and the modulation statement is the same computation written with the frequencies shifted.
   In (3) the substitution $u = c x$ produces the factor $1 \/ abs(c)$ and rescales the frequency into $omega \/ c$.
   In (4) take conjugates and substitute $u = -x$.
-  In (5) integrate by parts $n$ times: the boundary terms vanish because every derivative of a Schwartz function decays faster than any polynomial, and each integration by parts brings down a factor $"i" omega$; differentiating under the integral sign gives the second identity, since $(dif) / (dif omega) cal(F)[f](omega) = -"i" cal(F)[x f](omega)$.
+  In (5) integrate by parts $n$ times: the boundary terms vanish because every derivative of a Schwartz function decays faster than any polynomial, and each integration by parts brings down a factor $"i"omega$; differentiating under the integral sign gives the second identity, since $(dif) / (dif omega) cal(F)[f](omega) = -"i" cal(F)[x f](omega)$.
   For (6), apply Fubini to the absolutely convergent double integral
   $
     integral_(-oo)^(oo) integral_(-oo)^(oo) abs(f(x) g(y) e^(-"i"x y)) dif x dif y = || f ||_1 || g ||_1 < +oo.
@@ -1644,23 +1671,23 @@ The product rule, which is the frequency-side shadow of the convolution theorem 
 #theorem(name: "Convolution Theorem")[
   Let $f, g in cal(S)(bb(R))$. Then $f * g in cal(S)(bb(R))$ and
   $
-    hat(f * g)(omega) = hat(f)(omega) dot hat(g)(omega), quad omega in bb(R).
+    cal(F)[f * g](omega) = cal(F)[f](omega) dot cal(F)[g](omega), quad omega in bb(R).
   $
   Conversely,
   $
-    hat(f g)(omega) = (1) / (2 pi) integral_(-oo)^(oo) hat(f)(theta) hat(g)(omega - theta) dif theta.
+    cal(F)[f g](omega) = (1) / (2 pi) integral_(-oo)^(oo) cal(F)[f](theta) cal(F)[g](omega - theta) dif theta.
   $
 ] <thm:convolution-R>
 
 #proof[
   By #link(<def:convolution>)[the definition of convolution], $(f * g)(x) = integral_(-oo)^(oo) f(t) g(x - t) dif t$, so
   $
-    hat(f * g)(omega) & = integral_(-oo)^(oo) ( integral_(-oo)^(oo) f(t) g(x - t) dif t ) e^(-"i" omega x) dif x \
-                      & = integral_(-oo)^(oo) f(t) ( integral_(-oo)^(oo) g(x - t) e^(-"i" omega x) dif x ) dif t \
-                      & = integral_(-oo)^(oo) f(t) e^(-"i" omega t) hat(g)(omega) dif t = hat(f)(omega) dot hat(g)(omega).
+    cal(F)[f * g](omega) & = integral_(-oo)^(oo) ( integral_(-oo)^(oo) f(t) g(x - t) dif t ) e^(-"i"omega x) dif x \
+                      & = integral_(-oo)^(oo) f(t) ( integral_(-oo)^(oo) g(x - t) e^(-"i"omega x) dif x ) dif t \
+                      & = integral_(-oo)^(oo) f(t) e^(-"i"omega t) cal(F)[g](omega) dif t = cal(F)[f](omega) dot cal(F)[g](omega).
   $
   The interchange of integrals is legitimate: the integrand is dominated by $abs(f(t) g(x - t))$, whose double integral is $|| f ||_1 || g ||_1$ by Fubini and translation invariance of the integral.
-  The converse is the same computation read backwards: in the double integral defining $hat(f) * hat(g)$ one integrates first in $theta$, and the formal identity $integral e^(-"i" theta (x - y)) dif theta = 2 pi delta(x - y)$ leaves $2 pi$ times the transform of $f g$.
+  The converse is the same computation read backwards: in the double integral defining $hat(f) * hat(g)$ one integrates first in $theta$, and the formal identity $integral e^(-"i"theta (x - y)) dif theta = 2 pi delta(x - y)$ leaves $2 pi$ times the transform of $f g$.
 ]
 
 === The Transform as an Operator on $cal(S)$ // 作为速降空间上的算子
@@ -1674,7 +1701,7 @@ Rule 5 has a consequence that was promised in §3.2: the transform never leaves 
 #proof[
   Fix $m, n >= 0$ and write $psi = (-"i"x)^m phi(x)$, which is again a Schwartz function by #link(<prop:schwartz-stability>)[the closure properties]. By rule 5 applied twice, $hat(phi)^((m)) = cal(F)[psi]$, so
   $
-    omega^n hat(phi)^((m))(omega) = (-"i")^n cal(F)[psi^((n))](omega) = (-"i")^n integral_(-oo)^(oo) psi^((n))(x) e^(-"i" omega x) dif x.
+    omega^n hat(phi)^((m))(omega) = (-"i")^n cal(F)[psi^((n))](omega) = (-"i")^n integral_(-oo)^(oo) psi^((n))(x) e^(-"i"omega x) dif x.
   $
   Taking absolute values and then suprema over $omega$, and expanding the $n$-th derivative of $(-"i"x)^m phi(x)$ by Leibniz,
   $
@@ -1689,12 +1716,12 @@ Rule 5 has a consequence that was promised in §3.2: the transform never leaves 
 
 == Fourier Inversion Theorem // Fourier 反演定理
 
-The heuristic of §3.1 ended with the formula $f(x) = (1) / (2 pi) integral hat(f)(omega) e^("i" omega x) dif omega$. #link(<ex:box-fourier>)[The box function] shows why this cannot be taken at face value: $hat(f)$ need not be integrable, so the integral may not converge. A factor forcing convergence has to be inserted, and the natural choice is the Gaussian, whose transform is again a Gaussian of the same shape.
+The heuristic of §3.1 ended with the formula $f(x) = (1) / (2 pi) integral hat(f)(omega) e^("i"omega x) dif omega$. #link(<ex:box-fourier>)[The box function] shows why this cannot be taken at face value: $hat(f)$ need not be integrable, so the integral may not converge. A factor forcing convergence has to be inserted, and the natural choice is the Gaussian, whose transform is again a Gaussian of the same shape.
 
 #lemma(name: "Gaussian Integral in Angular Form")[
   Let $a in bb(C)$ with $Re a > 0$ and let $omega in bb(C)$. Then
   $
-    integral_(-oo)^(oo) e^(-a x^2 \/ 2) e^(-"i" omega x) dif x = sqrt(2 pi \/ a) e^(-omega^2 \/ (2 a)),
+    integral_(-oo)^(oo) e^(-a x^2 \/ 2) e^(-"i"omega x) dif x = sqrt(2 pi \/ a) e^(-omega^2 \/ (2 a)),
   $ <eq:gaussian-angular>
   where $sqrt(a)$ is the branch with $Re sqrt(a) > 0$. For $a > 0$ this reads
   $
@@ -1708,7 +1735,7 @@ The heuristic of §3.1 ended with the formula $f(x) = (1) / (2 pi) integral hat(
   $
     integral_(-oo)^(oo) e^(-A x^2 + B x + C) dif x = sqrt(pi \/ A) e^(C + B^2 \/ (4 A)), quad Re A > 0,
   $
-  of the Analyse Mathématique note, read with $A = a \/ 2$, $B = -"i" omega$ and $C = 0$. The hypotheses are met: $Re(a \/ 2) > 0$, and a complex $B$ costs nothing, since $abs(e^(-"i" omega x)) = e^((Im omega) x)$ is dominated at infinity by $e^(-(Re a) x^2 \/ 2)$. Complex $a$ follows by analytic continuation in the half-plane $Re a > 0$, where both sides are analytic and agree on the positive real axis.
+  of the Analyse Mathématique note, read with $A = a \/ 2$, $B = -"i"omega$ and $C = 0$. The hypotheses are met: $Re(a \/ 2) > 0$, and a complex $B$ costs nothing, since $abs(e^(-"i"omega x)) = e^((Im omega) x)$ is dominated at infinity by $e^(-(Re a) x^2 \/ 2)$. Complex $a$ follows by analytic continuation in the half-plane $Re a > 0$, where both sides are analytic and agree on the positive real axis.
 ]
 
 Two features of #link(<eq:gaussian-angular>)[this form] are used below. It already contains the oscillation, so the transform of a Gaussian costs one substitution instead of an integration by parts; and the frequency enters quadratically, which is what the inversion proof needs, because the damping factor $e^(-delta^2 omega^2 \/ 2)$ is itself a Gaussian in $omega$. The $d$-dimensional version, with a quadratic form $x dot A x$ in the exponent, is used in §5.1.
@@ -1723,7 +1750,7 @@ Two features of #link(<eq:gaussian-angular>)[this form] are used below. It alrea
 #proposition(name: "The Transform of a Gaussian")[
   For every $omega in bb(R)$,
   $
-    integral_(-oo)^(oo) e^(-x^2 \/ 2) e^(-"i" omega x) dif x = sqrt(2 pi) e^(-omega^2 \/ 2),
+    integral_(-oo)^(oo) e^(-x^2 \/ 2) e^(-"i"omega x) dif x = sqrt(2 pi) e^(-omega^2 \/ 2),
   $ <eq:gauss-fourier>
   so the Gaussian $G(x) = e^(-x^2 \/ 2)$ is carried by $cal(F)$ to $sqrt(2 pi) G$: the shape is preserved and the width is reciprocal. Consequently $hat(K_delta)(omega) = e^(-delta^2 omega^2 \/ 2)$.
 ] <prop:gauss-fourier-transform>
@@ -1731,7 +1758,7 @@ Two features of #link(<eq:gaussian-angular>)[this form] are used below. It alrea
 #proof[
   The first identity is #link(<lem:gaussian-integral>)[the Gaussian integral] with $a = 1$. For the second, the definition of $K_delta$ and the same lemma with $a = 1 \/ delta^2$ give
   $
-    hat(K_delta)(omega) = (1) / (sqrt(2 pi) delta) integral_(-oo)^(oo) e^(-x^2 \/ (2 delta^2)) e^(-"i" omega x) dif x = (1) / (sqrt(2 pi) delta) sqrt(2 pi delta^2) e^(-delta^2 omega^2 \/ 2) = e^(-delta^2 omega^2 \/ 2).
+    hat(K_delta)(omega) = (1) / (sqrt(2 pi) delta) integral_(-oo)^(oo) e^(-x^2 \/ (2 delta^2)) e^(-"i"omega x) dif x = (1) / (sqrt(2 pi) delta) sqrt(2 pi delta^2) e^(-delta^2 omega^2 \/ 2) = e^(-delta^2 omega^2 \/ 2).
   $
   The scaling and the oscillation are absorbed in one step, which is the reason for stating the general form once.
 ]
@@ -1764,7 +1791,7 @@ Two features of #link(<eq:gaussian-angular>)[this form] are used below. It alrea
 #theorem(name: "Fourier Inversion Theorem")[
   Let $f in cal(S)(bb(R))$. Then for every $x in bb(R)$
   $
-    f(x) = (1) / (2 pi) integral_(-oo)^(oo) hat(f)(omega) e^("i" omega x) dif omega,
+    f(x) = (1) / (2 pi) integral_(-oo)^(oo) hat(f)(omega) e^("i"omega x) dif omega,
   $ <eq:inversion-formula>
   the integral converging absolutely, and the convergence being uniform in $x$.
 ] <thm:fourier-inversion>
@@ -1772,17 +1799,17 @@ Two features of #link(<eq:gaussian-angular>)[this form] are used below. It alrea
 #proof[
   Let $delta > 0$ and put
   $
-    f_(delta)(x) = (1) / (2 pi) integral_(-oo)^(oo) hat(f)(omega) e^("i" omega x) e^(-delta^2 omega^2 \/ 2) dif omega.
+    f_(delta)(x) = (1) / (2 pi) integral_(-oo)^(oo) hat(f)(omega) e^("i"omega x) e^(-delta^2 omega^2 \/ 2) dif omega.
   $
   Since $hat(f) in cal(S)$ by #link(<prop:fourier-schwartz>)[the preceding proposition], the integrand is integrable and Fubini applies:
   $
-    f_(delta)(x) = integral_(-oo)^(oo) f(t) ( (1) / (2 pi) integral_(-oo)^(oo) e^("i" omega (x - t)) e^(-delta^2 omega^2 \/ 2) dif omega ) dif t = integral_(-oo)^(oo) f(t) K_(delta)(x - t) dif t,
+    f_(delta)(x) = integral_(-oo)^(oo) f(t) ( (1) / (2 pi) integral_(-oo)^(oo) e^("i"omega (x - t)) e^(-delta^2 omega^2 \/ 2) dif omega ) dif t = integral_(-oo)^(oo) f(t) K_(delta)(x - t) dif t,
   $
   where the inner integral equals $K_(delta)(x - t)$ by #link(<lem:gaussian-integral>)[the Gaussian integral] with $a = delta^2$, applied in the variable $omega$: it gives $(1) / (2 pi) sqrt(2 pi \/ delta^2) e^(-(x - t)^2 \/ (2 delta^2))$, which is $K_(delta)(x - t)$. Hence $f_delta = f * K_delta$, and #link(<lem:gauss-approximation>)[the approximate identity lemma] gives $f_delta -> f$ uniformly.
 
-  On the other hand $abs(hat(f)(omega) e^("i" omega x) e^(-delta^2 omega^2 \/ 2)) <= abs(hat(f)(omega))$, which is integrable, so dominated convergence gives
+  On the other hand $abs(hat(f)(omega) e^("i"omega x) e^(-delta^2 omega^2 \/ 2)) <= abs(hat(f)(omega))$, which is integrable, so dominated convergence gives
   $
-    f_(delta)(x) -> (1) / (2 pi) integral_(-oo)^(oo) hat(f)(omega) e^("i" omega x) dif omega quad "for every" x.
+    f_(delta)(x) -> (1) / (2 pi) integral_(-oo)^(oo) hat(f)(omega) e^("i"omega x) dif omega quad "for every" x.
   $
   The two limits coincide, which is the claimed identity. Absolute convergence follows from $hat(f) in L^1(bb(R))$, and uniformity from the uniform convergence of $f * K_delta$ and the domination just used.
 ]
@@ -1833,12 +1860,78 @@ Two features of #link(<eq:gaussian-angular>)[this form] are used below. It alrea
 #corollary(name: "Inversion on $L^1$")[
   Let $f in L^1(bb(R))$ and assume that $hat(f) in L^1(bb(R))$. Then $f$ agrees almost everywhere with the continuous function
   $
-    x |-> (1) / (2 pi) integral_(-oo)^(oo) hat(f)(omega) e^("i" omega x) dif omega.
+    x |-> (1) / (2 pi) integral_(-oo)^(oo) hat(f)(omega) e^("i"omega x) dif omega.
   $
 ] <cor:fourier-inversion-l1>
 
 #note[
   The proof is deferred to §4.1. It repeats the argument above with the Gaussian factor kept and the limit taken in $L^1$ instead of uniformly, and it requires two facts proved there: the density of $cal(S)(bb(R))$ in $L^1(bb(R))$ and the continuity of the transform on $L^1$, which is the transform version of the Riemann–Lebesgue lemma.
+]
+
+== Fast Fourier Transform // 快速 Fourier 变换
+
+Nothing in this section is used in the main text. It records the discrete counterpart of the transform, because the same algebraic pattern recurs in computation, and because the complexity of the algorithm is the reason why the continuous theory is usable in practice.
+
+#definition(name: "Discrete Fourier Transform")[
+  Let $N >= 1$ and $a = (a(0), dots, a(N - 1)) in bb(C)^N$. With $omega_N = e^(2 pi"i" \/ N)$ — a root of unity, unrelated to the angular frequency $omega$ of the main text — the *discrete Fourier transform* of $a$ is
+  $
+    hat(a)(k) = sum_(n=0)^(N-1) a(n) omega_N^(-n k), quad k = 0, 1, dots, N - 1,
+  $ <eq:dft>
+  and the *inverse discrete Fourier transform* is
+  $
+    a(n) = (1) / (N) sum_(k=0)^(N-1) hat(a)(k) omega_N^(n k), quad n = 0, 1, dots, N - 1.
+  $ <eq:idft>
+] <def:dft>
+
+#proposition(name: "Orthogonality and Inversion")[
+  For all integers $j, k$,
+  $
+    sum_(n=0)^(N-1) omega_N^(n (k - j)) = cases(N & "if" k - j equiv 0 mod N, 0 & "otherwise")
+  $
+  and consequently #link(<eq:idft>)[the inversion formula] is correct: applying the definition and then the inverse formula returns $a$.
+] <prop:dft-inversion>
+
+#proof[
+  If $k - j equiv 0 mod N$ every term of the sum equals $1$. Otherwise $omega_N^(k - j) != 1$ and the sum is a geometric progression:
+  $
+    sum_(n=0)^(N-1) (omega_N^(k - j))^n = (1 - omega_N^(N (k - j))) / (1 - omega_N^(k - j)) = 0,
+  $
+  since $omega_N^N = 1$. Substituting #link(<eq:dft>)[the definition] into #link(<eq:idft>)[the inverse formula] and exchanging the two finite sums gives $a(n)$ back, the inner sum being $N$ when $k = n$ and $0$ otherwise.
+]
+
+Computing $hat(a)$ directly from #link(<eq:dft>)[the definition] requires $N$ multiplications for each of the $N$ values of $k$, that is $O(N^2)$ operations. The following observation reduces this to $O(N log_2 N)$ when $N$ is a power of two.
+
+#proposition(name: "Radix-2 Recursion")[
+  Let $N = 2 M$ and define the two sequences of length $M$
+  $
+    a_"even"(m) = a(2 m), quad a_"odd"(m) = a(2 m + 1), quad m = 0, dots, M - 1.
+  $
+  Then for $k = 0, dots, M - 1$,
+  $
+    hat(a)(k) = hat(a)_"even"(k) + omega_N^(-k) hat(a)_"odd"(k), quad hat(a)(k + M) = hat(a)_"even"(k) - omega_N^(-k) hat(a)_"odd"(k).
+  $ <eq:fft-butterfly>
+] <prop:fft-radix2>
+
+#proof[
+  Split the sum in #link(<eq:dft>)[the definition] according to the parity of $n$:
+  $
+    hat(a)(k) = sum_(m=0)^(M-1) a(2 m) omega_N^(-2 m k) + omega_N^(-k) sum_(m=0)^(M-1) a(2 m + 1) omega_N^(-2 m k).
+  $
+  Since $omega_N^2 = omega_M$, the two sums are the transforms of length $M$ of $a_"even"$ and $a_"odd"$ evaluated at $k$. This gives the first identity. For the second, replace $k$ by $k + M$ and use $omega_N^(-M) = -1$ and $omega_M^(-M k) = 1$.
+]
+
+The pair of identities is called a *butterfly*: two transforms of size $M$ produce one of size $N$ at the cost of $M$ multiplications by the *twiddle factors* $omega_N^(-k)$. Applying the recursion $log_2 N$ times, the total number of operations satisfies
+$
+  T(N) = 2 T(N \/ 2) + O(N), quad "hence" quad T(N) = O(N log_2 N),
+$
+which for $N = 2^20$ is a factor of about $5 dot 10^4$ better than the direct evaluation.
+
+#caution[
+  The algorithm computes the *discrete* transform exactly in exact arithmetic, but in floating point it accumulates an error of order $epsilon log_2 N$, where $epsilon$ is the machine precision; and it computes the transform of a finite vector, not of a function. For a function sampled on a grid, the discrete transform approximates the continuous one only up to aliasing: the periodization of $hat(f)$ overlaps, which is exactly the phenomenon described by #link(<thm:poisson-summation>)[the Poisson summation formula]. The two are the same statement seen from the sampling side.
+]
+
+#note[
+  The practical importance for this note is the acceleration of convolution. By the discrete convolution theorem recorded in §1.3, the cyclic convolution of two vectors of length $N$ has a transform equal to the pointwise product of the transforms, so it can be computed in $O(N log_2 N)$ instead of $O(N^2)$: transform, multiply, invert. The same device underlies spectral methods for partial differential equations, where differentiation becomes multiplication by $"i"omega$ and the FFT moves between the two representations; those methods are developed in the PDE note.
 ]
 
 = L¹, L² and the Plancherel Theorem // L¹、L² 与 Plancherel 定理
@@ -1877,7 +1970,7 @@ The bound above is crude: in fact the transform of an integrable function vanish
 #proof[
   Suppose first that $f$ is $C^1$ with compact support. Integrating by parts,
   $
-    hat(f)(omega) = (1) / ("i" omega) integral_(-oo)^(oo) f'(x) e^(-"i" omega x) dif x, quad omega != 0,
+    hat(f)(omega) = (1) / ("i"omega) integral_(-oo)^(oo) f'(x) e^(-"i"omega x) dif x, quad omega != 0,
   $
   whence $abs(hat(f)(omega)) <= || f' ||_1 \/ abs(omega) -> 0$ as $abs(omega) -> +oo$.
 
@@ -1893,7 +1986,7 @@ The inversion formula stated in #link(<cor:fourier-inversion-l1>)[§3.4] can now
 #proof(name: "of the $L^1$ inversion formula")[
   Assume $f in L^1(bb(R))$ and $hat(f) in L^1(bb(R))$, and put
   $
-    g(x) = (1) / (2 pi) integral_(-oo)^(oo) hat(f)(omega) e^("i" omega x) dif omega,
+    g(x) = (1) / (2 pi) integral_(-oo)^(oo) hat(f)(omega) e^("i"omega x) dif omega,
   $
   which is bounded and continuous by #link(<prop:fourier-transform-l1>)[the proposition] applied to $hat(f)$.
 
@@ -1941,7 +2034,7 @@ The transform is not bounded for the $L^1$ norm, and the estimate $|| hat(f) ||_
 ]
 
 #note[
-  This is exactly #link(<thm:parseval-identity>)[Parseval's identity] with the sum replaced by an integral. On the circle the family $(e^("i"n x))_(n in bb(Z))$ is an orthonormal basis of $L^2(bb(T))$; on the line the role of the basis is played by the continuum $(e^("i" omega x))_(omega in bb(R))$, orthonormal for the measure $dif omega \/ (2 pi)$. That factor is the one carried by the inversion formula and by #link(<eq:plancherel-inner>)[Plancherel], and it is the reason for the convention fixed in §3.1.
+  This is exactly #link(<thm:parseval-identity>)[Parseval's identity] with the sum replaced by an integral. On the circle the family $(e^("i"n x))_(n in bb(Z))$ is an orthonormal basis of $L^2(bb(T))$; on the line the role of the basis is played by the continuum $(e^("i"omega x))_(omega in bb(R))$, orthonormal for the measure $dif omega \/ (2 pi)$. That factor is the one carried by the inversion formula and by #link(<eq:plancherel-inner>)[Plancherel], and it is the reason for the convention fixed in §3.1.
 ]
 
 #example(name: "Norm relation for the Gaussian")[
@@ -2021,7 +2114,7 @@ Inversion relates $f$ to $hat(f)$ through an integral. The identity below relate
 ] <thm:heisenberg>
 
 #proof[
-  By rule 5 of #link(<prop:fourier-transform-rules>)[the basic properties], $hat(f')(omega) = "i" omega hat(f)(omega)$, so
+  By rule 5 of #link(<prop:fourier-transform-rules>)[the basic properties], $hat(f')(omega) = "i"omega hat(f)(omega)$, so
   $
     integral_(-oo)^(oo) omega^2 abs(hat(f)(omega))^2 dif omega = integral_(-oo)^(oo) abs(hat(f')(omega))^2 dif omega = 2 pi integral_(-oo)^(oo) abs(f'(x))^2 dif x,
   $
@@ -2049,18 +2142,18 @@ Inversion relates $f$ to $hat(f)$ through an integral. The identity below relate
 
 Nothing in the definition of §3.1 is one-dimensional. Writing $omega dot x = sum_(j=1)^d omega_j x_j$ for the euclidean inner product, the transform of $f in cal(S)(bb(R)^d)$ is
 $
-  hat(f)(omega) = integral_(bb(R)^d) f(x) e^(-"i" omega dot x) dif x, quad omega in bb(R)^d,
+  hat(f)(omega) = integral_(bb(R)^d) f(x) e^(-"i"omega dot x) dif x, quad omega in bb(R)^d,
 $
 and the inversion formula carries the factor $(2 pi)^(-d)$. The Schwartz space in $d$ variables is the space defined in §3.2 with $x^m$ replaced by $x^alpha$ and $dif^n \/ dif x^n$ by $D^alpha$; the properties of §3.3 transfer verbatim. What is genuinely new in several variables is geometry.
 
 #definition(name: "Fourier Transform in $bb(R)^d$")[
   For $f in cal(S)(bb(R)^d)$ the *Fourier transform* is the function
   $
-    hat(f)(omega) = cal(F)[f](omega) = integral_(bb(R)^d) f(x) e^(-"i" omega dot x) dif x, quad omega in bb(R)^d,
+    hat(f)(omega) = cal(F)[f](omega) = integral_(bb(R)^d) f(x) e^(-"i"omega dot x) dif x, quad omega in bb(R)^d,
   $ <eq:fourier-transform-rd>
   and the *inverse transform* is
   $
-    cal(F)^(-1)[g](x) = (1) / (2 pi)^d integral_(bb(R)^d) g(omega) e^("i" omega dot x) dif omega, quad x in bb(R)^d.
+    cal(F)^(-1)[g](x) = (1) / (2 pi)^d integral_(bb(R)^d) g(omega) e^("i"omega dot x) dif omega, quad x in bb(R)^d.
   $
 ] <def:fourier-transform-rd>
 
@@ -2104,14 +2197,14 @@ The behaviour of the transform under rotations suggests looking at the values of
 #theorem(name: "Projection-Slice Theorem")[
   Fix $theta in bb(S)^(d-1)$ and $omega in bb(R)$. Then
   $
-    integral_(-oo)^(oo) R f(theta, s) e^(-"i" omega s) dif s = hat(f)(omega theta).
+    integral_(-oo)^(oo) R f(theta, s) e^(-"i"omega s) dif s = hat(f)(omega theta).
   $ <eq:projection-slice>
 ] <thm:projection-slice>
 
 #proof[
   Both integrals are absolutely convergent for Schwartz $f$, so Fubini applies to the slice decomposition $dif x = dif s dif sigma(x)$:
   $
-    integral_(-oo)^(oo) R f(theta, s) e^(-"i" omega s) dif s = integral_(bb(R)^d) f(x) e^(-"i" omega (x dot theta)) dif x = hat(f)(omega theta),
+    integral_(-oo)^(oo) R f(theta, s) e^(-"i"omega s) dif s = integral_(bb(R)^d) f(x) e^(-"i"omega (x dot theta)) dif x = hat(f)(omega theta),
   $
   since $omega (x dot theta) = (omega theta) dot x$.
 ]
@@ -2166,7 +2259,7 @@ Fourier transform requires the function to be integrable over the entire real li
 which may not hold for functions that grow exponentially.
 To handle such functions, we introduce the Laplace transform, defined as follows.
 
-The two transforms are in fact one: writing $s = sigma + "i" omega$ and assuming $f$ is supported on $[0, +oo)$, the Laplace transform below is the Fourier transform of $t |-> f(t) e^(-sigma t)$ evaluated at the angular frequency $omega$. This is the precise sense in which the present section continues §3.1, and no change of variable is needed now that §3.1 is written in the angular variable.
+The two transforms are in fact one: writing $s = sigma + "i"omega$ and assuming $f$ is supported on $[0, +oo)$, the Laplace transform below is the Fourier transform of $t |-> f(t) e^(-sigma t)$ evaluated at the angular frequency $omega$. This is the precise sense in which the present section continues §3.1, and no change of variable is needed now that §3.1 is written in the angular variable.
 
 #definition(name: "Laplace Transform")[
   The *Laplace transform* of a function $f(t)$ defined for $t >= 0$ is given by
@@ -2244,9 +2337,9 @@ The inversion formula is the point at which the Laplace transform pays back what
 #theorem(name: "Laplace Inversion Formula")[
   Let $f: [0, +oo) -> bb(C)$ be piecewise $C^1$ and satisfy a growth condition with abscissa $s_0$, and let $F = cal(L)[f]$. Then for every $sigma > s_0$ and every $t > 0$ at which $f$ is continuous,
   $
-    f(t) = (1) / (2 pi"i") integral_(sigma - "i" oo)^(sigma + "i" oo) F(s) e^(s t) dif s,
+    f(t) = (1) / (2 pi"i") integral_(sigma - "i"oo)^(sigma + "i"oo) F(s) e^(s t) dif s,
   $ <eq:bromwich>
-  where the integral is taken along the vertical line $Re(s) = sigma$ and means $lim_(T -> +oo) integral_(sigma - "i" T)^(sigma + "i" T)$. At a jump of $f$ the integral equals the mean of the two one-sided limits.
+  where the integral is taken along the vertical line $Re(s) = sigma$ and means $lim_(T -> +oo) integral_(sigma - "i"T)^(sigma + "i"T)$. At a jump of $f$ the integral equals the mean of the two one-sided limits.
 ] <thm:laplace-inversion>
 
 #proof[
@@ -2256,22 +2349,22 @@ The inversion formula is the point at which the Laplace transform pays back what
   $
   Then $g in L^1(bb(R))$ by #link(<thm:laplace-existence>)[the existence theorem], and its Fourier transform in the sense of #link(<def:fourier-transform>)[§3.1] is
   $
-    hat(g)(omega) = integral_(0)^(oo) f(t) e^(-sigma t) e^(-"i" omega t) dif t = F(sigma + "i" omega).
+    hat(g)(omega) = integral_(0)^(oo) f(t) e^(-sigma t) e^(-"i"omega t) dif t = F(sigma + "i"omega).
   $
   Since $g$ is piecewise $C^1$, #link(<thm:fourier-inversion>)[the inversion theorem] applies at every point of continuity:
   $
-    g(t) = (1) / (2 pi) integral_(-oo)^(oo) F(sigma + "i" omega) e^("i" omega t) dif omega.
+    g(t) = (1) / (2 pi) integral_(-oo)^(oo) F(sigma + "i"omega) e^("i"omega t) dif omega.
   $
-  Multiplying by $e^(sigma t)$ and substituting $s = sigma + "i" omega$, so that $dif s = "i" dif omega$ and $omega: -oo -> +oo$ corresponds to $s: sigma - "i" oo -> sigma + "i" oo$, gives
+  Multiplying by $e^(sigma t)$ and substituting $s = sigma + "i"omega$, so that $dif s = "i" dif omega$ and $omega: -oo -> +oo$ corresponds to $s: sigma - "i"oo -> sigma + "i"oo$, gives
   $
-    f(t) = (1) / (2 pi"i") integral_(sigma - "i" oo)^(sigma + "i" oo) F(s) e^(s t) dif s.
+    f(t) = (1) / (2 pi"i") integral_(sigma - "i"oo)^(sigma + "i"oo) F(s) e^(s t) dif s.
   $
 ]
 
 #example(name: "Inverting $1 \/ s$")[
   For $f(t) = 1$ on $t > 0$ one has $F(s) = 1 \/ s$ with abscissa $s_0 = 0$. Choose $sigma > 0$; the Bromwich integral is
   $
-    (1) / (2 pi"i") integral_(sigma - "i" oo)^(sigma + "i" oo) (e^(s t)) / (s) dif s.
+    (1) / (2 pi"i") integral_(sigma - "i"oo)^(sigma + "i"oo) (e^(s t)) / (s) dif s.
   $
   For $t > 0$ close the contour to the left of the line, where $e^(s t)$ decays; the only singularity inside is the simple pole at $s = 0$, and the residue theorem gives $e^(0 dot t) = 1$. For $t < 0$ close instead to the right, where there is no singularity, and the integral is $0$.
   The result is the Heaviside step function, not the constant $1$: the inversion reproduces the function together with its causal support, which is the information encoded in the half-plane of convergence.
@@ -2281,7 +2374,7 @@ The inversion formula is the point at which the Laplace transform pays back what
   The contour deformation used in the example requires the residue theorem of the Analyse Complexe note. In practice one rarely evaluates #link(<eq:bromwich>)[the Bromwich integral] directly: for rational $F$ one decomposes into partial fractions and reads the answer off a table, which is the reason for collecting the pairs below.
 ]
 
-Some common Laplace transforms are collected in #link(<tab:laplace-transforms>)[the table of Appendix B], next to their Fourier counterparts, so that the two conventions can be compared at a glance.
+Some common Laplace transforms are collected in #link(<tab:laplace-transforms>)[the table of the Appendix], next to their Fourier counterparts, so that the two conventions can be compared at a glance.
 
 #part("Sobolev Spaces") // Sobolev 空间
 
@@ -2298,85 +2391,19 @@ The spaces treated in this part measure smoothness in $L^2$ through the decay of
 
 #part("Appendices") // 附录
 
-= Fast Fourier Transform // 快速 Fourier 变换
-
-Nothing in this appendix is used in the main text. It records the discrete counterpart of the transform, because the same algebraic pattern recurs in computation, and because the complexity of the algorithm is the reason why the continuous theory is usable in practice.
-
-#definition(name: "Discrete Fourier Transform")[
-  Let $N >= 1$ and $a = (a(0), dots, a(N - 1)) in bb(C)^N$. With $omega_N = e^(2 pi"i" \/ N)$ — a root of unity, unrelated to the angular frequency $omega$ of the main text — the *discrete Fourier transform* of $a$ is
-  $
-    hat(a)(k) = sum_(n=0)^(N-1) a(n) omega_N^(-n k), quad k = 0, 1, dots, N - 1,
-  $ <eq:dft>
-  and the *inverse discrete Fourier transform* is
-  $
-    a(n) = (1) / (N) sum_(k=0)^(N-1) hat(a)(k) omega_N^(n k), quad n = 0, 1, dots, N - 1.
-  $ <eq:idft>
-] <def:dft>
-
-#proposition(name: "Orthogonality and Inversion")[
-  For all integers $j, k$,
-  $
-    sum_(n=0)^(N-1) omega_N^(n (k - j)) = cases(N & "if" k - j equiv 0 mod N, 0 & "otherwise")
-  $
-  and consequently #link(<eq:idft>)[the inversion formula] is correct: applying the definition and then the inverse formula returns $a$.
-] <prop:dft-inversion>
-
-#proof[
-  If $k - j equiv 0 mod N$ every term of the sum equals $1$. Otherwise $omega_N^(k - j) != 1$ and the sum is a geometric progression:
-  $
-    sum_(n=0)^(N-1) (omega_N^(k - j))^n = (1 - omega_N^(N (k - j))) / (1 - omega_N^(k - j)) = 0,
-  $
-  since $omega_N^N = 1$. Substituting #link(<eq:dft>)[the definition] into #link(<eq:idft>)[the inverse formula] and exchanging the two finite sums gives $a(n)$ back, the inner sum being $N$ when $k = n$ and $0$ otherwise.
-]
-
-Computing $hat(a)$ directly from #link(<eq:dft>)[the definition] requires $N$ multiplications for each of the $N$ values of $k$, that is $O(N^2)$ operations. The following observation reduces this to $O(N log_2 N)$ when $N$ is a power of two.
-
-#proposition(name: "Radix-2 Recursion")[
-  Let $N = 2 M$ and define the two sequences of length $M$
-  $
-    a_"even"(m) = a(2 m), quad a_"odd"(m) = a(2 m + 1), quad m = 0, dots, M - 1.
-  $
-  Then for $k = 0, dots, M - 1$,
-  $
-    hat(a)(k) = hat(a)_"even"(k) + omega_N^(-k) hat(a)_"odd"(k), quad hat(a)(k + M) = hat(a)_"even"(k) - omega_N^(-k) hat(a)_"odd"(k).
-  $ <eq:fft-butterfly>
-] <prop:fft-radix2>
-
-#proof[
-  Split the sum in #link(<eq:dft>)[the definition] according to the parity of $n$:
-  $
-    hat(a)(k) = sum_(m=0)^(M-1) a(2 m) omega_N^(-2 m k) + omega_N^(-k) sum_(m=0)^(M-1) a(2 m + 1) omega_N^(-2 m k).
-  $
-  Since $omega_N^2 = omega_M$, the two sums are the transforms of length $M$ of $a_"even"$ and $a_"odd"$ evaluated at $k$. This gives the first identity. For the second, replace $k$ by $k + M$ and use $omega_N^(-M) = -1$ and $omega_M^(-M k) = 1$.
-]
-
-The pair of identities is called a *butterfly*: two transforms of size $M$ produce one of size $N$ at the cost of $M$ multiplications by the *twiddle factors* $omega_N^(-k)$. Applying the recursion $log_2 N$ times, the total number of operations satisfies
-$
-  T(N) = 2 T(N \/ 2) + O(N), quad "hence" quad T(N) = O(N log_2 N),
-$
-which for $N = 2^20$ is a factor of about $5 dot 10^4$ better than the direct evaluation.
-
-#caution[
-  The algorithm computes the *discrete* transform exactly in exact arithmetic, but in floating point it accumulates an error of order $epsilon log_2 N$, where $epsilon$ is the machine precision; and it computes the transform of a finite vector, not of a function. For a function sampled on a grid, the discrete transform approximates the continuous one only up to aliasing: the periodization of $hat(f)$ overlaps, which is exactly the phenomenon described by #link(<thm:poisson-summation>)[the Poisson summation formula]. The two are the same statement seen from the sampling side.
-]
-
-#note[
-  The practical importance for this note is the acceleration of convolution. By the discrete convolution theorem recorded in §1.3, the cyclic convolution of two vectors of length $N$ has a transform equal to the pointwise product of the transforms, so it can be computed in $O(N log_2 N)$ instead of $O(N^2)$: transform, multiply, invert. The same device underlies spectral methods for partial differential equations, where differentiation becomes multiplication by $"i" omega$ and the FFT moves between the two representations; those methods are developed in the PDE note.
-]
-
 = Tables of Fourier and Laplace Transforms // Fourier 与 Laplace 变换表
 
-The pairs below are the ones used in the text. They are stated in the conventions fixed in §3.1: $hat(f)(omega) = integral f(x) e^(-"i" omega x) dif x$ on the line, with the factor $1 \/ (2 pi)$ on the inverse transform, and $F(s) = integral_0^(oo) f(t) e^(-s t) dif t$ on the half-line. Every formula involving a parameter assumes that parameter positive. The ordinary-frequency column is recovered by the substitution $omega = 2 pi xi$ of #link(<eq:freq-dictionary>)[the dictionary].
+The pairs below are the ones used in the text. They are stated in the conventions fixed in §3.1: $hat(f)(omega) = integral f(x) e^(-"i"omega x) dif x$ on the line, with the factor $1 \/ (2 pi)$ on the inverse transform, and $F(s) = integral_0^(oo) f(t) e^(-s t) dif t$ on the half-line. Every formula involving a parameter assumes that parameter positive. The ordinary-frequency column is recovered by the substitution $omega = 2 pi xi$ of #link(<eq:freq-dictionary>)[the dictionary].
 
 #figure(
   tex-table(
     ([$f(x)$], [$hat(f)(omega)$]),
     ([$bold(1)_([-a, a])$], [$(2 sin(a omega)) / (omega)$]),
     ([$e^(-pi x^2)$], [$e^(-omega^2 \/ (4 pi))$]),
-    ([$x e^(-pi x^2)$], [$-"i" omega \/ (2 pi) e^(-omega^2 \/ (4 pi))$]),
+    ([$x e^(-pi x^2)$], [$-"i"omega \/ (2 pi) e^(-omega^2 \/ (4 pi))$]),
     ([$e^(-a abs(x))$], [$(2 a) / (a^2 + omega^2)$]),
     ([$(1) / (x^2 + a^2)$], [$(pi) / (a) e^(-a abs(omega))$]),
-    ([$e^(-a x) bold(1)_([0, oo))$], [$(1) / (a + "i" omega)$]),
+    ([$e^(-a x) bold(1)_([0, oo))$], [$(1) / (a + "i"omega)$]),
     ([$delta_0$], [$1$]),
     ([$1$], [$2 pi delta_0$]),
   ),
