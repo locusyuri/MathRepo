@@ -431,11 +431,69 @@ $
   - Both constructions rely essentially on the Axiom of Choice. Neither $V$ nor $B$ can be explicitly constructed in ZF alone.
 ]
 
-== Other Measure // 其他测度, 包括 Hausdorff measure, Packing measure, Jordan measure, etc.
+== Other Measure // 其他测度, 包括计数测度、狄拉克测度、Borel/Baire 测度、高斯测度、Hausdorff 测度、Packing 测度、Jordan 测度、Radon 测度、Haar 测度等
 
-// 本节介绍 Lebesgue 测度之外的其他测度; 目前只展开了 Hausdorff 测度, Packing 测度与 Jordan 测度留待后续补充.
-Beyond Lebesgue measure, several other constructions measure the "size" of sets from different geometric viewpoints.
-This section develops the Hausdorff measure, which is defined on any metric space and is the basic tool for measuring fractal sets.
+// 本节收集 Lebesgue 测度之外的常见测度, 内容参考知乎文章《什么是测度——一些常见的测度》.
+Beyond Lebesgue measure, many other set functions measure the "size" of sets from different geometric and probabilistic viewpoints.
+This section collects the most common examples, beginning with the simplest discrete measures and proceeding to constructions that require additional structure: a topology, a group structure, a weak topology, or nonstandard analysis.
+
+=== Counting Measure // 计数测度
+
+#definition(name: "Counting Measure")[
+  Let $X$ be a non-empty set.
+  The *counting measure* $mu$ on $(X, scr(P)(X))$ is defined for $A subset X$ by
+  $
+    mu(A) = cases(abs(A) "if" A "is finite", oo "if" A "is infinite"),
+  $
+  where $abs(A)$ denotes the cardinality of $A$.
+] <def:counting-measure>
+
+On any $sigma$-algebra $cal(S)$ on $X$, the restriction of the counting measure to $cal(S)$ is again a measure.
+The counting measure on $(X, scr(P)(X))$ is finite if and only if $X$ is finite, and $sigma$-finite if and only if $X$ is at most countable.
+
+=== Dirac Measure // 狄拉克测度
+
+#definition(name: "Dirac Measure")[
+  Let $X$ be a non-empty set and $x_0 in X$.
+  The *Dirac measure* (or *point mass*) at $x_0$ is the measure $delta_(x_0)$ on $(X, scr(P)(X))$ defined by
+  $
+    delta_(x_0)(A) = cases(1 "if" x_0 in A, 0 "if" x_0 in.not A),
+  $
+  equivalently, $delta_(x_0)(A) = chi_A (x_0)$.
+] <def:dirac-measure>
+
+A Dirac measure is a probability measure concentrated at a single point.
+Finite convex combinations $sum_(i=1)^N p_i delta_(x_i)$ with $p_i >= 0$ and $sum_(i=1)^N p_i = 1$ are the *discrete probability measures*.
+
+=== Borel and Baire Measures // Borel 测度与 Baire 测度
+
+#definition(name: "Borel Measure")[
+  Let $X$ be a topological space.
+  A *Borel measure* on $X$ is a measure defined on the Borel $sigma$-algebra $cal(B)(X)$.
+] <def:borel-measure>
+
+A Borel measure is often additionally required to be *locally finite*, i.e., $mu(K) < oo$ for every compact set $K subset X$.
+
+#definition(name: "Baire Measure")[
+  Let $X$ be a locally compact Hausdorff space.
+  The *Baire $sigma$-algebra* on $X$ is the smallest $sigma$-algebra on $X$ for which every continuous function $X -> bb(R)$ with compact support is measurable.
+  A *Baire measure* is a measure on this $sigma$-algebra that is finite on every compact Baire set.
+] <def:baire-measure>
+
+On a compact metric space the Baire $sigma$-algebra and the Borel $sigma$-algebra coincide; in general the Baire $sigma$-algebra is smaller.
+
+=== Gaussian Measure // 高斯测度
+
+#definition(name: "Gaussian Measure")[
+  Let $m$ be the $n$-dimensional Lebesgue measure on $bb(R)^n$, let $mu in bb(R)^n$ and $sigma^2 > 0$.
+  The *Gaussian measure* with mean $mu$ and variance $sigma^2$ is the Borel probability measure
+  $
+    gamma_(mu, sigma^2)^(n)(A) = frac(1, (2 pi sigma^2)^(n/2)) integral_A exp(-||x - mu||^2 / (2 sigma^2)) dif m(x).
+  $
+  When $mu = 0$ and $sigma^2 = 1$, it is called the *standard Gaussian measure* $gamma^(n)$.
+] <def:gaussian-measure>
+
+Each Gaussian measure is a probability measure, and $gamma_(mu, sigma^2)^(n)$ converges weakly to the Dirac measure $delta_mu$ as $sigma -> 0^+$.
 
 === Hausdorff Measure // Hausdorff 测度
 
@@ -506,8 +564,122 @@ On $bb(R)^n$, Hausdorff dimension recovers the familiar integer dimensions: a sm
 
 #note[
   The full theory of Hausdorff measures is developed in specialized texts: the mass distribution principle, Frostman's lemma, and the comparison with packing measure are beyond the scope of this note.
-  Packing measure and Jordan measure, also listed in the section title, have not been written yet.
 ]
+
+=== Packing Measure // Packing 测度
+
+// Packing 测度与 Hausdorff 测度对偶: Hausdorff 用覆盖, Packing 用互不相交的球填充.
+For $s >= 0$ and $delta > 0$, a *$delta$-packing* of a set $E$ in a metric space $(X, rho)$ is a countable collection of pairwise disjoint balls ${B(x_i, r_i)}$ with centers $x_i in E$ and radii $0 < r_i <= delta$.
+Define
+$
+  cal(P)_delta^s (E) = sup { sum_i (2 r_i)^s : {B(x_i, r_i)} "is a" delta "-packing of" E }.
+$
+The limit below is only a premeasure in general, because it need not be countably subadditive; the packing measure is then obtained by a standard covering construction.
+
+#definition(name: "Packing Measure")[
+  Let $(X, rho)$ be a metric space and $s >= 0$.
+  The *$s$-dimensional packing premeasure* of $E subset X$ is
+  $
+    cal(P)_0^s (E) = lim_(delta -> 0^+) cal(P)_delta^s (E).
+  $
+  The *$s$-dimensional packing measure* of $E$ is
+  $
+    cal(P)^s (E) = inf { sum_(i=1)^oo cal(P)_0^s (E_i) : E subset union.big_(i=1)^oo E_i }.
+  $
+] <def:packing-measure>
+
+#property(name: "Properties of Packing Measure")[
+  + *Outer measure*: $cal(P)^s$ is an outer measure; in particular it is monotone and countably subadditive.
+  + *Borel measurability*: Every Borel set is $cal(P)^s$-measurable, so $cal(P)^s$ restricts to a Borel measure.
+  + *Monotonicity in $s$ and scaling*: If $s <= t$, then $cal(P)^s (E) >= cal(P)^t (E)$; on $bb(R)^n$, $cal(P)^s (c E) = c^s cal(P)^s (E)$ for $c > 0$.
+  + *Relation to Hausdorff measure*: The *packing dimension* $ "dim"_P (E) = inf { s >= 0 : cal(P)^s (E) = 0 }$ satisfies $ "dim"_H (E) <= "dim"_P (E)$ for every set $E$.
+] <prop:properties-of-packing-measure>
+
+=== Jordan Measure // Jordan 测度
+
+// Jordan 测度是 Lebesgue 测度的有限可加前身: 用有限个长方体覆盖/填充, 只处理有界集.
+A *box* in $bb(R)^n$ is a product of $n$ bounded intervals, and its volume is the product of their lengths.
+For a bounded set $E subset bb(R)^n$, define its *Jordan outer content* and *Jordan inner content* by
+$
+  m_J^*(E) = inf { sum_(i=1)^N abs(R_i) : E subset union.big_(i=1)^N R_i }, quad
+  m_(J, *)(E) = sup { sum_(i=1)^N abs(R_i) : union.big_(i=1)^N R_i subset E, R_i "disjoint boxes" },
+$
+where the infimum and supremum range over all finite collections of boxes $R_i$.
+
+#definition(name: "Jordan Measure")[
+  A bounded set $E subset bb(R)^n$ is *Jordan measurable* if $m_J^*(E) = m_(J, *)(E)$.
+  In this case the common value is called the *Jordan measure* of $E$, denoted $m_J (E)$.
+] <def:jordan-measure>
+
+#property(name: "Properties of Jordan Measure")[
+  + The family of bounded Jordan measurable sets is a ring of sets closed under finite unions and differences, but not a $sigma$-algebra.
+  + $m_J$ is finitely additive but not countably additive in general.
+  + Every bounded Jordan measurable set is Lebesgue measurable, and $m_J (E) = m(E)$.
+  + A bounded set $E subset bb(R)^n$ is Jordan measurable if and only if its boundary $partial E$ has Lebesgue measure zero.
+] <prop:properties-of-jordan-measure>
+
+For example, $bb(Q) inter [0, 1]$ has Lebesgue measure $0$, but its Jordan outer content is $1$ and its Jordan inner content is $0$, so it is not Jordan measurable.
+
+=== Radon Measure // Radon 测度
+
+#definition(name: "Radon Measure")[
+  Let $X$ be a Hausdorff space.
+  A *Radon measure* on $X$ is a Borel measure $mu$ on $X$ such that:
+  + $mu(K) < oo$ for every compact set $K subset X$;
+  + *Outer regularity*: for every Borel set $B in cal(B)(X)$,
+    $
+      mu(B) = inf { mu(U) : B subset U, U "open" };
+    $
+  + *Inner regularity on open sets*: for every open set $U subset X$,
+    $
+      mu(U) = sup { mu(K) : K subset U, K "compact" }.
+    $
+] <def:radon-measure>
+
+Lebesgue measure is a Radon measure on $bb(R)^n$.
+Radon measures are the natural measures in the Riesz representation theorem on locally compact Hausdorff spaces (developed in the Analyse Fonctionnelle note).
+
+=== Haar Measure // Haar 测度
+
+#definition(name: "Haar Measure")[
+  Let $G$ be a locally compact Hausdorff topological group.
+  A *left Haar measure* on $G$ is a non-zero Radon measure $mu$ on $G$ that is left-translation invariant:
+  $
+    mu(g A) = mu(A) quad "for all" g in G, A in cal(B)(G).
+  $
+  A *right Haar measure* is defined analogously using right translations $A g$.
+] <def:haar-measure>
+
+#theorem(name: "Haar's Theorem")[
+  Every locally compact Hausdorff topological group admits a left Haar measure, which is unique up to multiplication by a positive constant.
+  Similarly, a right Haar measure exists and is unique up to a positive constant.
+] <thm:haar-theorem>
+
+#note[
+  Haar's theorem is stated without proof.
+  Left and right Haar measures need not coincide; when they do, the group is called *unimodular*.
+  For $(bb(R)^n, +)$ the Haar measure is Lebesgue measure, for a discrete group it is counting measure, and for a compact group it is the unique normalized Haar probability measure.
+]
+
+=== Young Measure // Young 测度
+
+// Young 测度描述有界函数列在弱拓扑意义下的振荡极限, 常用于变分法与偏微分方程.
+Let $U subset bb(R)^n$ be a bounded open set, let $1 <= p <= oo$, and let ${f_k}$ be a bounded sequence in $L^p (U, bb(R)^m)$.
+
+#definition(name: "Young Measure")[
+  A *Young measure* generated by ${f_k}$ is a family ${nu_x}_(x in U)$ of Borel probability measures on $bb(R)^m$ for which there exists a subsequence ${f_(k_j)}$ such that, for every $F in C(bb(R)^m)$,
+  $
+    F compose f_(k_j) -> integral_(bb(R)^m) F(y) dif nu_x (y)
+  $
+  weakly in $L^p (U)$ (weak-\* in $L^oo (U)$) as $j -> oo$.
+] <def:young-measure>
+
+=== Loeb Measure // Loeb 测度
+
+// Loeb 测度来自非标准分析, 把内有限可加测度通过取标准部变成真正的可数可加测度.
+Loeb measures are constructed using nonstandard analysis.
+Starting from an internal finitely additive measure on an internal algebra, one takes standard parts on sets of finite internal measure and completes the resulting $sigma$-algebra; the Carathéodory extension then yields a countably additive measure, called the *Loeb measure*.
+The construction is used to represent stochastic processes and to build rich measure spaces from combinatorial models, and its full development lies outside the scope of this note.
 
 = Measurable Function // 可测函数
 == Definition and Properties of Measurable Functions // 可测函数的定义和性质
@@ -2088,8 +2260,7 @@ Some common functions of bounded variation include:
   For any partition $a = x_0 < x_1 < dots < x_n = b$,
   $
     sum_(k=1)^n abs(f(x_k) - f(x_(k-1)))
-    &<= sum_(k=1)^n abs(g(x_k) - g(x_(k-1))) \
-    &quad + sum_(k=1)^n abs(h(x_k) - h(x_(k-1))) \
+    &<= sum_(k=1)^n abs(g(x_k) - g(x_(k-1))) + sum_(k=1)^n abs(h(x_k) - h(x_(k-1))) \
     &= (g(b) - g(a)) + (h(b) - h(a)) < oo,
   $
   because $g$ and $h$ are increasing.
@@ -2759,11 +2930,13 @@ $
 - *#link(<thm:approximation-by-simple-functions>)[Approximation by Simple Functions]*
 
 == B
+- *#link(<def:baire-measure>)[Baire Measure]*
 - *#link(<def:banach-space>)[Banach Space]*
 - *#link(<def:bernstein-set>)[Bernstein Set]*
 - *#link(<prop:borel-and-lebesgue-measurable-functions>)[Borel and Lebesgue Measurable Functions]*
 - *#link(<prop:borel-and-null-sets-are-lebesgue-measurable>)[Borel and Null Sets are Lebesgue Measurable]*
 - *#link(<lem:borel-cantelli>)[Borel-Cantelli Lemma]*
+- *#link(<def:borel-measure>)[Borel Measure]*
 - *#link(<def:borel-set>)[Borel Set]*
 - *#link(<cor:bounded-convergence-theorem>)[Bounded Convergence Theorem]*
 - *#link(<def:bounded-variation>)[Bounded Variation]*
@@ -2781,10 +2954,12 @@ $
 - *#link(<cor:continuous-approximation-form-of-luzins-theorem>)[Continuous Approximation Form of Лузин's Theorem]*
 - *#link(<def:convergence-in-measure>)[Convergence in Measure]*
 - *#link(<prop:countable-discontinuities-of-monotone-functions>)[Countable Discontinuities of Monotone Functions]*
+- *#link(<def:counting-measure>)[Counting Measure]*
 
 == D
 - *#link(<cor:derivative-of-a-monotone-function-is-integrable>)[Derivative of a Monotone Function is Integrable]*
 - *#link(<cor:differentiation-under-the-integral-sign>)[Differentiation under the Integral Sign]*
+- *#link(<def:dirac-measure>)[Dirac Measure]*
 - *#link(<def:dini-derivatives>)[Dini Derivatives]*
 - *#link(<prop:dominated-integrability-and-bounded-integrability>)[Dominated Integrability and Bounded Integrability]*
 
@@ -2805,7 +2980,12 @@ $
 - *#link(<thm:fubini-theorem>)[Fubini's Theorem]*
 - *#link(<thm:ftc-lebesgue-integrals>)[Fundamental Theorem of Calculus for Lebesgue Integrals]*
 
+== G
+- *#link(<def:gaussian-measure>)[Gaussian Measure]*
+
 == H
+- *#link(<def:haar-measure>)[Haar Measure]*
+- *#link(<thm:haar-theorem>)[Haar's Theorem]*
 - *#link(<def:hausdorff-dimension>)[Hausdorff Dimension]*
 - *#link(<def:hausdorff-measure>)[Hausdorff Measure]*
 - *#link(<thm:holder-inequality>)[Hölder's Inequality]*
@@ -2817,6 +2997,7 @@ $
 
 == J
 - *#link(<thm:jordan-decomposition>)[Jordan Decomposition Theorem]*
+- *#link(<def:jordan-measure>)[Jordan Measure]*
 - *#link(<def:jump-function-saltus-function>)[Jump Function (Saltus Function)]*
 
 == L
@@ -2863,16 +3044,20 @@ $
 - *#link(<def:norm-convergence>)[Norm Convergence]*
 
 == P
+- *#link(<def:packing-measure>)[Packing Measure]*
 - *#link(<def:product-measure>)[Product Measure]*
 - *#link(<def:product-sigma-algebra>)[Product sigma-Algebra]*
 - *#link(<prop:properties-of-absolutely-continuous-functions>)[Properties of Absolutely Continuous Functions]*
 - *#link(<prop:properties-of-convergence-in-measure>)[Properties of Convergence in Measure]*
 - *#link(<prop:bv-properties>)[Properties of Functions of Bounded Variation]*
 - *#link(<prop:properties-of-hausdorff-measure>)[Properties of Hausdorff Measure]*
+- *#link(<prop:properties-of-jordan-measure>)[Properties of Jordan Measure]*
 - *#link(<prop:properties-of-lebesgue-outer-measure>)[Properties of Lebesgue Outer Measure]*
 - *#link(<prop:properties-of-measures>)[Properties of Measures]*
+- *#link(<prop:properties-of-packing-measure>)[Properties of Packing Measure]*
 
 == R
+- *#link(<def:radon-measure>)[Radon Measure]*
 - *#link(<cor:reverse-fatou-lemma>)[Reverse Fatou's Lemma]*
 - *#link(<thm:riemann-integrable-implies-lebesgue-integrable>)[Riemann Integrable Implies Lebesgue Integrable]*
 - *#link(<thm:riesz-fischer>)[Riesz-Fischer Theorem]*
@@ -2907,6 +3092,7 @@ $
 - *#link(<def:vitali-set>)[Vitali Set]*
 
 == Y
+- *#link(<def:young-measure>)[Young Measure]*
 - *#link(<lem:young-inequality>)[Young's Inequality]*
   ]
 }
