@@ -458,8 +458,8 @@ The following algebraic rules are immediate from the linearity of the integral a
 
 #property(name: "Elementary Properties of Fourier Coefficients")[
   Let $f, g in cal(R)[-pi, pi]$, $alpha, beta in bb(C)$ and $n in bb(Z)$. Then
-  1. *Linearity.* $hat(alpha f + beta g)(n) = alpha hat(f)(n) + beta hat(g)(n)$.
-  2. *Conjugation.* $hat(overline(f))(n) = overline(hat(f)(-n))$; in particular, if $f$ is real valued, then $hat(f)(-n) = overline(hat(f)(n))$.
+  1. *Linearity.* $cal(F)[alpha f + beta g](n) = alpha hat(f)(n) + beta hat(g)(n)$.
+  2. *Conjugation.* $cal(F)[overline(f)](n) = overline(hat(f)(-n))$; in particular, if $f$ is real valued, then $hat(f)(-n) = overline(hat(f)(n))$.
   3. *Translation.* If $g(x) = f(x - a)$ with $a in bb(R)$, then $hat(g)(n) = e^(-"i"n a) hat(f)(n)$.
   4. *Modulation.* If $g(x) = e^("i"k x) f(x)$ with $k in bb(Z)$, then $hat(g)(n) = hat(f)(n - k)$.
   5. *Boundedness.* $abs(hat(f)(n)) <= || f ||_1$, where $|| f ||_1 = (1) / (2pi) integral_(-pi)^(pi) abs(f(x)) dif x$.
@@ -631,7 +631,7 @@ $
   $
   the convolution theorem takes the same form as on the circle:
   $
-    hat(a * b)(theta) = hat(a)(theta) dot hat(b)(theta).
+    cal(F)[a * b](theta) = hat(a)(theta) dot hat(b)(theta).
   $
 
   On the finite cyclic group $bb(Z) slash N bb(Z)$, the discrete counterpart of the circle $bb(T)$, the sum has to be taken modulo $N$ and one uses the *cyclic convolution*
@@ -640,7 +640,7 @@ $
   $
   With the discrete Fourier transform $hat(a)(j) = sum_(n=0)^(N-1) a(n) e^(-2pi"i"j n \/ N)$, the same statement holds up to the conventional factor $N$, namely
   $
-    hat(a *_N b)(j) = hat(a)(j) dot hat(b)(j).
+    cal(F)[a *_N b](j) = hat(a)(j) dot hat(b)(j).
   $
 
   Letting $N -> +oo$ recovers the case of $bb(Z)$, just as $T -> +oo$ turns the circle $bb(T)$ into the line $bb(R)$; the continuous, the discrete and the finite cases are three instances of one algebraic pattern, convolution on a group.
@@ -2011,9 +2011,9 @@ The transform is not bounded for the $L^1$ norm, and the estimate $|| hat(f) ||_
 ] <thm:plancherel>
 
 #proof[
-  Put $g^*(x) = overline(g(-x))$, so that $hat(g^*)(omega) = overline(hat(g)(omega))$ by rule 4 of #link(<prop:fourier-transform-rules>)[the basic properties]. By #link(<thm:convolution-R>)[the convolution theorem],
+  Put $g^*(x) = overline(g(-x))$, so that $cal(F)[g^*](omega) = overline(hat(g)(omega))$ by rule 4 of #link(<prop:fourier-transform-rules>)[the basic properties]. By #link(<thm:convolution-R>)[the convolution theorem],
   $
-    hat(f * g^*)(omega) = hat(f)(omega) overline(hat(g)(omega)).
+    cal(F)[f * g^*](omega) = hat(f)(omega) overline(hat(g)(omega)).
   $
   Since $hat(f)$ and $hat(g)$ both lie in $L^2(bb(R))$, their product is integrable by the Cauchy–Schwarz inequality, so $f * g^*$ has an integrable transform and #link(<cor:fourier-inversion-l1>)[the $L^1$ inversion formula] applies at $x = 0$:
   $
