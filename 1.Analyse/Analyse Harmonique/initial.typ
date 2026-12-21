@@ -329,6 +329,7 @@
 In this chapter we investigate Fourier series in the following two function spaces.
 
 == Function Spaces // 函数空间
+=== Riemann Integrable Functions on the Circle // 圆上 Rieman 积分可积函数
 #definition(name: "Riemann Integrable Functions on the Circle")[
   Let $cal(R)[-pi, pi]$ denote the space of complex-valued $2pi$-periodic functions on $[-pi, pi]$ that are Riemann integrable, or absolutely improperly Riemann integrable, there#footnote[
     "Improper" refers to a singularity at an endpoint, and the improper integral is required to converge absolutely; we write "Riemann integrable" for short in the sequel.
