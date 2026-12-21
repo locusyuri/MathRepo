@@ -450,6 +450,10 @@ This section collects the most common examples, beginning with the simplest disc
 
 On any $sigma$-algebra $cal(S)$ on $X$, the restriction of the counting measure to $cal(S)$ is again a measure.
 The counting measure on $(X, scr(P)(X))$ is finite if and only if $X$ is finite, and $sigma$-finite if and only if $X$ is at most countable.
+On a discrete group, the counting measure is a Haar measure, and by #link(<thm:haar-theorem>)[Haar's Theorem] it is the unique one up to a positive constant; see *Haar Measure*.
+
+For the counting measure, a set has measure zero only if it is empty, so #link(<def:almost-everywhere>)[almost everywhere] is equivalent to everywhere.
+Consequently, results stated almost everywhere for the counting measure hold at every point, a fact frequently used in discrete probability theory.
 
 === Dirac Measure // 狄拉克测度
 
@@ -2491,14 +2495,13 @@ $
 ] <def:linfty-space>
 
 #note[
-  The passage to the quotient is forced by the norm axioms: on $cal(L)^p (X, mu)$, the expression $||f||_p = (integral_X abs(f)^p dif mu)^(1/p)$ vanishes whenever $f = 0$ a.e., not only when $f = 0$ everywhere. Without identifying a.e. equal functions, the axiom "$||f||_p = 0 => f = 0$" would fail. Passing to equivalence classes makes the zero of $L^p$ the class of functions vanishing a.e., so that $||f||_p = 0 => f = 0$ in $L^p$.
+  On $cal(L)^p (X, mu)$, $||f||_p = 0$ only implies $f = 0$ almost everywhere, so the norm axiom $||f||_p = 0 => f = 0$ would fail without identifying functions equal a.e.
+  Passing to the quotient makes the zero of $L^p$ the class of functions vanishing a.e., and $||[f]||_p := ||f||_p$ is well defined because the integral does not depend on the representative.
+  In practice we write $f in L^p$ and work with representatives, keeping in mind that equalities hold a.e.
 
-  The norm descends to the quotient: if $f = g$ a.e., then $integral_X abs(f)^p dif mu = integral_X abs(g)^p dif mu$, so $||[f]||_p := ||f||_p$ is independent of the chosen representative.
-
-  In practice, we write "$f in L^p$" and work with representatives freely, keeping in mind that equalities hold a.e.
+  The quotient thus *packages* all $f in cal(L)^p (X, mu)$ with $integral_X abs(f)^p dif mu = 0$ into one zero class.
+  The same idea underlies quotient groups (a normal subgroup collapses to the identity) and quotient topologies (points not separated by open sets are identified): the quotient discards what the structure cannot detect.
 ]
-
-The quotient construction also illustrates the general meaning of quotients: it *packages* into a single object all the elements that are indistinguishable from the viewpoint of the structure under study. In this example, all $f in cal(L)^p (X, mu)$ with $integral_X abs(f)^p dif mu = 0$ are gathered into one element of $L^p$, namely the zero class. Quotient groups and quotient topologies express the same idea: in a quotient group a normal subgroup is collapsed into the identity element, and in a quotient topology points that cannot be separated by open sets are identified. In each case the quotient discards the distinctions the structure cannot detect and keeps exactly the properties that are well defined on classes.
 
 === Vector Space Structure // 向量空间结构
 
