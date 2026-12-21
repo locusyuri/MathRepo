@@ -45,6 +45,7 @@ This repository collects mathematics notes organized by subject. The list below 
 
 ## 6.Mathématiques appliquées | 应用数学
 - [Analyse Numérique | 数值分析](https://365.kdocs.cn/l/cgx3UoXoNrZk)
+- [~~Chimie structurale | 结构化学~~](https://lis-azure.vercel.app/notes/chimie-structurale)
 - [Électrodynamique | 电动力学](https://365.kdocs.cn/l/crlLmg9ubXUd)
 - [Mécanique analytique | 分析力学](https://365.kdocs.cn/l/caP8buIIAuIG)
 - [Mécanique quantique | 量子力学](https://365.kdocs.cn/l/cqlunsmNdulr)
