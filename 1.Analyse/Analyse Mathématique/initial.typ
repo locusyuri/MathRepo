@@ -142,7 +142,7 @@ $
     $sin x csc x = 1$, $cos x sec x = 1$, and $tan x cot x = 1$.
 ] <prop:trig-triangle-remarks>
 
-#theorem(name: "Weierstrass Substitution (All-Powerful Formula)")[
+#theorem(name: "Weierstrass Substitution")[
   Let $t = tan(x / 2)$. Then:
   $
     sin x & = (2 t) / (1 + t^2) \
@@ -301,7 +301,7 @@ $
   $
 ] <thm:lagrange-identity>
 
-#theorem(name: "Fan Ky Inequality")[
+#theorem(name: "Ky Fan's Inequality")[
   Let $0 < x_i <= 1 / 2$ for $i = 1, 2, dots, n$. Then
   $
     (product_(i = 1)^n x_i) / ((sum_(i = 1)^n x_i)^n) <= (product_(i = 1)^n (1 - x_i)) / ((sum_(i = 1)^n (1 - x_i))^n).
@@ -331,8 +331,8 @@ $
 ]
 
 #note[
-  The arithmetic-geometric mean inequality can be viewed as the limiting form of the Fan Ky inequality:
-  applying #link(<thm:fan-ky>)[the Fan Ky inequality] to the $n$ numbers $x_1 / a, dots, x_n / a$, where $a in bb(R)^+$ and $0 < x_i < a / 2$,
+  The arithmetic-geometric mean inequality can be viewed as the limiting form of Ky Fan's inequality:
+  applying #link(<thm:fan-ky>)[Ky Fan's inequality] to the $n$ numbers $x_1 / a, dots, x_n / a$, where $a in bb(R)^+$ and $0 < x_i < a / 2$,
   and letting $a -> +oo$ recovers #link(<thm:mean-inequalities>)[the mean value inequalities].
 ]
 
@@ -542,9 +542,9 @@ In this case ${x_n}$ is said to converge to $a$, written $lim_(n -> oo) x_n = a$
     $abs(sqrt(x_n) - sqrt(a)) <= sqrt(abs(x_n - a)) < sqrt(epsilon)$.
 ]
 
-=== Cauchy Proposition and Fitting Method // 柯西命题与拟合法
+=== Cauchy's First Limit Theorem and the Fitting Method // 柯西第一极限定理与拟合法
 
-#proposition(name: "Cauchy's Proposition")[
+#proposition(name: "Cauchy's First Limit Theorem")[
   Let $lim_(n -> oo) x_n = l$. Then
   $
     lim_(n -> oo) (x_1 + x_2 + dots + x_n) / n = l.
@@ -609,7 +609,7 @@ on top of that, it can also be proved by the *fitting method*.
   they are collectively called infinite quantities of fixed sign.
 ] <def:infinite-quantity>
 
-#theorem(name: "Theorems on Infinite and Infinitesimal Quantities")[
+#theorem(name: "Arithmetic of Infinite and Infinitesimal Quantities")[
   + Let $x_n != 0$. Then ${x_n}$ is an infinite quantity
     if and only if ${1 / x_n}$ is an infinitesimal quantity.
   + Let ${x_n}$ be an infinite quantity and $lim_(n -> oo) y_n = b != 0$.
@@ -792,7 +792,7 @@ A limit of a convergent subsequence of ${x_n}$ is called a *limit point* (cluste
   $
 ] <def:limsup-second>
 
-#theorem(name: "Equivalence of the Two Definitions")[
+#theorem(name: "Equivalence of the Two Definitions of Upper and Lower Limits")[
   With the notation of #link(<def:limsup-second>)[the second definition],
   $H$ is the largest cluster point of ${x_n}$ and $h$ is the smallest one,
   i.e., the two definitions of #link(<def:limsup-first>)[the upper and lower limits] agree: $H = max E$, $h = min E$.
@@ -1176,7 +1176,7 @@ A diagram is evidence, not a proof: the staircase in panel (a) visibly approache
 
 === Contraction Mappings // 压缩映射
 
-#theorem(name: "Contraction Mapping Theorem (Banach)")[
+#theorem(name: "Banach's Contraction Mapping Theorem")[
   Let $I$ be a closed interval and $phi: I -> I$ a *contraction*, i.e.
   $
     abs(phi(x) - phi(y)) <= L abs(x - y), quad quad x, y in I,
@@ -1415,7 +1415,7 @@ A diagram is evidence, not a proof: the staircase in panel (a) visibly approache
       neighborhood of radius $eta$ we get both $g(x) <= f(x)$ and $g(x) > f(x)$, a contradiction.
 ]
 
-#example[
+#example(name: "Limit of a Composite Function")[
   Let $lim_(x -> a) f(x) = A$ with $a >= 0$. Show that $lim_(x -> sqrt(a)) f(x^2) = A$.
 ] <ex:limit-composition-square>
 
@@ -1457,13 +1457,13 @@ A diagram is evidence, not a proof: the staircase in panel (a) visibly approache
     below, ${t_n}$ converges, and passing to the limit in
     $t_(n + 1) = t_n dot (1 + 1 / n)^alpha / a$ yields $l = l / a$, i.e., $l = 0$.
     Hence $x^alpha / a^x -> 0$.
-  + $lim_(x -> +oo) ln^k x / x^alpha = 0$: substituting $t = ln x$, the quotient becomes
+  + $lim_(x -> +oo) (ln^k x) / x^alpha = 0$: substituting $t = ln x$, the quotient becomes
     $t^k / e^(alpha t) = t^k / (e^alpha)^t -> 0$ by the previous item applied with $a = e^alpha > 1$.
 ]
 
 #example(name: "Two Important Limits")[
   $
-    lim_(x -> oo) (1 + 1 / x)^x = e quad quad "and" quad quad lim_(x -> 0) sin x / x = 1.
+    lim_(x -> oo) (1 + 1 / x)^x = e quad quad "and" quad quad lim_(x -> 0) (sin x) / x = 1.
   $
 ] <ex:two-important-limits>
 
@@ -1482,12 +1482,12 @@ A diagram is evidence, not a proof: the staircase in panel (a) visibly approache
       = lim_(y -> +oo) (1 + 1 / (y - 1))^(y - 1) (1 + 1 / (y - 1))
       = e.
     $
-  + Since $sin x / x$ is an even function, it suffices to consider $x -> 0^+$.
+  + Since $(sin x) / x$ is an even function, it suffices to consider $x -> 0^+$.
     For $0 < x < pi / 2$, comparing the areas of the triangle $O A B$, the circular sector
     and the triangle spanned by the tangent line in the unit circle gives
-    $sin x < x < tan x$; dividing by $sin x > 0$ yields $cos x < sin x / x < 1$.
+    $sin x < x < tan x$; dividing by $sin x > 0$ yields $cos x < (sin x) / x < 1$.
     Since $0 < 1 - cos x = 2 sin^2(x / 2) <= x^2 / 2 -> 0$, we have $cos x -> 1$ as $x -> 0^+$,
-    and the squeeze gives $lim_(x -> 0^+) sin x / x = 1$.
+    and the squeeze gives $lim_(x -> 0^+) (sin x) / x = 1$.
 ]
 
 #example(name: "Viète's Formula")[
@@ -1504,10 +1504,10 @@ A diagram is evidence, not a proof: the staircase in panel (a) visibly approache
   $
     product_(k = 1)^n cos(x / 2^k)
     = (cos(x / 2) cos(x / 2^2) dots cos(x / 2^n) sin(x / 2^n)) / sin(x / 2^n)
-    = sin x / (2^n sin(x / 2^n)).
+    = (sin x) / (2^n sin(x / 2^n)).
   $
-  Since $lim_(t -> 0) sin t / t = 1$, with $t = x / 2^n -> 0$ we obtain
-  $lim_(n -> oo) 2^n sin(x / 2^n) = x$, hence the product tends to $sin x / x$.
+  Since $lim_(t -> 0) (sin t) / t = 1$, with $t = x / 2^n -> 0$ we obtain
+  $lim_(n -> oo) 2^n sin(x / 2^n) = x$, hence the product tends to $(sin x) / x$.
   Taking $x = pi / 2$, the limit equals $2 / pi$.
   On the other hand, iterating $cos theta = sqrt(1 / 2 + 1 / 2 cos 2 theta)$ with $x = pi / 2$ gives
   $cos(x / 2) = sqrt(1 / 2)$,
@@ -1539,7 +1539,7 @@ A diagram is evidence, not a proof: the staircase in panel (a) visibly approache
     contradicting the hypothesis.
 ]
 
-#theorem(name: "Weak Heine Theorem")[
+#theorem(name: "Weak Form of Heine's Theorem")[
   $lim_(x -> x_0) f(x)$ exists if and only if for any sequence
   ${x_n} subset accent(U, circle)(x_0)$ with $lim_(n -> oo) x_n = x_0$,
   the sequence ${f(x_n)}$ converges.
@@ -1624,7 +1624,7 @@ A diagram is evidence, not a proof: the staircase in panel (a) visibly approache
   the *oscillation of $f$ at the point $a$*.
 ] <def:oscillation>
 
-#proposition[
+#proposition(name: "Oscillation Criterion for Continuity")[
   The function $f$ is continuous at $a$ if and only if $omega_(f)(a) = 0$.
 ] <prop:oscillation-continuity>
 
@@ -1752,7 +1752,7 @@ A diagram is evidence, not a proof: the staircase in panel (a) visibly approache
   rationals; since $bb(Q)$ is countable, the set of discontinuities is at most countable.
 ]
 
-#example[
+#example(name: "Continuity of a Piecewise Limit")[
   Study the continuity of $f(x) = lim_(n -> oo) (x^n - 1) / (x^n + 1)$.
 ] <ex:limit-piecewise>
 
@@ -1856,7 +1856,7 @@ This is an immediate consequence of the arithmetic of function limits
     $
     and since $lim_(n -> oo) root(n, a) = 1$, the squeeze gives $lim_(t -> 0^+) a^t = 1$.
     If $0 < a < 1$, then by the arithmetic of limits,
-    $lim_(t -> 0^+) a^t = 1 / lim_(t -> 0^+) (1 / a)^t = 1$.
+    $lim_(t -> 0^+) a^t = 1 / (lim_(t -> 0^+) (1 / a)^t) = 1$.
   + As $t -> 0^-$: substitute $u = -t$ to get
     $lim_(t -> 0^-) a^t = lim_(u -> 0^+) 1 / a^u = 1$.
 
@@ -1996,7 +1996,9 @@ This is an immediate consequence of the arithmetic of function limits
     $
   + If there exists $A > 0$ such that $abs(u(x) / v(x)) <= A$ in some deleted neighborhood
     of $x_0$, then $u(x) / v(x)$ is said to be a *bounded quantity*, written
-    $u(x) = O(v(x)) quad (x -> x_0)$. If moreover there exists $a > 0$ with
+    $
+    u(x) = O(v(x)) quad (x -> x_0).
+    $ If moreover there exists $a > 0$ with
     $a <= abs(u(x) / v(x)) <= A$ in some deleted neighborhood, then $u$ and $v$ are said to be
     *infinitesimals of the same order*. Clearly, if $lim_(x -> x_0) u(x) / v(x) = c != 0$,
     then $u$ and $v$ are of the same order.
@@ -2033,7 +2035,7 @@ This is an immediate consequence of the arithmetic of function limits
     tan x - sin x tilde.op 1 / 2 x^3, quad arcsin x - x tilde.op 1 / 6 x^3, quad
     x - arctan x tilde.op 1 / 3 x^3, \
     e^x - 1 tilde.op x, quad a^x - 1 tilde.op x ln a, quad ln(1 + x) tilde.op x, quad
-    log_a (1 + x) tilde.op x / ln a, quad (1 + x)^alpha - 1 tilde.op alpha x, \
+    log_a (1 + x) tilde.op x / (ln a), quad (1 + x)^alpha - 1 tilde.op alpha x, \
     x - ln(1 + x) tilde.op 1 / 2 x^2, quad ln(x + sqrt(1 + x^2)) tilde.op x.
   $
   Here $x$ may be replaced throughout by any function tending to $0$.
@@ -2122,7 +2124,7 @@ This is an immediate consequence of the arithmetic of function limits
   Letting $pi(x)$ denote the number of primes not exceeding $x$, the prime number theorem
   states that
   $
-    pi(x) tilde.op x / ln x quad quad (x -> +oo).
+    pi(x) tilde.op x / (ln x) quad quad (x -> +oo).
   $
 ]
 
@@ -2181,7 +2183,7 @@ in the notation introduced in the Notations section.
   $
 ]
 
-#theorem(name: "Zero Point Existence Theorem")[
+#theorem(name: "Bolzano's Zero-Point Theorem")[
   If $f in C[a, b]$ and $f(a) f(b) < 0$, then there exists $xi in (a, b)$
   with $f(xi) = 0$.
 ] <thm:zero-point-existence>
@@ -2221,7 +2223,7 @@ in the notation introduced in the Notations section.
   with $f(xi) = m$ and $f(eta) = M$; assume $xi < eta$ (the case $xi > eta$ is symmetric,
   and $xi = eta$ means $f$ is constant). Let $C$ be any value with $m < C < M$ and set
   $phi(x) = f(x) - C$, which is continuous on $[a, b]$ with $phi(xi) < 0 < phi(eta)$.
-  By #link(<thm:zero-point-existence>)[the zero point existence theorem], there exists
+  By #link(<thm:zero-point-existence>)[Bolzano's zero-point theorem], there exists
   $zeta in (xi, eta)$ with $phi(zeta) = 0$, i.e., $f(zeta) = C$.
 ]
 
@@ -2234,7 +2236,7 @@ in the notation introduced in the Notations section.
   We show that $g(x) = f(x) - x$ has a zero. Since $f([a, b]) subset [a, b]$, we have
   $g(a) = f(a) - a >= 0$ and $g(b) = f(b) - b <= 0$.
   If $g(a) = 0$ or $g(b) = 0$ we are done; otherwise $g(a) > 0 > g(b)$ and the claim follows
-  from #link(<thm:zero-point-existence>)[the zero point existence theorem].
+  from #link(<thm:zero-point-existence>)[Bolzano's zero-point theorem].
 ]
 
 #note[
@@ -2264,11 +2266,11 @@ in the notation introduced in the Notations section.
   $abs((x + h)^2 - x^2) = abs(2 x h + h^2)$ grows without bound as $x -> oo$
   for fixed $h$; whereas $f(x) = sqrt(x)$ is uniformly continuous on $(0, 1)$
   (extend it continuously to $[0, 1]$ and apply
-  #link(<thm:cantor-theorem>)[Cantor's theorem]) yet satisfies no Lipschitz condition,
+  #link(<thm:cantor-theorem>)[Heine-Cantor theorem]) yet satisfies no Lipschitz condition,
   since $abs(sqrt(x) - sqrt(y)) / abs(x - y) -> oo$ as $x, y -> 0^+$.
 ]
 
-#theorem(name: "Uniform Continuity Theorem")[
+#theorem(name: "Sequential Criterion for Uniform Continuity")[
   Let $f$ be defined on an interval $I$. Then $f$ is uniformly continuous on $I$ if and only
   if for any two sequences ${x_n'}$, ${x_n''}$ with $x_n', x_n'' in I$ satisfying
   $lim_(n -> oo) (x_n' - x_n'') = 0$, we have
@@ -2312,7 +2314,7 @@ in the notation introduced in the Notations section.
     #link(<ex:derivative-criterion>)[the derivative criterion below].
 ]
 
-#theorem(name: "Cantor's Theorem")[
+#theorem(name: "Heine-Cantor Theorem")[
   If $f in C[a, b]$, then $f$ is uniformly continuous on $[a, b]$.
 ] <thm:cantor-theorem>
 
@@ -2351,7 +2353,7 @@ in the notation introduced in the Notations section.
     $
     The existence of the one-sided limits makes $g$ continuous on the closed interval
     $[a, b]$, so $g$ is uniformly continuous on $[a, b]$ by
-    #link(<thm:cantor-theorem>)[Cantor's theorem]; restricting the domain preserves
+    #link(<thm:cantor-theorem>)[Heine-Cantor theorem]; restricting the domain preserves
     uniform continuity, so $f = bar(g)$ is uniformly continuous on $(a, b)$.
   + ($=>$) For every $epsilon > 0$ choose $delta > 0$ such that
     $abs(f(x') - f(x'')) < epsilon$ for all $x', x'' in (a, b)$ with $abs(x' - x'') < delta$.
@@ -2378,7 +2380,7 @@ in the notation introduced in the Notations section.
   for every $epsilon > 0$ there exists $X > 0$ such that $abs(f(x') - f(x'')) < epsilon$
   for all $x', x'' > X$ in $[a, +oo)$.
   Since $f$ is continuous on the compact interval $[a, X + 1]$, it is uniformly continuous
-  there by #link(<thm:cantor-theorem>)[Cantor's theorem]: there exists $delta_0 > 0$ such that
+  there by #link(<thm:cantor-theorem>)[Heine-Cantor theorem]: there exists $delta_0 > 0$ such that
   $abs(f(x_1) - f(x_2)) < epsilon$ for all $x_1, x_2 in [a, X + 1]$ with
   $abs(x_2 - x_1) < delta_0$.
   Set $delta = min(delta_0, 1)$. For any $x_1, x_2$ with $abs(x_1 - x_2) < delta$,
@@ -2397,7 +2399,7 @@ in the notation introduced in the Notations section.
   + by the Cauchy criterion, for every $epsilon > 0$ there exists $X > 0$ with
     $abs(f(x') - f(x'')) < epsilon$ for $x', x'' > X$; by the arbitrariness of $epsilon$,
     $f$ is uniformly continuous on $[X, +oo)$;
-  + by Cantor's theorem, $f$ is uniformly continuous on $[a, X + 1]$;
+  + by Heine-Cantor theorem, $f$ is uniformly continuous on $[a, X + 1]$;
   + hence $f$ is uniformly continuous on $[a, +oo)$.
 
   The error is in the first step: the $X$ provided by the Cauchy criterion *depends on*
@@ -2442,7 +2444,7 @@ in the notation introduced in the Notations section.
     $xi in (x_2, x_1)$ with $f(x_1) - f(x_2) = f'(xi) (x_1 - x_2)$, hence
     $abs(f(x_1) - f(x_2)) < (A + 1) abs(x_1 - x_2)$:
     $f$ satisfies the Lipschitz condition on $[N, +oo)$ and is uniformly continuous there.
-    On $[0, N + 1]$, $f$ is uniformly continuous by #link(<thm:cantor-theorem>)[Cantor's theorem];
+    On $[0, N + 1]$, $f$ is uniformly continuous by #link(<thm:cantor-theorem>)[Heine-Cantor theorem];
     as in #link(<ex:uniform-continuous-halfline>)[the previous example], the two pieces glue
     together, so $f$ is uniformly continuous on $[0, +oo)$.
   + $A$ infinite: since $lim_(x -> +oo) abs(f'(x)) = +oo$, for every $G > 0$ there exists
@@ -2468,7 +2470,7 @@ in the notation introduced in the Notations section.
 ] <ex:uniform-continuous-periodic>
 
 #proof[
-  Let $T$ be a period of $f$. By #link(<thm:cantor-theorem>)[Cantor's theorem] applied on
+  Let $T$ be a period of $f$. By #link(<thm:cantor-theorem>)[Heine-Cantor theorem] applied on
   $[-T, 2 T]$, for every $epsilon > 0$ there exists $delta_1 > 0$ such that
   $abs(f(x') - f(x'')) < epsilon$ for all $x', x'' in [-T, 2 T]$ with
   $abs(x' - x'') < delta_1$.
@@ -2866,7 +2868,7 @@ in the notation introduced in the Notations section.
 
 #proof[
   ($=>$) Assume $Delta y = g(x_0) Delta x + o(Delta x)$. Dividing by
-  $Delta x != 0$ gives $(Delta y) / (Delta x) = g(x_0) + o(Delta x) / Delta x$,
+  $Delta x != 0$ gives $(Delta y) / (Delta x) = g(x_0) + o(Delta x) / (Delta x)$,
   so the limit of $(Delta y) / (Delta x)$ exists and equals $g(x_0)$.
 
   ($<=$) Assume $lim_(Delta x -> 0) (Delta y) / (Delta x) = f'(x_0)$, i.e.,
@@ -2994,7 +2996,7 @@ in the notation introduced in the Notations section.
   $
   so
   $
-    y' = - sin sqrt(x) / (4 sqrt(x) y cos y^2).
+    y' = -(sin sqrt(x)) / (4 sqrt(x) y cos y^2).
   $
 
   *Method 2: take differentials of both sides.* By
@@ -3005,7 +3007,7 @@ in the notation introduced in the Notations section.
   $
   that is, $2 y cos y^2 (dif) y = -sin sqrt(x) dot (dif) x / (2 sqrt(x))$.
   Dividing by $(dif) x$ gives the same result
-  $(dif y) / (dif x) = -sin sqrt(x) / (4 sqrt(x) y cos y^2)$.
+  $(dif y) / (dif x) = -(sin sqrt(x)) / (4 sqrt(x) y cos y^2)$.
 ]
 
 #theorem(name: "Differentiation of Parametric Equations")[
@@ -3487,7 +3489,7 @@ $
   lemma gives $F'(xi) = 0$, i.e., $f'(xi) = k$.
 ]
 
-#theorem(name: "Theorem on the Limit of Derivatives")[
+#theorem(name: "Limit of Derivatives Theorem")[
   If $f in C(U(x_0))$ and $f in D(accent(U, circle)(x_0))$, and
   $lim_(x -> x_0) f'(x) = A$, then $f$ is differentiable at $x_0$ and
   $f'(x_0) = A$.
@@ -4040,7 +4042,7 @@ Next, we present derivative-based criteria for monotonicity and convexity:
   increasing on $bb(R)$ despite $f'(0) = 0$.
 ]
 
-#theorem(name: "Inflection Points")[
+#theorem(name: "Inflection Point Criteria")[
   Let $f$ be twice differentiable on $(x_0 - delta, x_0) union (x_0, x_0 + delta)$.
   If $f''$ has opposite signs on $(x_0 - delta, x_0)$ and
   $(x_0, x_0 + delta)$, then $(x_0, f(x_0))$ is an inflection point of the
@@ -4553,7 +4555,7 @@ proper fractions.
 A *trigonometric rational function* is a quotient of polynomials in $sin x$
 and $cos x$, written $R(sin x, cos x)$.
 
-#theorem(name: "Universal Substitution")[
+#theorem(name: "Universal Trigonometric Substitution")[
   For any rational function $R$, the substitution $t = tan(x / 2)$
   rationalizes the integrand:
   $
@@ -4862,7 +4864,7 @@ sums carry over verbatim to Stieltjes sums.
   The limit vanishes exactly when $L = l$.
 
   *Corollary 1 (continuity).* A continuous function on $[a, b]$ is uniformly
-  continuous (Cantor's theorem, #link(<thm:cantor-theorem>)[Cantor]). Given
+  continuous (Heine-Cantor theorem, #link(<thm:cantor-theorem>)[Heine-Cantor]). Given
   $epsilon > 0$, choose $delta > 0$ with $abs(f(x) - f(y)) < epsilon / (b-a)$
   whenever $abs(x - y) < delta$; for any partition with $lambda < delta$ we have
   $omega_i < epsilon / (b - a)$, whence
@@ -5356,7 +5358,7 @@ $omega_f (x) = 0$.
     m integral_a^b g(x) dif x <= integral_a^b f(x) g(x) dif x
     <= M integral_a^b g(x) dif x.
   $
-  If $integral_a^b g > 0$, take $eta = integral_a^b f g / integral_a^b g in
+  If $integral_a^b g > 0$, take $eta = (integral_a^b f g) / (integral_a^b g) in
   [m, M]$; if $integral_a^b g = 0$ the inequality forces
   $integral_a^b f g = 0$ as well and any $eta in [m, M]$ will do. When
   $f in C[a, b]$, the intermediate value theorem provides $xi in [a, b]$
@@ -5874,7 +5876,7 @@ The standard uses of the reproduction identity are collected in *Interval Reprod
   $ integral_a^(a + T) f(x) dif x = integral_0^T f(x) dif x. $
 ] <prop:integral-periodicity>
 
-#example(name: "Wallis Formula")[
+#example(name: "Wallis's Recursion Formula")[
   Prove the recursion formula (Wallis formula) by the method of recursion:
   $
     integral_0^(pi/2) sin^n x dif x
@@ -5929,8 +5931,8 @@ The standard uses of the reproduction identity are collected in *Interval Reprod
   + Substitute $x = tan t$:
     $
       I & = integral_0^(pi/4) ln(1 + tan t) dif t
-          = integral_0^(pi/4) ln((sin t + cos t) / cos t) dif t \
-        & = integral_0^(pi/4) ln((sqrt(2) cos(pi/4 - t)) / cos t) dif t \
+          = integral_0^(pi/4) ln((sin t + cos t) / (cos t)) dif t \
+        & = integral_0^(pi/4) ln((sqrt(2) cos(pi/4 - t)) / (cos t)) dif t \
         & = integral_0^(pi/4) ln sqrt(2) dif t
           + integral_0^(pi/4) ln cos(pi/4 - t) dif t
           - integral_0^(pi/4) ln cos t dif t.
@@ -5969,9 +5971,9 @@ The standard uses of the reproduction identity are collected in *Interval Reprod
     $
       I & = integral_0^(pi/2) ln(sin x) dif (1 - cos x) \
         & = (1 - cos x) ln(sin x) |_0^(pi/2) - integral_0^(pi/2) (1 - cos x) dif (ln(sin x)) \
-        & = -integral_0^(pi/2) (1 - cos x) (cos x) / sin x dif x \
+        & = -integral_0^(pi/2) (1 - cos x) (cos x) / (sin x) dif x \
         & = -integral_0^(pi/2) (sin x cos x) / (1 + cos x) dif x \
-        & = integral_0^(pi/2) (-sin x + sin x / (1 + cos x)) dif x \
+        & = integral_0^(pi/2) (-sin x + (sin x) / (1 + cos x)) dif x \
         & = (cos x - ln(1 + cos x)) |_0^(pi/2) \
         & = ln 2 - 1.
     $
@@ -6000,7 +6002,7 @@ Three patterns cover almost all applications.
   $ integral_0^(pi/2) f(sin x, cos x) dif x = integral_0^(pi/2) f(cos x, sin x) dif x; $
   in particular $integral_0^(pi/2) sin^n x dif x = integral_0^(pi/2) cos^n x dif x$.
 - *Averaging a fraction to a constant.* If $g(x) + g(c + d - x) = 1$, the integral equals half the length of the interval.
-  For instance $integral_0^(pi/2) (dif x)/(1 + tan^alpha x) = pi/4$ for every real $alpha$, because $tan(pi/2 - x) = 1/tan x$.
+  For instance $integral_0^(pi/2) (dif x)/(1 + tan^alpha x) = pi/4$ for every real $alpha$, because $tan(pi/2 - x) = 1/(tan x)$.
 
 #example(name: "Eliminating a Linear Factor")[
   Evaluate
@@ -6024,12 +6026,12 @@ Three patterns cover almost all applications.
 
 #solution[
   Put $g(x) = 1/(1 + tan^alpha x)$ and apply the general reflection identity on $[0, pi/2]$.
-  Since $tan(pi/2 - x) = 1/tan x$,
+  Since $tan(pi/2 - x) = 1/(tan x)$,
   $ g(x) + g(pi/2 - x) = 1/(1 + tan^alpha x) + (tan^alpha x)/(1 + tan^alpha x) = 1, $
   so
   $ integral_0^(pi/2) g(x) dif x = integral_0^(pi/4) dif x = pi/4. $
 
-  Dividing numerator and denominator of $(sin^alpha x)/(sin^alpha x + cos^alpha x)$ by $cos^alpha x$ turns the integrand into $tan^alpha x/(1 + tan^alpha x) = 1 - g(x)$, whose integral over $[0, pi/2]$ is $pi/2 - pi/4 = pi/4$. Hence
+  Dividing numerator and denominator of $(sin^alpha x)/(sin^alpha x + cos^alpha x)$ by $cos^alpha x$ turns the integrand into $(tan^alpha x) / (1 + tan^alpha x) = 1 - g(x)$, whose integral over $[0, pi/2]$ is $pi/2 - pi/4 = pi/4$. Hence
   $ integral_0^(pi/2) (sin^alpha x)/(sin^alpha x + cos^alpha x) dif x = pi/4 $
   as well.
 ]
@@ -6435,8 +6437,8 @@ sense unless stated otherwise.
 #example(name: "Convergence and Divergence Discussions")[
   Discuss the convergence of the following improper integrals:
   $
-    & (1) quad integral_0^(+oo) sin x / x^p dif x quad (p > 0), \
-    & (2) quad integral_0^(+oo) sin x / (x^p + sin x) dif x, \
+    & (1) quad integral_0^(+oo) (sin x) / x^p dif x quad (p > 0), \
+    & (2) quad integral_0^(+oo) (sin x) / (x^p + sin x) dif x, \
     & (3) quad integral_0^(1/e) (dif x) / (x^p ln x) quad (p > 0), \
     & (4) quad integral_0^1 sin(1/x) / x^p dif x quad (p < 2).
   $
@@ -6444,26 +6446,26 @@ sense unless stated otherwise.
 
 #solution[
   *1).* First let $0 < p <= 1$. Since
-  $sin x / x^p = x^(1 - p) dot sin x / x$ has a finite limit at $x = 0^+$
+  $(sin x) / x^p = x^(1 - p) dot (sin x) / x$ has a finite limit at $x = 0^+$
   (namely 0 for $p < 1$ and 1 for $p = 1$), $x = 0$ is not a singular point.
   On $[1, +oo)$ the factor $1/x^p$ decreases to 0 while
   $abs(integral_1^A sin x dif x) <= 2$ is bounded, so
-  $integral_1^(+oo) sin x / x^p dif x$ converges by
+  $integral_1^(+oo) (sin x) / x^p dif x$ converges by
   #link(<thm:abel-dirichlet-infinite-integral>)[Dirichlet's test]. It does
   not converge absolutely: on $[1, +oo)$,
-  $ abs(sin x / x^p) >= sin^2 x / x^p = 1 / (2 x^p) - cos 2 x / (2 x^p), $
-  where $integral_1^(+oo) cos 2 x / (2 x^p) dif x$ converges (Dirichlet's
+  $ abs((sin x) / x^p) >= (sin^2 x) / x^p = 1 / (2 x^p) - (cos 2 x) / (2 x^p), $
+  where $integral_1^(+oo) (cos 2 x) / (2 x^p) dif x$ converges (Dirichlet's
   test again) while $integral_1^(+oo) 1/(2 x^p) dif x$ diverges for
-  $p <= 1$; hence $integral_1^(+oo) sin^2 x / x^p dif x$ diverges, and the
-  comparison test forces $integral_1^(+oo) abs(sin x / x^p) dif x$ to diverge
+  $p <= 1$; hence $integral_1^(+oo) (sin^2 x) / x^p dif x$ diverges, and the
+  comparison test forces $integral_1^(+oo) abs((sin x) / x^p) dif x$ to diverge
   too. The original integral is therefore conditionally convergent for
   $0 < p <= 1$.
 
   Now let $p > 1$, so that $x = 0$ is a singular point. Split the integral at
   $x = 1$:
-  $ I_1 = integral_0^1 sin x / x^p dif x, quad I_2 = integral_1^(+oo) sin x / x^p dif x. $
-  For $I_2$, $abs(sin x / x^p) <= 1/x^p$ with $p > 1$, so $I_2$ converges
-  absolutely. For $I_1$, $sin x / x^p tilde.op x^(1 - p)$ as $x -> 0^+$, so
+  $ I_1 = integral_0^1 (sin x) / x^p dif x, quad I_2 = integral_1^(+oo) (sin x) / x^p dif x. $
+  For $I_2$, $abs((sin x) / x^p) <= 1/x^p$ with $p > 1$, so $I_2$ converges
+  absolutely. For $I_1$, $(sin x) / x^p tilde.op x^(1 - p)$ as $x -> 0^+$, so
   by the limit-form comparison with p-integrals $I_1$ converges (the
   integrand being of constant sign near 0, this is absolute convergence)
   precisely when $1 - p > -1$, i.e. $p < 2$, and diverges to $+oo$ when
@@ -6474,19 +6476,19 @@ sense unless stated otherwise.
   *2).* For $p > 0$ the integrand stays bounded near $x = 0^+$ (it tends to 0
   for $p < 1$, to $1/2$ for $p = 1$ and to 1 for $p > 1$), so only
   $integral_1^(+oo)$ needs discussion. The identity
-  $ sin x / (x^p + sin x) = sin x / x^p - sin^2 x / (x^p (x^p + sin x)) $
+  $ (sin x) / (x^p + sin x) = (sin x) / x^p - (sin^2 x) / (x^p (x^p + sin x)) $
   follows by direct combination. The first term on the right converges
   conditionally for $0 < p <= 1$ and absolutely for $p > 1$ (item 1). For the
   second term, whose integrand is non-negative on $[1, +oo)$:
   - if $0 < p <= 1/2$, then since $x^p + 1 <= 2 x^p$ for $x >= 1$,
-    $ sin^2 x / (x^p (x^p + sin x)) >= sin^2 x / (x^p (x^p + 1)) >= sin^2 x / (2 x^(2p)), $
-    and $integral_1^(+oo) sin^2 x / x^(2p) dif x$ diverges for $2p <= 1$
+    $ (sin^2 x) / (x^p (x^p + sin x)) >= (sin^2 x) / (x^p (x^p + 1)) >= (sin^2 x) / (2 x^(2p)), $
+    and $integral_1^(+oo) (sin^2 x) / x^(2p) dif x$ diverges for $2p <= 1$
     (write $sin^2 x = (1 - cos 2 x)/2$: the $cos$ term converges by
-    Dirichlet's test while $integral_1^(+oo) dif x / x^(2p)$ diverges);
+    Dirichlet's test while $integral_1^(+oo) (dif x) / x^(2p)$ diverges);
     hence the second integral diverges, and so does the original one;
   - if $p > 1/2$, then for $x$ large enough (say $x >= 2^(1/p)$, so that
     $x^p - 1 > 0$),
-    $ 0 <= sin^2 x / (x^p (x^p + sin x)) <= 1 / (x^p (x^p - 1)) tilde.op 1 / x^(2p) quad (x -> +oo), $
+    $ 0 <= (sin^2 x) / (x^p (x^p + sin x)) <= 1 / (x^p (x^p - 1)) tilde.op 1 / x^(2p) quad (x -> +oo), $
     and $2p > 1$ makes the right-hand side integrable; hence the second
     integral converges, and the original integral converges exactly as the
     first term does.
@@ -6497,10 +6499,10 @@ sense unless stated otherwise.
   point.
   - If $0 < p < 1$, take $q = (1 + p)/2 in (p, 1)$. Then
     $ lim_(x -> 0^+) (1/(x^p abs(ln x))) / (1/x^q) = lim_(x -> 0^+) x^(q - p) / abs(ln x) = 0, $
-    and $integral_0^(1/e) dif x / x^q$ converges since $q < 1$; by the
+    and $integral_0^(1/e) (dif x) / x^q$ converges since $q < 1$; by the
     limit-form comparison (#link(<thm:comparison-tests-defective-integral>)[defective version]) the original integral converges.
   - If $p > 1$, take $q = (1 + p)/2 in (1, p)$. Then the same limit equals
-    $+oo$, while $integral_0^(1/e) dif x / x^q$ diverges since $q > 1$; by
+    $+oo$, while $integral_0^(1/e) (dif x) / x^q$ diverges since $q > 1$; by
     the limit form (case $l = +oo$) the original integral diverges.
   - If $p = 1$, then for every $eta in (0, 1/e)$,
     $ integral_eta^(1/e) (dif x) / (x ln x) = ln abs(ln x) |_eta^(1/e) = -ln(- ln eta) -> -oo quad (eta -> 0^+), $
@@ -6514,12 +6516,12 @@ sense unless stated otherwise.
   $abs(integral_1^A sin t dif t) <= 2$,
   #link(<thm:abel-dirichlet-infinite-integral>)[Dirichlet's test] shows that
   the integral converges. For absolute convergence: if $p < 1$, then
-  $abs(sin(1/x) / x^p) <= 1/x^p$ and $integral_0^1 dif x / x^p$ converges, so
+  $abs(sin(1/x) / x^p) <= 1/x^p$ and $integral_0^1 (dif x) / x^p$ converges, so
   the integral is absolutely convergent. If $1 <= p < 2$, then on $(0, 1]$
-  $ abs(sin(1/x) / x^p) >= sin^2(1/x) / x^p = 1 / (2 x^p) - cos(2/x) / (2 x^p), $
+  $ abs(sin(1/x) / x^p) >= (sin^2(1/x)) / x^p = 1 / (2 x^p) - cos(2/x) / (2 x^p), $
   where
   $integral_0^1 cos(2/x) / x^p dif x = integral_1^(+oo) cos 2 t dot t^(p - 2) dif t$
-  converges by Dirichlet's test while $integral_0^1 dif x / (2 x^p)$ diverges
+  converges by Dirichlet's test while $integral_0^1 (dif x) / (2 x^p)$ diverges
   for $p >= 1$; hence the integral is only conditionally convergent.
   In summary, the integral is absolutely convergent for $p < 1$ and
   conditionally convergent for $1 <= p < 2$.
@@ -6536,7 +6538,7 @@ sense unless stated otherwise.
 
 #example(name: "An Exercise on the Logarithmic Integral")[
   Show that the improper integral
-  $ integral_0^1 ln x / (1 - x^2) dif x $
+  $ integral_0^1 (ln x) / (1 - x^2) dif x $
   converges, and compute its value.
 ] <ex:logarithmic-integral>
 
@@ -6635,10 +6637,10 @@ They are grouped by the device that evaluates them rather than by the interval o
     & = pi/2.
   $
   On the other hand, the substitution $t = (n + 1/2) x$ gives
-  $ integral_0^pi sin((n + 1/2) x) / x dif x = integral_0^((n + 1/2) pi) sin t / t dif t. $
+  $ integral_0^pi sin((n + 1/2) x) / x dif x = integral_0^((n + 1/2) pi) (sin t) / t dif t. $
   Letting $n -> oo$ and using the convergence of
-  $integral_0^(+oo) sin t / t dif t$, we conclude
-  $integral_0^(+oo) sin t / t dif t = pi/2$.
+  $integral_0^(+oo) (sin t) / t dif t$, we conclude
+  $integral_0^(+oo) (sin t) / t dif t = pi/2$.
 ]
 
 #example(name: "A Special Oscillatory Integral")[
@@ -6864,7 +6866,7 @@ These two integrals are the real and imaginary parts of the Fourier transform of
 The Poisson kernel is the trigonometric kernel whose expansion is a geometric series.
 Its total mass is the last integral of this section that comes out without any integration by parts.
 
-#definition(name: "The Poisson Kernel of the Unit Circle")[
+#definition(name: "Poisson Kernel of the Unit Circle")[
   For $0 <= r < 1$ the *Poisson kernel* is
   $ K_r (x) = (1 - r^2) / (1 - 2 r cos x + r^2), quad quad x in bb(R). $
 ] <def:poisson-kernel-circle>
@@ -6944,14 +6946,14 @@ by the following proposition.
     $
     For the defective integral take $f(x) = 1/sqrt(x)$ on $(0, 1]$:
     $integral_0^1 f(x) dif x = 2 < +oo$ but
-    $integral_0^1 f^2 (x) dif x = integral_0^1 dif x / x = +oo$.
+    $integral_0^1 f^2 (x) dif x = integral_0^1 (dif x) / x = +oo$.
   + *Square integrable but not integrable.* Take $f(x) = 1/x$ on $(1, +oo)$:
-    $integral_1^(+oo) dif x / x^2$ converges while
-    $integral_1^(+oo) dif x / x$ diverges.
+    $integral_1^(+oo) (dif x) / x^2$ converges while
+    $integral_1^(+oo) (dif x) / x$ diverges.
   + *Square integrable but not absolutely integrable (infinite case).* Take
-    $f(x) = sin x / x$ on $(1, +oo)$: the integral converges conditionally
+    $f(x) = (sin x) / x$ on $(1, +oo)$: the integral converges conditionally
     (item 1 of #link(<ex:improper-convergence>)[the example above]), yet
-    $integral_1^(+oo) sin^2 x / x dif x$ diverges by the same computation.
+    $integral_1^(+oo) (sin^2 x) / x dif x$ diverges by the same computation.
   + *Absolutely integrable but not square integrable.* Take $f(x) = n$ on
     $union.big_(n=2)^oo [n, n + 1/n^3]$ and $f(x) = 0$ elsewhere. Then
     $integral_1^(+oo) abs(f(x)) dif x = sum_(n=2)^oo n dot 1/n^3 = sum_(n=2)^oo 1/n^2 < +oo$
@@ -7008,7 +7010,7 @@ The proposition only excludes a non-zero limit, and by itself says nothing
 about existence. Adding a mild regularity assumption removes the oscillations
 of the examples above and makes the limit exist.
 
-#theorem(name: "Uniform Continuity Criterion")[
+#theorem(name: "Vanishing at Infinity under Uniform Continuity")[
   Let $integral_a^(+oo) f(x) dif x$ converge, and let $f(x)$ be uniformly
   continuous on $[a, +oo)$. Then $lim_(x -> +oo) f(x) = 0$.
 ] <thm:uniform-continuity-vanishing>
@@ -7122,7 +7124,7 @@ of the examples above and makes the limit exist.
 
 === Cauchy and d'Alembert Tests // Cauchy 判别法与 d'Alembert 判别法
 
-#theorem(name: "Cauchy Test and d'Alembert Test")[
+#theorem(name: "Cauchy's Root Test and d'Alembert's Ratio Test")[
   + *Cauchy test (root test).* Let $sum_(n=1)^oo a_n$ be a positive term series.
     + If there exist $q in [0, 1)$ and $N in bb(N)$ such that $root(a_n, n) <= q < 1$ for all $n >= N$, then the series converges.
     + If $root(a_n, n) >= 1$ for infinitely many $n$, then the series diverges.
@@ -7347,7 +7349,7 @@ of the examples above and makes the limit exist.
   $
 ]
 
-#lemma(name: "Abel Lemma (Discrete Second Integral Mean Value Theorem)")[
+#lemma(name: "Abel's Lemma (Discrete Second Integral Mean Value Theorem)")[
   Let $(a_n)$, $(b_n)$ be two sequences such that $(a_n)$ is monotonic and $(B_k) = (sum_(i=1)^k b_i)$ is bounded, say $abs(B_k) <= M$. Then for any $p in bb(N)^+$,
   $
     abs(sum_(k=1)^p a_k b_k) <= M (abs(a_1) + 2 abs(a_p)).
@@ -7529,14 +7531,14 @@ $
   lim_(n -> oo) a_n / b_n = 0.
 $
 
-#theorem(name: "Du Bois-Reymond Theorem")[
+#theorem(name: "Du Bois-Reymond's Theorem")[
   For a given convergent positive term series $sum_(n=1)^oo a_n$, there always exists a convergent strictly positive term series $sum_(n=1)^oo b_n$ such that
   $
     lim_(n -> oo) a_n / b_n = 0.
   $
 ] <thm:du-bois-reymond-theorem>
 
-#theorem(name: "Abel Theorem")[
+#theorem(name: "Abel's Theorem on Divergence Speed")[
   For a given divergent positive term series $sum_(n=1)^oo a_n$, there always exists a divergent positive term series $sum_(n=1)^oo b_n$ such that
   $
     lim_(n -> oo) b_n / a_n = 0.
@@ -7586,7 +7588,7 @@ $
 
 === Two Formulas // 两个重要公式
 
-#theorem(name: "Wallis Formula")[
+#theorem(name: "Wallis's Formula")[
   $
     lim_(n -> oo) 1 / (2n + 1) ((2n)!! / (2n - 1)!!)^2 = pi / 2.
   $
@@ -7600,7 +7602,7 @@ $
   The proof is based on the recurrence of the Wallis integral $I_n = integral_0^(pi/2) sin^n x dif x$, established in #link(<ex:wallis>)[the example on the definite integral].
 ]
 
-#theorem(name: "Stirling Formula")[
+#theorem(name: "Stirling's Formula")[
   For every $m in bb(N)$, as $n -> +oo$,
   $
     &ln n! \
@@ -7882,9 +7884,9 @@ With the concept of uniform convergence, the flaws of pointwise convergence can 
   + *Dirichlet.* The sequence $(a_(n)(x_0))$ is monotonic for every $x_0 in E$ and $a_(n)(x) -> 0$ uniformly on $E$, while the partial sums $B_(n)(x) = sum_(k=1)^n b_(k)(x)$ are uniformly bounded on $E$.
 ] <thm:abel-dirichlet-uniform>
 
-=== Dini Theorem // Dini 定理
+=== Dini's Theorem // Dini 定理
 
-#theorem(name: "Dini Theorem")[
+#theorem(name: "Dini's Theorem")[
   Let the sequence of functions $(S_(n)(x))$ converge pointwise to $S(x)$ on the closed interval $[a, b]$. If
   + $S_(n)(x) in C[a, b]$ ($n = 1, 2, 3, dots$);
   + $S(x) in C[a, b]$;
@@ -7893,7 +7895,7 @@ With the concept of uniform convergence, the flaws of pointwise convergence can 
   then $S_(n)(x) arrows.rr^([a, b]) S(x)$.
 ] <thm:dini-theorem>
 
-#proof(name: "of the Dini theorem (by contradiction)")[
+#proof(name: "of Dini's theorem (by contradiction)")[
   Suppose, for contradiction, that $S_(n)(x)$ does not converge uniformly to $S(x)$ on $[a, b]$: there exists $epsilon_0 > 0$ such that for every $N$ there exist $n > N$ and $x in [a, b]$ with $abs(S_(n)(x) - S(x)) >= epsilon_0$. Taking successively $N = 1, n_1, n_2, dots$ produces indices $n_1 < n_2 < dots.c$ and points $x_1, x_2, dots.c in [a, b]$ with
   $
     abs(S_(n_k)(x_k) - S(x_k)) >= epsilon_0 quad quad (k = 1, 2, dots).
@@ -7909,7 +7911,7 @@ With the concept of uniform convergence, the flaws of pointwise convergence can 
   Since $n_k -> oo$, for $k$ large enough both $k > K$ and $n_k > N$ hold, whence $abs(S_(n_k)(x_k) - S(x_k)) < epsilon_0$ — contradicting the construction.
 ]
 
-#proof(name: "of the Dini theorem (finite cover)")[
+#proof(name: "of Dini's theorem (finite cover)")[
   Let $r_(n)(x) = S(x) - S_(n)(x)$. Since $(S_(n)(x_0))$ is monotonic for every $x_0 in [a, b]$, assume without loss of generality that it is increasing; then $r_(n)(x) >= 0$, $r_(n)(x) -> 0$ pointwise, and $r_(n+1)(x) <= r_(n)(x)$ on $[a, b]$. Fix $epsilon > 0$ and let $E_n$ denote the set of points $x in [a, b]$ with $r_(n)(x) < epsilon$. Each $E_n$ is open in $[a, b]$ since $r_n$ is continuous, the sets are increasing ($E_n subset.eq E_(n+1)$), and $union.big_(n=1)^oo E_n = [a, b]$ by pointwise convergence. By the Heine-Borel theorem, finitely many of them cover $[a, b]$; since the sets are increasing, $E_(n_1) subset.eq dots.c subset.eq E_(n_p)$ and $union.big_(j=1)^p E_(n_j) = [a, b]$ for some indices $n_1 < dots.c < n_p$. Let $N = n_p$. Then for every $n > N$ and every $x in [a, b]$, we have $x in E_(n_j) subset.eq E_N subset.eq E_n$ for some $j$, i.e. $r_(n)(x) < epsilon$. Since $epsilon > 0$ was arbitrary, $S_(n)(x) arrows.rr^([a, b]) S(x)$.
 ]
 
@@ -7947,7 +7949,7 @@ With the concept of uniform convergence, the flaws of pointwise convergence can 
   Then the power series converges absolutely when $abs(x) < R$, diverges when $abs(x) > R$, and the behaviour at the endpoints $x = plus.minus R$ must be examined separately.
 ] <thm:cauchy-hadamard>
 
-#theorem(name: "d'Alembert's Formula for the Radius")[
+#theorem(name: "d'Alembert's Ratio Test for the Radius of Convergence")[
   If for the power series $sum_(n=0)^oo a_n x^n$ with $a_n != 0$ the limit
   $
     lim_(n -> oo) abs(a_(n+1) / a_n) = A
@@ -7979,7 +7981,7 @@ With the concept of uniform convergence, the flaws of pointwise convergence can 
   + in other words, the power series converges uniformly on every closed interval contained in its domain of convergence.
 ] <thm:abel-second-theorem>
 
-#corollary[
+#corollary(name: "Abel's Endpoint Continuity Theorem")[
   Let the power series $sum_(n=0)^oo a_n x^n$ have radius of convergence $R$. If the series converges at $x = R$ (respectively at $x = -R$), then its sum function $S(x)$ is left-continuous at $x = R$ (respectively right-continuous at $x = -R$).
 ] <cor:abel-endpoint-continuity>
 
@@ -8089,7 +8091,7 @@ If suitable conditions are imposed on the coefficients $a_n$, the converse of Ab
   Let $f(x)$ be a function defined on an interval $I$. If $f(x)$ is continuous, then $f(x)$ is called a $C^0$ function on $I$; if $f(x)$ has a continuous derivative of order $n$ ($n >= 1$), then $f(x)$ is called a $C^n$ function on $I$; if for any $n in bb(N)$, $f(x)$ has a continuous $n$-th derivative, then $f(x)$ is called a $C^oo$ function on $I$, also known as a *smooth function*.
 ] <def:smooth-function>
 
-#definition(name: "(Real) Analytic Function")[
+#definition(name: "Real Analytic Function")[
   Let $f(x)$ be a function defined on an interval $I$. If for any point $x_0 in I$ there exists a power series expansion of $f(x)$ at $x_0$,
   $
     f(x) = sum_(n=0)^oo a_n (x - x_0)^n
@@ -8179,7 +8181,7 @@ If suitable conditions are imposed on the coefficients $a_n$, the converse of Ab
   Then $f(x)$ is a $C^oo$ function, and $f^((n))(0) = 0$ for all $n = 0, 1, 2, dots$, i.e. all derivatives of $f(x)$ vanish at $x = 0$. Its Taylor series $sum_(n=0)^oo (f^((n))(0)) / (n!) x^n = sum_(n=0)^oo 0 / (n!) x^n$ therefore converges to $0$, not to $f(x)$ itself.
 ] <ex:smooth-not-analytic>
 
-#theorem[
+#theorem(name: "Power Series Are Taylor Series")[
   Every power series is a Taylor series: if $f(x) = sum_(n=0)^oo a_n (x - x_0)^n$ holds on some neighborhood of $x_0$, then $a_n = f^((n))(x_0) / (n!)$ for all $n$.
 ] <thm:power-series-are-taylor-series>
 
@@ -8197,7 +8199,7 @@ If suitable conditions are imposed on the coefficients $a_n$, the converse of Ab
   + there exist $M > 0$ and $N$ such that $abs(f^((n))(x)) < M$ for all $n > N$ and all $x in U(x_0)$.
 ] <thm:taylor-expandable-sufficient>
 
-#theorem(name: "Taylor Formula with Integral (Cauchy) Remainder")[
+#theorem(name: "Taylor's Formula with Integral (Cauchy) Remainder")[
   Let $f(x)$ have derivatives up to order $n$ at $x_0$. Then there exists a neighborhood of $x_0$ such that for every point $x$ in it,
   $
     f(x) = p_(n)(x) + r_(n)(x),
@@ -8488,7 +8490,7 @@ On this basis, the Weierstrass approximation theorems are stated as follows:
 
 #solution(name: "of Item 2")[
   Since $f(x) in R[a, b]$, for every $epsilon > 0$ there exists a partition $P$ ($a = x_0 < x_1 < dots.c < x_n = b$) with $sum_(i=1)^n omega_i Delta x_i < epsilon$, i.e. $overline(S)(P) - underline(S)(P) < epsilon$, and there exists $M > 0$ with $abs(f(x)) <= M$.
-  Choose $delta < min_(1 <= i <= n) lr({Delta x_i / 2})$ with $4 M delta (n - 1) < epsilon / 2$.
+  Choose $delta < min_(1 <= i <= n) lr({(Delta x_i) / 2})$ with $4 M delta (n - 1) < epsilon / 2$.
 
   On each closed subinterval $[x_(i-1) + delta, x_i - delta]$, set $q(x) = M_i$ and $p(x) = m_i$ (the supremum and infimum of $f$ there).
   In the neighborhood $[x_i - delta, x_i + delta]$ of each partition point, let $q(x)$ rise linearly from $M_i$ to $max lr({M_i, M_(i+1)})$ on $[x_i - delta, x_i]$ and fall linearly to $M_(i+1)$ on $[x_i, x_i + delta]$; then $q(x) >= f(x)$ throughout, since $f(x) <= M_i$ on the left part and $f(x) <= M_(i+1)$ on the right part.
@@ -8885,7 +8887,7 @@ Convergence can then be tested one coordinate at a time.
 ]
 
 #note[
-  For $n = 1$ these results reduce to #link(<thm:boundedness-closed>)[boundedness on a closed interval], #link(<thm:extreme-value>)[the extreme value theorem] and #link(<thm:cantor-theorem>)[Cantor's theorem].
+  For $n = 1$ these results reduce to #link(<thm:boundedness-closed>)[boundedness on a closed interval], #link(<thm:extreme-value>)[the extreme value theorem] and #link(<thm:cantor-theorem>)[Heine-Cantor theorem].
   No separate Heine-Borel theorem for $bb(R)^n$ is needed: compactness enters through the open-cover definition, and closedness of compact sets is used only in the last two proofs.
 ]
 
@@ -9073,7 +9075,7 @@ This is the formula for *expressing a directional derivative using partial deriv
   If $f$ is differentiable at every point in the open set $U$, then $f$ is called a differentiable function on $U$.
 ] <def:total-differential>
 
-#theorem(name: "Conditions of Differentiability")[
+#theorem(name: "Necessary and Sufficient Conditions for Differentiability")[
   + *Necessary condition.* If an $n$-variable function $f$ is differentiable at the point $bold(x)^0$, then $f$ is continuous at $bold(x)^0$ and possesses first-order partial derivatives $(partial f)/(partial x_i)(bold(x)^0)$ at $bold(x)^0$ for $i = 1, 2, dots, n$, and
     $
       bold(A) = (A_1, A_2, dots, A_n) = J f(bold(x)^0) = (D_1 f(bold(x)^0), D_2 f(bold(x)^0), dots, D_n f(bold(x)^0)).
@@ -9340,7 +9342,7 @@ whose value at each point is the Jacobian matrix.
 ] <cor:vector-continuous-differentiable>
 
 #proof[
-  By the sufficient condition in #link(<thm:conditions-of-differentiability>)[the conditions of differentiability], each component $f_(i)$ is differentiable at $bold(x)^0$, with
+  By the sufficient condition in #link(<thm:conditions-of-differentiability>)[the necessary and sufficient conditions for differentiability], each component $f_(i)$ is differentiable at $bold(x)^0$, with
   $
     dif f_(i) = sum_(j=1)^n frac(partial f_i, partial x_j)(bold(x)^0) dif x_j, quad i = 1, 2, dots, m.
   $
@@ -9458,7 +9460,7 @@ Recall that $f(x, y)$ is called a *homogeneous function of degree $m$* if $f(t x
 ] <prop:homogeneous-properties>
 // 注：tex 原文 Item 2 的"where"式漏写算子平方（(x∂/∂x + y∂/∂y) = x²∂²/∂x² + ...），已补平方。
 
-#example[
+#example(name: "Euler's Equation for Homogeneous Functions of Degree Zero")[
   Let $f(x, y)$ be a differentiable function on $bb(R)^2$ satisfying the equation
   $
     x frac(partial f, partial x) + y frac(partial f, partial y) = 0.
@@ -9526,7 +9528,7 @@ And we have a global estimation for the difference of mappings:
   $
 ] <thm:quasi-differential-mvt>
 
-#corollary[
+#corollary(name: "Vanishing Jacobian Implies a Constant Mapping")[
   Let $D$ be a region in $bb(R)^n$. If for any $bold(x) in D$ we have
   $
     J bold(f)(bold(x)) = 0,
@@ -9618,7 +9620,7 @@ is called the *Hessian matrix* of the function $f$.
   $
     F(overline(x), y^0 - beta) < 0, quad F(overline(x), y^0 + beta) > 0.
   $
-  According to #link(<thm:zero-point-existence>)[the zero point existence theorem], there exists $overline(y) in [y^0 - beta, y^0 + beta]$ such that $F(overline(x), overline(y)) = 0$; furthermore, because $F_(y)(x, y) > 0$ within $D^*$, this $overline(y)$ is unique. Denote the corresponding relationship as $overline(y) = f(overline(x))$; then the function $y = f(x)$ is defined within $(x^0 - rho, x^0 + rho)$ and satisfies $F(x, f(x)) = 0$, and clearly $y^0 = f(x^0)$.
+  According to #link(<thm:zero-point-existence>)[Bolzano's zero-point theorem], there exists $overline(y) in [y^0 - beta, y^0 + beta]$ such that $F(overline(x), overline(y)) = 0$; furthermore, because $F_(y)(x, y) > 0$ within $D^*$, this $overline(y)$ is unique. Denote the corresponding relationship as $overline(y) = f(overline(x))$; then the function $y = f(x)$ is defined within $(x^0 - rho, x^0 + rho)$ and satisfies $F(x, f(x)) = 0$, and clearly $y^0 = f(x^0)$.
 
   *Continuity of the implicit function.* We further prove that $y = f(x)$ is continuous on $(x^0 - rho, x^0 + rho)$. Let $overline(x) in (x^0 - rho, x^0 + rho)$ be any point. For any given $epsilon > 0$ ($epsilon$ sufficiently small), since $F(overline(x), overline(y)) = 0$ with $overline(y) = f(overline(x))$, from the previous discussion we know
   $
@@ -9707,7 +9709,7 @@ is called the *Hessian matrix* of the function $f$.
 ] <thm:implicit-mapping-theorem>
 // 注：tex 未提供本定理的证明，按空壳处理原则不编造证明。
 
-#example[
+#example(name: "Derivatives of an Implicitly Defined System")[
   Suppose that the system
   $
     cases(F(y - z, x + z) = 0, G(y / z, x z) = 0)
@@ -9750,7 +9752,7 @@ is called the *Hessian matrix* of the function $f$.
   $
 ]
 
-#example[
+#example(name: "Partial Derivative of an Implicitly Defined Function")[
   Let $u(x, y)$ be the function solved from the implicit functions defined by the system
   $
     cases(u = f(x, y, z, t), g(y, z, t) = 0, h(z, t) = 0)
@@ -9831,7 +9833,7 @@ If, in addition, the mapping is injective on the entire domain, then a global in
   The injectivity assumption cannot be dropped: the exponential mapping $(e^x cos y, e^x sin y)$ has a nowhere-vanishing Jacobian determinant on the convex domain $bb(R)^2$, yet it is not injective due to its $2 pi$-periodicity in $y$.
 ]
 
-#example[
+#example(name: "Transforming a Partial Differential Equation")[
   Use the substitutions
   $
     x = t, quad y = t / (1 + t u), quad z = t / (1 + t v)
@@ -10076,7 +10078,7 @@ A region of this form is called a *type X region*; similarly, one can define a *
 
 According to #link(<thm:reduction-double-iterated-closed-interval>)[the reduction theorem on a closed interval], we can derive the formula of multiplicative property for double integral.
 
-#theorem(name: "Formula of Multiplicative Property for Double Integral")[
+#theorem(name: "Multiplicative Property of Double Integrals")[
   Let $f in C([a, b])$ and $g in C([c, d])$. Then the function $h(x, y) = f(x) g(y)$ is integrable on the closed interval $I = [a, b] times [c, d]$, and:
   $
     integral.double_I h(x, y) dif x dif y =
@@ -10123,7 +10125,7 @@ According to #link(<thm:reduction-double-iterated-closed-interval>)[the reductio
 
 === Variable Substitution in Multiple Integrals // 多重积分中的变量替换（原 leftbarTitle 非空壳，升级为小节）
 
-#theorem(name: "Variable Substitution in Double Integral")[
+#theorem(name: "Change of Variables in Double Integrals")[
   Let $Omega subset bb(R)^2$ be an open set, and let the mapping
   $
     bold(F): Omega -> bb(R)^2, quad (u, v) arrow.bar bold(F)(u, v) = (x(u, v), y(u, v))
@@ -10474,7 +10476,7 @@ A rough guide for choosing coordinates is collected below.
   ([Rectangle, triangle, polygon], [Cartesian coordinates]),
 )
 
-#example[
+#example(name: "Volume Bounded by a Sphere and a Cylinder")[
   Find the volume of the region bounded by the half *Viviani's curve*: the sphere $x^2 + y^2 + z^2 <= a^2$ and the cylinder $x^2 + y^2 <= a x$ ($a > 0$), as shown in @fig:viviani.
 ]
 // 注：tex 该例题无标题、未给出解答，不编造。
@@ -10596,7 +10598,7 @@ Improper multiple integrals can also be classified into two types: infinite inte
     since the tail of the convergent integral $M$ and the defect $M - integral.double_(D_(A, B)) abs(f) dif x dif y$ both tend to $0$. Comparing the two estimates yields the asserted equality.
 ]
 
-This result, combined with the same argument with the roles of $x$ and $y$ exchanged, also yields the equality of the two iterated integrals. Compare #link(<thm:infinite-infinite-interchange>)[the interchange theorem for parameter integrals], which treats the same problem under inner-closed uniform convergence instead of absolute convergence, and can therefore also handle conditionally convergent iterated integrals.
+This result, combined with the same argument with the roles of $x$ and $y$ exchanged, also yields the equality of the two iterated integrals. Compare #link(<thm:infinite-infinite-interchange>)[the interchange theorem on an unbounded rectangle], which treats the same problem under inner-closed uniform convergence instead of absolute convergence, and can therefore also handle conditionally convergent iterated integrals.
 
 #example(name: "Poisson Integral")[
   Calculate
@@ -10797,7 +10799,7 @@ At this time, the tangent space $T_p M = "span"(bold(r)_u (u, v), bold(r)_v (u, 
 
 The first fundamental form is the metric that a surface inherits from its ambient Euclidean space $bb(R)^3$. It is essentially a symmetric positive-definite bilinear form defined on the tangent space, which allows us to _measure lengths, angles, and areas on the surface_.
 
-#definition(name: "The First Fundamental Form")[
+#definition(name: "First Fundamental Form")[
   In the above conditions, for any point $p = (u, v) in Delta$, the *first fundamental form* of the surface $M$ at point $p$ is defined as: for any tangent vectors $bold(w)_1, bold(w)_2 in T_p M$,
   $ upright(I)_p (bold(w)_1, bold(w)_2) colon.eq bold(w)_1 dot bold(w)_2, $
   which is a symmetric positive-definite bilinear form on the tangent space $T_p M$. This form is also called the *Riemann metric* or *metric tensor*, denoted as $upright(I)_p$ or $g_p$.
@@ -10905,7 +10907,7 @@ On the regular surface patch $M$ defined at the beginning of the last section, w
 $ bold(n)(p) = frac(bold(r)_u times bold(r)_v, norm(bold(r)_u times bold(r)_v)) (p). $
 This mapping $bold(n)$ from the surface to the unit sphere is called the *Gauß map*. The second fundamental form is defined by studying the differential of the Gauß map.
 
-#definition(name: "The Second Fundamental Form")[
+#definition(name: "Second Fundamental Form")[
   Under the above conditions, for any point $p = (u, v) in Delta$, the *second fundamental form* of the surface $M$ at point $p$ is a symmetric bilinear form on the tangent space $T_p M$, which is defined as: for any tangent vectors $bold(w)_1, bold(w)_2 in T_p M$,
   $ upright(II)_p (bold(w)_1, bold(w)_2) := -dif_p bold(n) (bold(w)_1) dot bold(w)_2, $
   where $dif_p bold(n): T_p M -> T_(bold(n)(p)) bb(S)^2$ is the differential (or Jacobian) of the Gauß map at point $p$.
@@ -10945,7 +10947,7 @@ The meaning of curvature varies for geometric objects of different dimensions:
 
 The curvature of a surface is usually classified into the following typical types: normal curvature, principal curvatures, mean curvature, Gaussian curvature, etc.
 
-#definition(name: "Curvature of Curve")[
+#definition(name: "Curvature of a Curve")[
   Let $C$ be a $C^2$ smooth regular curve in $bb(R)^3$, parameterized by arc length $t$:
   $ bold(r)(t) = (x(t), y(t), z(t)), quad t in [a, b]. $
   The unit tangent vector of the curve at point $t$ is
@@ -11022,7 +11024,7 @@ Choosing $bold(n)$ (rather than $-bold(n)$) as the unit normal is called the *up
   $ I = integral_L f(bold(xi)) dif s = lim_(lambda -> 0) sum_(i=1)^n f(bold(xi)_i) Delta s_i. $
 ] <def:line-integral-scalar-field>
 
-#theorem[
+#theorem(name: "Computation of Line Integrals of Scalar Fields")[
   Let $L$ be a $C^1$ smooth regular curve parameterized by $bold(x)(t) = (x(t), y(t), z(t))$, $t in [alpha, beta]$, and let $f$ be continuous on $L$. Then
   $
     integral_L f dif s & = integral_alpha^beta f(bold(x)(t)) norm(bold(x)'(t)) dif t \
@@ -11081,7 +11083,7 @@ $ integral_L f dif s = integral_a^b f(x, y(x)) sqrt(1 + (y'(x))^2) dif x. $
   $ I = integral.double_Sigma f(bold(xi)) dif S = lim_(lambda -> 0) sum_(i=1)^n f(bold(xi)_i) Delta S_i. $
 ] <def:surface-integral-scalar-field>
 
-#theorem[
+#theorem(name: "Computation of Surface Integrals of Scalar Fields")[
   Let $Sigma$ be a piecewise smooth surface parameterized by $bold(r)(u, v) = (x(u, v), y(u, v), z(u, v))$, $(u, v) in D$, and let $f$ be continuous on $Sigma$. Suppose $x, y, z$ have continuous first-order partial derivatives with respect to $u$ and $v$ on $D$, and the associated Jacobian matrix
   $
     J = mat(
@@ -11489,7 +11491,7 @@ $ omega = P(x, y, z) dif x + Q(x, y, z) dif y + R(x, y, z) dif z. $
 The second type of line integral of $omega$ along the curve $limits(L)^harpoon.rt$ is denoted as
 $ integral_(limits(L)^harpoon.rt) omega. $
 
-#theorem[
+#theorem(name: "Computation of Line Integrals of Vector Fields")[
   Let $limits(L)^harpoon.rt$ be a $C^1$ smooth regular oriented curve parameterized by $bold(x)(t) = (x(t), y(t), z(t))$, $t in [alpha, beta]$, and let $bold(f) = P bold(i) + Q bold(j) + R bold(k)$ be continuous on $limits(L)^harpoon.rt$. Then
   $
     integral_(limits(L)^harpoon.rt) bold(f) dot bold(tau) dif s
@@ -11578,7 +11580,7 @@ $ omega = P(x, y, z) dif y and dif z + Q(x, y, z) dif z and dif x + R(x, y, z) d
 The second type of surface integral of $omega$ over the surface $limits(Sigma)^harpoon.rt$ is denoted as
 $ integral.double_(limits(Sigma)^harpoon.rt) omega. $
 
-#theorem[
+#theorem(name: "Computation of Surface Integrals of Vector Fields")[
   Let $limits(Sigma)^harpoon.rt$ be a smooth oriented surface parameterized by $bold(r)(u, v) = (x(u, v), y(u, v), z(u, v))$, $(u, v) in D$, where $D$ is a closed region with piecewise smooth boundary in the $u v$-plane, and let $bold(f) = P bold(i) + Q bold(j) + R bold(k)$ be continuous on $limits(Sigma)^harpoon.rt$. Suppose $x, y, z$ have continuous first-order partial derivatives with respect to $u$ and $v$ on $D$, and the associated Jacobian matrix is of full rank. Then
   $
     integral.double_(limits(Sigma)^harpoon.rt) bold(f) dot bold(n) dif S
@@ -11589,6 +11591,50 @@ $ integral.double_(limits(Sigma)^harpoon.rt) omega. $
   $
   where the sign $plus.minus$ depends on whether the orientation of $limits(Sigma)^harpoon.rt$ is consistent with the direction of $lr((frac(partial bold(r), partial u) times frac(partial bold(r), partial v)))$ (cf. #link(<prop:parameterization-induced-orientation>)[the orientation induced by a parameterization]).
 ] <thm:surface-integral-vector-computation>
+
+#note(title: "Differential Elements via the Tangent Map and Pullback")[
+  Every conversion formula in this chapter---for $dif s$, $dif bold(s)$, $dif S$, $dif bold(S)$, and for the area and volume elements in change of variables---is the same geometric operation: a parameterization $bold(r): D subset.eq bb(R)^k -> bb(R)^n$ ($k <= n$) maps an infinitesimal parallelotope in the parameter domain linearly, through its tangent map (differential) $dif bold(r)$, to an infinitesimal parallelotope in the tangent space of its image.
+  The conversion factor is the $k$-dimensional size of this image parallelotope, with a sign added when orientation is retained.
+
+  *Tangent map (pushforward).*
+  At a regular point, $dif bold(r)$ sends the coordinate increments of the parameter domain to tangent vectors of the image:
+  $ dif u mapsto bold(r)_u dif u, quad dif v mapsto bold(r)_v dif v, quad dif t mapsto bold(r)'(t) dif t, $
+  for a surface $bold(r)(u, v)$ and a curve $bold(r)(t)$, respectively.
+  Thus an infinitesimal rectangle with sides $dif u$ and $dif v$ becomes the parallelogram spanned by $bold(r)_u dif u$ and $bold(r)_v dif v$, while an interval $dif t$ becomes the tangent vector $bold(r)'(t) dif t$.
+  In coordinates, $dif bold(r)$ is represented by the Jacobian matrix $J$, whose columns are the tangent vectors; the $k$-dimensional volume scaling of this linear map is what all the formulas below compute.
+
+  *Size: scalar (first-kind) elements.*
+  Keeping only the size of the image parallelotope gives
+  $ dif s = norm(bold(r)'(t)) dif t, quad dif S = norm(bold(r)_u times bold(r)_v) dif u dif v = sqrt(E G - F^2) dif u dif v, $
+  while for a map between domains of the same dimension ($k = n$) the $k$-volume is scaled by $abs("det" J)$:
+  $ dif x dif y = abs("det" J) dif u dif v, quad dif V = abs("det" J) dif u dif v dif w, $
+  for example $dif x dif y = r dif r dif theta$ in polar coordinates.
+  The factor is always a positive scalar, because orientation has been discarded.
+
+  *Orientation: vector (second-kind) elements.*
+  Retaining the direction of the mapping gives
+  $ dif bold(s) = bold(tau) dif s = bold(r)'(t) dif t, quad dif bold(S) = bold(n) dif S = plus.minus (bold(r)_u times bold(r)_v) dif u dif v, $
+  where the sign chooses between the two orientations of the surface and reverses when the parameterization orientation is reversed.
+  Here no norm is taken, since taking a norm would erase the orientation; this is the geometric content of the theorem above and of the coordinate projections $dif y and dif z$, $dif z and dif x$, $dif x and dif y$.
+
+  *Pullback.*
+  A differential $k$-form is an oriented infinitesimal $k$-volume element, and the wedge product encodes its alternating orientation.
+  For a smooth parameterization $bold(r): D -> M = bold(r)(D)$, the pullback $bold(r)^* omega$ replaces the coordinates of $omega$ by $bold(r)$ and its differentials by the differentials of the coordinate functions; integrating over the parameter domain gives
+  $ integral_M omega = integral_D bold(r)^* omega. $
+  Pulling back the flux form $omega = P dif y and dif z + Q dif z and dif x + R dif x and dif y$ along $bold(r)(u, v)$ yields
+  $ bold(r)^* omega = bold(f)(bold(r)(u, v)) dot (bold(r)_u times bold(r)_v) dif u and dif v, $
+  which is exactly the integrand in #link(<thm:surface-integral-vector-computation>)[the theorem above]; the sign $plus.minus$ records whether the orientation of $Sigma$ agrees with the orientation induced by the parameterization.
+  Pulling back a scalar density instead gives the corresponding norm or absolute determinant, i.e. the first-kind formula: orientation is automatically retained by forms and automatically discarded by densities.
+
+  *Why determinants and Gram determinants.*
+  When $k = n$, the Jacobian matrix $J$ is square and the $k$-volume scaling is $abs("det" J)$.
+  When $k < n$, as for a curve or surface in $bb(R)^3$, $J$ is an $n times k$ matrix and has no determinant of its own; the $k$-volume of its image is
+  $ sqrt("det"(J^"T" J)) = norm(bold(r)_u times bold(r)_v) = sqrt(E G - F^2) $
+  for a surface, since $J^"T" J = mat(E, F; F, G)$.
+  Both cases are the same statement: the tangent map sends the unit parameter parallelotope to the image parallelotope, and the conversion factor is the $k$-dimensional volume of the latter, signed or unsigned.
+
+  Finally, the exterior derivative commutes with pullback, $dif(bold(r)^* omega) = bold(r)^*(dif omega)$, and the vector operators $nabla$, $nabla times$, and $nabla dot$ are the coordinate expressions of $dif$ and the Hodge star $star$ from #link(<def:hodge-star>)[the preceding section]; this is why Green's, Stokes', and Gauß's formulas all take the form $integral_(partial M) omega = integral_M dif omega$, which after a pullback to a parameter domain is an ordinary integral of a single differential form.
+]
 
 In particular, if the surface $limits(Sigma)^harpoon.rt$ is given by $z = z(x, y)$, $(x, y) in D_(x y)$, where $D_(x y)$ is a closed region with piecewise smooth boundary in the $x y$-plane, and $R(x, y, z)$ is continuous on $D_(x y)$, then
 $
@@ -11675,7 +11721,7 @@ The second region is similar.
 
 Denote $integral.cont_(partial limits(M)^harpoon.rt)$ as the line integral along the boundary of the region $limits(M)^harpoon.rt$; then we have the following lemma.
 
-#lemma[
+#lemma(name: "Green's Lemma on Special Regions")[
   + Let $partial limits(M)^harpoon.rt$ be the boundary of the first region in @fig:special-region-1, and let $P(x, y) in C^1 (M)$. Then
     $
       integral.cont_(partial limits(M)^harpoon.rt) P dif x = -integral.double_(limits(M)^harpoon.rt) frac(partial P, partial y) dif x and dif y.
@@ -11794,7 +11840,7 @@ The second and third surfaces are similar.
 
 Denote $integral.surf_(partial limits(M)^harpoon.rt)$ as the surface integral over the boundary of the region $limits(M)^harpoon.rt$; then we have the following lemma.
 
-#lemma[
+#lemma(name: "Gauß's Lemma on Special Regions")[
   + Let $partial limits(M)^harpoon.rt$ be the boundary of the first surface in @fig:special-region-2, and let $R(x, y, z) in C^1 (M)$. Then
     $
       integral.surf_(partial limits(M)^harpoon.rt) R dif x and dif y = integral.vol_(limits(M)^harpoon.rt) frac(partial R, partial z) dif x and dif y and dif z.
@@ -11961,7 +12007,7 @@ For any path $limits(L)^harpoon.rt$ from $A$ to $B$, if
 $ integral_(limits(L)^harpoon.rt) omega = integral_A^B omega, $
 where the right-hand side is independent of the choice of the path $limits(L)^harpoon.rt$, then the line integral of $omega$ is said to be *path-independent* on $U$.
 
-#theorem[
+#theorem(name: "Path-Independence Criteria for $1$-Forms")[
   Let $U subset.eq bb(R)^2$ be a simply connected open region, and $omega = P(x, y) dif x + Q(x, y) dif y$ be a $C^1$ $1$-form on $U$. Then the following statements are equivalent:
   + $omega$ is exact on $U$, i.e., there exists a $C^2$ function $F(x, y)$ on $U$ such that
     $ dif F = omega = P dif x + Q dif y. $
@@ -11978,7 +12024,7 @@ where the right-hand side is independent of the choice of the path $limits(L)^ha
 ] <thm:path-independence-criteria>
 // 注：tex 原文写作 "U in R^2"，按单连通开集含义应为 "U subset.eq R^2"，已修正。
 
-#example[
+#example(name: "Integral of the Angle Form")[
   Calculate
   $ I = integral.cont_(limits(C)^harpoon.rt) frac(cos(bold(r), bold(n)), r) dif s, $
   where $limits(C)^harpoon.rt$ is a piecewise smooth simple closed curve, $bold(r) = (x, y)$, $r = norm(bold(r)) = sqrt(x^2 + y^2)$, and $bold(n)$ is the unit outward normal vector of $limits(C)^harpoon.rt$.
@@ -12091,7 +12137,7 @@ The full version of Leibniz's rule below additionally allows the limits of integ
   The rule unifies the two special cases recorded in #link(<prop:variable-limit-integrals>)[the variable-limit derivation rule] and in the improper theory of the next sections: with $a, b$ fixed and $f$ independent of $x$ it reduces to the former, while with fixed limits it matches the compact-limit form of #link(<thm:differentiation-parameter>)[differentiation under the integral sign].
 ]
 
-#example[
+#example(name: "A Parameter Integral with a Logarithm")[
   For $abs(y) < 1$, compute
   $ I(y) = integral_0^pi ln(1 + y cos x) dif x. $
 ] <ex:ln1pycosx>
@@ -12161,7 +12207,7 @@ There are two types of improper integrals with variable parameters: those on inf
 
 When $[c, d]$ is replaced by $[c, +oo)$, the above theorem fails, but we have the following theorem.
 
-#theorem[
+#theorem(name: "Interchange of Order for Improper Integrals on an Unbounded Rectangle")[
   On the region $D = [a, +oo) times [c, +oo)$:
   + If $f(x, y)$ satisfies:
     + $f(x, y) in C(D)$;
@@ -12213,12 +12259,12 @@ If $I = integral_a^b f(x) dif x$ is difficult to calculate directly, we can intr
 $ I(y) = integral_a^b f(x, y) dif x, $
 and let $I = I(y_0)$ for some specific $y_0$. If we can calculate $I(y)$ and then take $y = y_0$, then we can obtain the value of $I$. This method is called the *imbedding method*.
 
-#example[
+#example(name: "Imbedding Method for a Logarithmic Integral")[
   Compute the integral
   $ I = integral_0^1 frac(ln(1 + x), 1 + x^2) dif x. $
 ] <ex:imbedding-ln1px>
 
-#example[
+#example(name: "Dirichlet Integral by the Imbedding Method")[
   Compute Dirichlet's integral
   $ I = integral_0^(+oo) frac(sin x, x) dif x. $
 ] <ex:dirichlet-integral-parameter>
@@ -12229,7 +12275,7 @@ and let $I = I(y_0)$ for some specific $y_0$. If we can calculate $I(y)$ and the
   $ F(y) = integral_0^(+oo) e^(-y x) frac(sin x, x) dif x, $
   so that the desired value is $I = F(0)$.
 
-  + *Differentiation under the integral ($y > 0$).* Let $f(x, y) = e^(-y x) sin x / x$ on $D = [0, +oo) times [c, d]$ with $0 < c < d$. Then $f$ and $frac(partial f, partial y)(x, y) = -e^(-y x) sin x$ are continuous on $D$ (with $f(0, y) = 1$), $integral_0^(+oo) f(x, y_0) dif x$ converges for any $y_0 > 0$ since $abs(f(x, y_0)) <= e^(-y_0 x)$, and $integral_0^(+oo) frac(partial f, partial y)(x, y) dif x$ converges uniformly on $[c, d]$ since $abs(frac(partial f, partial y)(x, y)) <= e^(-c x)$. By #link(<thm:differentiation-parameter>)[differentiation under the integral sign],
+  + *Differentiation under the integral ($y > 0$).* Let $f(x, y) = e^(-y x) (sin x) / x$ on $D = [0, +oo) times [c, d]$ with $0 < c < d$. Then $f$ and $frac(partial f, partial y)(x, y) = -e^(-y x) sin x$ are continuous on $D$ (with $f(0, y) = 1$), $integral_0^(+oo) f(x, y_0) dif x$ converges for any $y_0 > 0$ since $abs(f(x, y_0)) <= e^(-y_0 x)$, and $integral_0^(+oo) frac(partial f, partial y)(x, y) dif x$ converges uniformly on $[c, d]$ since $abs(frac(partial f, partial y)(x, y)) <= e^(-c x)$. By #link(<thm:differentiation-parameter>)[differentiation under the integral sign],
     $ F'(y) = -integral_0^(+oo) e^(-y x) sin x dif x = -frac(1, 1 + y^2), $
     where the last equality follows from the antiderivative
     $ integral e^(-y x) sin x dif x = -frac(e^(-y x) (y sin x + cos x), 1 + y^2) + C. $
@@ -12295,7 +12341,7 @@ The Gamma function can be _extended_ to the whole complex plane except for the n
 
 === Relation between Beta and Gamma Functions // Beta 函数与 Gamma 函数的关系（原 leftbarTitle 非空壳，升级为小节）
 
-#theorem[
+#theorem(name: "Relation between the Beta and Gamma Functions")[
   There holds the following relation between the Beta and Gamma functions:
   $ B(p, q) = frac(Gamma(p) Gamma(q), Gamma(p + q)), quad p > 0, q > 0. $
 ] <thm:beta-gamma-relation>
@@ -12314,7 +12360,7 @@ Next, we give three important formulas about the Gamma function, which can be ex
   $ Gamma(s) Gamma(s + 1/2) = frac(sqrt(pi), 2^(2s - 1)) Gamma(2s). $
 ] <thm:legendre-duplication>
 
-#theorem(name: "Reflection Formula")[
+#theorem(name: "Euler's Reflection Formula")[
   For $0 < s < 1$, there holds:
   $ Gamma(s) Gamma(1 - s) = pi / sin(pi s). $
 ] <thm:gamma-reflection>
@@ -12331,7 +12377,7 @@ Next, we give three important formulas about the Gamma function, which can be ex
 ] <thm:stirling-formula-gamma>
 // 注：级数章已有 <thm:stirling-formula>（n! 的渐近展开），此处标签追加 -gamma 后缀以避免冲突。
 
-#example[
+#example(name: "Integral Form of the Riemann Zeta Function")[
   Prove the integral form of the Riemann $zeta$ function:
   $ zeta(s) = sum_(n = 1)^oo 1 / n^s = 1 / Gamma(s) integral_0^(+oo) frac(x^(s - 1), e^x - 1) dif x, quad s > 1. $
 ] <ex:zeta-integral-form>
