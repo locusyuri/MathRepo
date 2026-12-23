@@ -1,6 +1,6 @@
 """First Isomorphism Theorem commutative diagram.
 
-G --pi--> G/Ker f --phi--> Im f --i--> H
+G --pi--> G/Ker f --phi--> Im f --i--> G'
 
 Decomposition: f = i . phi . pi
 
@@ -47,7 +47,7 @@ def build_figure():
         (1.5,  2.25, r"$G$"),
         (5.5,  2.25, r"$G/\mathrm{Ker}\, f$"),
         (9.5,  2.25, r"$\mathrm{Im}\, f$"),
-        (13.0, 2.25, r"$H$"),
+        (13.0, 2.25, r"$G'$"),
     ]
 
     # -- draw rounded-rectangle nodes ------------------------------------ #
@@ -80,7 +80,7 @@ def build_figure():
     ax.text(7.5, 1.70, "isomorphism", fontsize=11, ha="center",
             va="top", color=GRY)
 
-    # -- arrow 3: im f -> H  (iota, injection) --------------------------- #
+    # -- arrow 3: Im f -> G'  (iota, injection) -------------------------- #
     ax.annotate(
         "", xy=(12.2, 2.25), xytext=(10.3, 2.25),
         arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.0,

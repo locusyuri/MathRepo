@@ -1,7 +1,7 @@
 """Relative form of the First Isomorphism Theorem.
 
-A surjective homomorphism f : G -> H with Ker f <= N normal in G
-induces an isomorphism G/N -> H/f(N).
+A surjective homomorphism f : G -> G' with Ker f <= N normal in G
+induces an isomorphism G/N -> G'/f(N).
 
 Run with: uv run "2.Algèbre/Algèbre Abstraite/scripts/first-isomorphism-relative.py"
 """
@@ -38,11 +38,11 @@ def build_figure():
     # -- node labels ----------------------------------------------------- #
     labels = [
         (2.2, 4.4, r"$G$", INK, 16),
-        (8.8, 4.4, r"$H=f(G)$", INK, 16),
+        (8.8, 4.4, r"$G'=f(G)$", INK, 16),
         (2.2, 1.4, r"$N$", INK, 16),
         (8.8, 1.4, r"$f(N)$", INK, 16),
         (-1.4, 2.9, r"$G/N$", INK, 16),
-        (12.4, 2.9, r"$H/f(N)$", INK, 16),
+        (12.4, 2.9, r"$G'/f(N)$", INK, 16),
     ]
     for cx, cy, label, color, size in labels:
         ax.text(cx, cy, label, fontsize=size, ha="center", va="center",
@@ -59,7 +59,7 @@ def build_figure():
         ax.text(5.1, y + 0.25, r"$f$", fontsize=14, ha="center",
                 va="bottom", color=BLU, style="italic")
 
-    # -- double vertical lines: N normal in G, f(N) normal in H --------- #
+    # -- double vertical lines: N normal in G, f(N) normal in G' -------- #
     for x in (2.2, 8.8):
         for dx in (-0.07, 0.07):
             ax.plot([x + dx, x + dx], [1.78, 4.02],
@@ -79,7 +79,7 @@ def build_figure():
 
     # -- conclusion under the diagram ----------------------------------- #
     ax.text(5.1, 0.55,
-            r"$G/N\;\cong\;H/f(N)$",
+            r"$G/N\;\cong\;G'/f(N)$",
             fontsize=12, ha="center", va="center", color=GRY)
 
     # -- canvas ---------------------------------------------------------- #

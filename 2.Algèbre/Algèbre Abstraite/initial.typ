@@ -3028,9 +3028,9 @@ verification.
   The natural projection
   $pi: G -> G \/ N$ is more than a homomorphism: it is the
   *universal* homomorphism out of $G$ whose kernel contains $N$.
-  Precisely, any homomorphism $f: G -> H$ with $N subset.eq "Ker" f$
+  Precisely, any homomorphism $f: G -> G'$ with $N subset.eq "Ker" f$
   factors uniquely through $G \/ N$ — that is, there is a unique
-  homomorphism $f^~: G \/ N -> H$ with $f = f^~ compose pi$. This
+  homomorphism $f^~: G \/ N -> G'$ with $f = f^~ compose pi$. This
   factorization, the content of the *First Isomorphism Theorem*, is
   the subject of #link(<thm:first-isomorphism>)[§5.2]; it
   underlies the homomorphism-theoretic reading of normal subgroups
@@ -3339,7 +3339,7 @@ chapter closed by contrasting the two extremes of normality:
 groups — the atoms of group theory, admitting no further quotient
 (§4.3). The story so far says *when*
 one can take a quotient; Chapter 5 says *why* one does — every
-homomorphism $f: G -> H$ is, up to isomorphism, the natural
+homomorphism $f: G -> G'$ is, up to isomorphism, the natural
 projection $G -> G \/ "Ker" f$.
 
 // ==========================================================================
@@ -3348,7 +3348,7 @@ projection $G -> G \/ "Ker" f$.
 
 = Homomorphism Theorems for Groups // 群的同态定理
 
-Chapter 4 closed on a promise: every homomorphism $f: G -> H$ is,
+Chapter 4 closed on a promise: every homomorphism $f: G -> G'$ is,
 up to isomorphism, the natural projection $G -> G \/ "Ker" f$. This
 chapter fulfills it. §5.1 strengthens the homomorphism concept of
 #link(<def:homomorphism>)[Chapter 1] for the group setting:
@@ -3440,7 +3440,7 @@ The proposition asks nothing of the target beyond a binary operation: the three 
 ]
 
 #definition(name: "Kernel and Image of a Group Homomorphism")[
-  Let $f: G -> H$ be a group homomorphism. Its *kernel* and *image*
+  Let $f: G -> G'$ be a group homomorphism. Its *kernel* and *image*
   are the kernel and image of $f$ as a homomorphism of algebraic
   systems (#link(<def:kernel-image-general>)[§1.3]):
   $
@@ -3450,7 +3450,7 @@ The proposition asks nothing of the target beyond a binary operation: the three 
 
 By #link(<prop:group-homomorphism-properties>)[property (4) and
   (5)] of the homomorphism properties, $"Ker" f <= G$ and
-$"Im" f <= H$.
+$"Im" f <= G'$.
 
 This specialises #link(<def:kernel-image-general>)[§1.3] to groups,
 and adds what the general setting cannot see: the kernel is
@@ -3459,7 +3459,7 @@ kernel is only a subsystem; here every fibre over the identity is a
 normal subgroup.
 
 #theorem(name: "Kernels Are Normal")[
-  For any group homomorphism $f: G -> H$, the kernel $"Ker" f$ is a
+  For any group homomorphism $f: G -> G'$, the kernel $"Ker" f$ is a
   normal subgroup of $G$.
 ] <thm:kernel-normal>
 
@@ -3483,7 +3483,7 @@ The theorem has a striking converse, which we record for emphasis:
 the link between "normal subgroup" and "kernel of a homomorphism"
 is exact:
 $
-  {N lt.closed.eq G} <-> {"Ker" f | f: G -> H "for some" H}.
+  {N lt.closed.eq G} <-> {"Ker" f | f: G -> G' "for some" G'}.
 $
 
 #example(name: "Determinant as a homomorphism.")[
@@ -3526,15 +3526,15 @@ given $N lt.closed.eq G$, it finds a homomorphism (the natural projection) with
 kernel $N$.
 
 #property(name: "Image Is a Subgroup")[
-  For any homomorphism $f: G -> H$, the image $"Im" f$ is a
-  subgroup of $H$. The corestriction — same mapping rule, target
+  For any homomorphism $f: G -> G'$, the image $"Im" f$ is a
+  subgroup of $G'$. The corestriction — same mapping rule, target
   restricted to the image — is a *surjective* homomorphism $G ->
   "Im" f$ with the same kernel as $f$.
 ] <prop:image-subgroup>
 
 #proof[
   Immediate from #link(<prop:group-homomorphism-properties>)[property
-    (4)] with $K = G$: $f(G) = "Im" f <= H$. Surjectivity of the
+    (4)] with $K = G$: $f(G) = "Im" f <= G'$. Surjectivity of the
   corestriction is by construction, and the kernel is unchanged
   since the mapping rule is.
 ]
@@ -3560,15 +3560,15 @@ kernel $N$.
 
 The two extreme examples of #link(<ex:inclusion-projection>)[above] —
 inclusions (trivial kernel) and projections (kernel $N$, image $G \/ N$)
-— are the building blocks of *every* homomorphism. Given $f: G -> H$,
+— are the building blocks of *every* homomorphism. Given $f: G -> G'$,
 the projection $pi: G -> G \/ "Ker" f$ quotients out exactly the
-information $f$ forgets, and the inclusion $i: "Im" f -> H$ records
+information $f$ forgets, and the inclusion $i: "Im" f -> G'$ records
 where the images land. The First Isomorphism Theorem says that what
 remains in between is an isomorphism: the quotient $G \/ "Ker" f$
 recovers, up to renaming, exactly the image $"Im" f$.
 
 #theorem(name: "First Isomorphism Theorem")[
-  Let $f: G -> H$ be a group homomorphism. The map
+  Let $f: G -> G'$ be a group homomorphism. The map
   $
     phi: G \/ "Ker" f -> "Im" f, quad a("Ker" f) |-> f(a),
   $
@@ -3619,40 +3619,40 @@ recovers, up to renaming, exactly the image $"Im" f$.
 ) <fig:first-isomorphism>
 
 #corollary(name: "The Fundamental Theorem of Group Homomorphisms")[
-  Let $f: G -> H$ be a *surjective* group homomorphism. Then $"Ker" f lt.closed.eq G$, and the map
+  Let $f: G -> G'$ be a *surjective* group homomorphism. Then $"Ker" f lt.closed.eq G$, and the map
   $
-    G \/ "Ker" f -> H, quad a("Ker" f) |-> f(a),
+    G \/ "Ker" f -> G', quad a("Ker" f) |-> f(a),
   $
   is an isomorphism. In particular
   $
-    G \/ "Ker" f tilde.equiv H.
+    G \/ "Ker" f tilde.equiv G'.
   $
 ] <cor:fundamental-homomorphism>
 
 #note(title: "Two names for one theorem")[
-  This is #link(<thm:first-isomorphism>)[the First Isomorphism Theorem] read in the case $"Im" f = H$, together with #link(<thm:kernel-normal>)[the normality of kernels] of §5.1: the two statements that Chinese textbooks present as a single result, the *fundamental theorem of group homomorphisms* (@yang2011, Theorem 2).
+  This is #link(<thm:first-isomorphism>)[the First Isomorphism Theorem] read in the case $"Im" f = G'$, together with #link(<thm:kernel-normal>)[the normality of kernels] of §5.1: the two statements that Chinese textbooks present as a single result, the *fundamental theorem of group homomorphisms* (@yang2011, Theorem 2).
 
-  The book keeps them apart on purpose. Normality is a property of the kernel, the isomorphism a property of the quotient; and the version proved above is strictly stronger, assuming neither surjectivity nor a prescribed target, and identifying $G \/ "Ker" f$ with the actual image $"Im" f$. Every application below recovers the textbook form by observing that $"Im" f$ is the whole of $H$.
+  The book keeps them apart on purpose. Normality is a property of the kernel, the isomorphism a property of the quotient; and the version proved above is strictly stronger, assuming neither surjectivity nor a prescribed target, and identifying $G \/ "Ker" f$ with the actual image $"Im" f$. Every application below recovers the textbook form by observing that $"Im" f$ is the whole of $G'$.
 ] <note:fundamental-homomorphism-names>
 
 #corollary(name: "First Isomorphism Theorem Relative to a Normal Subgroup")[
-  Let $f: G -> H$ be a surjective group homomorphism and let
+  Let $f: G -> G'$ be a surjective group homomorphism and let
   $N lt.closed.eq G$ satisfy $"Ker" f subset.eq N$. Then
-  $f(N) lt.closed.eq H$ and
+  $f(N) lt.closed.eq G'$ and
   $
-    G \/ N tilde.equiv H \/ f(N).
+    G \/ N tilde.equiv G' \/ f(N).
   $
 ] <cor:first-isomorphism-relative>
 
 #proof[
-  Since $f$ is surjective, $H = f(G)$. For $h = f(a) in H$ and
+  Since $f$ is surjective, $G' = f(G)$. For $h = f(a) in G'$ and
   $f(n) in f(N)$,
   $
     h f(n) h^(-1) = f(a n a^(-1)) in f(N)
   $
-  because $N lt.closed.eq G$; hence $f(N) lt.closed.eq H$.
+  because $N lt.closed.eq G$; hence $f(N) lt.closed.eq G'$.
 
-  Consider the composite $g: G -> H \/ f(N)$, $g(a) = f(a) f(N)$, of
+  Consider the composite $g: G -> G' \/ f(N)$, $g(a) = f(a) f(N)$, of
   $f$ with the natural projection of
   #link(<thm:quotient-group>)[§4.2]. It is a surjective homomorphism,
   and
@@ -3664,16 +3664,16 @@ recovers, up to renaming, exactly the image $"Im" f$.
   $a n^(-1) in "Ker" f subset.eq N$, so $a in N$. Thus
   $"Ker" g = N$, and #link(<cor:fundamental-homomorphism>)[the
   fundamental theorem] applied to $g$ gives
-  $G \/ N tilde.equiv H \/ f(N)$.
+  $G \/ N tilde.equiv G' \/ f(N)$.
 ]
 
 #figure(
   image("img/first-isomorphism-relative.svg", width: 68%),
   caption: [The relative form of the First Isomorphism Theorem. A
-    surjective $f: G -> H$ with $"Ker" f subset.eq N lt.closed.eq G$
+    surjective $f: G -> G'$ with $"Ker" f subset.eq N lt.closed.eq G$
     maps the normal subgroup $N$ onto the normal subgroup $f(N)$, and
     the induced map between the quotients is an isomorphism,
-    $G \/ N tilde.equiv H \/ f(N)$. The double vertical lines record
+    $G \/ N tilde.equiv G' \/ f(N)$. The double vertical lines record
     normality, as in the classical diagram of the theorem.],
   placement: auto,
   supplement: [Fig.],
@@ -3683,10 +3683,10 @@ The theorem unpacks into a *factorization* of $f$, which is often
 more useful in practice than the bare isomorphism.
 
 #corollary(name: "Homomorphism Factorization")[
-  Every group homomorphism $f: G -> H$ factors as
+  Every group homomorphism $f: G -> G'$ factors as
   $
     G arrow.r^pi G \/ "Ker" f arrow.r^(phi) "Im" f
-    arrow.r.hook H,
+    arrow.r.hook G',
   $
   where $pi$ is the natural projection, $phi$ is the
   isomorphism of #link(<thm:first-isomorphism>)[the theorem], and
@@ -3717,7 +3717,7 @@ land), with the quotient doing the rest.
 
 #proposition(name: "Cyclicity Passes to Homomorphic Images and Quotients")[
   Let $G = ⟨g⟩$ be a cyclic group.
-  - For every homomorphism $f: G -> H$, the image $"Im" f = ⟨f(g)⟩$ is cyclic, generated by $f(g)$.
+  - For every homomorphism $f: G -> G'$, the image $"Im" f = ⟨f(g)⟩$ is cyclic, generated by $f(g)$.
   - For every $N lt.closed.eq G$, the quotient $G \/ N = ⟨g N⟩$ is cyclic, generated by the coset $g N$.
 ] <prop:cyclic-images>
 
@@ -3903,7 +3903,7 @@ theorem is a related but distinct structural result: it says that
 $G$ containing $N$.
 
 #lemma(name: "Preimage of an Image")[
-  Let $f: G -> H$ be a group homomorphism and $K <= G$ a subgroup with $"Ker" f subset.eq K$. Then
+  Let $f: G -> G'$ be a group homomorphism and $K <= G$ a subgroup with $"Ker" f subset.eq K$. Then
   $
     f^(-1)(f(K)) = K.
   $
@@ -3958,21 +3958,21 @@ The hypothesis $"Ker" f subset.eq K$ cannot be dropped: for the residue map $bb(
 ]
 
 #corollary(name: "Correspondence Theorem for a Surjective Homomorphism")[
-  Let $f: G -> H$ be a *surjective* group homomorphism with $K = "Ker" f$. The assignments
+  Let $f: G -> G'$ be a *surjective* group homomorphism with $K = "Ker" f$. The assignments
   $
     M |-> f(M), quad L |-> f^(-1)(L)
   $
   are mutually inverse, inclusion-preserving bijections between
-  ${M <= G | K subset.eq M}$ and the subgroups of $H$.
-  Under them, $M lt.closed.eq G$ "iff" $f(M) lt.closed.eq H$.
+  ${M <= G | K subset.eq M}$ and the subgroups of $G'$.
+  Under them, $M lt.closed.eq G$ "iff" $f(M) lt.closed.eq G'$.
 ] <cor:correspondence-homomorphism>
 
 #proof[
   Images and preimages of subgroups are subgroups by #link(<prop:group-homomorphism-properties>)[§5.1 properties (4) and (5)].
-  *$f(f^(-1)(L)) = L$* for every subgroup $L <= H$, because $f$ is surjective.
+  *$f(f^(-1)(L)) = L$* for every subgroup $L <= G'$, because $f$ is surjective.
   *$f^(-1)(f(M)) = M$* for every subgroup $M <= G$ with $K subset.eq M$, by #link(<lem:preimage-of-image>)[§5.3].
   Hence the two assignments are mutually inverse, and both are inclusion-preserving.
-  Finally, if $M lt.closed.eq G$ then $f(M) lt.closed.eq f(G) = H$ by property (4), while if $L lt.closed.eq H$ then $f^(-1)(L) lt.closed.eq G$ by property (5).
+  Finally, if $M lt.closed.eq G$ then $f(M) lt.closed.eq f(G) = G'$ by property (4), while if $L lt.closed.eq G'$ then $f^(-1)(L) lt.closed.eq G$ by property (5).
 ]
 
 The quotient form above is the special case $f = pi$ of this statement: $"Ker" pi = N$, so the subgroups of $G$ containing $N$ are precisely those containing $"Ker" pi$, and $f(M) = M \/ N$.
@@ -4093,7 +4093,7 @@ Some textbooks state that $"Aut"(bb(Z)_n)$ is *cyclic* of order $phi(n)$. The or
 ] <ex:aut-klein-four>
 
 #note(title: "The automorphism group is not a complete invariant")[
-  An isomorphism $f: G -> H$ conjugates $"Aut"(G)$ onto $"Aut"(H)$, so isomorphic groups have isomorphic automorphism groups. The converse fails: $"Aut"(bb(Z)) tilde.equiv "Aut"(bb(Z)_3) tilde.equiv bb(Z)_2$, although $bb(Z)$ is infinite and $bb(Z)_3$ is not. The group $"Aut"(G)$ records some, but not all, of the structure of $G$.
+  An isomorphism $f: G -> G'$ conjugates $"Aut"(G)$ onto $"Aut"(G')$, so isomorphic groups have isomorphic automorphism groups. The converse fails: $"Aut"(bb(Z)) tilde.equiv "Aut"(bb(Z)_3) tilde.equiv bb(Z)_2$, although $bb(Z)$ is infinite and $bb(Z)_3$ is not. The group $"Aut"(G)$ records some, but not all, of the structure of $G$.
 ] <note:aut-not-complete>
 
 === Characteristic and Fully Invariant Subgroups // 特征子群与全特征子群
@@ -5071,8 +5071,8 @@ they differ, but we shall not need the infinite case.
     -> G_i$ (projections) and $iota_i: G_i -> G$ (injections), with
     $pi_i ∘ iota_i = "id"_(G_i)$ and $sum_i iota_i ∘
     pi_i = "id"_G$.
-  + *Universal property*: a homomorphism $f: G -> H$ is equivalent to
-    a list of homomorphisms $f_i = f ∘ iota_i: G_i -> H$,
+  + *Universal property*: a homomorphism $f: G -> G'$ is equivalent to
+    a list of homomorphisms $f_i = f ∘ iota_i: G_i -> G'$,
     with $f(g_1, dots, g_n) = f_(1)(g_1) + dots + f_(n)(g_n)$.
   + *Order (finite case)*: if each $G_i$ is finite then $abs(
       G_1
