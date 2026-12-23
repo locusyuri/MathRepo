@@ -8,6 +8,7 @@ description: 待处理事项，按 P1/P2 分级；开工前先看这里
 ## P1
 
 - [ ] 把 `temp/find-orphan-images.py`、`temp/match-physics-viz.py` 的判定逻辑固化为 `scripts/check/check-image-scripts.py`（退出码 0 表示"每张被引用图片都有生成脚本"），完成后删除 `temp/` 中的草稿。
+- [ ] ODE 重构（尤其是非线性系统理论的部分）
 
 ## P2
 
