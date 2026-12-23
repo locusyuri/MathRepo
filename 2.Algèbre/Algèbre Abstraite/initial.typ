@@ -1184,15 +1184,22 @@ $n$.
 
   *(Backwards.)* Let $b, c in G$ commute, with $"ord"(b) = m$ and
   $"ord"(c) = n$. Commutativity gives $(b c)^t = b^t c^t$ for every
-  $t$, so
-  $(b c)^(m n) = (b^m)^n (c^n)^m = e$
-  and $"ord"(b c) <= m n$. For the reverse, suppose $(b c)^t = e$.
-  Then $b^t c^t = e$, so $b^t = c^(-t) =: d$. By the third item of
-  #link(<prop:order-properties>)[the wrap-around property],
-  $"ord"(d) = "ord"(b^t) = m \/ "gcd"(m, t)$ divides $m$, and likewise
-  $"ord"(d) = "ord"(c^(-t))$ divides $n$. Hence $"ord"(d)$ divides
-  $"gcd"(m, n) = 1$, so $d = e$, i.e. $m | t$ and $n | t$; since $m, n$
-  are coprime, $m n | t$. Therefore $"ord"(b c) = m n$.
+  integer $t$, so
+  $
+    (b c)^(m n) = (b^m)^n (c^n)^m = e,
+  $
+  and $"ord"(b c) <= m n$. For the reverse inequality, let $s$ be a positive
+  integer with $(b c)^s = e$. Raising this equality to the $m$-th
+  power gives
+  $
+    e = (b c)^(s m) = (b^m)^s c^(s m) = c^(s m),
+  $
+  so $n | s m$. Since $"gcd"(m, n) = 1$, it follows that $n | s$.
+  Symmetrically, raising to the $n$-th power gives
+  $e = (b c)^(s n) = b^(s n)$, hence $m | s n$ and therefore $m | s$.
+  Because $m$ and $n$ are coprime, $m n | s$. Thus no positive exponent
+  smaller than $m n$ annihilates $b c$, and together with
+  $(b c)^(m n) = e$ this proves $"ord"(b c) = m n$.
 
   *(Uniqueness.)* If $a = b c = c b$ with $"ord"(b) = m$,
   $"ord"(c) = n$, then $c^n = e$, and commutativity gives
@@ -1451,6 +1458,13 @@ and it upgrades to a fully symmetric statement.
   of #link(<thm:subgroup-criteria>)[the theorem] does the rest.
 ]
 
+=== Operations on Subgroups // 子群的运算
+
+Subgroups can be combined by the set operations of Chapter 1.
+Intersections, unions, products and sums each preserve or lose the
+subgroup property, and the criteria below are used constantly in what
+follows.
+
 #theorem(name: "Product of Two Subgroups")[
   Let $H, K <= G$ be subgroups of a group $G$. Then $H K <= G$ if and
   only if $H K = K H$.
@@ -1488,6 +1502,51 @@ fact that in an abelian group the product of two subgroups is again
 a subgroup — but in general it is a genuine restriction; the
 structural condition that guarantees it, normality, is the
 protagonist of Chapter 4.
+
+#proposition(name: "Intersections and Unions of Subgroups")[
+  Let $H, K <= G$ be subgroups of a group $G$.
+  - For any nonempty family ${H_i}_(i in I)$ of subgroups of $G$, the
+    intersection $inter.big_(i in I) H_i$ is a subgroup of $G$.
+  - $H union K$ is a subgroup of $G$ if and only if $H subset.eq K$ or
+    $K subset.eq H$.
+] <prop:intersection-subgroups>
+
+#proof[
+  *Intersections.* The identity $e$ lies in every $H_i$, so the
+  intersection is nonempty. If $a, b$ lie in the intersection, they lie
+  in every $H_i$; by #link(<cor:subgroup-criterion>)[the one-step
+  criterion], $a b^(-1) in H_i$ for every $i$, hence $a b^(-1)$ lies
+  in the intersection.
+
+  *Unions.* If $H subset.eq K$, then $H union K = K <= G$, and likewise
+  if $K subset.eq H$. Conversely, suppose $H union K <= G$ and neither
+  subgroup contains the other; pick $h in H$ with $h in.not K$ and
+  $k in K$ with $k in.not H$. Since $h, k in H union K$, the product
+  $h k$ lies in $H union K$. If $h k in H$, then
+  $k = h^(-1) (h k) in H$, a contradiction; if $h k in K$, then
+  $h = (h k) k^(-1) in K$, again a contradiction. Hence one of the
+  inclusions must hold.
+]
+
+#corollary(name: "Sum of Subgroups in an Abelian Group")[
+  Let $G$ be an abelian group written additively, and let $H, K <= G$.
+  Then
+  $
+    H + K = {h + k | h in H, k in K}
+  $
+  is a subgroup of $G$, equal to $⟨H union K⟩$.
+] <cor:sum-of-subgroups-abelian>
+
+#proof[
+  In additive notation the set product of
+  #link(<thm:product-of-subgroups>)[the theorem above] is written
+  $H + K$; commutativity of $G$ gives $H + K = K + H$, so the product
+  theorem makes $H + K$ a subgroup. It contains $H$ (take $k = 0$) and
+  $K$ (take $h = 0$), and every subgroup containing both contains all
+  sums $h + k$, so $H + K$ is the smallest subgroup containing
+  $H union K$; in multiplicative notation this is the statement that
+  the product of two subgroups of an abelian group is a subgroup.
+]
 
 #example(name: "A subgroup inventory.")[
 
@@ -1598,27 +1657,14 @@ smallest subgroup containing it.
 ] <def:generated-subgroup>
 
 Equivalently, $⟨S⟩$ is the smallest subgroup containing $S$: it
-contains $S$, it is a subgroup, and every subgroup containing $S$
+contains $S$, it is a subgroup by
+#link(<prop:intersection-subgroups>)[the proposition on intersections]
+of *Operations on Subgroups*, and every subgroup containing $S$
 contains $⟨S⟩$. Concretely, $⟨S⟩$ consists of all finite products
 $s_1 s_2 dots s_k$ in which each factor lies in $S$ or is the inverse
-of an element of $S$.
-
-#property(name: "Intersections of Subgroups")[
-  Let ${H_i}_(i in I)$ be any family of subgroups of a group $G$.
-  Then $inter.big_(i in I) H_i$ is a subgroup of $G$. Consequently
-  $⟨S⟩$ — the intersection of all subgroups containing $S$ — is
-  indeed a subgroup, the smallest one.
-] <prop:intersection-subgroups>
-
-#proof[
-  The identity $e$ lies in every $H_i$, so the intersection
-  is non-empty. If $a, b$ lie in the intersection, they lie in each
-  $H_i$; by #link(<cor:subgroup-criterion>)[the criterion],
-  $a b^(-1) in H_i$ for every $i$, so $a b^(-1)$ lies in the
-  intersection. For the consequence: the concrete product description
-  of $⟨S⟩$ is visibly closed under $a b^(-1)$ and contains $S$, so it
-  coincides with the intersection.
-]
+of an element of $S$: this set is a subgroup containing $S$ and is
+contained in every subgroup containing $S$, so it equals the
+intersection.
 
 === The Structure of Cyclic Groups // 循环群的结构
 
@@ -1690,6 +1736,34 @@ structure theorem of this notebook.
 The isomorphism $bb(Z)_4 tilde.equiv U_4$ computed in
 #link(<ex:isomorphic-examples>)[Chapter 1] is precisely the case
 $n = 4$ of the theorem; the theorem says such luck is *systematic*.
+
+#note(title: "Roots of unity as a model")[
+  Some textbooks present the finite classification by saying that every
+  finite cyclic group of order $n$ is isomorphic to the group $mu_n$ of
+  $n$-th roots of unity under multiplication. The two formulations are
+  the same: the map $[k] |-> e^((2 pi"i"k) / n)$ is an isomorphism
+  $(bb(Z)_n, +) tilde.equiv mu_n$
+  (#link(<ex:roots-of-unity>)[§2.2]), so the theorem's
+  $G tilde.equiv bb(Z)_n$ is equivalent to $G tilde.equiv mu_n$. The
+  additive model $bb(Z)_n$ is kept because residue classes are the
+  prototype of a quotient group.
+] <note:cyclic-roots-unity>
+
+#corollary(name: "A Group of Order $n$ Is Cyclic Exactly When It Has an Element of Order $n$")[
+  Let $G$ be a group of finite order $n$. Then $G$ is cyclic if and
+  only if $G$ contains an element of order $n$.
+] <cor:cyclic-iff-order-n>
+
+#proof[
+  If $G = ⟨a⟩$ is cyclic of order $n$, then
+  #link(<thm:cyclic-classification>)[the classification above] says
+  that $a$ has order $n$.
+
+  Conversely, suppose $a in G$ has $"ord"(a) = n$. Then
+  $abs(⟨a⟩) = "ord"(a) = n = abs(G)$
+  (#link(<cor:finite-group-orders>)[§2.4]), so $⟨a⟩ = G$ and $G$ is
+  cyclic.
+]
 
 #corollary(name: "Generators of a Cyclic Group")[
   Let $G = ⟨g⟩$ be a cyclic group.
@@ -2839,7 +2913,7 @@ exactly when $N lt.closed.eq G$ — the theorem above, with the classes
 written out. With well-definedness in hand, the rest is a
 verification.
 
-#theorem(name: "Quotient Group")[
+#theorem(name: "Construction of the Quotient Group")[
   Let $N lt.closed.eq G$. The set $G \/ N$ of left cosets of $N$ in $G$,
   equipped with the operation $(a N) dot (b N) = (a b) N$, is a
   group. The identity is $e N = N$, the inverse of $a N$ is
@@ -3010,6 +3084,20 @@ $G$ — that $⟨a⟩$ be normal, so that $G \/ ⟨a⟩$ exists and the
 induction has somewhere to descend to. The general Cauchy theorem
 (#link(<lem:cauchy>)[§6.3]) therefore cannot be reached this way; it
 is proved there by a counting argument instead.
+
+#corollary(name: "Abelian Groups of Order $p q$")[
+  Let $p, q$ be distinct primes and $G$ a finite abelian group of order
+  $p q$. Then $G$ is cyclic.
+] <cor:pq-abelian-cyclic>
+
+#proof[
+  By #link(<cor:cauchy-abelian>)[Cauchy's theorem for abelian groups],
+  there are $a, b in G$ with $"ord"(a) = p$ and $"ord"(b) = q$. Since
+  $G$ is abelian, $a$ and $b$ commute, so
+  #link(<thm:coprime-order-decomposition>)[the coprime-order theorem]
+  gives an element $a b$ of order $p q = abs(G)$. Hence $G$ is cyclic
+  by #link(<cor:cyclic-iff-order-n>)[the order-$n$ criterion of §3.2].
+]
 
 == Hamiltonian Groups and Simple Groups // 哈密顿群与单群
 
@@ -3305,48 +3393,49 @@ quotients).
   *Inverses.* $f(a) star f(a^(-1)) = f(a a^(-1)) = f(e) = f(a^(-1)) star f(a)$, so every element of $M$ is invertible.
 ]
 
-The proposition asks nothing of the target beyond a binary operation: the three group axioms are *equalities*, and equalities survive a surjective map. It is applied below not to $G -> H$ but to the restriction $G -> "Im" f$, whose *target* is by definition exactly the image — that is what makes surjectivity affordable here, whereas #link(<prop:homomorphism-properties>)[§1.3] had to demand it for the source–target pair in general. The first three items of the property to come are this statement read inside $"Im" f$; in particular the identity of $"Im" f$ is the identity $e'$ of the ambient group $H$.
+The proposition asks nothing of the target beyond a binary operation: the three group axioms are *equalities*, and equalities survive a surjective map. It is applied below not to $G -> G'$ but to the restriction $G -> "Im" f$, whose *target* is by definition exactly the image — that is what makes surjectivity affordable here, whereas #link(<prop:homomorphism-properties>)[§1.3] had to demand it for the source–target pair in general. The first three items of the property to come are this statement read inside $"Im" f$; in particular the identity of $"Im" f$ is the identity $e'$ of the ambient group $G'$.
 
 #property(name: "Group Homomorphisms Preserve Structure")[
-  Let $f: G -> H$ be a homomorphism of groups, with identities
-  $e in G$ and $e' in H$. _None of the items below requires $f$ to be surjective._
+  Let $f: G -> G'$ be a homomorphism of groups, with identities
+  $e in G$ and $e' in G'$. _None of the items below requires $f$ to be surjective._
   + $f(e) = e'$.
-  + $f(a^(-1)) = f(a)^(-1)$ for every $a in G$.
+  + $f(a^n) = f(a)^n$ for every $a in G$ and $n in bb(Z)$; in particular $f(a^(-1)) = f(a)^(-1)$.
   + $f$ is injective if and only if $f^(-1)({e'}) = {e}$.
-  + $f(a^n) = f(a)^n$ for every $a in G$, $n in bb(Z)$.
-  + If $K <= G$ then $f(K) <= H$, and the restriction of $f$ to $K$ is a surjective homomorphism $K -> f(K)$; if $K lt.closed.eq G$ then $f(K) lt.closed.eq f(G)$.
-  + If $L <= H$ then $f^(-1)(L) <= G$, and the restriction of $f$ to
-    $f^(-1)(L)$ is a homomorphism $f^(-1)(L) -> L$; if $L lt.closed.eq H$ then
+  + If $K <= G$ then $f(K) <= G'$, and the restriction of $f$ to $K$ is a surjective homomorphism $K -> f(K)$; if $K lt.closed.eq G$ then $f(K) lt.closed.eq f(G)$.
+  + If $L <= G'$ then $f^(-1)(L) <= G$, and the restriction of $f$ to
+    $f^(-1)(L)$ is a homomorphism $f^(-1)(L) -> L$; if $L lt.closed.eq G'$ then
     $f^(-1)(L) lt.closed.eq G$.
 ] <prop:group-homomorphism-properties>
 
 #proof[
   (1) For any $a in G$, $f(a) = f(a dot e) = f(a) dot f(e)$; by
-  #link(<prop:group-basic-properties>)[cancellation in $H$], $f(e) =
+  #link(<prop:group-basic-properties>)[cancellation in $G'$], $f(e) =
   e'$.
 
-  (2) $e' = f(e) = f(a a^(-1)) = f(a) f(a^(-1))$, so $f(a^(-1))$ is
-  an inverse of $f(a)$, hence equals $f(a)^(-1)$ by uniqueness of
-  inverses.
+  (2) First, $e' = f(e) = f(a a^(-1)) = f(a) f(a^(-1))$, so
+  $f(a^(-1)) = f(a)^(-1)$; this is the case $n = -1$. For $n >= 0$,
+  $f(a^n) = f(a)^n$ follows by induction on $n$: the case $n = 0$ is
+  (1), and $f(a^(n+1)) = f(a^n a) = f(a)^n f(a) = f(a)^(n+1)$. For
+  $n < 0$, write $n = -m$ with $m > 0$; then
+  $
+    f(a^n) = f((a^m)^(-1)) = (f(a^m))^(-1) = (f(a)^m)^(-1) = f(a)^n.
+  $
 
   (3) If $f$ is injective, then $f(a) = e' = f(e)$ forces $a = e$, so
   $f^(-1)({e'}) = {e}$. Conversely, suppose $f^(-1)({e'}) = {e}$ and
   $f(a) = f(b)$; then $f(a b^(-1)) = f(a) f(b)^(-1) = e'$ by (2), so $a
   b^(-1) in f^(-1)({e'}) = {e}$, whence $a = b$.
 
-  (4) For $n >= 0$ this is induction on $n$; for $n < 0$ combine the
-  $n > 0$ case with (2).
-
-  (5) Closure: $f(a), f(b) in f(K)$ with $a, b in K$ gives $f(a)
+  (4) Closure: $f(a), f(b) in f(K)$ with $a, b in K$ gives $f(a)
   f(b)^(-1) = f(a b^(-1)) in f(K)$ by (2), since $K$ is closed under
   $a b^(-1)$. The restriction of $f$ to $K$ satisfies the same equation $f(a b) = f(a) f(b)$, so it is a homomorphism, and it lands on all of $f(K)$ by definition of the image. For normality when $K lt.closed.eq G$: take $f(a) in f(G)$ and
   $f(k) in f(K)$, then $f(a) f(k) f(a)^(-1) = f(a k a^(-1)) in
   f(K)$ by normality of $K$ in $G$.
 
-  (6) For $L <= H$ and $a, b in f^(-1)(L)$: $f(a b^(-1)) = f(a)
+  (5) For $L <= G'$ and $a, b in f^(-1)(L)$: $f(a b^(-1)) = f(a)
   f(b)^(-1) in L$, so $a b^(-1) in f^(-1)(L)$. The same equation shows that the restriction is a homomorphism, and it takes values in $L$ — that is what $f^(-1)(L)$ means — so it is a homomorphism $f^(-1)(L) -> L$. For normality when
-  $L lt.closed.eq H$: $a in G$, $b in f^(-1)(L)$ gives $f(a b a^(-1)) = f(a)
-  f(b) f(a)^(-1) in L$ since $L lt.closed.eq H$, hence $a b a^(-1) in
+  $L lt.closed.eq G'$: $a in G$, $b in f^(-1)(L)$ gives $f(a b a^(-1)) = f(a)
+  f(b) f(a)^(-1) in L$ since $L lt.closed.eq G'$, hence $a b a^(-1) in
   f^(-1)(L)$.
 ]
 
@@ -3359,8 +3448,8 @@ The proposition asks nothing of the target beyond a binary operation: the three 
   $
 ] <def:kernel-image>
 
-By #link(<prop:group-homomorphism-properties>)[property (5) and
-  (6)] of the homomorphism properties, $"Ker" f <= G$ and
+By #link(<prop:group-homomorphism-properties>)[property (4) and
+  (5)] of the homomorphism properties, $"Ker" f <= G$ and
 $"Im" f <= H$.
 
 This specialises #link(<def:kernel-image-general>)[§1.3] to groups,
@@ -3546,6 +3635,50 @@ recovers, up to renaming, exactly the image $"Im" f$.
   The book keeps them apart on purpose. Normality is a property of the kernel, the isomorphism a property of the quotient; and the version proved above is strictly stronger, assuming neither surjectivity nor a prescribed target, and identifying $G \/ "Ker" f$ with the actual image $"Im" f$. Every application below recovers the textbook form by observing that $"Im" f$ is the whole of $H$.
 ] <note:fundamental-homomorphism-names>
 
+#corollary(name: "First Isomorphism Theorem Relative to a Normal Subgroup")[
+  Let $f: G -> H$ be a surjective group homomorphism and let
+  $N lt.closed.eq G$ satisfy $"Ker" f subset.eq N$. Then
+  $f(N) lt.closed.eq H$ and
+  $
+    G \/ N tilde.equiv H \/ f(N).
+  $
+] <cor:first-isomorphism-relative>
+
+#proof[
+  Since $f$ is surjective, $H = f(G)$. For $h = f(a) in H$ and
+  $f(n) in f(N)$,
+  $
+    h f(n) h^(-1) = f(a n a^(-1)) in f(N)
+  $
+  because $N lt.closed.eq G$; hence $f(N) lt.closed.eq H$.
+
+  Consider the composite $g: G -> H \/ f(N)$, $g(a) = f(a) f(N)$, of
+  $f$ with the natural projection of
+  #link(<thm:quotient-group>)[§4.2]. It is a surjective homomorphism,
+  and
+  $
+    "Ker" g = {a in G | f(a) in f(N)} = f^(-1)(f(N)).
+  $
+  We claim $f^(-1)(f(N)) = N$. The inclusion $N subset.eq f^(-1)(f(N))$
+  is immediate. Conversely, if $f(a) = f(n)$ for some $n in N$, then
+  $a n^(-1) in "Ker" f subset.eq N$, so $a in N$. Thus
+  $"Ker" g = N$, and #link(<cor:fundamental-homomorphism>)[the
+  fundamental theorem] applied to $g$ gives
+  $G \/ N tilde.equiv H \/ f(N)$.
+]
+
+#figure(
+  image("img/first-isomorphism-relative.svg", width: 68%),
+  caption: [The relative form of the First Isomorphism Theorem. A
+    surjective $f: G -> H$ with $"Ker" f subset.eq N lt.closed.eq G$
+    maps the normal subgroup $N$ onto the normal subgroup $f(N)$, and
+    the induced map between the quotients is an isomorphism,
+    $G \/ N tilde.equiv H \/ f(N)$. The double vertical lines record
+    normality, as in the classical diagram of the theorem.],
+  placement: auto,
+  supplement: [Fig.],
+) <fig:first-isomorphism-relative>
+
 The theorem unpacks into a *factorization* of $f$, which is often
 more useful in practice than the bare isomorphism.
 
@@ -3590,7 +3723,7 @@ land), with the quotient doing the rest.
 
 #proof[
   Every element of $G$ is a power $g^k$ with $k in bb(Z)$.
-  For the first claim, #link(<prop:group-homomorphism-properties>)[§5.1 property (4)] gives $f(g^k) = f(g)^k$, so $"Im" f = {f(g)^k | k in bb(Z)} = ⟨f(g)⟩$; no surjectivity of $f$ is needed.
+  For the first claim, #link(<prop:group-homomorphism-properties>)[§5.1 property (2)] gives $f(g^k) = f(g)^k$, so $"Im" f = {f(g)^k | k in bb(Z)} = ⟨f(g)⟩$; no surjectivity of $f$ is needed.
   For the second, the rule $(g N)^k = g^k N$ of coset multiplication gives $G \/ N = {g^k N | k in bb(Z)} = ⟨g N⟩$.
 ]
 
@@ -3804,7 +3937,7 @@ The hypothesis $"Ker" f subset.eq K$ cannot be dropped: for the residue map $bb(
 
 #proof[
   *$pi(K) = K \/ N$ is a subgroup of $G \/ N$* by
-  #link(<prop:group-homomorphism-properties>)[§5.1 property (5)], and
+  #link(<prop:group-homomorphism-properties>)[§5.1 property (4)], and
   *the preimage of a subgroup is a subgroup* by the same property. We
   check the two maps are inverses.
 
@@ -3818,9 +3951,9 @@ The hypothesis $"Ker" f subset.eq K$ cannot be dropped: for the residue map $bb(
   *Inclusion preservation* is immediate: $K_1 subset.eq K_2$ implies
   $K_1 \/ N subset.eq K_2 \/ N$, and conversely. *Normality:* if $K
   lt.closed.eq G$ with $N subset.eq K$, then $K \/ N lt.closed.eq G \/ N$ by
-  #link(<prop:group-homomorphism-properties>)[§5.1 property (5)]
+  #link(<prop:group-homomorphism-properties>)[§5.1 property (4)]
   applied to $pi$. Conversely, if $L lt.closed.eq G \/ N$, then $pi^(-1)(L) lt.closed.eq
-  G$ by property (6) of the same proposition. The last clause is the
+  G$ by property (5) of the same proposition. The last clause is the
   Third Isomorphism Theorem.
 ]
 
@@ -3835,11 +3968,11 @@ The hypothesis $"Ker" f subset.eq K$ cannot be dropped: for the residue map $bb(
 ] <cor:correspondence-homomorphism>
 
 #proof[
-  Images and preimages of subgroups are subgroups by #link(<prop:group-homomorphism-properties>)[§5.1 properties (5) and (6)].
+  Images and preimages of subgroups are subgroups by #link(<prop:group-homomorphism-properties>)[§5.1 properties (4) and (5)].
   *$f(f^(-1)(L)) = L$* for every subgroup $L <= H$, because $f$ is surjective.
   *$f^(-1)(f(M)) = M$* for every subgroup $M <= G$ with $K subset.eq M$, by #link(<lem:preimage-of-image>)[§5.3].
   Hence the two assignments are mutually inverse, and both are inclusion-preserving.
-  Finally, if $M lt.closed.eq G$ then $f(M) lt.closed.eq f(G) = H$ by property (5), while if $L lt.closed.eq H$ then $f^(-1)(L) lt.closed.eq G$ by property (6).
+  Finally, if $M lt.closed.eq G$ then $f(M) lt.closed.eq f(G) = H$ by property (4), while if $L lt.closed.eq H$ then $f^(-1)(L) lt.closed.eq G$ by property (5).
 ]
 
 The quotient form above is the special case $f = pi$ of this statement: $"Ker" pi = N$, so the subgroups of $G$ containing $N$ are precisely those containing $"Ker" pi$, and $f(M) = M \/ N$.
@@ -5728,28 +5861,27 @@ Classifying cyclic rings therefore reduces to classifying the possible scalars $
 Every abelian group becomes a ring with zero multiplication once all products are declared to vanish, so these rings are as numerous as abelian groups.
 They are the degenerate cyclic cases, written $bb(Z)^0$ and $bb(Z)_n^0$ below; both are cyclic, and nonzero as soon as the underlying group is.
 
-The first two results use no more than the additive group.
-
-#proposition(name: "Rings of Prime Order Are Cyclic")[
-  Let $R$ be a ring of prime order $p$.
-  Then $R$ is cyclic.
-] <prop:prime-order-ring-cyclic>
-
-#proof[
-  $(R, +)$ is an abelian group of order $p$, and every group of prime order is cyclic (#link(<cor:prime-order-cyclic>)[§3.3]).
-  Hence $(R, +)$ is cyclic, that is, $R$ is a cyclic ring.
-]
+The next result uses no more than the additive group.
 
 #proposition(name: "Rings of Squarefree Order Are Cyclic")[
-  Let $abs(R) = p_1 p_2 dots.c p_r$ be a product of distinct primes.
+  Let $R$ be a ring whose order is a product of distinct primes,
+  $abs(R) = p_1 p_2 dots.c p_r$ with $r >= 1$.
   Then $R$ is cyclic.
 ] <prop:squarefree-order-ring-cyclic>
 
 #proof[
-  The group $(R, +)$ is abelian of order $p_1 dots.c p_r$, so its $p_i$-primary component has order $p_i$ (#link(<lem:p-primary-decomposition>)[§7.2]) and is therefore a group of prime order, hence cyclic.
-
-  By #link(<thm:structure-elementary>)[the elementary divisor form], $(R, +)$ is then the direct sum $bb(Z)_(p_1) ⊕ dots.c ⊕ bb(Z)_(p_r)$, and the Chinese remainder theorem identifies that sum with $bb(Z)_(p_1 dots.c p_r)$ (#link(<cor:crt-integers>)[§9.5]).
-  So $(R, +) tilde.equiv bb(Z)_(abs(R))$ is cyclic.
+  The additive group $(R, +)$ is abelian of order $p_1 p_2 dots.c p_r$.
+  By #link(<cor:cauchy-abelian>)[Cauchy's theorem for abelian groups],
+  there is an element $a_i in R$ of additive order $p_i$ for each $i$;
+  since $(R, +)$ is abelian, these elements commute, and applying
+  #link(<thm:coprime-order-decomposition>)[the coprime-order theorem]
+  inductively yields an element of additive order
+  $p_1 p_2 dots.c p_r = abs(R)$.
+  Hence $(R, +)$ is cyclic by
+  #link(<cor:cyclic-iff-order-n>)[the cyclic criterion of §3.2], that
+  is, $R$ is a cyclic ring.
+  For $r = 1$ this is simply the group theorem that every group of
+  prime order is cyclic (#link(<cor:prime-order-cyclic>)[§3.3]).
 ]
 
 The multiplicative side enters through the scalar $m$, and for prime order it is almost completely determined.
@@ -6218,8 +6350,10 @@ Which of the two copies it contains turns out to control most of its arithmetic.
 The note above records which of the three descriptions survives without an identity; how much of the rigidity of the characteristic survives with it is the subject of the next proposition.
 
 #proposition(name: "Common Additive Order in a Ring Without Zero Divisors")[
-  Let $R$ be a ring with $abs(R) > 1$ and no zero divisors.
-  Then all nonzero elements of $R$ have the same additive order $m$; if $m$ is finite, it is prime; and if $R$ is unital, then $m = "char" R$.
+  Let $R$ be a ring with $abs(R) > 1$ and no zero divisors. Then:
+  + all nonzero elements of $R$ have the same additive order $m$;
+  + if $m$ is finite, then $m$ is prime;
+  + if $R$ is unital, then $m = "char" R$.
 ] <prop:additive-order-domain>
 
 #proof[
@@ -6759,8 +6893,51 @@ The smallest ideal containing a given set is obtained this way, and the two case
   The *principal ideal* generated by $a$ is the intersection of all ideals of $R$ containing $a$, written $(a)$.
 ] <def:principal-ideal>
 
-In a commutative ring $(a) = a R = {a r : r in R}$, which is the formula used in practice.
-In a non-commutative ring the two-sided closure $R a R$ is needed, its elements being finite sums $sum r_i a s_i$.
+The intersection definition is concise but opaque; the next proposition
+exhibits every element of $(a)$ explicitly.
+
+#proposition(name: "Explicit Form of a Principal Ideal")[
+  Let $R$ be a ring and $a in R$. Then
+  $
+    (a) = {x a + a y + n a + sum_(i=1)^m x_i a y_i
+          | x, y, x_i, y_i in R, quad n in bb(Z), quad m >= 1}.
+  $
+  In particular:
+  - if $R$ is commutative, $(a) = {r a + n a | r in R, n in bb(Z)}$;
+  - if $R$ is unital, $(a) = {sum_(i=1)^m x_i a y_i | x_i, y_i in R, m >= 1}$;
+  - if $R$ is commutative and unital, $(a) = {r a | r in R} = a R$.
+] <prop:principal-ideal-form>
+
+#proof[
+  Call the displayed set $S$. Every ideal containing $a$ contains each
+  term $x a$, $a y$, $n a$ and $x_i a y_i$ — by absorption and additive
+  closure — so $(a) subset.eq S$.
+
+  Conversely, $S$ is an ideal. It is nonempty and contains $a$ (take
+  $x = y = 0$, $n = 1$, $m = 1$ and $x_1 = y_1 = 0$). It is closed
+  under differences: subtracting two expressions of the displayed form
+  adds the single coefficients and concatenates the double sums, using
+  $-x_i$ in place of $x_i$ in the subtracted sum. It is closed under
+  multiplication by any $r in R$ on both sides, because
+  $
+    r (x a + a y + n a + sum x_i a y_i)
+    = (r x + n r) a + r a y + sum (r x_i) a y_i
+  $
+  and
+  $
+    (x a + a y + n a + sum x_i a y_i) r
+    = x a r + a (y r + n r) + sum x_i a (y_i r)
+  $
+  are again of the displayed form. Hence $S$ is an ideal containing $a$,
+  so $(a) subset.eq S$, and equality follows.
+
+  For the simplified forms: in a commutative ring,
+  $x a + a y + sum x_i a y_i = (x + y + sum x_i y_i) a$, leaving only
+  $r a + n a$; in a unital ring, $x a = x a 1$, $a y = 1 a y$ and
+  $n a = (n dot 1) a 1$ absorb the single terms into the double sum;
+  and with both hypotheses, $r a + n a = (r + n dot 1) a$, so
+  $(a) = {r a | r in R} = a R$.
+]
 
 #definition(name: "Ideal Generated by a Set")[
   Let $S subset.eq R$.
