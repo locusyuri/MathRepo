@@ -2927,7 +2927,7 @@ The wave equation, by contrast, is reversible — its flow is a group, and the e
 The three model equations of this Part are distinguished by a single structural choice — the order in time and the sign of the spatial operator — and everything else follows from it.
 
 #tex-table(
-  ("", [*Wave* $u_(t t) = Delta u$], [*Heat* $u_t = alpha Delta u$], [*Laplace* $Delta u = 0$]),
+  ("", [*Wave* $u_(t t) = Delta u$], [*Heat* $u_t = alpha Delta u$], [*Laplace* $-Delta u = 0$]),
   ([Order in $t$], [second], [first], [none]),
   ([Data required], [initial position and velocity], [initial datum only], [boundary data only]),
   ([Propagation], [finite speed $a$], [infinite speed], [infinite speed, all directions]),
@@ -2968,7 +2968,7 @@ This chapter supplies what both use: uniqueness, stability, and the pointwise es
 #definition(name: "Laplace and Poisson Equations")[
   Let $Omega subset bb(R)^n$ be an open set. The *Laplace equation* is
   $
-    Delta u = 0 quad "in" quad Omega,
+    -Delta u = 0 quad "in" quad Omega,
   $
   and the *Poisson equation* with source $f: Omega -> bb(R)$ is
   $
@@ -2978,11 +2978,11 @@ This chapter supplies what both use: uniqueness, stability, and the pointwise es
 ] <def:laplace-equation>
 
 #definition(name: "Harmonic Functions")[
-  A $C^2$ function $u$ satisfying the Laplace equation $Delta u = 0$ on $Omega$ is called a *harmonic function* on $Omega$.
+  A $C^2$ function $u$ satisfying the Laplace equation $-Delta u = 0$ on $Omega$ is called a *harmonic function* on $Omega$.
 ] <def:harmonic-function>
 
 #note(title: "Physical origins")[
-  The Laplacian measures the local deviation of $u$ from its mean, so $Delta u = 0$ describes equilibrium configurations: the electrostatic potential in a charge-free region, the gravitational potential in empty space, and the steady-state temperature distribution. The Poisson equation $-Delta u = f$ incorporates sources (charge density, heat sources).
+  The Laplacian measures the local deviation of $u$ from its mean, so $-Delta u = 0$ describes equilibrium configurations: the electrostatic potential in a charge-free region, the gravitational potential in empty space, and the steady-state temperature distribution. The Poisson equation $-Delta u = f$ incorporates sources (charge density, heat sources).
 
   Linearity and ellipticity. Both equations are linear with constant coefficients, so linear combinations of solutions are again solutions (#link(<def:pde-linearity-classification>)[*Classification of PDEs by Linearity*]). By *Classification of Second-Order PDEs*, $Delta$ is the canonical *elliptic* operator: its principal symbol $abs(xi)^2$ is positive definite, and no characteristic surfaces exist in $bb(R)^n$.
 ]
