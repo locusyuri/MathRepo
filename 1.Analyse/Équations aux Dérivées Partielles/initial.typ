@@ -581,7 +581,7 @@ The invertibility in Step 3 is guaranteed by the implicit function theorem provi
   The initial curve $Gamma$ is said to be _non-characteristic_ at a point $P = (x_0(s), y_0(s))$ if
   $
     det (mat(
-        x_0'(s), y_0'(s);
+        x'_0(s), y'_0(s);
         a(x_0(s), y_0(s), u_0(s)), b(x_0(s), y_0(s), u_0(s))
       )) != 0.
   $
@@ -602,7 +602,7 @@ Geometrically, the non-characteristic condition means that the characteristic di
         (partial x)/(partial t), (partial y)/(partial t)
       ))
   $
-  satisfies $J(s, 0) = x_0'(s) b - y_0'(s) a != 0$ at every point of $Gamma$. By the inverse function theorem, the map $(s, t) |-> (x(s, t), y(s, t))$ is a local diffeomorphism near $t = 0$. The solution $u(x, y) = u(s(x, y), t(x, y))$ is therefore well-defined and $C^1$ in a neighborhood of $Gamma$. Uniqueness follows from the uniqueness of the characteristic ODEs (Picard--Lindelöf theorem).
+  satisfies $J(s, 0) = x'_0(s) b - y'_0(s) a != 0$ at every point of $Gamma$. By the inverse function theorem, the map $(s, t) |-> (x(s, t), y(s, t))$ is a local diffeomorphism near $t = 0$. The solution $u(x, y) = u(s(x, y), t(x, y))$ is therefore well-defined and $C^1$ in a neighborhood of $Gamma$. Uniqueness follows from the uniqueness of the characteristic ODEs (Picard--Lindelöf theorem).
 ]
 
 #example(name: "Cauchy Problem for the Transport Equation")[
@@ -631,11 +631,11 @@ Even when the initial data is smooth, the solution of a _quasilinear_ (nonlinear
   $
     (dif x) / (dif t) = u, quad (dif u) / (dif t) = 0.
   $
-  Since $u$ is constant along characteristics, each characteristic is a straight line $x = u_0(s) t + s$ with slope $u_0(s)$. If $u_0$ is decreasing somewhere (i.e., $u_0'(s) < 0$ for some $s$), then characteristics emanating from regions where $u_0$ is larger will overtake those from regions where $u_0$ is smaller. The characteristics cross at time:
+  Since $u$ is constant along characteristics, each characteristic is a straight line $x = u_0(s) t + s$ with slope $u_0(s)$. If $u_0$ is decreasing somewhere (i.e., $u'_0(s) < 0$ for some $s$), then characteristics emanating from regions where $u_0$ is larger will overtake those from regions where $u_0$ is smaller. The characteristics cross at time:
   $
-    t^"break" = -1 / min u_0'(s),
+    t^"break" = -1 / min u'_0(s),
   $
-  provided $min u_0'(s) < 0$. At this time, the classical solution breaks down: $u_x$ becomes infinite (a _gradient catastrophe_).
+  provided $min u'_0(s) < 0$. At this time, the classical solution breaks down: $u_x$ becomes infinite (a _gradient catastrophe_).
 ] <ex:burgers-shock>
 
 #note[
@@ -955,7 +955,20 @@ The figure above provides a geometric summary of the classification. The charact
 #part("The Three Model Equations") // 三大模型方程
 = Wave Equation // 波动方程
 
-The wave equation is the prototypical hyperbolic equation. Its canonical form in one dimension was obtained in @eq:canonical-hyperbolic, and its fundamental solution is constructed in #link(<ex:fund-wave>)[*Fundamental Solutions*]. The chapter is organized around one fully general problem — the Cauchy problem on $bb(R)^n$ with a source term *and* nonzero initial data. We first derive the equation itself from mechanics — the vibrating string by Newton's second law, acoustic waves by conservation of momentum — and discuss the initial and boundary conditions that select a well-posed problem. The solution is then built in three stages. First the *homogeneous* equation is solved: in one dimension by *d'Alembert's formula* via the method of traveling waves, including the semi-infinite string by the method of extensions, and in higher dimensions by spherical means and the method of descent. The *superposition principle* then reduces the inhomogeneous problem to the homogeneous one, and *Duhamel's principle* supplies the source contribution in every dimension. On a bounded interval the initial-boundary value problem is treated by *separation of variables*. The analytic core of the chapter is the *energy method*: conservation of energy on bounded domains, the local energy inequality on characteristic cones, and the resulting uniqueness and stability of the mixed and of the Cauchy problem. The chapter closes with the qualitative theory — finite propagation speed, Huygens' principle, dispersive decay. The picture that emerges is the counterpart of the heat equation of the next chapter: the wave equation *propagates* information at finite speed, conserves energy, and does not regularize the data.
+The wave equation is the prototypical hyperbolic equation.
+Its canonical form in one dimension was obtained in @eq:canonical-hyperbolic, and its fundamental solution is constructed in #link(<ex:fund-wave>)[*Fundamental Solutions*].
+
+The chapter is organized around one fully general problem — the Cauchy problem on $bb(R)^n$ with a source term *and* nonzero initial data.
+We first derive the equation itself from mechanics — the vibrating string by Newton's second law, acoustic waves by conservation of momentum — and discuss the initial and boundary conditions that select a well-posed problem.
+
+The solution is then built in three stages.
+First the *homogeneous* equation is solved: in one dimension by *d'Alembert's formula* via the method of traveling waves, including the semi-infinite string by the method of extensions, and in higher dimensions by spherical means and the method of descent.
+The *superposition principle* then reduces the inhomogeneous problem to the homogeneous one, and *Duhamel's principle* supplies the source contribution in every dimension.
+On a bounded interval the initial-boundary value problem is treated by *separation of variables*.
+
+The analytic core of the chapter is the *energy method*: conservation of energy on bounded domains, the local energy inequality on characteristic cones, and the resulting uniqueness and stability of the mixed and of the Cauchy problem.
+The chapter closes with the qualitative theory — finite propagation speed, Huygens' principle, dispersive decay.
+The picture that emerges is the counterpart of the heat equation of the next chapter: the wave equation *propagates* information at finite speed, conserves energy, and does not regularize the data.
 
 Four ingredients are borrowed from later parts: the fundamental solution (*Analytical Tools*), weak formulations (*Elliptic Theory*), the spectral theory of eigenfunction expansions (*Solution Methods and Numerical Methods*), and the theory of first-order systems (*Hyperbolic Theory and Conservation Laws*).
 
@@ -992,7 +1005,12 @@ The *homogeneous* equation with nonzero data is solved in *D'Alembert's Formula*
 
 === The Vibrating String // 弦振动
 
-Consider a flexible string stretched to a constant tension $T$, with constant mass density $rho$ per unit length, executing small transverse vibrations described by the displacement $u (x, t)$. Isolate the segment between $x$ and $x + Delta x$. The only forces acting on it are the tensions at the two endpoints — directed along the tangents of the string — and, if present, an external transverse load of magnitude $F (x, t)$ per unit length. Since the vibrations are small, the slope is small everywhere, $abs(u_x) << 1$, and the length of the segment differs from $Delta x$ only in higher order. The horizontal components of the two tensions balance, while the vertical components produce the net transverse force: since $sin theta = u_x / sqrt(1 + u_x^2) approx u_x$, Newton's second law for the transverse motion of the segment (mass $rho Delta x$) reads
+Consider a flexible string stretched to a constant tension $T$, with constant mass density $rho$ per unit length, executing small transverse vibrations described by the displacement $u (x, t)$.
+Isolate the segment between $x$ and $x + Delta x$.
+The only forces acting on it are the tensions at the two endpoints — directed along the tangents of the string — and, if present, an external transverse load of magnitude $F (x, t)$ per unit length.
+
+Since the vibrations are small, the slope is small everywhere, $abs(u_x) << 1$, and the length of the segment differs from $Delta x$ only in higher order.
+The horizontal components of the two tensions balance, while the vertical components produce the net transverse force: since $sin theta = u_x / sqrt(1 + u_x^2) approx u_x$, Newton's second law for the transverse motion of the segment (mass $rho Delta x$) reads
 $
   rho Delta x dot (partial^2 u)/(partial t^2) = T ((partial u)/(partial x) (x + Delta x, t) - (partial u)/(partial x) (x, t)) + F (x, t) Delta x.
 $
@@ -1037,7 +1055,14 @@ is the prototype of the symmetric hyperbolic systems studied in *Linear Hyperbol
 
 The wave equation is second order in time, so a well-posed problem must prescribe *two* initial conditions: the initial displacement $u (bold(x), 0) = phi (bold(x))$ and the initial velocity $u_t (bold(x), 0) = psi (bold(x))$. These data, together with the equation, select the *Cauchy problem* on $bb(R)^n$ — the object of the next three sections.
 
-If the medium is bounded, the solution is further constrained on the spatial boundary and the problem is no longer of Cauchy type: it becomes an *initial-boundary value problem*, with the two initial conditions above supplemented by a boundary condition. Three boundary conditions are physically meaningful: a *fixed* end prescribes $u = 0$ (Dirichlet), a *free* end $(partial u)/(partial nu) = 0$ (Neumann), and an *elastic attachment* a linear combination of $u$ and $(partial u)/(partial nu)$ (Robin), where $nu$ denotes the outward unit normal. A single end already modifies the solution, as the semi-infinite string treated in *D'Alembert's Formula* shows; two ends — a bounded interval — require the spectral method of *Separation of Variables for the Wave Equation*, where the initial-boundary value problem is formulated precisely.
+If the medium is bounded, the solution is further constrained on the spatial boundary and the problem is no longer of Cauchy type: it becomes an *initial-boundary value problem*, with the two initial conditions above supplemented by a boundary condition.
+Three boundary conditions are physically meaningful:
+- a *fixed* end prescribes $u = 0$ (Dirichlet);
+- a *free* end prescribes $(partial u)/(partial nu) = 0$ (Neumann);
+- an *elastic attachment* prescribes a linear combination of $u$ and $(partial u)/(partial nu)$ (Robin), where $nu$ denotes the outward unit normal.
+
+A single end already modifies the solution, as the semi-infinite string treated in *D'Alembert's Formula* shows.
+Two ends — a bounded interval — require the spectral method of *Separation of Variables for the Wave Equation*, where the initial-boundary value problem is formulated precisely.
 
 == The Homogeneous Equation: D'Alembert's Formula // 齐次方程：达朗贝尔公式
 
@@ -1103,7 +1128,9 @@ If the medium is bounded, the solution is further constrained on the spatial bou
 
 === The Semi-Infinite String: The Method of Extensions // 半无界弦：延拓法
 
-The d'Alembert solution also covers problems on a *semi-infinite* string $x > 0$, provided the boundary condition at the end $x = 0$ can be encoded in the data. The tool is the *method of extensions*: extend the data from $x > 0$ to the whole line in such a way that the d'Alembert solution of the extended problem automatically satisfies the boundary condition — the same reflection principle as the method of images for Green functions (*Method of Images and Conformal Mapping*). The extension is dictated by the boundary condition: a *fixed end* $u (0, t) = 0$ calls for an *odd* extension, a *free end* $u_x (0, t) = 0$ for an *even* one.
+The d'Alembert solution also covers problems on a *semi-infinite* string $x > 0$, provided the boundary condition at the end $x = 0$ can be encoded in the data.
+The tool is the *method of extensions*: extend the data from $x > 0$ to the whole line in such a way that the d'Alembert solution of the extended problem automatically satisfies the boundary condition — the same reflection principle as the method of images for Green functions (*Method of Images and Conformal Mapping*).
+The extension is dictated by the boundary condition: a *fixed end* $u (0, t) = 0$ calls for an *odd* extension, a *free end* $u_x (0, t) = 0$ for an *even* one.
 
 #proposition(name: "The Semi-Infinite String by the Method of Extensions")[
   Let $phi, psi$ be given on $x >= 0$, and let $u$ solve the wave equation on $x > 0$ with $u (x, 0) = phi (x)$, $u_t (x, 0) = psi (x)$ and a boundary condition at $x = 0$. Then:
@@ -1246,7 +1273,8 @@ The d'Alembert solution also covers problems on a *semi-infinite* string $x > 0$
   ) <fig:wave-spherical-means>
 ]
 
-The compact mean form of Kirchhoff's formula hides where the data are actually evaluated; unwinding the definition of the spherical mean gives two equivalent forms in which the integrals are displayed in full. Since the sphere $partial B (bold(x), a t)$ is the image of the unit sphere $partial B (0, 1)$ under $bold(y) = bold(x) + a t bold(omega)$ with $bold(omega) in partial B (0, 1)$ and $dif S_(bold(y)) = a^2 t^2 dif omega$, the spherical mean of the initial displacement becomes the average of $phi$ over the unit sphere centered at the origin,
+The compact mean form of Kirchhoff's formula hides where the data are actually evaluated; unwinding the definition of the spherical mean gives two equivalent forms in which the integrals are displayed in full.
+Since the sphere $partial B (bold(x), a t)$ is the image of the unit sphere $partial B (0, 1)$ under $bold(y) = bold(x) + a t bold(omega)$ with $bold(omega) in partial B (0, 1)$ and $dif S_(bold(y)) = a^2 t^2 dif omega$, the spherical mean of the initial displacement becomes the average of $phi$ over the unit sphere centered at the origin,
 $
   M_phi (bold(x), t) = 1/(4 pi) integral_(partial B (0, 1)) phi (bold(x) + a t bold(omega)) dif omega,
 $
@@ -1266,16 +1294,16 @@ Both forms make the domain of dependence visible: the solution at $(bold(x), t)$
 #theorem(name: "Poisson's Formula in Two Dimensions")[
   For $n = 2$, $bold(x) in bb(R)^2$, and wave speed $a > 0$, the solution of the Cauchy problem is obtained by the *method of descent* from the three-dimensional formula:
   $
-    u (bold(x), t) = 1/(2 pi) (partial)/(partial t) integral_(B (bold(x), a t)) (phi (bold(y)))/(sqrt(a^2 t^2 - abs(bold(x) - bold(y))^2)) dif bold(y) + 1/(2 pi) integral_(B (bold(x), a t)) (psi (bold(y)))/(sqrt(a^2 t^2 - abs(bold(x) - bold(y))^2)) dif bold(y).
+    u (bold(x), t) = 1/(2 pi a) (partial)/(partial t) integral_(B (bold(x), a t)) (phi (bold(y)))/(sqrt(a^2 t^2 - abs(bold(x) - bold(y))^2)) dif bold(y) + 1/(2 pi a) integral_(B (bold(x), a t)) (psi (bold(y)))/(sqrt(a^2 t^2 - abs(bold(x) - bold(y))^2)) dif bold(y).
   $
 ] <thm:poisson-formula-2d>
 
 #proof[
-  Extend the data to three space variables by $bar(phi)(bold(x), x_3) = phi (bold(x))$ and $bar(psi)(bold(x), x_3) = psi (bold(x))$, independent of $x_3$, and let $bar(u)$ be the three-dimensional solution. By #link(<cor:wave-uniqueness>)[uniqueness of the Cauchy problem] (proved below) $bar(u)$ is independent of $x_3$, so its restriction solves the two-dimensional problem: a solution in lower dimension is *descended* from one in a higher dimension.
+  Extend the data to three space variables by $tilde(phi)(bold(x), x_3) = phi (bold(x))$ and $tilde(psi)(bold(x), x_3) = psi (bold(x))$, independent of $x_3$, and let $tilde(u)$ be the three-dimensional solution. By #link(<cor:wave-uniqueness>)[uniqueness of the Cauchy problem] (proved below) $tilde(u)$ is independent of $x_3$, so its restriction solves the two-dimensional problem: a solution in lower dimension is *descended* from one in a higher dimension.
 
   It remains to evaluate Kirchhoff's formula. The sphere $partial B ((bold(x), 0), a t)$ projects onto the disk $B (bold(x), a t)$, each point $bold(y) in B (bold(x), a t)$ corresponding to the pair $bold(y)^plus.minus = (bold(y), plus.minus sqrt(a^2 t^2 - abs(bold(x) - bold(y))^2))$ with $dif S = (a t) / sqrt(a^2 t^2 - abs(bold(x) - bold(y))^2) dif bold(y)$; the two hemispheres contribute equally, so
   $
-    t M_bar(phi) (bold(x), t) = 1/(2 pi) integral_(B (bold(x), a t)) (phi (bold(y)))/(sqrt(a^2 t^2 - abs(bold(x) - bold(y))^2)) dif bold(y),
+    t M_tilde(phi) (bold(x), t) = 1/(2 pi a) integral_(B (bold(x), a t)) (phi (bold(y)))/(sqrt(a^2 t^2 - abs(bold(x) - bold(y))^2)) dif bold(y),
   $
   and substituting into Kirchhoff's formula yields Poisson's formula.
 
@@ -1283,13 +1311,21 @@ Both forms make the domain of dependence visible: the solution at $(bold(x), t)$
 ]
 
 #example(name: "Descent to One Dimension: D'Alembert's Formula")[
-  Descend once more, to $n = 1$. Suppose the data depend on $x_1$ alone, $phi (bold(x)) = phi (x_1)$ and $psi (bold(x)) = psi (x_1)$, so the three-dimensional solution is independent of $x_2, x_3$ and its restriction to the $x_1$-axis solves the one-dimensional Cauchy problem. Evaluating Kirchhoff's formula on that axis with spherical coordinates centered at $bold(x) = (x_1, 0, 0)$, the sphere points are $bold(y) = bold(x) + a t (sin phi.alt cos theta, sin phi.alt sin theta, cos phi.alt)$, so $y_1 = x_1 + a t cos phi.alt$ and the spherical mean collapses to a one-dimensional average:
+  Descend once more, to $n = 1$.
+  Suppose the data depend on $x_3$ alone, $phi (bold(x)) = phi (x_3)$ and $psi (bold(x)) = psi (x_3)$; then the three-dimensional solution is independent of $x_1, x_2$, and its restriction to the $x_3$-axis solves the one-dimensional Cauchy problem.
+  Evaluating Kirchhoff's formula on that axis with spherical coordinates centered at $bold(x) = (0, 0, x_3)$, the sphere points are
   $
-    M_phi (bold(x), t) = 1/(4 pi) integral_0^(2 pi) integral_0^pi phi (x_1 + a t cos phi.alt) sin phi.alt dif phi.alt dif theta = 1/(2 a t) integral_(x_1 - a t)^(x_1 + a t) phi (xi) dif xi,
+    bold(y) = bold(x) + a t (sin phi.alt cos theta, sin phi.alt sin theta, cos phi.alt),
   $
-  after the substitution $xi = x_1 + a t cos phi.alt$. Hence $t M_phi (bold(x), t) = 1/(2 a) integral_(x_1 - a t)^(x_1 + a t) phi (xi) dif xi$ and likewise $t M_psi (bold(x), t) = 1/(2 a) integral_(x_1 - a t)^(x_1 + a t) psi (xi) dif xi$. Substituting into Kirchhoff's formula,
+  so $y_3 = x_3 + a t cos phi.alt$ and the spherical mean collapses to a one-dimensional average:
   $
-    u (bold(x), t) = 1/2 (phi (x_1 + a t) + phi (x_1 - a t)) + 1/(2 a) integral_(x_1 - a t)^(x_1 + a t) psi (xi) dif xi,
+    M_phi (bold(x), t) = 1/(4 pi) integral_0^(2 pi) integral_0^pi phi (x_3 + a t cos phi.alt) sin phi.alt dif phi.alt dif theta = 1/(2 a t) integral_(x_3 - a t)^(x_3 + a t) phi (xi) dif xi,
+  $
+  after the substitution $xi = x_3 + a t cos phi.alt$.
+  Hence $t M_phi (bold(x), t) = 1/(2 a) integral_(x_3 - a t)^(x_3 + a t) phi (xi) dif xi$ and likewise $t M_psi (bold(x), t) = 1/(2 a) integral_(x_3 - a t)^(x_3 + a t) psi (xi) dif xi$.
+  Substituting into Kirchhoff's formula,
+  $
+    u (bold(x), t) = 1/2 (phi (x_3 + a t) + phi (x_3 - a t)) + 1/(2 a) integral_(x_3 - a t)^(x_3 + a t) psi (xi) dif xi,
   $
   which is exactly #link(<thm:d-alembert>)[d'Alembert's formula]: the two-dimensional and one-dimensional formulas are both descended from the three-dimensional one.
 ] <ex:wave-dalembert-by-descent>
@@ -1336,13 +1372,16 @@ Both forms make the domain of dependence visible: the solution at $(bold(x), t)$
   For imaginary $c = "i"m$ the same transformation gives the Klein--Gordon equation $u_(t t) - a^2 Delta u + m^2 u = 0$, the exponential becoming the oscillating weight $e^("i"m t omega_3)$.
 ] <ex:wave-telegraph-2d>
 
-The homogeneous Cauchy problem is now solved in every dimension. The *inhomogeneous* problem with zero data is reduced to the homogeneous one in *Duhamel's Principle* by the superposition principle and #link(<thm:duhamel-wave>)[Duhamel's principle], and for general data the two contributions are simply added. Initial-boundary value problems on bounded domains — membranes, acoustic resonators — call instead for separation of variables, along the lines of *Separation of Variables for the Wave Equation*; the general spectral framework is developed in *Solution Methods and Numerical Methods*.
+The homogeneous Cauchy problem is now solved in every dimension.
+The *inhomogeneous* problem with zero data is reduced to the homogeneous one in *Duhamel's Principle* by the superposition principle and #link(<thm:duhamel-wave>)[Duhamel's principle], and for general data the two contributions are simply added.
+Initial-boundary value problems on bounded domains — membranes, acoustic resonators — call instead for separation of variables, along the lines of *Separation of Variables for the Wave Equation*; the general spectral framework is developed in *Solution Methods and Numerical Methods*.
 
 #note(title: "Huygens' principle")[
-  In odd dimensions $n >= 3$ (in particular $n = 3$), the value $u (bold(x), t)$ depends only on the data on the *sphere* $partial B (bold(x), a t)$ — a sharp wave front with no wake: by Kirchhoff's formula only spherical means enter. In even dimensions (in particular $n = 2$) the data on the whole disk enter (Poisson's formula), producing a trailing wake. This distinction is the physical content of Huygens' principle and its failure in even dimensions. The contrast is illustrated in #link(<fig:wave-huygens>)[Figure].
-]
+  In odd dimensions $n >= 3$ (in particular $n = 3$), the value $u (bold(x), t)$ depends only on the data on the *sphere* $partial B (bold(x), a t)$ — a sharp wave front with no wake: by Kirchhoff's formula only spherical means enter.
+  In even dimensions (in particular $n = 2$) the data on the whole disk enter (Poisson's formula), producing a trailing wake.
+  This distinction is the physical content of Huygens' principle and its failure in even dimensions.
+  The contrast is illustrated in #link(<fig:wave-huygens>)[Figure].
 
-#note[
   #figure(
     image("./img/wave-huygens-principle.svg", width: 92%),
     caption: [Huygens' principle in the $(bold(x), t)$-plane for data supported in the red interval. (a) Odd dimensions: the value at $(bold(x), t)$ depends only on the data on the sphere $partial B (bold(x), a t)$, giving the two shaded characteristic strips (darker where they overlap); a fixed receiver $bold(x)_0$ is silent once the sphere has crossed the support. (b) Even dimensions: the value depends on the data on the whole disk $B (bold(x), a t)$, filling the forward cone; the receiver feels a wake that decays like $t^(-1/2)$.],
@@ -1417,7 +1456,8 @@ The fully general problem — nonzero data *and* a source — is the sum of this
 ]
 
 #note[
-  The same principle applies to the heat equation (#link(<thm:heat-semigroup>)[*Semigroup Framework*]) and to the wave equation with boundary conditions; it reduces inhomogeneous evolution problems to the homogeneous one, provided the solution operator is known. For the wave equation, $W (t)$ is given explicitly by d'Alembert's formula in one dimension and by the Kirchhoff and Poisson formulas in higher dimensions (*Cauchy Problem in Higher Dimensions*), so Duhamel's principle yields explicit solutions of the inhomogeneous Cauchy problem in every dimension — the formulas are recorded in the next subsection.
+  The same principle applies to the heat equation (#link(<thm:heat-semigroup>)[*Semigroup Framework*]) and to the wave equation with boundary conditions; it reduces inhomogeneous evolution problems to the homogeneous one, provided the solution operator is known.
+  For the wave equation, $W (t)$ is given explicitly by d'Alembert's formula in one dimension and by the Kirchhoff and Poisson formulas in higher dimensions (*Cauchy Problem in Higher Dimensions*), so Duhamel's principle yields explicit solutions of the inhomogeneous Cauchy problem in every dimension — the formulas are recorded in the next subsection.
 ]
 
 The simplest instance is plain calculus. For the first-order linear equation $u' (t) = A u (t) + f (t)$ with $u (0) = u_0$, where $A$ is a constant matrix, the *variation of constants* gives
@@ -1460,7 +1500,7 @@ the source contributing only from the past and the factor $1/abs(bold(x) - bold(
 
 For $n = 2$, Poisson's formula gives
 #eq[$
-  u (bold(x), t) = integral_0^t 1/(2 pi) integral_(B (bold(x), a (t - tau))) (f (bold(y), tau))/(sqrt(a^2 (t - tau)^2 - abs(bold(x) - bold(y))^2)) dif bold(y) dif tau.
+  u (bold(x), t) = integral_0^t 1/(2 pi a) integral_(B (bold(x), a (t - tau))) (f (bold(y), tau))/(sqrt(a^2 (t - tau)^2 - abs(bold(x) - bold(y))^2)) dif bold(y) dif tau.
 $] <eq:duhamel-2d>
 In even dimensions the wave carries a trailing wake: at each emission time the value at $(bold(x), t)$ receives contributions from a whole disk, not merely from its boundary.
 
@@ -1468,7 +1508,7 @@ In even dimensions the wave carries a trailing wake: at each emission time the v
 
 The formulas above answer every smooth Cauchy problem, but they answer it with integrals. When the data are polynomials the integrals are avoidable: the solution is then itself a polynomial, and its coefficients come out of pure algebra. The mechanism is a recursion in the powers of $t$.
 
-#proposition(name: "Polynomial Data")[
+#proposition(name: "Polynomial Data Yield Polynomial Solutions")[
   Let $phi, psi$ be polynomials in $bold(x) in bb(R)^n$, and let $f (bold(x), t) = sum_(k=0)^K t^k f_k (bold(x))$ with every $f_k$ a polynomial. Then the Cauchy problem $u_(t t) = a^2 Delta u + f$, $u (dot, 0) = phi$, $u_t (dot, 0) = psi$, has exactly one solution, it is a polynomial
   $
     u (bold(x), t) = sum_(k=0)^N t^k P_k (bold(x)),
@@ -1498,27 +1538,32 @@ The recursion is the precise form of the bookkeeping used in practice, and it ex
 - *Degree ladder.* Each step lowers the space degree by two and raises the time degree by two: a datum of space degree $d$ produces only the terms $t^(2 j) P_(d - 2 j)$ along the chain $P_0, P_2, P_4, dots$, and the recursion stops as soon as the space degree has dropped below two. An ansatz written with $t^2$ alone is therefore incomplete whenever $a^2 Delta P_0$ still has degree at least two.
 - *Zero initial velocity.* If $f$ is independent of $t$, the recursion preserves parity: $psi equiv 0$ forces all odd terms to vanish, and $phi equiv 0$ all even ones. A source depending on $t$ breaks this: for $u_(t t) = a^2 u_(x x) + t$ with zero data the recursion gives $P_0 = P_1 = P_2 = 0$ and $P_3 = 1/6$, so the solution $u = t^3/6$ is odd although both data vanish.
 
-#example(name: "Polynomial Data: A Homogeneous Plane Wave")[
-  Solve
-  $
-    u_(t t) = a^2 (u_(x x) + u_(y y)), quad u (dot, 0) = x^2 (x + y), quad u_t (dot, 0) = 0.
-  $
+#example(name: "Polynomial Data: Plane Waves")[
+  Solve the following Cauchy problems by the method of undetermined coefficients.
+  + *Homogeneous.*
+    $
+      u_(t t) = a^2 (u_(x x) + u_(y y)), quad u (dot, 0) = x^2 (x + y), quad u_t (dot, 0) = 0.
+    $
+  + *Inhomogeneous.*
+    $
+      u_(t t) - 3 (u_(x x) + u_(y y)) = x^3 + y^3, quad u (dot, 0) = 0, quad u_t (dot, 0) = x^2.
+    $
+] <ex:wave-polynomial-plane-waves>
+
+#solution(name: "Polynomial plane waves")[
+  *Homogeneous case.*
   Here $f equiv 0$, $P_0 = x^3 + x^2 y$ and $P_1 = 0$, so
   $
     P_2 = (a^2 Delta P_0)/2 = (a^2 (6 x + 2 y))/2 = a^2 (3 x + y), quad P_3 = (a^2 Delta P_1)/6 = 0,
   $
-  and then $P_4 = (a^2 Delta P_2)/12 = 0$, because $Delta P_2 = 0$. Hence
+  and then $P_4 = (a^2 Delta P_2)/12 = 0$, because $Delta P_2 = 0$.
+  Hence
   $
     u = x^3 + x^2 y + a^2 t^2 (3 x + y),
   $
   which satisfies the initial conditions by construction and the equation because $u_(t t) = 2 a^2 (3 x + y) = a^2 (6 x + 2 y) = a^2 Delta u$.
-] <ex:wave-polynomial-homogeneous>
 
-#example(name: "Polynomial Data: An Inhomogeneous Plane Wave")[
-  Solve
-  $
-    u_(t t) - 3 (u_(x x) + u_(y y)) = x^3 + y^3, quad u (dot, 0) = 0, quad u_t (dot, 0) = x^2.
-  $
+  *Inhomogeneous case.*
   Here $a^2 = 3$, $phi = 0$, $psi = x^2$, $f_0 = x^3 + y^3$ and $f_k = 0$ for $k >= 1$, so the recursion produces four nonzero coefficients:
   $
     P_0 = 0, quad P_1 = x^2, quad P_2 = (3 Delta P_0 + f_0)/2 = 1/2 (x^3 + y^3), quad P_3 = (3 Delta P_1)/6 = 1,
@@ -1527,12 +1572,13 @@ The recursion is the precise form of the bookkeeping used in practice, and it ex
   $
     P_4 = (3 Delta P_2)/12 = (9 (x + y))/12 = 3/4 (x + y), quad P_5 = (3 Delta P_3)/20 = 0,
   $
-  and $P_6 = (3 Delta P_4)/30 = 0$. Hence
+  and $P_6 = (3 Delta P_4)/30 = 0$.
+  Hence
   $
     u = t x^2 + t^3 + 1/2 t^2 (x^3 + y^3) + 3/4 t^4 (x + y).
   $
   The odd chain is not empty although the source does not depend on $t$: the term $t x^2$ prescribed by $psi$ produces $3 Delta (t x^2) = 6 t$, which must be matched by $u_(t t)$, and the only way to produce $6 t$ is the cubic term $t^3$.
-] <ex:wave-polynomial-inhomogeneous>
+]
 
 #note(title: "Scope")[
   The method is pure algebra and applies to the Cauchy problem for constant-coefficient equations with polynomial data; for non-polynomial data the Kirchhoff and Poisson formulas above remain the only general tool.
@@ -1544,7 +1590,8 @@ The recursion is the precise form of the bookkeeping used in practice, and it ex
 
 == Separation of Variables for the Wave Equation // 波动方程的分离变量法
 
-For (#link(<def:ibvp-wave>)[the initial-boundary value problem]) the traveling-wave method of *D'Alembert's Formula* no longer applies directly: waves reflect at the endpoints, and the interaction of incident and reflected waves is awkward to describe in the $F (x - a t) + G (x + a t)$ representation. The classical tool on bounded intervals is *separation of variables* (the general framework is developed in #link(<def:separation-variables>)[*Separation of Variables*]): the solution is expanded in the eigenfunctions of the spatial boundary value problem, reducing the PDE to decoupled oscillators.
+For (#link(<def:ibvp-wave>)[the initial-boundary value problem]) the traveling-wave method of *D'Alembert's Formula* no longer applies directly: waves reflect at the endpoints, and the interaction of incident and reflected waves is awkward to describe in the $F (x - a t) + G (x + a t)$ representation.
+The classical tool on bounded intervals is *separation of variables* (the general framework is developed in #link(<def:separation-variables>)[*Separation of Variables*]): the solution is expanded in the eigenfunctions of the spatial boundary value problem, reducing the PDE to decoupled oscillators.
 
 #definition(name: "The Initial-Boundary Value Problem for the String")[
   The *initial-boundary value problem* for the wave equation on a bounded interval with fixed ends is to find $u: [0, L] times [0, oo) -> bb(R)$ with
@@ -1574,10 +1621,11 @@ has nontrivial solutions only for
 $
   lambda_k = ((k pi) / L)^2, quad X_k (x) = sin ((k pi x) / L), quad k = 1, 2, dots.
 $
-For each $k$ the temporal factor solves the harmonic-oscillator equation $T_k'' + a^2 lambda_k T_k = 0$ with frequency $omega_k = (a k pi) / L$, so $T_k (t) = A_k cos (omega_k t) + B_k sin (omega_k t)$. Superposing all modes and fitting the initial data by the orthogonality of the sines:
+For each $k$ the temporal factor solves the harmonic-oscillator equation $T''_k + a^2 lambda_k T_k = 0$ with frequency $omega_k = (a k pi) / L$, so $T_k (t) = A_k cos (omega_k t) + B_k sin (omega_k t)$.
+Superposing all modes and fitting the initial data by the orthogonality of the sines:
 
 #theorem(name: "Dirichlet Series Solution of the Initial-Boundary Value Problem")[
-  (#link(<def:ibvp-wave>)[The initial-boundary value problem]) with $phi in C^2 ([0, L])$, $psi in C^1 ([0, L])$ satisfying the compatibility conditions has the solution
+  #link(<def:ibvp-wave>)[The initial-boundary value problem] with $phi in C^2 ([0, L])$, $psi in C^1 ([0, L])$ satisfying the compatibility conditions has the solution
   $
     u (x, t) = sum_(k=1)^oo (A_k cos (omega_k t) + B_k sin (omega_k t)) sin ((k pi x) / L), quad omega_k = (a k pi) / L,
   $
@@ -1626,36 +1674,181 @@ For each $k$ the temporal factor solves the harmonic-oscillator equation $T_k'' 
 ] <ex:wave-neumann-separation>
 
 #example(name: "Elastic Attachment: Robin Conditions")[
-  If each end is attached to a spring of stiffness $k >= 0$, the boundary conditions read $u_x (0, t) = k u (0, t)$ and $u_x (L, t) = -k u (L, t)$ — a linear combination of $u$ and $u_x$ at each end, the Robin conditions. Separation of variables again reduces the problem to the spatial equation $X'' + lambda X = 0$ with $X' (0) - k X (0) = 0$ and $X' (L) + k X (L) = 0$. This is a regular Sturm--Liouville problem (#link(<def:sturm-liouville>)[*Sturm--Liouville Theory*]): its eigenvalues are positive and form an increasing sequence tending to infinity, and its eigenfunctions are orthogonal on $[0, L]$. The eigenvalues have no closed form — they are the roots of a transcendental equation — but once they are known the temporal oscillators and the mode expansion proceed exactly as in the Dirichlet case. The limit $k = 0$ recovers the free-end (Neumann) conditions, while $k -> oo$ recovers the fixed-end (Dirichlet) ones, so the Robin family interpolates between the two cases treated above.
+  If each end is attached to a spring of stiffness $k >= 0$, the boundary conditions read
+  $
+    u_x (0, t) = k u (0, t), quad u_x (L, t) = -k u (L, t).
+  $
+  They are linear combinations of $u$ and $u_x$ at each end, called the Robin conditions.
+
+  Separation of variables again reduces the problem to $X'' + lambda X = 0$ with
+  $
+    X' (0) - k X (0) = 0, quad X' (L) + k X (L) = 0.
+  $
+  This is a regular Sturm--Liouville problem (#link(<def:sturm-liouville>)[*Sturm--Liouville Theory*]): its eigenvalues are positive and increase to infinity, and its eigenfunctions are orthogonal on $[0, L]$.
+
+  The eigenvalues have no closed form — they are roots of a transcendental equation — but once they are known, the temporal oscillators and the mode expansion proceed exactly as in the Dirichlet case.
+  The limit $k = 0$ recovers the free-end (Neumann) conditions, while $k -> oo$ recovers the fixed-end (Dirichlet) ones, so the Robin family interpolates between the two cases treated above.
 ] <ex:wave-robin-separation>
 
-=== Inhomogeneous Boundary Conditions // 非齐次边界条件
+=== Inhomogeneous Equations and Boundary Conditions // 非齐次方程与非齐次边界条件
+
+The homogeneous Dirichlet problem is now solved in series.
+Two remaining inhomogeneities — a source in the equation and nonzero boundary values — are both reduced to it.
+
+*The nonhomogeneous equation.*
+Consider first the problem with zero initial data and a source:
+$
+  cases(
+    u_(t t) - a^2 u_(x x) = f (x, t) quad "in" quad (0, L) times (0, oo),
+    u (0, t) = u (L, t) = 0 quad t > 0,
+    u (x, 0) = 0, quad u_t (x, 0) = 0 quad x in (0, L).
+  )
+$
+By #link(<thm:duhamel-wave>)[Duhamel's principle] the solution is
+$
+  u (x, t) = integral_0^t w (x, t; tau) dif tau,
+$
+where $w (dot, t; tau)$ solves the homogeneous wave equation with zero boundary conditions and initial data at $t = tau$ given by
+$
+  w (dot, tau; tau) = 0, quad w_t (dot, tau; tau) = f (dot, tau).
+$
+By #link(<thm:wave-dirichlet-series>)[the Dirichlet series theorem], applied at the shifted time $t - tau$,
+$
+  w (x, t; tau) = sum_(k=1)^oo B_k (tau) sin (omega_k (t - tau)) sin ((k pi x) / L),
+$
+where
+$
+  B_k (tau) = 2 / (L omega_k) integral_0^L f (xi, tau) sin ((k pi xi) / L) dif xi, quad omega_k = (a k pi) / L.
+$
+Substituting into Duhamel's formula gives
+#eq[$
+  u (x, t) = sum_(k=1)^oo (integral_0^t B_k (tau) sin (omega_k (t - tau)) dif tau) sin ((k pi x) / L).
+$] <eq:wave-nonhomogeneous-source>
+For nonzero initial data, add the homogeneous solution of #link(<thm:wave-dirichlet-series>)[the Dirichlet series theorem] with the given $(phi, psi)$, as in the superposition split of *Duhamel's Principle*.
+When $f in C^2$ with $f (0, t) = f (L, t) = 0$, the series is a classical solution.
+
+*The nonhomogeneous boundary conditions.*
+Now let
+$
+  cases(
+    u_(t t) - a^2 u_(x x) = f (x, t) quad "in" quad (0, L) times (0, oo),
+    u (0, t) = g_0 (t), quad u (L, t) = g_1 (t) quad t > 0,
+    u (x, 0) = phi (x), quad u_t (x, 0) = psi (x) quad x in (0, L).
+  )
+$
+Choose the linear lifting
+$
+  U (x, t) = g_0 (t) + x/L (g_1 (t) - g_0 (t)).
+$
+Then $U (0, t) = g_0 (t)$ and $U (L, t) = g_1 (t)$, so $v = u - U$ has homogeneous boundary conditions.
+Since $U_(x x) = 0$, $v$ solves
+$
+  cases(
+    v_(t t) - a^2 v_(x x) = f (x, t) - U_(t t) (x, t) quad "in" quad (0, L) times (0, oo),
+    v (0, t) = v (L, t) = 0 quad t > 0,
+    v (x, 0) = phi (x) - U (x, 0), quad v_t (x, 0) = psi (x) - U_t (x, 0) quad x in (0, L).
+  )
+$
+The modified source is $f (x, t) - g''_0 (t) - x/L (g''_1 (t) - g''_0 (t))$.
+The problem for $v$ is one with homogeneous boundary conditions, a source, and modified initial data, so it is solved by the formulas above; the solution of the original problem is then $u = v + U$.
+When $f_1 = f - U_(t t)$ vanishes at the corners, the compatibility conditions for the Dirichlet series read
+$
+  phi_1 (0) = phi_1 (L) = phi''_1 (0) = phi''_1 (L) = psi_1 (0) = psi_1 (L) = 0,
+$
+where $phi_1 = phi - U (dot, 0)$ and $psi_1 = psi - U_t (dot, 0)$.
 
 #example(name: "Reduction of Nonhomogeneous Boundary Conditions")[
-  If the ends move, $u (0, t) = g_0 (t)$ and $u (L, t) = g_1 (t)$, first subtract an auxiliary function matching the boundary data, for instance the linear interpolation
+  If the ends move, $u (0, t) = g_0 (t)$ and $u (L, t) = g_1 (t)$, the lifting above is the linear interpolation
   $
     w (x, t) = (1 - x/L) g_0 (t) + x/L g_1 (t).
   $
-  Then $v = u - w$ satisfies the homogeneous boundary conditions $v (0, t) = v (L, t) = 0$, but now obeys the *inhomogeneous* equation
+  Then $v = u - w$ satisfies the homogeneous boundary conditions $v (0, t) = v (L, t) = 0$, but obeys the *inhomogeneous* equation
   $
-    (partial^2 v)/(partial t^2) = a^2 (partial^2 v)/(partial x^2) - ((partial^2 w)/(partial t^2) - a^2 (partial^2 w)/(partial x^2)),
+    v_(t t) = a^2 v_(x x) - (w_(t t) - a^2 w_(x x)),
   $
-  with modified initial data $v (x, 0) = phi (x) - w (x, 0)$ and $v_t (x, 0) = psi (x) - w_t (x, 0)$. Expanding $v (x, t) = sum_(k=1)^oo q_k (t) sin ((k pi x) / L)$ in the Dirichlet eigenfunctions and projecting onto each mode yields a *forced* oscillator equation
+  with modified initial data $v (x, 0) = phi (x) - w (x, 0)$ and $v_t (x, 0) = psi (x) - w_t (x, 0)$.
+
+  Expanding $v (x, t) = sum_(k=1)^oo q_k (t) sin ((k pi x) / L)$ in the Dirichlet eigenfunctions and projecting onto each mode yields a *forced* oscillator equation
   $
-    q_k'' + omega_k^2 q_k = f_k (t),
+    q''_k + omega_k^2 q_k = f_k (t),
   $
-  where $f_k (t)$ is the $k$-th sine coefficient of the right-hand side; each $q_k$ is recovered by the one-dimensional Duhamel formula of *Duhamel's Principle*. Nonhomogeneous boundary conditions thus reduce to the homogeneous case at the price of a source term — the two standard subproblems of *Duhamel's Principle* reappear.
+  where $f_k (t)$ is the $k$-th sine coefficient of the right-hand side.
+  Each $q_k$ is recovered by the one-dimensional Duhamel formula of *Duhamel's Principle*.
+  Nonhomogeneous boundary conditions thus reduce to the homogeneous case at the price of a source term: the two standard subproblems of *Duhamel's Principle* reappear.
 ] <ex:wave-nonhomogeneous-boundary>
+
+#example(name: "Mixed Boundary Conditions with a Constant Source")[
+  Solve by separation of variables
+  $
+    cases(
+      u_(t t) - a^2 u_(x x) = g quad "in" quad (0, L) times (0, oo),
+      u (0, t) = 0, quad u_x (L, t) = 0 quad t > 0,
+      u (x, 0) = 0, quad u_t (x, 0) = sin ((pi x) / (2 L)) quad x in (0, L)
+    )
+  $
+  where $g$ is a constant.
+] <ex:wave-mixed-constant-source>
+
+#solution(name: "mixed boundary conditions with a constant source")[
+  *Eigenfunctions.*
+  For the mixed conditions $X (0) = 0$ and $X' (L) = 0$, the spatial problem $X'' + lambda X = 0$ has eigenvalues and eigenfunctions
+  $
+    lambda_k = (k pi / (2 L))^2, quad X_k (x) = sin (k pi x / (2 L)), quad k = 1, 3, 5, dots
+  $
+  and
+  $
+    integral_0^L sin ((k pi x) / (2 L)) sin ((m pi x) / (2 L)) dif x = L/2 delta_(k m)
+  $
+  for odd $k, m$.
+
+  *Expansion and mode equations.*
+  Write $u (x, t) = sum_(k "odd") T_k (t) sin (k pi x / (2 L))$ and expand the constant source as $g = sum_(k "odd") g_k sin (k pi x / (2 L))$.
+  The coefficients are
+  $
+    g_k = 2/L integral_0^L g sin (k pi x / (2 L)) dif x = 4 g / (k pi),
+  $
+  and the initial velocity is the first eigenfunction, so $T_k (0) = 0$, $T'_1 (0) = 1$, and $T'_k (0) = 0$ for odd $k > 1$.
+  Projecting the equation onto the $k$-th mode gives
+  $
+    T''_k + omega_k^2 T_k = g_k, quad omega_k = (a k pi)/(2 L).
+  $
+
+  *Mode solutions.*
+  With $T_k (0) = 0$ and the stated initial velocities,
+  $
+    T_k (t) = (g_k)/(omega_k^2) (1 - cos (omega_k t)) + (delta_(k 1))/(omega_1) sin (omega_1 t).
+  $
+  Substituting $g_k = 4 g / (k pi)$ and $omega_k = a k pi / (2 L)$,
+  $
+    (g_k)/(omega_k^2) = (16 g L^2)/(a^2 k^3 pi^3), quad (1)/(omega_1) = (2 L)/(a pi).
+  $
+
+  *Solution.*
+  Combining the modes,
+  $
+    u (x, t) = sum_(k "odd") (16 g L^2)/(a^2 k^3 pi^3) (1 - cos ((a k pi t)/(2 L))) sin ((k pi x)/(2 L)) + (2 L)/(a pi) sin ((a pi t)/(2 L)) sin ((pi x)/(2 L)).
+  $
+  Both sums vanish at $t = 0$; differentiating in $t$ at $t = 0$ leaves $sin (pi x / (2 L))$, as prescribed.
+  Each term satisfies the boundary conditions by construction, and the mode equations ensure the PDE term by term.
+]
 
 == Energy Inequality, Uniqueness and Stability // 能量不等式、唯一性与稳定性
 
-The existence results of the preceding sections say *where* a solution can be found; the *energy method* answers the complementary questions — how many solutions there can be, and how sensitively they depend on the data. Its mechanism is an a priori identity obtained by multiplying the equation by $u_t$ and integrating over space. On a bounded domain the identity is a conservation law, and conservation yields uniqueness of the initial-boundary value problem; on all of $bb(R)^n$ the total energy need not be finite and no boundary term is available, so the identity has to be localized to a backward cone, whose *characteristic* lateral surface replaces the missing boundary. The resulting inequality is the analytic backbone of the qualitative theory of *Propagation and Decay*.
+The existence results of the preceding sections say *where* a solution can be found; the *energy method* answers the complementary questions — how many solutions there can be, and how sensitively they depend on the data.
+Its mechanism is an a priori identity obtained by multiplying the equation by $u_t$ and integrating over space.
+On a bounded domain the identity is a conservation law, and conservation yields uniqueness of the initial-boundary value problem.
+On all of $bb(R)^n$ the total energy need not be finite and no boundary term is available, so the identity has to be localized to a backward cone, whose *characteristic* lateral surface replaces the missing boundary.
+The resulting inequality is the analytic backbone of the qualitative theory of *Propagation and Decay*.
 
 === Energy Conservation on Bounded Domains // 有界域上的能量守恒
 
 The quantity conserved below is not an abstract device but the mechanical energy of the medium, and its form is fixed by the two ingredients of the derivation in *Derivation of the Wave Equation* — inertia and elasticity.
 
-*Vibrating string.* A segment of length $dif x$ of a string of linear density $rho$ and wave speed $a$ carries the kinetic energy $1/2 rho u_t^2 dif x$. Stretching it from its rest length $dif x$ to $sqrt((dif x)^2 + (dif u)^2)$ stores the work done against the tension, the tension being $rho a^2$ by the string equation of #link(<eq:wave-string>)[*Derivation of the Wave Equation*]; to leading order this is $1/2 rho a^2 u_x^2 dif x$, because $sqrt(1 + u_x^2) - 1 = 1/2 u_x^2 + O(u_x^4)$. The mechanical energy of the string,
+*Vibrating string.*
+A segment of length $dif x$ of a string of linear density $rho$ and wave speed $a$ carries the kinetic energy $1/2 rho u_t^2 dif x$.
+Stretching it from its rest length $dif x$ to $sqrt((dif x)^2 + (dif u)^2)$ stores the work done against the tension, the tension being $rho a^2$ by the string equation of #link(<eq:wave-string>)[*Derivation of the Wave Equation*].
+To leading order this is $1/2 rho a^2 u_x^2 dif x$, because $sqrt(1 + u_x^2) - 1 = 1/2 u_x^2 + O(u_x^4)$.
+The mechanical energy of the string,
 $
   E_"mech" (t) = 1/2 integral_0^L (rho u_t^2 + rho a^2 u_x^2) dif x,
 $
@@ -1664,7 +1857,11 @@ $
   E (t) = 1/2 integral_0^L (u_t^2 + a^2 u_x^2) dif x.
 $
 
-*Elastic media and acoustic waves.* In $n$ space dimensions the two contributions appear as energy densities: the kinetic density $1/2 abs(u_t)^2$ and the elastic density $1/2 a^2 abs(nabla u)^2$. For a membrane $u$ is the transverse displacement and $a^2$ the ratio of tension to surface density; for the acoustic system derived in #link(<eq:acoustic-system>)[*Derivation of the Wave Equation*], the same two terms are the kinetic energy $1/2 rho_0 abs(bold(v))^2$ of the fluid and the compression energy $1/2 p^2/(rho_0 c^2)$, again up to the constant density factor. The energy stored in a region $Omega$ at time $t$ is thus
+*Elastic media and acoustic waves.*
+In $n$ space dimensions the two contributions appear as energy densities: the kinetic density $1/2 abs(u_t)^2$ and the elastic density $1/2 a^2 abs(nabla u)^2$.
+For a membrane $u$ is the transverse displacement and $a^2$ the ratio of tension to surface density.
+For the acoustic system derived in #link(<eq:acoustic-system>)[*Derivation of the Wave Equation*], the same two terms are the kinetic energy $1/2 rho_0 abs(bold(v))^2$ of the fluid and the compression energy $1/2 p^2/(rho_0 c^2)$, again up to the constant density factor.
+The energy stored in a region $Omega$ at time $t$ is thus
 $
   E (t) = 1/2 integral_Omega (abs(u_t)^2 + a^2 abs(nabla u)^2) dif bold(x).
 $
@@ -1836,7 +2033,10 @@ On all of $bb(R)^n$ the total energy need not be finite, and the boundary term o
 ] <cor:wave-uniqueness>
 
 #proof[
-  The difference $w = u - v$ has zero initial data and satisfies the homogeneous equation. For any $(bold(x)_0, t_0)$ the data of $w$ vanish on $B (bold(x)_0, a t_0)$, so $E_C (0) = 0$; by #link(<thm:local-energy-cone>)[the local energy inequality] $E_C (t) = 0$ for all $t in [0, t_0]$, hence $w_t = 0$ and $nabla w = 0$ on the cone $C$. By the argument used for #link(<cor:wave-ibvp-uniqueness>)[uniqueness of the initial-boundary value problem], $w$ is constant on $C$, and $w (dot, 0) = 0$ gives $w = 0$ there. The cones with varying apices cover space-time, so $w = 0$.
+  The difference $w = u - v$ has zero initial data and satisfies the homogeneous equation.
+  For any $(bold(x)_0, t_0)$ the data of $w$ vanish on $B (bold(x)_0, a t_0)$, so $E_C (0) = 0$; by #link(<thm:local-energy-cone>)[the local energy inequality] $E_C (t) = 0$ for all $t in [0, t_0]$, hence $w_t = 0$ and $nabla w = 0$ on the cone $C$.
+  By the argument used for #link(<cor:wave-ibvp-uniqueness>)[uniqueness of the initial-boundary value problem], $w$ is constant on $C$, and $w (dot, 0) = 0$ gives $w = 0$ there.
+  The cones with varying apices cover space-time, so $w = 0$.
 ]
 
 #corollary(name: "Continuous Dependence on the Data")[
@@ -1895,7 +2095,10 @@ The energy estimates in *Energy Inequality* answered the local question — how 
 ] <thm:domain-of-dependence>
 
 #proof[
-  By linearity it suffices to show that data supported outside $B (bold(x), a t)$ do not affect $u (bold(x), t)$. Let $w$ be the solution with such data, and let $C$ be the backward cone with apex $(bold(x), t)$. The data of $w$ vanish on $C inter {s = 0} = B (bold(x), a t)$, so $E_C (0) = 0$; by #link(<thm:local-energy-cone>)[the local energy inequality] from *Energy Inequality* the energy of $w$ vanishes on every slice of $C$, hence $w = 0$ in $C$ and in particular $w (bold(x), t) = 0$. For $n = 1$ this is also immediate from d'Alembert's formula.
+  By linearity it suffices to show that data supported outside $B (bold(x), a t)$ do not affect $u (bold(x), t)$.
+  Let $w$ be the solution with such data, and let $C$ be the backward cone with apex $(bold(x), t)$.
+  The data of $w$ vanish on $C inter {s = 0} = B (bold(x), a t)$, so $E_C (0) = 0$; by #link(<thm:local-energy-cone>)[the local energy inequality] from *Energy Inequality* the energy of $w$ vanishes on every slice of $C$, hence $w = 0$ in $C$ and in particular $w (bold(x), t) = 0$.
+  For $n = 1$ this is also immediate from d'Alembert's formula.
 ]
 
 #definition(name: "Domains of Dependence, Determinacy and Influence")[
@@ -1919,7 +2122,9 @@ The energy estimates in *Energy Inequality* answered the local question — how 
   ) <fig:wave-domain-dependence>
 ]
 
-Unlike the heat equation, where a disturbance is felt instantly at every distance, information here travels at most at the speed $a$ — this is the precise form of *finite propagation speed*, the feature that distinguishes hyperbolic from parabolic behavior. The three domains are illustrated in #link(<fig:wave-domain-dependence>)[Figure]. The analogous two-dimensional picture, where the three domains are honest cones in the coordinates $(x_1, x_2, t)$, is shown in #link(<fig:wave-domain-dependence-2d>)[Figure]; in three space dimensions the cone lives in four-dimensional space-time and admits no drawing.
+Unlike the heat equation, where a disturbance is felt instantly at every distance, information here travels at most at the speed $a$ — this is the precise form of *finite propagation speed*, the feature that distinguishes hyperbolic from parabolic behavior.
+The three domains are illustrated in #link(<fig:wave-domain-dependence>)[Figure].
+The analogous two-dimensional picture, where the three domains are honest cones in the coordinates $(x_1, x_2, t)$, is shown in #link(<fig:wave-domain-dependence-2d>)[Figure]; in three space dimensions the cone lives in four-dimensional space-time and admits no drawing.
 
 #note[
   #figure(
@@ -1939,10 +2144,14 @@ Unlike the heat equation, where a disturbance is felt instantly at every distanc
 ] <thm:dispersive-decay>
 
 #proof[
-  (Sketch.) Both statements are read off the explicit formulas of *Cauchy Problem in Higher Dimensions*. In three dimensions, Kirchhoff's formula involves only spherical means over $partial B (bold(x), a t)$: the sphere meets the initial support only while $a t$ lies between the nearest and the farthest distance from $bold(x)$ to the support — after that $u (bold(x), t) = 0$. In two dimensions, Poisson's formula integrates over the full disk $B (bold(x), a t)$ with the weight $(a^2 t^2 - abs(bold(x) - bold(y))^2)^(-1/2)$, which is nonzero for all large $t$ (the wake); the dominant contribution as $t -> oo$ comes from the rim $abs(bold(x) - bold(y)) approx a t$, where the weight is barely integrable, and the resulting uniform bound is $O(t^(-1/2))$ — consistent with the general dispersive rate $t^(-(n-1)/2)$.
+  (Sketch.) Both statements are read off the explicit formulas of *Cauchy Problem in Higher Dimensions*.
+  In three dimensions, Kirchhoff's formula involves only spherical means over $partial B (bold(x), a t)$: the sphere meets the initial support only while $a t$ lies between the nearest and the farthest distance from $bold(x)$ to the support — after that $u (bold(x), t) = 0$.
+  In two dimensions, Poisson's formula integrates over the full disk $B (bold(x), a t)$ with the weight $(a^2 t^2 - abs(bold(x) - bold(y))^2)^(-1/2)$, which is nonzero for all large $t$ (the wake); the dominant contribution as $t -> oo$ comes from the rim $abs(bold(x) - bold(y)) approx a t$, where the weight is barely integrable, and the resulting uniform bound is $O(t^(-1/2))$ — consistent with the general dispersive rate $t^(-(n-1)/2)$.
 ]
 
-The wave equation and the heat equation of the next chapter draw the two halves of the picture. There the analogous computation — multiply the equation by $u$ and integrate — produces dissipation, $(dif)/(dif t) 1/2 ||u||^2 = -||nabla u||^2 <= 0$; here multiplication by $u_t$ produces conservation instead, and finite propagation speed replaces the instantaneous smoothing of the heat kernel: hyperbolic data are transported along characteristics without being regularized. Both mechanisms reappear in #link(<thm:energy-wellposedness>)[*Energy Methods*] of *Linear Hyperbolic Systems*, where the same multiplier argument yields well-posedness for symmetric hyperbolic systems.
+The wave equation and the heat equation of the next chapter draw the two halves of the picture.
+There the analogous computation — multiply the equation by $u$ and integrate — produces dissipation, $(dif)/(dif t) 1/2 ||u||^2 = -||nabla u||^2 <= 0$; here multiplication by $u_t$ produces conservation instead, and finite propagation speed replaces the instantaneous smoothing of the heat kernel: hyperbolic data are transported along characteristics without being regularized.
+Both mechanisms reappear in #link(<thm:energy-wellposedness>)[*Energy Methods*] of *Linear Hyperbolic Systems*, where the same multiplier argument yields well-posedness for symmetric hyperbolic systems.
 
 = The Heat Equation // 热方程
 
@@ -2006,8 +2215,15 @@ Two special cases organize the whole theory.
 ] <def:heat-equation>
 
 #definition(name: "The Heat Equation: Cauchy and Initial-Boundary Value Problems")[
-  Let $alpha > 0$, let $Omega subset bb(R)^n$ be a domain, and $T > 0$.
-  With source $f$ and initial datum $phi$, the problem is
+  Let $alpha > 0$, $T > 0$, let $f$ be a given source, and let $phi$ be an initial datum.
+  The *Cauchy problem* on $bb(R)^n$ is to find $u: bb(R)^n times [0, T] -> bb(R)$ with
+  #eq[$
+    cases(
+      u_t - alpha Delta u = f (bold(x), t) quad "in" quad bb(R)^n times (0, T),
+      u (bold(x), 0) = phi (bold(x)) quad "on" quad bb(R)^n.
+    )
+  $] <eq:heat-cauchy-problem>
+  On a bounded domain $Omega subset bb(R)^n$, the *initial-boundary value problem* is to find $u: overline(Omega) times [0, T] -> bb(R)$ with
   #eq[$
     cases(
       u_t - alpha Delta u = f (bold(x), t) quad "in" quad Omega times (0, T),
@@ -2015,13 +2231,13 @@ Two special cases organize the whole theory.
       u = 0 quad "on" quad partial Omega times (0, T).
     )
   $] <eq:heat-problem>
-  The last line is the *Dirichlet condition*; the *Neumann condition* $(partial u)/(partial nu) = 0$ replaces it, and the *Cauchy problem* drops it, because $Omega = bb(R)^n$ has no boundary.
+  The last line is the *Dirichlet condition*; the *Neumann condition* $(partial u)/(partial nu) = 0$ replaces it.
 ] <def:heat-ibvp>
 
-The data of #link(<eq:heat-problem>)[the problem] sit on different parts of the boundary of the cylinder $Omega times (0, T)$: the initial datum on the bottom $Omega times {0}$, the boundary datum on the lateral surface $partial Omega times (0, T)$, and nothing on the top $Omega times {T}$.
+The data of the initial-boundary value problem sit on different parts of the boundary of the cylinder $Omega times (0, T)$: the initial datum on the bottom $Omega times {0}$, the boundary datum on the lateral surface $partial Omega times (0, T)$, and nothing on the top $Omega times {T}$.
 This asymmetry — one initial condition where the wave equation needs two — is the trace of the first order in time, and it is what makes the problem irreversible.
 
-The set $Gamma_T = (overline(Omega) times {0}) union (partial Omega times [0, T])$ is the *parabolic boundary*: it is precisely the part of the boundary on which the maximum principle reads off the data (*Maximum Principle*).
+The bottom and the lateral sides together form the *parabolic boundary* on which the maximum principle reads off the data (*Maximum Principle*).
 On $bb(R)^n$ only the bottom remains, and the parabolic boundary degenerates to the initial surface.
 
 Well-posedness is understood in the sense of #link(<ex:backward-heat-ill-posed>)[*Well-Posedness*]: existence, uniqueness, and continuous dependence on the data.
@@ -2030,8 +2246,9 @@ The backward problem shows that the third requirement is not automatic, and quan
 #note(title: "Roadmap")[
   The three problems are solved by three different devices, and the order below follows the dependence between them.
   - The Cauchy problem is solved explicitly by convolution with the heat kernel (*The Convolution Formula*).
+  - On a bounded domain, uniqueness, stability and comparison follow from the maximum principle (*Maximum Principle*).
   - The inhomogeneous equation is reduced to the homogeneous one by superposition in time (*Duhamel's Principle*).
-  - On a bounded domain, uniqueness, stability and comparison follow from the maximum principle (*Maximum Principle*), and existence from the eigenfunction expansion (*Initial-Boundary Value Problems*).
+  - On a bounded domain, existence follows from the eigenfunction expansion (*Initial-Boundary Value Problems*).
   - The energy identity and the smoothing estimates give the quantitative form of the regularization (*Energy Estimates and Smoothing Effect*).
 ]
 
@@ -2117,7 +2334,9 @@ With the kernel at hand, the Cauchy problem of #link(<def:heat-ibvp>)[the defini
 ] <thm:cauchy-heat>
 
 #proof[
-  For each fixed $t > 0$, $E_alpha (dot, t) in cal(S) (bb(R)^n)$ and $phi in L^oo$, so the convolution is well defined; differentiating under the integral and using (iii) of #link(<prop:heat-kernel-properties>)[the heat kernel properties] gives $(partial_t - alpha Delta) u = 0$ for $t > 0$, and $u in C^oo$ there. For the initial condition, (iv) says ${E_alpha (dot, t)}_(t > 0)$ is an approximate identity; the mollifier argument (#link(<def:mollifier>)[*Convolution and Approximation*]) gives $u (dot, t) = E_alpha (dot, t) * phi -> phi$ locally uniformly as $t -> 0^+$, so $u$ extends continuously to $t = 0$ with the right limit.
+  For each fixed $t > 0$, $E_alpha (dot, t) in cal(S) (bb(R)^n)$ and $phi in L^oo$, so the convolution is well defined.
+  Differentiating under the integral and using (iii) of #link(<prop:heat-kernel-properties>)[the heat kernel properties] gives $(partial_t - alpha Delta) u = 0$ for $t > 0$, and $u in C^oo$ there.
+  For the initial condition, (iv) says ${E_alpha (dot, t)}_(t > 0)$ is an approximate identity; the mollifier argument (#link(<def:mollifier>)[*Convolution and Approximation*]) gives $u (dot, t) = E_alpha (dot, t) * phi -> phi$ locally uniformly as $t -> 0^+$, so $u$ extends continuously to $t = 0$ with the right limit.
 ]
 
 #example(name: "The Cauchy Problem in One Space Dimension")[
@@ -2206,42 +2425,208 @@ The kernel is not merely smooth: it is analytic, and analyticity is transferred 
   This instantaneous regularization is the hallmark of parabolic equations and is in sharp contrast with the wave equation of the previous chapter, which propagates the regularity of the data without improvement.
 ]
 
+== Maximum Principle and Comparison // 最大值原理与比较原理
+
+The maximum principle reads the values of a solution off the parabolic boundary.
+Throughout this section $Omega subset bb(R)^n$ is a bounded domain, $T > 0$, and $L = partial_t - alpha Delta$.
+
+#definition(name: "Parabolic Boundary, Subsolutions and Supersolutions")[
+  Set $Omega_T = Omega times (0, T]$.
+  The *parabolic boundary* of $Omega_T$ is
+  $
+    Gamma_T = (overline(Omega) times {0}) union (partial Omega times [0, T]).
+  $
+  It consists of the bottom and the lateral sides of the cylinder $overline(Omega) times [0, T]$; the top $Omega times {T}$ is not part of it.
+  A function $u in C^2 (Omega_T) inter C (overline(Omega_T))$ is a *subsolution* of the heat equation if
+  $
+    u_t - alpha Delta u <= 0 quad "in" quad Omega_T,
+  $
+  a *supersolution* if $u_t - alpha Delta u >= 0$ in $Omega_T$, and a *solution* if equality holds.
+] <def:parabolic-boundary-subsolution>
+
+The inequality is oriented so that subsolutions lie below supersolutions with comparable boundary data: the comparison principle below states $u <= v$ whenever $u$ is a subsolution, $v$ a supersolution, and $u <= v$ on $Gamma_T$.
+
+=== Weak Maximum Principle // 弱最大值原理
+
+#theorem(name: "Weak Maximum Principle for the Heat Equation")[
+  Let $u in C^2 (Omega_T) inter C (overline(Omega_T))$ be a subsolution of the heat equation. Then
+  $
+    max_(overline(Omega_T)) u = max_(Gamma_T) u.
+  $
+  If $u$ is a supersolution, the same identity holds with $min$ in place of $max$.
+] <thm:parabolic-weak-maximum>
+
+#proof[
+  *Step 1: Strict inequality.*
+  Suppose $u_t - alpha Delta u < 0$.
+  If $u$ attained its maximum at an interior point $(x_0, t_0)$ with $0 < t_0 < T$ and $x_0 in Omega$, then $u_t (x_0, t_0) = 0$ (first-order condition) and $Delta u (x_0, t_0) <= 0$ (second-derivative test), contradicting the strict inequality.
+  If the maximum occurred on the top $t = T$, say at $(x_0, T)$ with $x_0 in Omega$, then for small $h > 0$, $u (x_0, T) >= u (x_0, T - h)$ gives $u_t (x_0, T) >= 0$, while $Delta u (x_0, T) <= 0$, again contradicting $u_t - alpha Delta u < 0$.
+  Hence the maximum lies on $Gamma_T$.
+
+  *Step 2: General case.*
+  For $epsilon > 0$ consider $u_epsilon (x, t) = u (x, t) - epsilon t$, for which $(u_epsilon)_t - alpha Delta u_epsilon = (u_t - alpha Delta u) - epsilon < 0$.
+  By Step 1, $max_(overline(Omega_T)) u_epsilon = max_(Gamma_T) u_epsilon$.
+  Letting $epsilon -> 0$ and using $u_epsilon <= u <= u_epsilon + epsilon T$ gives $max u = max_(Gamma_T) u$.
+  Applying the same statement to $-u$ gives the minimum version.
+]
+
+=== Strong Maximum Principle // 强最大值原理
+
+#theorem(name: "Strong Maximum Principle for the Heat Equation")[
+  Let $Omega$ be connected and let $u in C^2 (Omega_T) inter C (overline(Omega_T))$ be a subsolution of the heat equation. If $u$ attains its maximum at a point $(bold(x)_0, t_0) in Omega_T$ (i.e. with $t_0 > 0$), then $u$ is constant on $overline(Omega) times [0, t_0]$. In particular, a non-constant solution of the heat equation attains its maximum only on the parabolic boundary.
+] <thm:parabolic-strong-maximum>
+
+#proof[
+  (Sketch.)
+  The proof propagates the maximum backward in time using the positivity of the heat kernel.
+  If $u (x_0, t_0) = M$ is the maximum, then for $0 < s < t_0$ the mean value formula for the heat equation gives
+  $
+    u (x_0, t_0) = integral_(bb(R)^n) E_alpha (y, s) u (x_0 - y, t_0 - s) dif y
+  $
+  (on the whole space; for bounded domains, boundary terms enter with the correct sign for subsolutions).
+  Since $E_alpha (y, s) > 0$, $integral E_alpha dif y = 1$, and $u <= M$, the average can equal $M$ only if $u (dot, t_0 - s) = M$ a.e., hence everywhere by continuity.
+  Iterating backward in $t$ and spreading in space by connectedness yields $u = M$ on $overline(Omega) times [0, t_0]$.
+]
+
+=== Comparison Principle and Positivity // 比较原理与正性
+
+The maximum principle concerns one function; applied to a difference of two, it becomes a comparison.
+
+#theorem(name: "Comparison Principle")[
+  Let $u, v in C^2 (Omega_T) inter C (overline(Omega_T))$ satisfy $u <= v$ on $Gamma_T$.
+  If $u$ is a subsolution and $v$ is a supersolution of the heat equation, then $u <= v$ in $Omega_T$.
+  More generally, the same conclusion holds whenever $(u - v)_t - alpha Delta (u - v) <= 0$ in $Omega_T$.
+] <thm:comparison-principle>
+
+#proof[
+  Apply #link(<thm:parabolic-weak-maximum>)[*Weak Maximum Principle*] to $w = u - v$: the hypotheses give $w_t - alpha Delta w <= 0$ in $Omega_T$ and $w <= 0$ on $Gamma_T$, hence $w <= 0$ everywhere in $Omega_T$.
+]
+
+Two consequences are used throughout the theory of parabolic equations.
+The first is *positivity preservation*: a supersolution that is non-negative on the parabolic boundary is non-negative inside, by the minimum version of #link(<thm:parabolic-weak-maximum>)[the weak maximum principle].
+The second is uniqueness and stability on bounded domains, obtained by applying the comparison principle to differences of solutions — no energy argument is needed, only the geometry of $Gamma_T$.
+
+=== Uniqueness and Stability // 唯一性与稳定性
+
+#corollary(name: "Uniqueness of Bounded Solutions of the Cauchy Problem")[
+  Let $u, v in C^2 (bb(R)^n times (0, oo)) inter C (bb(R)^n times [0, oo))$ be bounded solutions of the Cauchy problem with the same initial datum. Then $u = v$; in particular, the solution of #link(<thm:cauchy-heat>)[*The Convolution Formula*] is the unique bounded solution.
+] <cor:cauchy-heat-uniqueness>
+
+#proof[
+  The difference $w = u - v$ is bounded, say $abs(w) <= 2 M$, and solves the heat equation with $w (dot, 0) = 0$.
+  Fix $(bold(y), T)$ and $epsilon > 0$.
+  By continuity at $t = 0$, there is $delta > 0$ with $abs(w (bold(x), t)) < epsilon$ for $0 <= t < delta$ on every bounded set.
+  Fix $R$ so large that on the cylinder $Q = {abs(bold(x) - bold(y)) < R} times (delta, T)$ the Gaussian barrier
+  $
+    Psi (bold(x), t) = 2 M (1 - exp(-(abs(bold(x) - bold(y))^2)/(4 alpha (T - t)))) + epsilon
+  $
+  dominates $abs(w)$ on the parabolic boundary of $Q$ (at $t = delta$ this holds for $R$ large since $Psi (bold(x), delta) -> 2 M + epsilon$ as $R -> oo$; on the lateral side $Psi -> 2 M + epsilon$ as $t -> T^-$).
+  A direct computation gives $Psi_t - alpha Delta Psi <= 0$, so by #link(<thm:parabolic-weak-maximum>)[the weak maximum principle] $abs(w) <= Psi$ in $Q$; at the point $(bold(y), T)$, $Psi = epsilon$, hence $abs(w (bold(y), T)) <= epsilon$.
+  Letting $epsilon -> 0$ gives $w (bold(y), T) = 0$, and $(bold(y), T)$ is arbitrary.
+]
+
+#corollary(name: "Stability of the Cauchy Problem with Respect to the Initial Datum")[
+  Let $phi, tilde(phi) in C_b (bb(R)^n)$ and let $u, tilde(u)$ be the corresponding bounded solutions of the Cauchy problem. Then for every $t > 0$,
+  #eq[$ ||u (dot, t) - tilde(u) (dot, t)||_oo <= ||phi - tilde(phi)||_oo. $] <eq:heat-stability>
+] <cor:heat-stability>
+
+#proof[
+  Both solutions are given by #link(<thm:cauchy-heat>)[the convolution formula] with $f = 0$, so $u (dot, t) - tilde(u) (dot, t) = E_alpha (dot, t) * (phi - tilde(phi))$.
+  Since $||E_alpha (dot, t)||_(L^1) = 1$ by (ii) of #link(<prop:heat-kernel-properties>)[*Heat Kernel*], Young's inequality gives #link(<eq:heat-stability>)[the bound].
+]
+
+#corollary(name: "Uniqueness of the Initial-Boundary Value Problem")[
+  Let $u, v in C^2 (Omega_T) inter C (overline(Omega_T))$ solve the heat equation with the same source and the same initial datum, and with homogeneous Dirichlet boundary conditions. Then $u = v$.
+] <cor:heat-ibvp-uniqueness>
+
+#proof[
+  The difference $w = u - v$ solves the homogeneous heat equation in $Omega_T$ and vanishes on $Gamma_T$: on the bottom by the equal initial data, and on the lateral side by the boundary condition.
+  By #link(<thm:parabolic-weak-maximum>)[the weak maximum principle] applied to $w$ and to $-w$, $w <= 0$ and $-w <= 0$ in $Omega_T$, hence $w = 0$.
+]
+
+#corollary(name: "Stability of the Initial-Boundary Value Problem")[
+  Let $u, tilde(u) in C^2 (Omega_T) inter C (overline(Omega_T))$ solve the heat equation with the same source and homogeneous Dirichlet boundary conditions, with initial data $phi$ and $tilde(phi)$. Then for every $t in [0, T]$,
+  #eq[$ ||u (dot, t) - tilde(u) (dot, t)||_oo <= ||phi - tilde(phi)||_oo. $] <eq:heat-ibvp-stability>
+] <cor:heat-ibvp-stability>
+
+#proof[
+  Let $M = ||phi - tilde(phi)||_oo$ and $w = u - tilde(u)$.
+  Then $w$ solves the homogeneous heat equation, vanishes on $partial Omega times (0, T]$, and satisfies $abs(w (dot, 0)) <= M$ on $Omega$.
+  Applying #link(<thm:parabolic-weak-maximum>)[the weak maximum principle] to $w$ and to $-w$ gives $w <= M$ and $-w <= M$ in $Omega_T$, which is #link(<eq:heat-ibvp-stability>)[the estimate].
+]
+
+The corollaries are the parabolic counterpart of the energy inequality of the wave equation: there stability is measured in the energy norm, which involves one derivative of the data, whereas here the flow is a contraction in the sup-norm and loses no derivative at all on bounded domains as well as on $bb(R)^n$.
+That gain is exactly the regularization of *Regularization*, seen from the point of view of well-posedness.
+
 == The Inhomogeneous Equation: Duhamel's Principle // 非齐次方程：Duhamel 原理
 
 === Duhamel's Formula // Duhamel 公式
 
-Consider the inhomogeneous problem $u_t - alpha Delta u = f$ on $bb(R)^n times (0, oo)$ with zero initial datum.
+Consider the inhomogeneous Cauchy problem
+$
+  cases(
+    u_t - alpha Delta u = f (bold(x), t) quad "in" quad bb(R)^n times (0, oo),
+    u (bold(x), 0) = 0 quad "on" quad bb(R)^n.
+  )
+$
 The equation may be read as a continuous family of instantaneous sources: at each time $s$ the source $f (dot, s)$ is injected into the medium, and from that instant on it evolves by the homogeneous flow.
-By #link(<lem:heat-kernel-semigroup>)[the semigroup law of the kernel], the homogeneous solution started at time $s$ from a datum $h$ is $E_alpha (dot, t - s) * h$, so superposing the injections gives
+
+Let $S (t)$ be the solution operator of the homogeneous Cauchy problem with datum $phi$:
+$
+  S (t) phi = w (dot, t), quad "where" quad
+  cases(
+    w_t = alpha Delta w,
+    w (dot, 0) = phi.
+  )
+$
+On $bb(R)^n$ this operator is convolution with the heat kernel, $S (t) phi = E_alpha (dot, t) * phi$ (#link(<thm:cauchy-heat>)[the convolution formula]).
+By #link(<lem:heat-kernel-semigroup>)[the semigroup law of the kernel], the homogeneous solution started at time $s$ from a datum $h$ is $S (t - s) h$, so superposing the injections gives
+#eq[$
+  u (dot, t) = integral_0^t S (t - s) f (dot, s) dif s,
+$] <eq:heat-duhamel-operator>
+where $f (dot, s)$ denotes the function $bold(y) -> f (bold(y), s)$ of the spatial variable.
+Pointwise, this reads
 #eq[$
   u (bold(x), t) = integral_0^t integral_(bb(R)^n) E_alpha (bold(x) - bold(y), t - s) f (bold(y), s) dif bold(y) dif s.
 $] <eq:heat-duhamel>
 
 #theorem(name: "Duhamel's Principle for the Heat Equation")[
-  Let $f in C_c^oo (bb(R)^n times (0, oo))$. Then the function of #link(<eq:heat-duhamel>)[the convolution above] is $C^oo$ on $bb(R)^n times (0, oo)$, satisfies $u_t - alpha Delta u = f$ there, and $u (dot, 0) = 0$.
+  Let $f in C_c^oo (bb(R)^n times (0, oo))$.
+  Then the function defined by #link(<eq:heat-duhamel-operator>)[the operator formula] — equivalently by #link(<eq:heat-duhamel>)[the convolution above] — is $C^oo$ on $bb(R)^n times (0, oo)$, satisfies $u_t - alpha Delta u = f$ there, and $u (dot, 0) = 0$.
 ] <thm:heat-duhamel>
 
 #proof[
-  *Step 1: Differentiation in $t$.* The integrand is smooth for $s < t$, so differentiating under the integral is legitimate; the upper limit contributes the boundary term $integral E_alpha (bold(x) - bold(y), 0) f (bold(y), t) dif bold(y) = f (bold(x), t)$, since $E_alpha (dot, 0) = delta$. Hence
+  *Step 1: Differentiation in $t$.*
+  The integrand is smooth for $s < t$, so differentiating under the integral is legitimate.
+  The upper limit contributes the boundary term
+  $
+    integral E_alpha (bold(x) - bold(y), 0) f (bold(y), t) dif bold(y) = f (bold(x), t),
+  $
+  since $E_alpha (dot, 0) = delta$.
+  Hence
   $
     u_t (bold(x), t) = f (bold(x), t) + integral_0^t integral_(bb(R)^n) (partial_t E_alpha) (bold(x) - bold(y), t - s) f (bold(y), s) dif bold(y) dif s.
   $
 
-  *Step 2: Comparison with the Laplacian.* Differentiating in $x$ is unproblematic because $E_alpha (dot, t - s)$ is smooth for $s < t$, and $partial_t E_alpha = alpha Delta E_alpha$ on that range by (iii) of #link(<prop:heat-kernel-properties>)[*Heat Kernel*]. Therefore
+  *Step 2: Comparison with the Laplacian.*
+  Differentiating in $x$ is unproblematic because $E_alpha (dot, t - s)$ is smooth for $s < t$, and $partial_t E_alpha = alpha Delta E_alpha$ on that range by (iii) of #link(<prop:heat-kernel-properties>)[*Heat Kernel*].
+  Therefore
   $
     alpha Delta u (bold(x), t) = integral_0^t integral_(bb(R)^n) alpha Delta E_alpha (bold(x) - bold(y), t - s) f (bold(y), s) dif bold(y) dif s = integral_0^t integral_(bb(R)^n) (partial_t E_alpha) (t - s, bold(x) - bold(y)) f (bold(y), s) dif bold(y) dif s.
   $
   Subtracting the two identities gives $u_t - alpha Delta u = f$.
 
-  *Step 3: Initial condition.* As $t -> 0^+$ the domain of integration in $s$ shrinks to a point and the integral tends to $0$, so $u (dot, t) -> 0$ locally uniformly.
+  *Step 3: Initial condition.*
+  As $t -> 0^+$ the domain of integration in $s$ shrinks to a point and the integral tends to $0$, so $u (dot, t) -> 0$ locally uniformly.
 ]
 
 #example(name: "Constant Source")[
-  For $f -= 1$ on $bb(R)^n$, #link(<eq:heat-duhamel>)[the formula] gives
+  For $f equiv 1$ on $bb(R)^n$, #link(<eq:heat-duhamel>)[the formula] gives
   $
     u (bold(x), t) = integral_0^t integral_(bb(R)^n) E_alpha (bold(x) - bold(y), t - s) dif bold(y) dif s = integral_0^t 1 dif s = t,
   $
-  because the kernel has unit mass (ii) of #link(<prop:heat-kernel-properties>)[*Heat Kernel*]. Indeed $u = t$ solves $u_t = 1$ with $u (dot, 0) = 0$.
+  because the kernel has unit mass (ii) of #link(<prop:heat-kernel-properties>)[*Heat Kernel*].
+  Indeed $u = t$ solves $u_t = 1$ with $u (dot, 0) = 0$.
 ] <ex:heat-constant-source>
 
 #example(name: "A Forced Oscillation")[
@@ -2255,7 +2640,8 @@ $] <eq:heat-duhamel>
 #solution(name: "forced oscillation")[
   Superposition splits the problem into the homogeneous problem with datum $cos x$ and the inhomogeneous problem with zero datum, and each of the two is reduced to a single Gaussian integral.
 
-  *Step 1: The Gaussian integral.* For every $t > 0$ and every real $xi$,
+  *Step 1: The Gaussian integral.*
+  For every $t > 0$ and every real $xi$,
   $
     integral_(-oo)^oo E_alpha (z, t) e^("i" xi z) dif z = e^(-alpha xi^2 t).
   $
@@ -2269,13 +2655,16 @@ $] <eq:heat-duhamel>
     integral_(-oo)^oo E_alpha (z, t) cos z dif z = e^(-alpha t), quad integral_(-oo)^oo E_alpha (z, t) sin z dif z = 0.
   $
 
-  *Step 2: The homogeneous part.* With $phi = cos$, #link(<eq:heat-cauchy>)[the convolution formula] gives, after the change of variable $z = x - y$ and the addition formula $cos (x - z) = cos x cos z + sin x sin z$,
+  *Step 2: The homogeneous part.*
+  With $phi = cos$, #link(<eq:heat-cauchy>)[the convolution formula] gives, after the change of variable $z = x - y$ and the addition formula $cos (x - z) = cos x cos z + sin x sin z$,
   $
     u_1 (x, t) = integral_(-oo)^oo E_alpha (z, t) cos (x - z) dif z = e^(-alpha t) cos x.
   $
   The datum is an eigenfunction of $partial_x^2$, so the convolution does nothing but multiply it by the damping factor — the Gaussian integral is the only computation required.
 
-  *Step 3: Duhamel.* The source is $f (x, s) = s sin x$. By #link(<eq:heat-duhamel>)[Duhamel's formula],
+  *Step 3: Duhamel.*
+  The source is $f (x, s) = s sin x$.
+  By #link(<eq:heat-duhamel>)[Duhamel's formula],
   $
     u_2 (x, t) = integral_0^t integral_(-oo)^oo E_alpha (x - y, t - s) s sin y dif y dif s,
   $
@@ -2286,7 +2675,8 @@ $] <eq:heat-duhamel>
   $
   where the primitive follows from integrating by parts once.
 
-  *Step 4: The sum.* Adding the two contributions,
+  *Step 4: The sum.*
+  Adding the two contributions,
   $
     u (x, t) = e^(-alpha t) cos x + (t/alpha - (1 - e^(-alpha t))/alpha^2) sin x.
   $
@@ -2301,100 +2691,18 @@ $] <eq:heat-duhamel>
 
 === The Semigroup Form // 半群形式
 
-The same computation can be written without reference to the kernel.
-If $S (t)$ denotes the solution operator of the homogeneous problem, then #link(<eq:heat-duhamel>)[Duhamel's formula] reads
-$
-  u (t) = integral_0^t S (t - s) f (s) dif s,
-$
-which is the convolution of the source with the flow.
-On $bb(R)^n$ the operator is $S (t) phi = E_alpha (dot, t) * phi$ and the two formulas coincide.
+The operator $S (t)$ introduced above is a one-parameter semigroup: $S (t + s) = S (t) S (s)$ and $S (0) = I$.
+On $bb(R)^n$ it is convolution with the heat kernel, $S (t) phi = E_alpha (dot, t) * phi$.
+The abstract form of #link(<eq:heat-duhamel-operator>)[Duhamel's formula] is the one that survives on a bounded domain, where no explicit kernel is available.
 
-The abstract form is the one that survives on a bounded domain, where no explicit kernel is available.
-There $S (t) = e^(alpha t A)$ is the semigroup generated by the Dirichlet Laplacian, and the formula above is the variation-of-constants formula for the infinite-dimensional ODE $u' = alpha A u + f$; this is the content of #link(<thm:heat-semigroup>)[*Semigroup Framework*], where the existence theory for the initial-boundary value problems is built on it.
+There $S (t) = e^(alpha t A)$ is the semigroup generated by the Dirichlet Laplacian, and #link(<eq:heat-duhamel-operator>)[the formula] is the variation-of-constants formula for the infinite-dimensional ODE $u' = alpha A u + f$.
+This is the content of #link(<thm:heat-semigroup>)[*Semigroup Framework*], where the existence theory for the initial-boundary value problems is built on it.
 
 #note[
   The heat and wave versions of Duhamel's principle differ only in the kernel, but that difference is qualitative.
   The wave kernel vanishes for $t - s < abs(x - y)$, so a source acts at the retarded time and only inside the light cone: the superposition is local in space and time (*Duhamel's Principle* of *Derivation of the Wave Equation and the Cauchy Problem*).
   The heat kernel is positive everywhere, so a source released at time $s$ is felt at every point immediately, which is the analytic origin of infinite propagation speed (*Infinite Propagation Speed*).
 ]
-
-== Maximum Principle and Comparison // 最大值原理与比较原理
-
-=== Weak Maximum Principle // 弱最大值原理
-
-#theorem(name: "Weak Maximum Principle for the Heat Equation")[
-  Let $Omega subset bb(R)^n$ be bounded and $T > 0$, and set $Omega_T = Omega times (0, T]$. If $u in C^2 (Omega_T) inter C (overline(Omega_T))$ satisfies $u_t - alpha Delta u <= 0$ in $Omega_T$, then
-  $
-    max_(overline(Omega_T)) u = max_(Gamma_T) u,
-  $
-  where $Gamma_T = (overline(Omega) times {0}) union (partial Omega times [0, T])$ is the *parabolic boundary* (the bottom and the lateral sides; the top $t = T$ is not part of it). For $u_t - alpha Delta u >= 0$ the same holds with minima.
-] <thm:parabolic-weak-maximum>
-
-#proof[
-  *Step 1: Strict inequality.* Suppose $u_t - alpha Delta u < 0$. If $u$ attained its maximum at an interior point $(x_0, t_0)$ with $0 < t_0 < T$ and $x_0 in Omega$, then $u_t (x_0, t_0) = 0$ (first-order condition) and $Delta u (x_0, t_0) <= 0$ (second-derivative test), contradicting the strict inequality. If the maximum occurred on the top $t = T$, say at $(x_0, T)$ with $x_0 in Omega$, then for small $h > 0$, $u (x_0, T) >= u (x_0, T - h)$ gives $u_t (x_0, T) >= 0$, while $Delta u (x_0, T) <= 0$, again contradicting $u_t - alpha Delta u < 0$. Hence the maximum lies on $Gamma_T$.
-
-  *Step 2: General case.* For $epsilon > 0$ consider $u_epsilon (x, t) = u (x, t) - epsilon t$, for which $(u_epsilon)_t - alpha Delta u_epsilon = (u_t - alpha Delta u) - epsilon < 0$. By Step 1, $max_(overline(Omega_T)) u_epsilon = max_(Gamma_T) u_epsilon$. Letting $epsilon -> 0$ and using $u_epsilon <= u <= u_epsilon + epsilon T$ gives $max u = max_(Gamma_T) u$.
-]
-
-=== Strong Maximum Principle // 强最大值原理
-
-#theorem(name: "Strong Maximum Principle for the Heat Equation")[
-  Let $Omega$ be connected and $u in C^2 (Omega_T) inter C (overline(Omega_T))$ with $u_t - alpha Delta u <= 0$ in $Omega_T$. If $u$ attains its maximum at a point of $Omega_T$ (i.e. with $t > 0$), then $u$ is constant on $overline(Omega) times [0, t]$. In particular, a non-constant solution of the heat equation attains its maximum only on the parabolic boundary.
-] <thm:parabolic-strong-maximum>
-
-#proof[
-  (Sketch.) The proof propagates the maximum backward in time using the positivity of the heat kernel. If $u (x_0, t_0) = M$ is the maximum, then for $0 < s < t_0$ the mean value formula for the heat equation gives
-  $
-    u (x_0, t_0) = integral_(bb(R)^n) E_alpha (y, s) u (x_0 - y, t_0 - s) dif y
-  $
-  (on the whole space; for bounded domains, boundary terms enter with the correct sign for sub-solutions). Since $E_alpha (y, s) > 0$, $integral E_alpha dif y = 1$, and $u <= M$, the average can equal $M$ only if $u (dot, t_0 - s) = M$ a.e., hence everywhere by continuity. Iterating backward in $t$ and spreading in space by connectedness yields $u = M$ on $overline(Omega) times [0, t_0]$.
-]
-
-=== Comparison Principle and Positivity // 比较原理与正性
-
-The maximum principle concerns one function; applied to a difference of two, it becomes a comparison.
-
-#theorem(name: "Comparison Principle")[
-  Let $Omega subset bb(R)^n$ be bounded and $u, v in C^2 (overline(Omega_T))$ with
-  $
-    (partial u)/(partial t) - alpha Delta u <= (partial v)/(partial t) - alpha Delta v quad "in" quad Omega_T, quad u <= v quad "on" quad Gamma_T.
-  $
-  Then $u <= v$ throughout $Omega_T$.
-] <thm:comparison-principle>
-
-#proof[
-  Apply #link(<thm:parabolic-weak-maximum>)[*Weak Maximum Principle*] to $w = u - v$: the hypotheses give $w_t - alpha Delta w <= 0$ in $Omega_T$ and $w <= 0$ on $Gamma_T$, hence $w <= 0$ everywhere in $Omega_T$.
-]
-
-Two consequences are used throughout the theory of parabolic equations.
-The first is *positivity preservation*: a function with $u_t - alpha Delta u <= 0$ that is non-negative on the parabolic boundary is non-negative inside, since $v = 0$ is admissible.
-The second is uniqueness on bounded domains, obtained by comparing two solutions of the same problem — no energy argument is needed, only the geometry of $Gamma_T$.
-
-=== Uniqueness and Stability // 唯一性与稳定性
-
-#corollary(name: "Uniqueness of Bounded Solutions of the Cauchy Problem")[
-  Let $u, v in C^2 (bb(R)^n times (0, oo)) inter C (bb(R)^n times [0, oo))$ be bounded solutions of the Cauchy problem with the same initial datum. Then $u = v$; in particular, the solution of #link(<thm:cauchy-heat>)[*The Convolution Formula*] is the unique bounded solution.
-] <cor:cauchy-heat-uniqueness>
-
-#proof[
-  The difference $w = u - v$ is bounded, say $abs(w) <= 2 M$, and solves the heat equation with $w (dot, 0) = 0$. Fix $(bold(y), T)$ and $epsilon > 0$. By continuity at $t = 0$, there is $delta > 0$ with $abs(w (bold(x), t)) < epsilon$ for $0 <= t < delta$ on every bounded set; fix $R$ so large that on the cylinder $Q = {abs(bold(x) - bold(y)) < R} times (delta, T)$ the Gaussian barrier
-  $
-    Psi (bold(x), t) = 2 M (1 - exp(-(abs(bold(x) - bold(y))^2)/(4 alpha (T - t)))) + epsilon
-  $
-  dominates $abs(w)$ on the parabolic boundary of $Q$ (at $t = delta$ this holds for $R$ large since $Psi (bold(x), delta) -> 2 M + epsilon$ as $R -> oo$; on the lateral side $Psi -> 2 M + epsilon$ as $t -> T^-$). A direct computation gives $Psi_t - alpha Delta Psi <= 0$, so by #link(<thm:parabolic-weak-maximum>)[the weak maximum principle] $abs(w) <= Psi$ in $Q$; at the point $(bold(y), T)$, $Psi = epsilon$, hence $abs(w (bold(y), T)) <= epsilon$. Letting $epsilon -> 0$ gives $w (bold(y), T) = 0$, and $(bold(y), T)$ is arbitrary.
-]
-
-#corollary(name: "Stability with Respect to the Initial Datum")[
-  Let $phi, tilde(phi) in C_b (bb(R)^n)$ and let $u, tilde(u)$ be the corresponding bounded solutions of the Cauchy problem. Then for every $t > 0$,
-  #eq[$ ||u (dot, t) - tilde(u) (dot, t)||_oo <= ||phi - tilde(phi)||_oo. $] <eq:heat-stability>
-] <cor:heat-stability>
-
-#proof[
-  Both solutions are given by #link(<thm:cauchy-heat>)[the convolution formula] with $f = 0$, so $u (dot, t) - tilde(u) (dot, t) = E_alpha (dot, t) * (phi - tilde(phi))$. Since $||E_alpha (dot, t)||_(L^1) = 1$ by (ii) of #link(<prop:heat-kernel-properties>)[*Heat Kernel*], Young's inequality gives #link(<eq:heat-stability>)[the bound].
-]
-
-The pair of corollaries is the parabolic counterpart of the energy inequality of the wave equation: there stability is measured in the energy norm, which involves one derivative of the data, whereas here the flow is a contraction in the sup-norm and loses no derivative at all.
-That gain is exactly the regularization of *Regularization*, seen from the point of view of well-posedness.
 
 == Initial-Boundary Value Problems // 初边值问题
 
@@ -2411,7 +2719,7 @@ with $0 < lambda_1 <= lambda_2 <= dots$ and ${w_k}$ an orthonormal basis of $L^2
 The Neumann problem replaces the boundary condition by $(partial w_k)/(partial nu) = 0$ and has $lambda_1 = 0$, with $w_1$ constant.
 The existence of such a basis, and the growth $lambda_k -> oo$, is the content of *Sturm--Liouville Theory*.
 
-Each eigenfunction is an exact solution of the heat equation with the correct boundary data, since $-Delta w_k = lambda_k w_k$ turns the evolution into the scalar ODE $c_k' = -alpha lambda_k c_k$ for the coefficient.
+Each eigenfunction is an exact solution of the heat equation with the correct boundary data, since $-Delta w_k = lambda_k w_k$ turns the evolution into the scalar ODE $c'_k = -alpha lambda_k c_k$ for the coefficient.
 Superposing and choosing the coefficients to match the initial datum gives the solution.
 
 #theorem(name: "Solution of the Dirichlet Problem by Eigenfunction Expansion")[
@@ -2474,7 +2782,7 @@ Two devices reduce the general problem of #link(<eq:heat-problem>)[the initial-b
 - *Non-zero boundary data.* If the boundary datum is independent of $t$, let $v$ be the harmonic function with those boundary values, whose existence is the content of *Representation Formulas* in *Green Functions and Representation*.
   Then $w = u - v$ satisfies the heat equation with homogeneous Dirichlet data and initial datum $phi - v$, to which the expansion applies.
 - *A source term.* Expand $u$ and $f$ in the eigenbasis, $u = sum_k c_k (t) w_k$ and $f = sum_k f_k (t) w_k$ with $f_k = (f (dot, t), w_k)$.
-  Each coefficient then solves a scalar ODE, $c_k' + alpha lambda_k c_k = f_k$, whose solution with $c_k (0) = a_k$ is
+  Each coefficient then solves a scalar ODE, $c'_k + alpha lambda_k c_k = f_k$, whose solution with $c_k (0) = a_k$ is
   $
     c_k (t) = a_k e^(-alpha lambda_k t) + integral_0^t e^(-alpha lambda_k (t - s)) f_k (s) dif s.
   $
@@ -3559,7 +3867,10 @@ The following two examples illustrate the power of weak derivatives: functions t
 ] <ex:weak-heaviside>
 
 #note[
-  The Heaviside example is paradigmatic: the weak derivative framework allows us to differentiate discontinuous functions, with the result being a _distribution_ (not necessarily a function). This is impossible in classical analysis. For PDE theory, this means we can seek solutions in distribution spaces, dramatically enlarging the class of admissible solutions. The systematic study of function spaces built on weak derivatives — Sobolev spaces — is developed in Analyse Harmonique and Analyse Fonctionnelle; here we only establish the distribution-theoretic foundation.
+  The Heaviside example is paradigmatic: the weak derivative framework allows us to differentiate discontinuous functions, with the result being a _distribution_ (not necessarily a function).
+  This is impossible in classical analysis.
+  For PDE theory, this means we can seek solutions in distribution spaces, dramatically enlarging the class of admissible solutions.
+  The systematic study of function spaces built on weak derivatives — Sobolev spaces — is developed in Analyse Harmonique and Analyse Fonctionnelle; here we only establish the distribution-theoretic foundation.
 ]
 
 = Convolution and Fundamental Solutions // 卷积与基本解
@@ -4291,7 +4602,9 @@ The Green function therefore reproduces the kernel that was written down and ver
 ]
 
 #note(title: "Conformal invariance in two dimensions")[
-  In the plane, harmonic functions interact with complex analysis: if $f: Omega -> bb(C)$ is holomorphic and $u$ is harmonic, then $u compose f$ is harmonic wherever defined (the Laplacian transforms by the conformal factor $abs(f')^2$). Consequently, Green functions and Dirichlet problems can be transferred between conformally equivalent planar domains — a powerful tool for solving problems on disks, strips, and polygons (the Riemann mapping theorem guarantees the equivalence). This is the viewpoint developed in Analyse Complexe; here we only record the elementary invariance fact.
+  In the plane, harmonic functions interact with complex analysis: if $f: Omega -> bb(C)$ is holomorphic and $u$ is harmonic, then $u compose f$ is harmonic wherever defined (the Laplacian transforms by the conformal factor $abs(f')^2$).
+  Consequently, Green functions and Dirichlet problems can be transferred between conformally equivalent planar domains — a powerful tool for solving problems on disks, strips, and polygons (the Riemann mapping theorem guarantees the equivalence).
+  This is the viewpoint developed in Analyse Complexe; here we only record the elementary invariance fact.
 ]
 
 = Regularity Theory // 正则性理论
@@ -4436,7 +4749,7 @@ The Cauchy problem of *The Heat Equation* treats the whole space. On a bounded d
 #proof[
   *Step 1: The Galerkin system.* Let ${w_k}$ be an orthonormal basis of $L^2 (Omega)$ consisting of eigenfunctions of the Dirichlet Laplacian (spectral theorem for the compact resolvent, Analyse Fonctionnelle), with $-Delta w_k = lambda_k w_k$ and $0 < lambda_1 <= lambda_2 <= dots$. Look for $u_m (t) = sum_(k=1)^m c_k (t) w_k$ solving the system of ODEs
   $
-    c_k' (t) + lambda_k c_k (t) = f_k (t), quad c_k (0) = (u_0, w_k), quad f_k (t) = (f (t), w_k).
+    c'_k (t) + lambda_k c_k (t) = f_k (t), quad c_k (0) = (u_0, w_k), quad f_k (t) = (f (t), w_k).
   $
   By Duhamel's formula $c_k (t) = e^(-lambda_k t) c_k (0) + integral_0^t e^(-lambda_k (t - s)) f_k (s) dif s$, so $u_m$ is well defined on $[0, T]$.
 
@@ -4471,7 +4784,10 @@ The Cauchy problem of *The Heat Equation* treats the whole space. On a bounded d
 ] <thm:heat-semigroup>
 
 #proof[
-  The semigroup property $S (t + s) = S (t) S (s)$ follows from uniqueness of the Cauchy problem (both sides solve the heat equation with initial datum $S (s) u_0$); contractivity from the energy estimate (*Smoothing Effect*) with $f = 0$; self-adjointness from the symmetry of the Laplacian on $H_0^1$. That the generator is the Dirichlet Laplacian on the stated domain is the content of the boundary regularity theorem (*Boundary Regularity*). Duhamel's formula is verified by differentiation: the right-hand side satisfies the heat equation with the correct initial and boundary data (for smooth data directly; in general, approximate).
+  The semigroup property $S (t + s) = S (t) S (s)$ follows from uniqueness of the Cauchy problem (both sides solve the heat equation with initial datum $S (s) u_0$).
+  Contractivity follows from the energy estimate (*Smoothing Effect*) with $f = 0$, and self-adjointness from the symmetry of the Laplacian on $H_0^1$.
+  That the generator is the Dirichlet Laplacian on the stated domain is the content of the boundary regularity theorem (*Boundary Regularity*).
+  Duhamel's formula is verified by differentiation: the right-hand side satisfies the heat equation with the correct initial and boundary data (for smooth data directly; in general, approximate).
 ]
 
 #note[
@@ -4999,7 +5315,10 @@ The scalar one-dimensional conservation law was treated completely in #link(<def
 ] <thm:riemann-structure>
 
 #proof[
-  (Sketch.) In the genuinely nonlinear case the $k$-th characteristic field supports exactly two types of elementary waves — shocks (compressive jumps satisfying the Lax condition) and rarefactions (integral curves of the corresponding eigenvector field). For each $k$, the possible states reachable from $u_L$ by a single $k$-wave form a curve $S_k union R_k$ through $u_L$; the solution of the Riemann problem consists of finding intermediate states $u_1, dots, u_(m-1)$ such that $u_(i-1)$ and $u_i$ are connected by an $i$-th wave. The monotonicity of the speeds (genuine nonlinearity) makes the construction a contraction, and the implicit function theorem gives existence and uniqueness for small data. Linearly degenerate fields produce contact discontinuities, along which the characteristic speed is constant.
+  (Sketch.) In the genuinely nonlinear case the $k$-th characteristic field supports exactly two types of elementary waves: shocks (compressive jumps satisfying the Lax condition) and rarefactions (integral curves of the corresponding eigenvector field).
+  For each $k$, the possible states reachable from $u_L$ by a single $k$-wave form a curve $S_k union R_k$ through $u_L$; the solution of the Riemann problem consists of finding intermediate states $u_1, dots, u_(m-1)$ such that $u_(i-1)$ and $u_i$ are connected by an $i$-th wave.
+  The monotonicity of the speeds (genuine nonlinearity) makes the construction a contraction, and the implicit function theorem gives existence and uniqueness for small data.
+  Linearly degenerate fields produce contact discontinuities, along which the characteristic speed is constant.
 ]
 
 #note[
@@ -5010,12 +5329,16 @@ The scalar one-dimensional conservation law was treated completely in #link(<def
 #part("Solution Methods and Numerical Methods") // 求解方法与数值方法
 = Separation of Variables and Spectral Methods // 分离变量与谱方法
 
-This closing part of the notes collects the classical method of separation of variables — announced already in *Introduction to PDEs* as a basic tool — together with its spectral formulation, and ends with an overview of numerical methods as the bridge from theory to computation. The method in action for the wave equation is developed in #link(<thm:wave-dirichlet-series>)[*Separation of Variables*]; the present chapter treats the general framework and its spectral underpinnings. The deep theory of Fourier series and transforms belongs to Analyse Harmonique and is only used here; the abstract spectral theory of operators is referenced to Analyse Fonctionnelle.
+This closing part of the notes collects the classical method of separation of variables — announced already in *Introduction to PDEs* as a basic tool — together with its spectral formulation, and ends with an overview of numerical methods as the bridge from theory to computation.
+The method in action for the wave equation is developed in #link(<thm:wave-dirichlet-series>)[*Separation of Variables*]; the present chapter treats the general framework and its spectral underpinnings.
+The deep theory of Fourier series and transforms belongs to Analyse Harmonique and is only used here; the abstract spectral theory of operators is referenced to Analyse Fonctionnelle.
 
 == Separation of Variables // 分离变量法
 
 #definition(name: "Separation of Variables")[
-  Let $L$ be a linear homogeneous PDE operator and consider the homogeneous problem $L u = 0$ on a product domain with homogeneous boundary conditions. The *separation of variables* ansatz seeks solutions of the product form $u (x_1, dots, x_d) = X_1 (x_1) dots X_d (x_d)$; substituting into the equation and dividing by the product reduces the PDE to $d$ ordinary differential equations coupled only through a *separation constant* $lambda$. For an evolution equation one writes $u (x, t) = T (t) X (x)$; the spatial factor leads to an eigenvalue problem of Sturm--Liouville type (*Sturm--Liouville Theory*).
+  Let $L$ be a linear homogeneous PDE operator and consider the homogeneous problem $L u = 0$ on a product domain with homogeneous boundary conditions.
+  The *separation of variables* ansatz seeks solutions of the product form $u (x_1, dots, x_d) = X_1 (x_1) dots X_d (x_d)$; substituting into the equation and dividing by the product reduces the PDE to $d$ ordinary differential equations coupled only through a *separation constant* $lambda$.
+  For an evolution equation one writes $u (x, t) = T (t) X (x)$; the spatial factor leads to an eigenvalue problem of Sturm--Liouville type (*Sturm--Liouville Theory*).
 ] <def:separation-variables>
 
 #example(name: "Heat Equation on an Interval")[
@@ -5031,7 +5354,7 @@ This closing part of the notes collects the classical method of separation of va
   $
     lambda_k = (k pi / L)^2, quad X_k (x) = sin (k pi x / L), quad k = 1, 2, dots,
   $
-  and the temporal factor solves $T_k' = -lambda_k T_k$, so $T_k (t) = e^(-lambda_k t)$. Superposition gives
+  and the temporal factor solves $T'_k = -lambda_k T_k$, so $T_k (t) = e^(-lambda_k t)$. Superposition gives
   $
     u (x, t) = sum_(k=1)^oo c_k e^(-(k pi/L)^2 t) sin (k pi x/L), quad c_k = 2/L integral_0^L g (x) sin (k pi x / L) dif x,
   $
@@ -5085,11 +5408,11 @@ This closing part of the notes collects the classical method of separation of va
   $
     integral_a^b (phi_m L phi_n - phi_n L phi_m) dif x = 0
   $
-  by integration by parts — the boundary terms vanish because $phi_m$, $phi_n$ satisfy the same separated boundary conditions (the Wronskian boundary term $p (phi_m phi_n' - phi_n phi_m')$ is zero at both endpoints). Since $L phi_k = lambda_k w phi_k$,
+  by integration by parts — the boundary terms vanish because $phi_m$, $phi_n$ satisfy the same separated boundary conditions (the Wronskian boundary term $p (phi_m phi'_n - phi_n phi'_m)$ is zero at both endpoints). Since $L phi_k = lambda_k w phi_k$,
   $
     (lambda_n - lambda_m) integral_a^b w phi_m phi_n dif x = 0,
   $
-  and the eigenvalues are real (take $m = n$, the integrand of the boundary term is $p (phi_m phi_m' - phi_m phi_m') = 0$, giving $(lambda_n - overline(lambda_n)) integral w abs(phi_n)^2 = 0$). Completeness and discreteness follow from the spectral theorem for compact self-adjoint operators applied to the resolvent $(-L)^(-1)$; see Analyse Fonctionnelle.
+  and the eigenvalues are real (take $m = n$, the integrand of the boundary term is $p (phi_m phi'_m - phi_m phi'_m) = 0$, giving $(lambda_n - overline(lambda_n)) integral w abs(phi_n)^2 = 0$). Completeness and discreteness follow from the spectral theorem for compact self-adjoint operators applied to the resolvent $(-L)^(-1)$; see Analyse Fonctionnelle.
 ]
 
 #example(name: "Legendre Polynomials")[
@@ -5103,7 +5426,7 @@ This closing part of the notes collects the classical method of separation of va
 == Applications to the Model Equations // 在三大模型方程中的应用
 
 #example(name: "Laplace Equation on a Rectangle")[
-  Consider $Delta u = 0$ in the rectangle $(0, a) times (0, b)$ with $u (0, y) = u (a, y) = 0$, $u (x, 0) = 0$, $u (x, b) = g (x)$. Writing $u = X (x) Y (y)$ gives $X''/X = -Y''/Y = -lambda$; the $x$-problem with Dirichlet conditions yields $lambda_k = (k pi/a)^2$, $X_k = sin (k pi x/a)$, and $Y_k'' - lambda_k Y_k = 0$ with $Y_k (0) = 0$ gives $Y_k (y) = sinh (k pi y/a)$. Hence
+  Consider $Delta u = 0$ in the rectangle $(0, a) times (0, b)$ with $u (0, y) = u (a, y) = 0$, $u (x, 0) = 0$, $u (x, b) = g (x)$. Writing $u = X (x) Y (y)$ gives $X''/X = -Y''/Y = -lambda$; the $x$-problem with Dirichlet conditions yields $lambda_k = (k pi/a)^2$, $X_k = sin (k pi x/a)$, and $Y''_k - lambda_k Y_k = 0$ with $Y_k (0) = 0$ gives $Y_k (y) = sinh (k pi y/a)$. Hence
   $
     u (x, y) = sum_(k=1)^oo c_k sinh (k pi y/a) sin (k pi x/a), quad c_k = 2/(a sinh (k pi b/a)) integral_0^a g (x) sin (k pi x/a) dif x,
   $
@@ -5123,7 +5446,9 @@ This closing part of the notes collects the classical method of separation of va
 ] <ex:laplace-disk>
 
 #note[
-  The model equations are solved by the same machinery: the spatial part always reduces to a Sturm--Liouville problem whose eigenfunctions diagonalize the PDE, and the temporal (or remaining) factor is an ODE in the eigenbasis. This is the *spectral viewpoint*: the heat equation contracts modes ($e^(-lambda_k t)$), the wave equation rotates them ($e^(+-"i" sqrt(lambda_k) t)$ — developed in detail in *Wave Equation*), and the Laplace equation extends them harmonically ($r^n$). The spectral method of *Separation of Variables and Spectral Methods* discretizes precisely these expansions.
+  The model equations are solved by the same machinery: the spatial part always reduces to a Sturm--Liouville problem whose eigenfunctions diagonalize the PDE, and the temporal (or remaining) factor is an ODE in the eigenbasis.
+  This is the *spectral viewpoint*: the heat equation contracts modes ($e^(-lambda_k t)$), the wave equation rotates them ($e^(+-"i" sqrt(lambda_k) t)$ — developed in detail in *Wave Equation*), and the Laplace equation extends them harmonically ($r^n$).
+  The spectral method of *Separation of Variables and Spectral Methods* discretizes precisely these expansions.
 ]
 
 = Numerical Methods for PDEs // PDE 数值方法
