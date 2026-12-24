@@ -6206,6 +6206,12 @@ What closes the gap is finiteness, and the argument uses nothing about the addit
 
 The same step recurs in #link(<thm:zn-field-iff-prime>)[the criterion for $bb(Z)_n$] stated below and, in *Finite Fields*, identifies the finite domains of order $p^n$ with $bb(F)_(p^n)$.
 
+#definition(name: "Field of Fractions")[
+  Let $R$ be an integral domain. A *field of fractions*, or *quotient field*, of $R$ is a field $F$ containing $R$ as a subring such that every element of $F$ can be written as $a b^(-1)$ with $a, b in R$ and $b != 0$.
+] <def:field-of-fractions>
+
+The construction in *Field of Fractions* below shows that every integral domain has such a field, and that it is unique up to isomorphism.
+
 === Finite Rings // 有限环
 
 Finiteness is the hypothesis that turns absence of zero divisors into invertibility, and it does so without commutativity.
@@ -6760,6 +6766,21 @@ The table collects the verdicts; the entries follow from the definitions and the
   Quotients, together with the homomorphism theorems that describe them, form the content of *Ideals and Quotient Rings*.
 ] <note:quotient-preview>
 
+The integers supply examples of many phenomena in ring theory; they do not supply a surprising one.
+The Gaussian integers will, and they are worth introducing once.
+
+#definition(name: "Gaussian Integers")[
+  The *Gaussian integers* are $bb(Z)["i"] = {a + b"i" : a, b in bb(Z)} subset.eq bb(C)$.
+] <def:gaussian-integers>
+
+That $bb(Z)["i"]$ is a subring of $bb(C)$ follows from the subring criterion: it is closed under subtraction, and $(a + b"i")(c + d"i") = (a c - b d) + (a d + b c)"i"$ because $"i"^2 = -1$.
+It is a domain but not a field: $2$ is not a unit, since $1/2 in.not bb(Z)["i"]$.
+The *norm* $N(z) = z overline(z) = a^2 + b^2$ is multiplicative, $N(z w) = N(z) N(w)$, and an element is a unit exactly when its norm is $1$; this leaves $±1$ and $±"i"$.
+Chapter 10 will show that $bb(Z)["i"]$ is Euclidean for this norm, hence a principal ideal domain.
+
+Two quotients of $bb(Z)["i"]$ recur in Chapter 9: $bb(Z)["i"] \/ (1 + "i")$ turns out to be $bb(F)_2$ (#link(<ex:zi-quotient>)[§9.3]), and that fact makes $(1 + "i")$ a maximal ideal (#link(<ex:prime-in-zi>)[§9.4]).
+Both computations rest on one identity, $(1 + "i")(1 - "i") = 2$, which will be quoted twice.
+
 == Field of Fractions // 分式域
 
 An integral domain cancels but does not divide: in $bb(Z)$ the equation $2 x = 1$ has no solution.
@@ -6798,10 +6819,10 @@ On the quotient set define the two operations by
   $a\/b + c\/d = (a d + c b)\/(b d), quad (a\/b)(c\/d) = (a c)\/(b d).$
 ] <eq:fraction-operations>
 
-#definition(name: "Field of Fractions")[
+#definition(name: "Construction of the Field of Fractions")[
   Let $R$ be an integral domain.
   The *field of fractions* of $R$ is the quotient $"Frac"(R) = (R times R^*) \/ equiv$, with elements written $a\/b$ for the class of $(a, b)$ and with the operations of #link(<eq:fraction-operations>)[the display above].
-] <def:field-of-fractions>
+] <def:fraction-construction>
 
 #theorem(name: "The Field of Fractions Is a Field")[
   Let $R$ be an integral domain.
@@ -7242,23 +7263,6 @@ The adjective is local to this book; the condition is the strongest restriction 
   For groups the corresponding class is tiny: a group whose only subgroups are ${e}$ and $G$ is cyclic of prime order, so there is exactly one such group for each prime (#link(<thm:cyclic-subgroups>)[§3.2] with #link(<thm:lagrange>)[Lagrange]).
   For rings the class is larger but still describes itself: the unital members are the division rings, so #link(<thm:strongly-simple-classification>)[the theorem above] answers the ring question by reducing it to the classification of division rings, and stops there.
 ] <note:strongly-simple-vs-groups>
-
-=== A Running Example
-
-The integers supply examples of every phenomenon in this chapter; they do not supply a surprising one.
-The Gaussian integers will, and they are worth introducing once.
-
-#definition(name: "Gaussian Integers")[
-  The *Gaussian integers* are $bb(Z)["i"] = {a + b"i" : a, b in bb(Z)} subset.eq bb(C)$.
-] <def:gaussian-integers>
-
-That $bb(Z)["i"]$ is a subring of $bb(C)$ follows from the subring criterion: it is closed under subtraction, and $(a + b"i")(c + d"i") = (a c - b d) + (a d + b c)"i"$ because $"i"^2 = -1$.
-It is a domain but not a field: $2$ is not a unit, since $1/2 in.not bb(Z)["i"]$.
-The *norm* $N(z) = z overline(z) = a^2 + b^2$ is multiplicative, $N(z w) = N(z) N(w)$, and an element is a unit exactly when its norm is $1$; this leaves $±1$ and $±"i"$.
-Chapter 10 will show that $bb(Z)["i"]$ is Euclidean for this norm, hence a principal ideal domain.
-
-Two quotients of $bb(Z)["i"]$ carry the chapter: $bb(Z)["i"] \/ (1 + "i")$ turns out to be $bb(F)_2$ (#link(<ex:zi-quotient>)[§9.3]), and that fact makes $(1 + "i")$ a maximal ideal (#link(<ex:prime-in-zi>)[§9.4]).
-Both computations rest on one identity, $(1 + "i")(1 - "i") = 2$, which will be quoted twice.
 
 == Quotient Rings // 商环
 
@@ -7886,6 +7890,23 @@ and uniqueness says that the unit $u$, the irreducibles $p_i$ and the exponents 
 $bb(Z)$ is the prototype, and #link(<cor:fundamental-theorem-arithmetic>)[the fundamental theorem of arithmetic] is proved in §10.4 rather than assumed.
 $bb(Z)["i"]$ is a UFD for the same reason, once the Euclidean property is available.
 
+#proposition(name: "Greatest Common Divisors Exist in a UFD")[
+  Let $R$ be a unique factorization domain and $a, b in R$, not both zero.
+  Then $a$ and $b$ have a greatest common divisor, unique up to associates.
+] <prop:gcd-in-ufd>
+
+#proof[
+  If $b = 0$ (or $a = 0$), then $a$ (respectively $b$) is a greatest common divisor: it divides both elements and every common divisor divides it. Assume now $a, b != 0$.
+
+  Multiply each by a unit if necessary and collect the finitely many irreducibles occurring in either factorisation into a common list $p_1, dots, p_k$ of pairwise non-associate irreducibles, so that
+  $
+    a = u product_(i=1)^k p_i^(m_i), quad quad b = v product_(i=1)^k p_i^(n_i),
+  $
+  with $u, v in R^times$ and $m_i, n_i >= 0$. Set $d = product_(i=1)^k p_i^(min(m_i, n_i))$. Then $d | a$ and $d | b$. If $e$ is a common divisor of $a$ and $b$, factor $e$ into irreducibles; every irreducible factor of $e$ divides both $a$ and $b$, hence is associate to some $p_i$, and its exponent in $e$ cannot exceed either $m_i$ or $n_i$, hence cannot exceed $min(m_i, n_i)$. Therefore $e | d$, and $d$ is a gcd. Uniqueness up to associates follows from #link(<prop:divisibility-properties>)[the divisibility proposition].
+]
+
+In a PID the gcd is moreover a linear combination of $a$ and $b$; see #link(<prop:gcd-in-pid>)[§10.3].
+
 === Irreducible Means Prime
 
 #theorem(name: "Irreducible equals prime in a UFD")[
@@ -7988,6 +8009,11 @@ The examples in the rest of the chapter are all of the second kind, and the ladd
   It is not a field, so the class of PIDs is strictly larger than the class of fields.
 ] <ex:z-pid>
 
+#example(name: "The Gaussian integers.")[
+  The Gaussian integers $bb(Z)["i"]$ (#link(<def:gaussian-integers>)[§8.6]) are a PID: with the norm $N(a + b"i") = a^2 + b^2$, dividing $z$ by $w != 0$ and rounding the coordinates of $z\/w$ produces a remainder $r$ with $N(r) < N(w)$, so $bb(Z)["i"]$ is Euclidean and hence a PID (#link(<ex:gaussian-euclidean>)[§10.4], #link(<thm:ed-pid>)[§10.4]).
+  Like $bb(Z)$, it is not a field.
+] <ex:zi-pid>
+
 === Prime and Maximal Ideals
 
 #theorem(name: "Prime ideals are maximal in a PID")[
@@ -8009,6 +8035,14 @@ The examples in the rest of the chapter are all of the second kind, and the ladd
 This is the coincidence announced at the end of #link(<thm:maximal-iff-field>)[§9.4], where it was said that the two notions agree in the rings of this chapter.
 It is also the reason the two words are worth keeping apart: they agree in $bb(Z)$ and will disagree in $bb(Z)[x]$ (Chapter 11).
 
+#lemma(name: "Irreducible elements generate maximal ideals in a PID")[
+  Let $R$ be a PID and $p in R$ irreducible. Then $(p)$ is a maximal ideal of $R$.
+] <lem:pid-irreducible-maximal>
+
+#proof[
+  Let $(p) subset.eq J subset.eq R$. Since $R$ is a PID, $J = (b)$ for some $b in R$, and the inclusion $(p) subset.eq (b)$ means $b | p$. As $p$ is irreducible, $b$ is a unit or an associate of $p$, so $J = R$ or $J = (p)$. Hence $(p)$ is maximal.
+]
+
 #theorem(name: "Irreducible equals prime in a PID")[
   Let $R$ be a PID and $a in R$ a nonzero nonunit.
   Then $a$ is irreducible if and only if $a$ is prime.
@@ -8018,36 +8052,42 @@ It is also the reason the two words are worth keeping apart: they agree in $bb(Z
   One direction is #link(<thm:prime-implies-irreducible>)[§10.1], valid in every domain.
 
   For the other, let $a$ be irreducible.
-  An ideal containing $(a)$ has the form $(b)$ with $(a) subset.eq (b)$, that is, $b | a$.
-  Since $a$ is irreducible, $b$ is a unit or an associate of $a$, so $(b) = R$ or $(b) = (a)$; hence $(a)$ is maximal.
-  By #link(<thm:pid-prime-maximal>)[the theorem above] $(a)$ is prime, and by the dictionary $a$ is prime.
+  By #link(<lem:pid-irreducible-maximal>)[the lemma above], $(a)$ is maximal; by #link(<thm:pid-prime-maximal>)[the theorem above] it is prime, and by the dictionary $a$ is prime.
 ]
 
 === From a PID to a UFD
+
+#lemma(name: "Ascending chains of ideals stabilize in a PID")[
+  Let $R$ be a PID. Every ascending chain of ideals
+  $
+    I_1 subset.eq I_2 subset.eq dots.c
+  $
+  is eventually constant: there is $N$ with $I_n = I_N$ for all $n >= N$.
+] <lem:pid-acc>
+
+#proof[
+  Let $I = union.big_(n >= 1) I_n$. This is an ideal: an element of $I$ lies in some $I_m$, and a sum or product of two such elements lies in the larger of the two stages. Since $R$ is a PID, $I = (a)$ for some $a in R$; but $a$ lies in some $I_N$, so $I subset.eq I_N$, and the chain is constant from $N$ onwards.
+]
 
 #theorem(name: "A PID is a UFD")[
   Every principal ideal domain is a unique factorization domain.
 ] <thm:pid-ufd>
 
 #proof[
-  *Step 1: no infinite ascending chain.*
-  Let $I_1 subset.eq I_2 subset.eq dots.c$ be an ascending chain of ideals and let $I$ be its union.
-  The union is an ideal: an element of $I$ lies in some $I_m$, and a sum or product of two such elements lies in the larger of the two stages.
-  Since $R$ is a PID, $I = (a)$; but $a$ lies in some $I_n$, so $I subset.eq I_n$ and the chain is constant from $n$ onwards.
-
-  *Step 2: existence.*
+  *Existence.*
   Suppose a nonzero nonunit $a$ is not a product of irreducibles.
   Then $a$ is not irreducible, so $a = b c$ with both factors nonunits; if both were products of irreducibles, so would $a$ be, so at least one factor $a_1$ is not a product of irreducibles.
   Also $(a) subset (a_1)$ strictly, because $b$ is not a unit.
-  Iterating produces an infinite strictly ascending chain of principal ideals, contradicting Step 1.
+  Iterating produces an infinite strictly ascending chain of principal ideals, contradicting #link(<lem:pid-acc>)[the lemma above].
 
-  *Step 3: uniqueness.*
+  *Uniqueness.*
   Suppose $p_1 dots.c p_r = q_1 dots.c q_s$ with all factors irreducible.
-  The element $p_1$ is prime by #link(<thm:pid-irreducible-prime>)[the theorem above] and divides the right-hand side, so $p_1 | q_j$ for some $j$; as $q_j$ is irreducible, $p_1$ and $q_j$ are associates.
+  By #link(<lem:pid-irreducible-maximal>)[the lemma on irreducible ideals], $(p_1)$ is maximal, hence prime by #link(<thm:pid-prime-maximal>)[the theorem above]; so $p_1$ is prime by the dictionary, and divides $q_1 dots.c q_s$.
+  Hence $p_1 | q_j$ for some $j$; as $q_j$ is irreducible, $p_1$ and $q_j$ are associates.
   Cancel $p_1$ by #link(<prop:cancellation-domain>)[cancellation] and repeat: the two lists are exhausted together, so $r = s$ and the factors agree up to order and associates.
 ]
 
-#proposition(name: "Greatest common divisors exist in a PID")[
+#proposition(name: "Greatest Common Divisors and Bézout's Identity in a PID")[
   Let $R$ be a PID and $a, b in R$, not both zero.
   Then $a$ and $b$ have a greatest common divisor $d$, unique up to associates, and $(a, b) = (d)$; moreover $d = r a + s b$ for some $r, s in R$.
 ] <prop:gcd-in-pid>
@@ -8118,7 +8158,7 @@ What the identity buys is the ability to replace an element by a strictly smalle
   and when $r = 0$ the identity holds trivially.
 
   So $bb(Z)["i"]$ is Euclidean, hence a PID and a UFD by #link(<cor:ed-ufd>)[the corollary below].
-  This is the promise made when the Gaussian integers were introduced in #link(<def:gaussian-integers>)[§9.1].
+  This is the promise made when the Gaussian integers were introduced in #link(<def:gaussian-integers>)[§8.6].
 ] <ex:gaussian-euclidean>
 
 #figure(
