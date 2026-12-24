@@ -6082,6 +6082,8 @@ First forbid zero divisors: a product may vanish only if a factor does.
 Then demand that every nonzero element be invertible: division becomes available.
 Between the two lies a sharp finiteness phenomenon — in a finite ring the second condition follows from the first — which explains why the arithmetic of $bb(Z)_p$ behaves like linear algebra.
 
+=== Integral Domains, Division Rings, and Fields // 整环、除环与域
+
 #definition(name: "Integral Domain")[
   An *integral domain*, or simply a *domain*, is a commutative unital ring $R$ with $R != {0}$ and no zero divisors: $a b = 0$ implies $a = 0$ or $b = 0$.
 ] <def:integral-domain>
@@ -6105,6 +6107,14 @@ Cancellation is a genuine gain — $bb(Z)_6$ cancels nothing nontrivially — bu
 #definition(name: "Field")[
   A *field* is a commutative division ring, that is, a commutative unital ring $R != {0}$ with $R^times = R backslash {0}$.
 ] <def:field>
+
+#property(name: "Division Rings and Fields Have No Zero Divisors")[
+  Every division ring, and hence every field, has no zero divisors.
+] <prop:division-ring-no-zero-divisors>
+
+#proof[
+  Let $R$ be a division ring and suppose $a != 0$. If $a b = 0$, then $b = a^(-1)(a b) = a^(-1) dot 0 = 0$; if $b a = 0$, then $b = (b a) a^(-1) = 0$. Thus no nonzero element is a left or right zero divisor. A field is a division ring by definition, so it has no zero divisors as well.
+]
 
 Commutativity is the only condition the second definition adds, so a field is exactly a division ring in which $a b = b a$, and the division rings that are not fields are the non-commutative ones.
 The zero ring is excluded twice over: a division ring is required to be nonzero, and in the zero ring $R^times = {0}$ while $R backslash {0} = emptyset$.
@@ -6157,12 +6167,31 @@ The four words of the ladder — field, division ring, domain, unital ring — a
   + If $R$ is a field, then $R$ is an integral domain.
   + If $R$ is a finite integral domain, then $R$ is a field.
   + Consequently a finite commutative nonzero ring is a field exactly when it is an integral domain, and a field is always a division ring.
+
+  The ladder of classes and the implications among them are drawn in #link(<fig:ring-hierarchy>)[the hierarchy figure below].
 ] <thm:ladder-relations>
 
+#figure(
+  image("img/ring-hierarchy.svg", width: 84%),
+  caption: [The lattice of ring classes. Commutativity and a multiplicative
+    identity are independent conditions on a ring, so their conjunction is a
+    class of its own, the commutative unital ring, and the classes form a
+    lattice rather than a chain. From that junction the ladder climbs through
+    the integral domain to the field, the last steps being the divisibility
+    refinements of *Divisibility Theory*; the branch on the right adjoins
+    inverses without commutativity and reaches the same field from below.
+    Every arrow names the condition it adds, and every box carries one example
+    of its class.],
+  placement: auto,
+  supplement: [Fig.],
+) <fig:ring-hierarchy>
+
+Every arrow of the figure is strict, and each rung has a named witness: $2 bb(Z)$ is a commutative ring without identity, $M_2(bb(R))$ a unital ring that is not a division ring, $bb(Z)_6$ a commutative unital ring with zero divisors, $bb(Z)[x]$ a domain that is not a principal ideal domain, $k[x]$ a Euclidean domain that is not a field, and $bb(H)$ a division ring that is not a field.
+No implication reverses.
+The single arrow without a witness in this book is the passage from a principal ideal domain to a Euclidean domain: such rings exist, and #link(<note:hierarchy-strictness>)[the note on strictness] in *Divisibility Theory* records that none is exhibited here.
+
 #proof[
-  (1) Let $F$ be a field and $a b = 0$ with $a != 0$.
-  Then $b = a^(-1) (a b) = a^(-1) dot 0 = 0$.
-  A field is commutative, unital and nonzero by definition, so the defining conditions of a domain are met.
+  (1) A field is a division ring by definition, hence has no zero divisors by #link(<prop:division-ring-no-zero-divisors>)[the property above]; being commutative, unital and nonzero, it is an integral domain.
 
   (2) Let $R$ be a finite domain and $a in R$ nonzero, and consider the map $mu_a: R -> R$, $x |-> a x$.
   It is injective, because $a x = a y$ gives $x = y$ by #link(<prop:cancellation-domain>)[cancellation].
@@ -6201,15 +6230,7 @@ The statements below sharpen #link(<thm:ladder-relations>)[item (2) of the theor
   Hence $c$ is a two-sided inverse of $b$.
 ]
 
-#corollary(name: "Finite Rings Without Zero Divisors Are Division Rings")[
-  Let $R$ be a finite ring with $abs(R) > 1$ and no zero divisors.
-  Then $R$ is a division ring.
-] <cor:finite-no-zero-divisor-division>
-
-#proof[
-  Every nonzero element is then a nonzero element that is not a zero divisor, so #link(<thm:finite-ring-units>)[the theorem above] makes $R$ unital and makes every nonzero element a unit.
-]
-
+Thus, when $abs(R) > 1$ and $R$ has no zero divisors, every nonzero element of $R$ is a unit by #link(<thm:finite-ring-units>)[the theorem above], so $R$ is a division ring.
 Commutativity is the one condition still missing, and restoring it is a genuine theorem rather than a formal consequence.
 
 #theorem(name: "Wedderburn's Little Theorem")[
@@ -6232,11 +6253,11 @@ Commutativity is the one condition still missing, and restoring it is a genuine 
 
 #corollary(name: "A Finite Ring Without Zero Divisors Is a Field")[
   Let $R$ be a finite ring with $abs(R) > 1$ and no zero divisors.
-  Then $R$ is a field.
+  Then $R$ is a division ring, and hence a field.
 ] <cor:finite-no-zero-divisor-field>
 
 #proof[
-  #link(<cor:finite-no-zero-divisor-division>)[The corollary above] makes $R$ a division ring, and #link(<thm:wedderburn>)[Wedderburn's theorem] makes that division ring commutative.
+  Every nonzero element of $R$ is not a zero divisor, so #link(<thm:finite-ring-units>)[the theorem above] makes every nonzero element a unit and $R$ a division ring. #link(<thm:wedderburn>)[Wedderburn's little theorem] then makes that division ring commutative, hence a field.
 ]
 
 #note(title: "Three routes to one conclusion")[
@@ -6270,25 +6291,6 @@ The arithmetic of the residue class rings $bb(Z)_n$ — when they are fields, an
   Authors who take "field" to include the non-commutative case say *commutative field* for what is called a field here, or reserve *skew field* for $bb(H)$-like structures.
   We keep *field* commutative throughout, so that a field is always the ground structure of linear algebra.
 ] <note:field-convention>
-
-#figure(
-  image("img/ring-hierarchy.svg", width: 84%),
-  caption: [The lattice of ring classes. Commutativity and a multiplicative
-    identity are independent conditions on a ring, so their conjunction is a
-    class of its own, the commutative unital ring, and the classes form a
-    lattice rather than a chain. From that junction the ladder climbs through
-    the integral domain to the field, the last steps being the divisibility
-    refinements of *Divisibility Theory*; the branch on the right adjoins
-    inverses without commutativity and reaches the same field from below.
-    Every arrow names the condition it adds, and every box carries one example
-    of its class.],
-  placement: auto,
-  supplement: [Fig.],
-) <fig:ring-hierarchy>
-
-Every arrow of the figure is strict, and each rung has a named witness: $2 bb(Z)$ is a commutative ring without identity, $M_2(bb(R))$ a unital ring that is not a division ring, $bb(Z)_6$ a commutative unital ring with zero divisors, $bb(Z)[x]$ a domain that is not a principal ideal domain, $k[x]$ a Euclidean domain that is not a field, and $bb(H)$ a division ring that is not a field.
-No implication reverses.
-The single arrow without a witness in this book is the passage from a principal ideal domain to a Euclidean domain: such rings exist, and #link(<note:hierarchy-strictness>)[the note on strictness] in *Divisibility Theory* records that none is exhibited here.
 
 == Characteristic and Prime Fields // 环的特征与素域
 
