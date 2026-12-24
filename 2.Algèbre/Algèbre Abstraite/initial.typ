@@ -1465,6 +1465,10 @@ Intersections, unions, products and sums each preserve or lose the
 subgroup property, and the criteria below are used constantly in what
 follows.
 
+Subgroup inclusion is transitive: if $K <= H <= G$, then $K <= G$,
+since the operation of $K$ is the restriction of that of $H$ and hence
+of that of $G$.
+
 #theorem(name: "Product of Two Subgroups")[
   Let $H, K <= G$ be subgroups of a group $G$. Then $H K <= G$ if and
   only if $H K = K H$.
@@ -2626,6 +2630,20 @@ those stable under the natural "change of frame" of the group.
   certifies $N$ normal in $H$.
 ]
 
+#note(title: "A normal subgroup times a subgroup")[
+  If one factor is normal in $G$ and the other is merely a subgroup,
+  the product is still a subgroup, but it need not be normal. Indeed,
+  if $N lt.closed.eq G$ and $M <= G$, then $m N = N m$ for every
+  $m in M$, so $M N = N M$ and
+  #link(<thm:product-of-subgroups>)[the product criterion] makes $N M$
+  a subgroup. Normality may fail: in $S_4$, $N = V_4 lt.closed.eq S_4$
+  and $M = ⟨(1 2)⟩ <= S_4$ give a subgroup $N M$ of order $8$ (by
+  #link(<thm:product-counting>)[the counting formula], since
+  $V_4 inter ⟨(1 2)⟩ = {e}$); conjugation by $(1 2 3)$ sends
+  $(1 2) in N M$ to $(2 3) in.not N M$, so $N M$ is not normal in
+  $S_4$.
+] <note:normal-times-subgroup>
+
 #caution(title: "Normality is not transitive")[
   Normality is *not transitive*: $N lt.closed H$ and $H lt.closed G$
   together do not force $N lt.closed G$. In $A_4$, the
@@ -3635,14 +3653,14 @@ recovers, up to renaming, exactly the image $"Im" f$.
   The book keeps them apart on purpose. Normality is a property of the kernel, the isomorphism a property of the quotient; and the version proved above is strictly stronger, assuming neither surjectivity nor a prescribed target, and identifying $G \/ "Ker" f$ with the actual image $"Im" f$. Every application below recovers the textbook form by observing that $"Im" f$ is the whole of $G'$.
 ] <note:fundamental-homomorphism-names>
 
-#corollary(name: "First Isomorphism Theorem Relative to a Normal Subgroup")[
+#corollary(name: "Noether Isomorphism Theorem")[
   Let $f: G -> G'$ be a surjective group homomorphism and let
   $N lt.closed.eq G$ satisfy $"Ker" f subset.eq N$. Then
   $f(N) lt.closed.eq G'$ and
   $
     G \/ N tilde.equiv G' \/ f(N).
   $
-] <cor:first-isomorphism-relative>
+] <cor:noether-isomorphism>
 
 #proof[
   Since $f$ is surjective, $G' = f(G)$. For $h = f(a) in G'$ and
@@ -3669,7 +3687,7 @@ recovers, up to renaming, exactly the image $"Im" f$.
 
 #figure(
   image("img/first-isomorphism-relative.svg", width: 68%),
-  caption: [The relative form of the First Isomorphism Theorem. A
+  caption: [The Noether Isomorphism Theorem. A
     surjective $f: G -> G'$ with $"Ker" f subset.eq N lt.closed.eq G$
     maps the normal subgroup $N$ onto the normal subgroup $f(N)$, and
     the induced map between the quotients is an isomorphism,
@@ -3677,7 +3695,20 @@ recovers, up to renaming, exactly the image $"Im" f$.
     normality, as in the classical diagram of the theorem.],
   placement: auto,
   supplement: [Fig.],
-) <fig:first-isomorphism-relative>
+) <fig:noether-isomorphism>
+
+#note(title: "Relation to the Correspondence Theorem")[
+  The Noether Isomorphism Theorem is the quotient-correspondence part
+  of #link(<thm:correspondence>)[the Correspondence Theorem] in its
+  surjective form. If $f: G -> G'$ is surjective with kernel
+  $K subset.eq N lt.closed.eq G$, the lattice bijection of
+  #link(<cor:correspondence-homomorphism>)[the correspondence theorem
+    for a surjective homomorphism] sends $N$ to $f(N)$, and the general
+  quotient correspondence $G \/ M tilde.equiv G' \/ f(M)$ specializes
+  to $G \/ N tilde.equiv G' \/ f(N)$. The Noether theorem isolates this
+  single isomorphism; the Correspondence Theorem packages it with the
+  full lattice structure of the subgroups containing the kernel.
+] <note:noether-vs-correspondence>
 
 The theorem unpacks into a *factorization* of $f$, which is often
 more useful in practice than the bare isomorphism.
@@ -3958,21 +3989,101 @@ The hypothesis $"Ker" f subset.eq K$ cannot be dropped: for the residue map $bb(
 ]
 
 #corollary(name: "Correspondence Theorem for a Surjective Homomorphism")[
-  Let $f: G -> G'$ be a *surjective* group homomorphism with $K = "Ker" f$. The assignments
+  Let $f: G -> G'$ be a *surjective* group homomorphism with
+  $K = "Ker" f$. The assignments
   $
     M |-> f(M), quad L |-> f^(-1)(L)
   $
-  are mutually inverse, inclusion-preserving bijections between
-  ${M <= G | K subset.eq M}$ and the subgroups of $G'$.
-  Under them, $M lt.closed.eq G$ "iff" $f(M) lt.closed.eq G'$.
+  are mutually inverse bijections between the subgroups $M$ of $G$ with
+  $K subset.eq M$ and the subgroups of $G'$; they preserve and reflect
+  inclusion. Moreover, for all such $M, M_1, M_2$:
+  + $f(M_1 inter M_2) = f(M_1) inter f(M_2)$ and
+    $f(⟨M_1 union M_2⟩) = ⟨f(M_1) union f(M_2)⟩$;
+  + $[G : M] = [G' : f(M)]$, and $[M_2 : M_1] = [f(M_2) : f(M_1)]$
+    whenever $M_1 subset.eq M_2$;
+  + $M lt.closed.eq G$ if and only if $f(M) lt.closed.eq G'$; in that
+    case $G \/ M tilde.equiv G' \/ f(M)$ and
+    $M \/ K tilde.equiv f(M)$;
+  + for $K subset.eq M_1 subset.eq M_2 <= G$, one has
+    $M_1 lt.closed.eq M_2$ if and only if
+    $f(M_1) lt.closed.eq f(M_2)$, and then
+    $M_2 \/ M_1 tilde.equiv f(M_2) \/ f(M_1)$;
+  + $M_1$ and $M_2$ are conjugate in $G$ if and only if $f(M_1)$ and
+    $f(M_2)$ are conjugate in $G'$;
+  + $f(N_(G)(M)) = N_(G')(f(M))$.
 ] <cor:correspondence-homomorphism>
 
 #proof[
-  Images and preimages of subgroups are subgroups by #link(<prop:group-homomorphism-properties>)[§5.1 properties (4) and (5)].
-  *$f(f^(-1)(L)) = L$* for every subgroup $L <= G'$, because $f$ is surjective.
-  *$f^(-1)(f(M)) = M$* for every subgroup $M <= G$ with $K subset.eq M$, by #link(<lem:preimage-of-image>)[§5.3].
-  Hence the two assignments are mutually inverse, and both are inclusion-preserving.
-  Finally, if $M lt.closed.eq G$ then $f(M) lt.closed.eq f(G) = G'$ by property (4), while if $L lt.closed.eq G'$ then $f^(-1)(L) lt.closed.eq G$ by property (5).
+  *Bijection and inclusion.* Images and preimages of subgroups are
+  subgroups by #link(<prop:group-homomorphism-properties>)[§5.1
+    properties (4) and (5)]. $f(f^(-1)(L)) = L$ for every subgroup
+  $L <= G'$, because $f$ is surjective, and
+  $f^(-1)(f(M)) = M$ for every $M$ containing $K$ by
+  #link(<lem:preimage-of-image>)[§5.3]. Hence the two assignments are
+  mutually inverse. Both are inclusion-preserving; and if
+  $f(M_1) subset.eq f(M_2)$, applying $f^(-1)$ gives
+  $M_1 subset.eq M_2$, so inclusion is reflected as well.
+
+  *Intersections and joins.* The inclusion
+  $f(M_1 inter M_2) subset.eq f(M_1) inter f(M_2)$ is immediate.
+  Conversely, if $y = f(m_1) = f(m_2)$ with $m_i in M_i$, then
+  $m_1 m_2^(-1) in K subset.eq M_2$, so $m_1 in M_1 inter M_2$ and
+  $y in f(M_1 inter M_2)$. For the join,
+  $f(⟨M_1 union M_2⟩) = ⟨f(M_1 union M_2)⟩$ — a homomorphism sends
+  products and inverses to products and inverses — and
+  $f(M_1 union M_2) = f(M_1) union f(M_2)$, giving
+  $f(⟨M_1 union M_2⟩) = ⟨f(M_1) union f(M_2)⟩$.
+
+  *Index.* For $M$ containing $K$, the map
+  $g M |-> f(g) f(M)$ is a bijection between the left cosets of $M$ in
+  $G$ and those of $f(M)$ in $G'$: well-definedness is immediate;
+  injectivity follows because $f(g)^(-1) f(g') in f(M)$ forces
+  $g^(-1) g' in f^(-1)(f(M)) = M$; and surjectivity follows from the
+  surjectivity of $f$. Applying the same argument to the restriction of
+  $f$ to $M_2$ gives $[M_2 : M_1] = [f(M_2) : f(M_1)]$ whenever
+  $K subset.eq M_1 subset.eq M_2$.
+
+  *Normality and quotients.* Let $M$ contain $K$. If $M lt.closed.eq G$,
+  #link(<cor:noether-isomorphism>)[the Noether Isomorphism Theorem]
+  gives $f(M) lt.closed.eq G'$ and
+  $G \/ M tilde.equiv G' \/ f(M)$. Conversely, if
+  $f(M) lt.closed.eq G'$, then for $g in G$ and $m in M$,
+  $
+    f(g m g^(-1)) = f(g) f(m) f(g)^(-1) in f(M),
+  $
+  so $g m g^(-1) in f^(-1)(f(M)) = M$ by
+  #link(<lem:preimage-of-image>)[§5.3], and $M lt.closed.eq G$. The
+  restriction of $f$ to $M$ is a surjective homomorphism $M -> f(M)$
+  with kernel $K$, so #link(<cor:fundamental-homomorphism>)[the
+  fundamental theorem] gives $M \/ K tilde.equiv f(M)$.
+
+  For a chain $K subset.eq M_1 subset.eq M_2 <= G$, applying the same
+  Noether argument to the restriction of $f$ to $M_2$ gives
+  $M_1 lt.closed.eq M_2 arrow.r.double f(M_1) lt.closed.eq f(M_2)$
+  and $M_2 \/ M_1 tilde.equiv f(M_2) \/ f(M_1)$. Conversely, if
+  $f(M_1) lt.closed.eq f(M_2)$, then for $m_1 in M_1$ and $m_2 in M_2$,
+  $
+    f(m_2 m_1 m_2^(-1)) = f(m_2) f(m_1) f(m_2)^(-1) in f(M_1),
+  $
+  so $m_2 m_1 m_2^(-1) in f^(-1)(f(M_1)) = M_1$ by
+  #link(<lem:preimage-of-image>)[§5.3].
+
+  *Conjugacy.* If $M_2 = g M_1 g^(-1)$, then
+  $f(M_2) = f(g) f(M_1) f(g)^(-1)$. Conversely, if
+  $f(M_2) = g' f(M_1) (g')^(-1)$, choose $g in G$ with $f(g) = g'$;
+  then $f(g M_1 g^(-1)) = f(M_2)$. Both $g M_1 g^(-1)$ and $M_2$
+  contain $K$, so injectivity of the lattice bijection gives
+  $g M_1 g^(-1) = M_2$.
+
+  *Normalizer.* Since $K lt.closed.eq G$ and $K subset.eq M$, one has
+  $K subset.eq N_(G)(M)$, so $N_(G)(M)$ lies in the domain of the
+  bijection. For $g in G$, using injectivity on subgroups containing
+  $K$,
+  $
+    g in N_(G)(M) <==> g M g^(-1) = M <==> f(g) f(M) f(g)^(-1) = f(M) <==> f(g) in N_(G')(f(M)).
+  $
+  Surjectivity of $f$ therefore gives
+  $f(N_(G)(M)) = N_(G')(f(M))$.
 ]
 
 The quotient form above is the special case $f = pi$ of this statement: $"Ker" pi = N$, so the subgroups of $G$ containing $N$ are precisely those containing $"Ker" pi$, and $f(M) = M \/ N$.
