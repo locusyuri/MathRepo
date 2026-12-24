@@ -5958,6 +5958,10 @@ The inventory counts the elements of a ring in only one entry, and the count is 
   The zero ring is therefore the only ring in which the identity collapses, and "$R$ is nonzero" is the same as "$1 != 0$" once unitality is assumed.
 ]
 
+#definition(name: "Ring with Zero Multiplication")[
+  A ring $R$ has *zero multiplication* if $a b = 0$ for all $a, b in R$.
+] <def:zero-multiplication-ring>
+
 The collapse $1 = 0$ is the one degeneration the definitions tolerate silently, and it is excluded by hand whenever a statement would become vacuous: an integral domain will be required nonzero, a field will be one automatically.
 
 == Subrings and Ring Homomorphisms // 子环与环同态
@@ -6529,10 +6533,29 @@ The same example suggests a question the group theory already answers: when does
   Conversely, if $n = u v$ with $1 < u, v < n$, then $overline(u)$ and $overline(v)$ are nonzero while their product is $overline(0)$, so $bb(Z)_n$ is not a domain and hence, by #link(<thm:ladder-relations>)[item (1) of the ladder relations], not a field.
 ]
 
+#theorem(name: "Units and Zero Divisors in $bb(Z)_n$")[
+  Let $n >= 1$ and let $overline(a) in bb(Z)_n$ be a nonzero class.
+  If $gcd(a, n) = 1$, then $overline(a)$ is a unit; otherwise $overline(a)$ is a zero divisor.
+
+  Consequently, $bb(Z)_n^times$ is an abelian group of order $phi(n)$.
+] <thm:zn-units-zero-divisors>
+
+#proof[
+  Suppose first that $gcd(a, n) = 1$. By Bézout, there are integers $u, v$ with $u a + v n = 1$, so reducing modulo $n$ gives $[u][a] = [1]$; hence $[a]$ is a unit (and $[a][u] = [1]$ by commutativity).
+
+  Conversely, suppose $d = gcd(a, n) > 1$. Since $[a] != [0]$, $n$ does not divide $a$, so $d < n$. Thus $b = n / d$ satisfies $1 <= b < n$, so $[b]$ is nonzero, while
+  $
+    a b = a (n / d) = (a / d) n equiv 0 \pmod n.
+  $
+  Hence $[a][b] = [0]$ and $[a]$ is a zero divisor.
+
+  Therefore the units are exactly the classes $[a]$ with $gcd(a, n) = 1$. By the definition of Euler's totient function (#link(<cor:cyclic-generators>)[§3.2]), there are $phi(n)$ such classes; units form a group by #link(<prop:units-form-group>)[§8.1], and it is abelian because multiplication in $bb(Z)_n$ is commutative.
+]
+
 #example(name: "Units and zero divisors in $bb(Z)_n$.")[
   In $bb(Z)_6$ the classes $overline(2)$ and $overline(3)$ are nonzero zero divisors, while $overline(1)$ and $overline(5)$ are the units.
   In $bb(Z)_4$ the only zero divisor is $overline(2)$, with $overline(2)^2 = overline(0)$.
-  In general $overline(a)$ is a unit if and only if $gcd(a, n) = 1$, so $bb(Z)_n^times$ has $phi(n)$ elements, and every other nonzero class is a zero divisor.
+  These illustrate #link(<thm:zn-units-zero-divisors>)[the theorem above].
 ] <ex:zn-zero-divisors>
 
 === Cyclic Rings // 循环环
@@ -6553,11 +6576,7 @@ $
 distributivity turning it into $(k a)(l a) = (k l m) a$.
 Classifying cyclic rings therefore reduces to classifying the possible scalars $m$: one integer, sitting on top of the two models that classify cyclic groups.
 
-#definition(name: "Ring with Zero Multiplication")[
-  A ring $R$ has *zero multiplication* if $a b = 0$ for all $a, b in R$.
-] <def:zero-multiplication-ring>
-
-Every abelian group becomes a ring with zero multiplication once all products are declared to vanish, so these rings are as numerous as abelian groups.
+Every abelian group becomes a ring with zero multiplication (#link(<def:zero-multiplication-ring>)[the definition in §8.1]) once all products are declared to vanish, so these rings are as numerous as abelian groups.
 They are the degenerate cyclic cases, written $bb(Z)^0$ and $bb(Z)_n^0$ below; both are cyclic, and nonzero as soon as the underlying group is.
 
 The next result uses no more than the additive group.
