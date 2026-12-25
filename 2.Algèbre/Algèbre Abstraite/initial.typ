@@ -5909,7 +5909,7 @@ In $bb(Z)$ the units are $±1$; in $bb(Q)$, $bb(R)$ and $bb(C)$ every nonzero el
 ] <def:zero-divisor>
 
 In a commutative ring the three notions coincide, and in a non-commutative ring they may differ.
-The element $0$ is a zero divisor in every ring $R != {0}$, and only there: the definition of a zero divisor excludes $0$ itself precisely so that "$a b = 0$ with $a, b != 0$" expresses a genuine failure of cancellation.
+The element $0$ is excluded from the definition: in every nonzero ring it would qualify trivially as a zero divisor, and excluding it makes "$a b = 0$ with $a, b != 0$" express a genuine failure of cancellation.
 
 #proposition(name: "Regular Elements Form a Semigroup")[
   Let $R$ be a ring. The product of two regular elements of $R$ is regular; hence the regular elements form a semigroup under multiplication. If $R$ is a nonzero unital ring, they also contain $1$ and form a monoid.
@@ -5931,21 +5931,20 @@ The element $0$ is a zero divisor in every ring $R != {0}$, and only there: the 
   (2) If $x = 0$ then $a x a = 0$. Conversely, suppose $a x a = 0$. If $x a != 0$, then $a (x a) = 0$ exhibits $a$ as a left zero divisor; if $x a = 0$ with $x != 0$, then $a$ is a right zero divisor. Both are impossible, so $x = 0$.
 ]
 
-#caution(title: "Units and zero divisors are disjoint")[
-  Let $R$ be a unital ring.
-  If $a in R^times$ and $a b = 0$, then $b = a^(-1) (a b) = 0$, and the right-handed version is the same computation.
-  So no unit is a zero divisor.
-  The converse exclusion is not exhaustive: in $bb(Z)$ every nonzero element is a non-zero-divisor, yet only $±1$ are units, so an element may be neither.
-] <caution:units-not-zero-divisors>
+#proposition(name: "Units and Zero Divisors Are Disjoint")[
+  Let $R$ be a unital ring. If $a in R^times$ and $a b = 0$ or $b a = 0$, then $b = 0$; in particular no unit is a zero divisor.
+] <prop:units-not-zero-divisors>
 
-#definition(name: "Nilpotent and Idempotent Elements")[
-  Let $R$ be a ring. An element $a in R$ is *nilpotent* if $a^k = 0$ for some integer $k >= 1$, and *idempotent* if $a^2 = a$.
-] <def:nilpotent-idempotent>
+#proof[
+  If $a b = 0$, then $b = a^(-1)(a b) = 0$; if $b a = 0$, then $b = (b a) a^(-1) = 0$.
+]
+
+The exclusion is not exhaustive: in $bb(Z)$ every nonzero element is regular, yet only $±1$ are units, so an element may be neither a unit nor a zero divisor.
 
 #proposition(name: "Nilpotent and Idempotent Elements versus Units and Zero Divisors")[
   Let $R$ be a unital ring.
-  + If $a != 0$ is nilpotent, then $a$ is a zero divisor and $1 - a$ is a unit.
-  + If $a != 0, 1$ is idempotent, then $a$ is a zero divisor, and $1 - a$ is again a nonzero nonunit idempotent and a zero divisor.
+  + If $a != 0$ is nilpotent, i.e. $a^k = 0$ for some integer $k >= 1$, then $a$ is a zero divisor and $1 - a$ is a unit.
+  + If $a != 0, 1$ is idempotent, i.e. $a^2 = a$, then $a$ is a zero divisor, and $1 - a$ is again a nonzero nonunit idempotent and a zero divisor.
 ] <prop:nilpotent-idempotent>
 
 #proof[
@@ -6003,9 +6002,9 @@ The structures already met in this book supply most of the entries.
 - $bb(N)$ under the usual operations is *not* a ring: (R1) fails, since
   positive integers have no additive inverse.
 - $M_(n)(R)$ of square matrices over a unital ring: unital and, for $n >= 2$,
-  non-commutative (#link(<def:matrix-ring>)[§8.1]).
+  non-commutative (#link(<def:matrix-ring>)[below]).
 - $R^X$, the set of all maps $X -> R$ with pointwise operations: as
-  commutative as $R$ is (#link(<def:function-ring>)[§8.1]).
+  commutative as $R$ is (#link(<def:function-ring>)[below]).
 - The quaternions $bb(H)$: a division ring that is not a field
   (#link(<ex:quaternion-ring>)[§8.3]).
 
@@ -6016,6 +6015,14 @@ The structures already met in this book supply most of the entries.
 
   The collapse $1 = 0$ is the one degeneration the definitions tolerate silently, and it is excluded by hand whenever a statement would become vacuous: an integral domain will be required nonzero, a field will be one automatically.
 ] <ex:zero-ring-zero-multiplication>
+
+#example(name: "Boolean rings.")[
+  A *Boolean ring* is a ring in which every element is idempotent: $a^2 = a$ for all $a in R$.
+  Such a ring is commutative and, when $R != {0}$, has characteristic $2$: expanding $(a + b)^2 = a + b$ gives $a b + b a = 0$, and expanding $(a + a)^2 = a + a$ gives $2 a = 0$, so $a b = b a$ and every element is its own additive inverse.
+
+  In a unital Boolean ring the only unit is $1$, since multiplying $a^2 = a$ by $a^(-1)$ gives $a = 1$; and every element other than $0$ and $1$ is a zero divisor, since $a(1 - a) = 0$ with both factors nonzero. Thus the two-element Boolean ring is $bb(F)_2$, while any Boolean ring with more than two elements is not a domain.
+  The power set of a set $X$, with symmetric difference as addition and intersection as multiplication, is a Boolean ring.
+] <ex:boolean-rings>
 
 #definition(name: "Matrix Ring")[
   Let $R$ be a ring and $n >= 1$.
@@ -6259,15 +6266,7 @@ Between the two lies a sharp finiteness phenomenon — in a finite ring the seco
   An *integral domain*, or simply a *domain*, is a commutative unital ring $R$ with $R != {0}$ and no zero divisors: $a b = 0$ implies $a = 0$ or $b = 0$.
 ] <def:integral-domain>
 
-#proposition(name: "Cancellation in a Domain")[
-  Let $R$ be an integral domain and $a, b, c in R$ with $a != 0$.
-  Then $a b = a c$ implies $b = c$, and $b a = c a$ implies $b = c$.
-] <prop:cancellation-domain>
-
-#proof[
-  From $a b = a c$ one gets $a (b - c) = 0$ (#link(<prop:ring-arithmetic>)[§8.1]); since $a != 0$ and there are no zero divisors, $b - c = 0$.
-  The right-handed statement is the same computation.
-]
+Every nonzero element of an integral domain is regular (#link(<def:zero-divisor>)[§8.1]), so cancellation by any nonzero element follows at once from #link(<prop:regular-properties>)[the cancellation law for regular elements].
 
 Cancellation is a genuine gain — $bb(Z)_6$ cancels nothing nontrivially — but it is not invertibility: the multiplicative semigroup of a domain is cancellative and may still miss almost every inverse, as $bb(Z)$ does.
 
@@ -6279,13 +6278,7 @@ Cancellation is a genuine gain — $bb(Z)_6$ cancels nothing nontrivially — bu
   A *field* is a commutative division ring, that is, a commutative unital ring $R != {0}$ with $R^times = R backslash {0}$.
 ] <def:field>
 
-#property(name: "Division Rings and Fields Have No Zero Divisors")[
-  Every division ring, and hence every field, has no zero divisors.
-] <prop:division-ring-no-zero-divisors>
-
-#proof[
-  Let $R$ be a division ring and suppose $a != 0$. If $a b = 0$, then $b = a^(-1)(a b) = a^(-1) dot 0 = 0$; if $b a = 0$, then $b = (b a) a^(-1) = 0$. Thus no nonzero element is a left or right zero divisor. A field is a division ring by definition, so it has no zero divisors as well.
-]
+Every nonzero element of a division ring is a unit, and no unit is a zero divisor (#link(<prop:units-not-zero-divisors>)[§8.1]); hence a division ring, and therefore a field, has no zero divisors.
 
 Commutativity is the only condition the second definition adds, so a field is exactly a division ring in which $a b = b a$, and the division rings that are not fields are the non-commutative ones.
 The zero ring is excluded twice over: a division ring is required to be nonzero, and in the zero ring $R^times = {0}$ while $R backslash {0} = emptyset$.
@@ -6301,20 +6294,13 @@ The definition of a division ring imposes a condition on every nonzero element, 
 ] <thm:division-ring-criterion>
 
 #proof[
-  Item (1) implies (2) and (3): in a division ring the elements $a^(-1) b$ and $b a^(-1)$ solve the two equations.
+  (1) $==>$ (2), (3) is immediate: in a division ring $a^(-1) b$ and $b a^(-1)$ solve the two equations. It remains to prove (2) $==>$ (1); the proof of (3) $==>$ (1) is the same with right multiplication in place of left.
 
-  Assume (2).
-  First $R$ has no zero divisors: if $u v = 0$ with $v != 0$, choose any $y in R$ and write $y = v x$, possible because left multiplication by $v$ is surjective; then $u y = u v x = 0$, so left multiplication by $u$ vanishes identically, contradicting its surjectivity and $abs(R) > 1$.
+  *Step 1: no zero divisors.* If $u v = 0$ with $v != 0$, choose any $y in R$ and write $y = v x$, possible because left multiplication by $v$ is surjective by (2). Then $u y = u v x = 0$, so left multiplication by $u$ vanishes identically, contradicting its surjectivity and $abs(R) > 1$.
 
-  Now fix $a != 0$.
-  Left multiplication by $a$ is injective, because $a x = a y$ gives $a (x - y) = 0$ and there are no zero divisors, and surjective by hypothesis, hence bijective; so there is $e$ with $a e = a$.
-  For every $x$ one has $a (e x) = (a e) x = a x$, and injectivity gives $e x = x$: the element $e$ is a left identity.
-  Then $a (x e - x) = (a x) e - a x = a x - a x = 0$, so $x e = x$ as well, and $e$ is a two-sided identity, nonzero because $abs(R) > 1$.
+  *Step 2: an identity.* Fix $a != 0$. Left multiplication by $a$ is injective, because $a x = a y$ gives $a (x - y) = 0$ and there are no zero divisors, and surjective by (2), hence bijective; so there is $e$ with $a e = a$. For every $x$ one has $a (e x) = (a e) x = a x$, and injectivity gives $e x = x$: $e$ is a left identity. Then $a (x e - x) = (a x) e - a x = a x - a x = 0$, so $x e = x$, and $e$ is a two-sided identity, nonzero because $abs(R) > 1$.
 
-  Finally let $a != 0$; surjectivity gives $b$ with $a b = e$, and $(b a - e) a = b a^2 - a = (a b) a - a = e a - a = 0$, so $b a = e$ by the absence of zero divisors.
-  Hence every nonzero element is a unit.
-
-  The proof that (3) implies (1) is the reflection of the last three paragraphs, with right multiplication in place of left multiplication.
+  *Step 3: every nonzero element is a unit.* Let $a != 0$; surjectivity gives $b$ with $a b = e$, and $(b a - e) a = b a^2 - a = (a b) a - a = e a - a = 0$, so $b a = e$ by the absence of zero divisors. Hence every nonzero element is a unit, and $R$ is a division ring.
 ]
 
 #note(title: "The shadow of unique solutions")[
@@ -6334,10 +6320,10 @@ The definition of a division ring imposes a condition on every nonzero element, 
 The four words of the ladder — field, division ring, domain, unital ring — are not four separate theorems but one system of implications, and it is worth stating the system once.
 
 #theorem(name: "The Relations of the Ladder")[
-  Let $R$ be a ring.
-  + If $R$ is a field, then $R$ is an integral domain.
-  + If $R$ is a finite integral domain, then $R$ is a field.
-  + Consequently a finite commutative nonzero ring is a field exactly when it is an integral domain, and a field is always a division ring.
+  Every field is an integral domain, and among finite rings the two classes coincide:
+  $
+    "field" subset.eq "integral domain", quad "field" inter "finite" = "integral domain" inter "finite".
+  $
 
   The ladder of classes and the implications among them are drawn in #link(<fig:ring-hierarchy>)[the hierarchy figure below].
 ] <thm:ladder-relations>
@@ -6362,14 +6348,13 @@ No implication reverses.
 The single arrow without a witness in this book is the passage from a principal ideal domain to a Euclidean domain: such rings exist, and #link(<note:hierarchy-strictness>)[the note on strictness] in *Divisibility Theory* records that none is exhibited here.
 
 #proof[
-  (1) A field is a division ring by definition, hence has no zero divisors by #link(<prop:division-ring-no-zero-divisors>)[the property above]; being commutative, unital and nonzero, it is an integral domain.
+  A field is a division ring by definition, hence has no zero divisors by #link(<prop:units-not-zero-divisors>)[the observation above]; being commutative, unital and nonzero, it is an integral domain.
 
-  (2) Let $R$ be a finite domain and $a in R$ nonzero, and consider the map $mu_a: R -> R$, $x |-> a x$.
-  It is injective, because $a x = a y$ gives $x = y$ by #link(<prop:cancellation-domain>)[cancellation].
+  Conversely, let $R$ be a finite integral domain and $a in R$ nonzero, and consider the map $mu_a: R -> R$, $x |-> a x$.
+  It is injective, because $a x = a y$ gives $x = y$ by #link(<prop:regular-properties>)[cancellation].
   An injective self-map of a finite set is surjective, so $1$ lies in the image: there is $b in R$ with $a b = 1$.
   Every nonzero element is therefore a unit, which makes $R$ a division ring, and $R$ is a field because it is commutative.
-
-  (3) Both halves are the statements just proved, read in one direction: field to domain by (1), and domain to field under the finiteness hypothesis by (2).
+  Thus a finite integral domain is a field, so the two classes coincide among finite rings.
 ]
 
 The first implication does not reverse, and $bb(Z)$ is the witness: it is a domain that is not a field.
@@ -6377,37 +6362,30 @@ What closes the gap is finiteness, and the argument uses nothing about the addit
 
 The same step recurs in #link(<thm:zn-field-iff-prime>)[the criterion for $bb(Z)_n$] stated below and, in *Finite Fields*, identifies the finite domains of order $p^n$ with $bb(F)_(p^n)$.
 
-#definition(name: "Field of Fractions")[
-  Let $R$ be an integral domain. A *field of fractions*, or *quotient field*, of $R$ is a field $F$ containing $R$ as a subring such that every element of $F$ can be written as $a b^(-1)$ with $a, b in R$ and $b != 0$.
-] <def:field-of-fractions>
-
-The construction in *Field of Fractions* below shows that every integral domain has such a field, and that it is unique up to isomorphism.
-
 === Finite Rings // 有限环
 
 Finiteness is the hypothesis that turns absence of zero divisors into invertibility, and it does so without commutativity.
-The statements below sharpen #link(<thm:ladder-relations>)[item (2) of the theorem above] until nothing but the field structure is left.
+The statements below sharpen #link(<thm:ladder-relations>)[the finite case of the ladder relations] until nothing but the field structure is left.
 
-#theorem(name: "Non-Zero-Divisors in a Finite Ring")[
-  Let $R$ be a finite ring with $abs(R) > 1$, and suppose that some nonzero element of $R$ is not a zero divisor.
-  Then $R$ is unital, and every nonzero element that is not a zero divisor is a unit.
+#theorem(name: "The Trichotomy for Finite Rings")[
+  Let $R$ be a finite ring.
+  + If $abs(R) > 1$ and $R$ contains a regular element, then $R$ is unital.
+  + If $R$ is unital, then
+    $
+      R = {0} union {"zero divisors"} union R^times.
+    $
 ] <thm:finite-ring-units>
 
 #proof[
-  Let $a != 0$ be not a zero divisor.
-  Left multiplication by $a$ is injective: from $a x = a y$ one gets $a (x - y) = 0$ with $a != 0$, hence $x = y$.
-  Finiteness upgrades this to bijectivity, so there is $e$ with $a e = a$.
+  (1) Let $a in R$ be regular. Since $a$ is not a left zero divisor, left multiplication by $a$ is injective: from $a x = a y$ one gets $a (x - y) = 0$, hence $x = y$. Finiteness upgrades this to bijectivity, so there is $e$ with $a e = a$.
 
   For every $x$ one then has $a (e x) = (a e) x = a x$, and injectivity gives $e x = x$: the element $e$ is a left identity.
   Also $a (x e - x) = (a x) e - a x = a x - a x = 0$, so $x e = x$, and $e$ is a two-sided identity, nonzero because $abs(R) > 1$.
 
-  Now let $b != 0$ be not a zero divisor.
-  Left multiplication by $b$ is bijective, so there is $c$ with $b c = 1$, and $c != 0$ because $b dot 0 = 0 != 1$.
-  From $b (c b - 1) = (b c) b - b = b - b = 0$ and the absence of zero divisors for $b$, one gets $c b = 1$.
-  Hence $c$ is a two-sided inverse of $b$.
+  (2) Let $R$ be finite and unital, and let $b in R$. If $b = 0$ or $b$ is a zero divisor, there is nothing to prove. Otherwise $b$ is regular. Left multiplication by $b$ is injective and, by finiteness, bijective; so there is $c$ with $b c = 1$, and $c != 0$ because $b dot 0 = 0 != 1$. From $b (c b - 1) = (b c) b - b = b - b = 0$ and the fact that $b$ is not a left zero divisor, one gets $c b = 1$. Hence $b$ is a unit, and every element of $R$ is zero, a zero divisor, or a unit.
 ]
 
-Thus, when $abs(R) > 1$ and $R$ has no zero divisors, every nonzero element of $R$ is a unit by #link(<thm:finite-ring-units>)[the theorem above], so $R$ is a division ring.
+Thus, when $abs(R) > 1$ and $R$ has no zero divisors, every nonzero element is regular, so part (1) of #link(<thm:finite-ring-units>)[the theorem above] makes $R$ unital; then part (2) makes every nonzero element a unit, so $R$ is a division ring.
 Commutativity is the one condition still missing, and restoring it is a genuine theorem rather than a formal consequence.
 
 #theorem(name: "Wedderburn's Little Theorem")[
@@ -6434,11 +6412,11 @@ Commutativity is the one condition still missing, and restoring it is a genuine 
 ] <cor:finite-no-zero-divisor-field>
 
 #proof[
-  Every nonzero element of $R$ is not a zero divisor, so #link(<thm:finite-ring-units>)[the theorem above] makes every nonzero element a unit and $R$ a division ring. #link(<thm:wedderburn>)[Wedderburn's little theorem] then makes that division ring commutative, hence a field.
+  Since $R$ has no zero divisors, every nonzero element is regular; part (1) of #link(<thm:finite-ring-units>)[the theorem above] makes $R$ unital, and part (2) makes every nonzero element a unit, so $R$ is a division ring. #link(<thm:wedderburn>)[Wedderburn's little theorem] then makes that division ring commutative, hence a field.
 ]
 
 #note(title: "Three routes to one conclusion")[
-  #link(<thm:ladder-relations>)[The second item of the theorem above] assumes commutativity and unitality and proves invertibility from the pigeonhole principle.
+  #link(<thm:ladder-relations>)[The finite case of the ladder relations] assumes commutativity and unitality and proves invertibility from the pigeonhole principle.
   #link(<cor:finite-no-zero-divisor-field>)[The corollary just proved] keeps only finiteness and the absence of zero divisors, at the price of importing Wedderburn's theorem.
   In both cases finiteness is essential: $bb(Z)$ is an infinite ring without zero divisors that is not a field.
 ] <note:finite-ring-routes>
@@ -6533,18 +6511,15 @@ The note above records which descriptions survive without an identity; how much 
   So $m$ is prime.
 ]
 
-#proposition(name: "Characteristic of a Domain and of a Division Ring")[
-  + Let $R$ be an integral domain. Then $"char" R$ is either $0$ or a prime number.
-  + Let $R$ be a division ring. Then $R$ has no zero divisors and $"char" R$ is either $0$ or a prime number.
-] <prop:characteristic-domain-division-ring>
+#corollary(name: "Characteristic of a Domain, Division Ring, or Field")[
+  Let $R$ be an integral domain, a division ring, or a field. Then $"char" R$ is either $0$ or a prime number.
+] <cor:characteristic-domain-division-ring>
 
 #proof[
-  (1) Let $R$ be an integral domain and suppose $"char" R = n > 0$. By #link(<prop:char-characterisations>)[the characterisation above], $n$ is the least positive integer with $n dot 1_R = 0_R$. Write $n = m k$ with $m, k >= 1$. Then $(m dot 1_R)(k dot 1_R) = (m k) dot 1_R = n dot 1_R = 0_R$. Since $R$ has no zero divisors, $m dot 1_R = 0_R$ or $k dot 1_R = 0_R$, and minimality of $n$ forces $m = n$ or $k = n$. Thus $n$ admits no factorization into smaller positive factors; and $n = 1$ would give $1_R = 0_R$, hence the zero ring, which a domain is not. Therefore $n$ is prime.
-
-  (2) A division ring has no zero divisors by #link(<prop:division-ring-no-zero-divisors>)[the property above], and is unital and nonzero; the argument in (1) used only these facts and not commutativity, so it applies verbatim.
+  A division ring, and hence a field, has no zero divisors by the observation in #link(<prop:units-not-zero-divisors>)[§8.1]; an integral domain has none by definition. In all three cases $R$ is unital and nonzero. Suppose $"char" R = n > 0$. By #link(<prop:char-characterisations>)[the characterisation above], $n$ is the least positive integer with $n dot 1_R = 0_R$. Write $n = m k$ with $m, k >= 1$. Then $(m dot 1_R)(k dot 1_R) = (m k) dot 1_R = n dot 1_R = 0_R$. Since $R$ has no zero divisors, $m dot 1_R = 0_R$ or $k dot 1_R = 0_R$, and minimality of $n$ forces $m = n$ or $k = n$. Thus $n$ admits no factorization into smaller positive factors; and $n = 1$ would give $1_R = 0_R$, hence the zero ring, which none of the three classes allows. Therefore $n$ is prime.
 ]
 
-Every field is a division ring, so item (2) covers the commutative case as well, and nothing in its proof used commutativity.
+Every field is a division ring, so the statement covers the commutative case as well; the argument uses only unitality, nonzero and absence of zero divisors, so it applies uniformly to all three classes.
 
 #lemma(name: "Binomial Coefficients in Prime Characteristic")[
   Let $p$ be prime.
@@ -6625,7 +6600,7 @@ Every unital ring contains a smallest subring, namely the one generated by $1_R$
 ] <cor:prime-field-char-p>
 
 #proof[
-  By #link(<thm:prime-subring>)[the theorem above] the prime subring is $bb(Z)_p$, and by #link(<thm:zn-field-iff-prime>)[§8.5] this is a field exactly when $p$ is prime, which #link(<prop:characteristic-domain-division-ring>)[characteristic of a domain] guarantees.
+  By #link(<thm:prime-subring>)[the theorem above] the prime subring is $bb(Z)_p$, and by #link(<thm:zn-field-iff-prime>)[§8.5] this is a field exactly when $p$ is prime, which #link(<cor:characteristic-domain-division-ring>)[characteristic of a domain] guarantees.
 ]
 
 The characteristic $0$ case is the mirror image and needs one more construction: the prime subring is then a copy of $bb(Z)$, which is a domain but not a field, and the smallest field containing it is $bb(Q)$ (#link(<cor:prime-field-char-zero>)[§8.6]).
@@ -6689,7 +6664,7 @@ The same example suggests a question the group theory already answers: when does
   Then $p | a$ or $p | b$, so one factor is already $overline(0)$: $bb(Z)_p$ has no zero divisors.
   A finite domain is a field by #link(<thm:ladder-relations>)[the ladder relations of §8.3].
 
-  Conversely, if $n = u v$ with $1 < u, v < n$, then $overline(u)$ and $overline(v)$ are nonzero while their product is $overline(0)$, so $bb(Z)_n$ is not a domain and hence, by #link(<thm:ladder-relations>)[item (1) of the ladder relations], not a field.
+  Conversely, if $n = u v$ with $1 < u, v < n$, then $overline(u)$ and $overline(v)$ are nonzero while their product is $overline(0)$, so $bb(Z)_n$ is not a domain and hence, by #link(<thm:ladder-relations>)[the first inclusion of the ladder relations], not a field.
 ]
 
 #theorem(name: "Units and Zero Divisors in $bb(Z)_n$")[
@@ -6809,6 +6784,12 @@ An integral domain cancels but does not divide: in $bb(Z)$ the equation $2 x = 1
 The remedy is not to enlarge $bb(Z)$ by hand but to adjoin the missing quotients formally, and the construction works for every domain at once.
 The result is the smallest field containing the domain, and it is characterised by a universal property rather than by the accidents of its construction.
 
+#definition(name: "Field of Fractions")[
+  Let $R$ be an integral domain. A *field of fractions*, or *quotient field*, of $R$ is a field $F$ containing $R$ as a subring such that every element of $F$ can be written as $a b^(-1)$ with $a, b in R$ and $b != 0$.
+] <def:field-of-fractions>
+
+The construction below shows that every integral domain has such a field, and that it is unique up to isomorphism.
+
 #caution(title: "No division without cancellation")[
   The construction below rests on cancellation, and it collapses as soon as zero divisors are present.
   In $bb(Z)_6$ set $(a, b) equiv (c, d)$ when $a d = c b$, as in #link(<eq:fraction-equivalence>)[the relation below].
@@ -6833,7 +6814,7 @@ The plan is to let a pair $(a, b) in R times R^*$ stand for the quotient $a\/b$,
 
   For transitivity, suppose $(a, b) equiv (c, d)$ and $(c, d) equiv (e, f)$, so that $a d = c b$ and $c f = e d$.
   Multiplying the first identity by $f$ and the second by $b$ gives $a d f = c b f = b (c f) = b e d$.
-  Since $d != 0$ and $R$ has no zero divisors, cancellation (#link(<prop:cancellation-domain>)[§8.3]) gives $a f = e b$, which is $(a, b) equiv (e, f)$.
+  Since $d != 0$ and $R$ has no zero divisors, cancellation (#link(<prop:regular-properties>)[§8.3]) gives $a f = e b$, which is $(a, b) equiv (e, f)$.
 ]
 
 On the quotient set define the two operations by
@@ -7044,24 +7025,23 @@ The converse fails, and it fails for a structural reason rather than by accident
 
 Ideals and subrings part company most sharply in the cyclic rings of #link(<def:cyclic-ring>)[§8.5], where the additive group leaves no room for a choice.
 
-#proposition(name: "Ideals in a Cyclic Ring")[
-  Let $R$ be a cyclic ring.
-  Then every additive subgroup of $R$ is a two-sided ideal, so the ideals of $R$ are exactly the subgroups of $(R, +)$.
+#proposition(name: "Subgroups, Subrings and Ideals in a Cyclic Ring")[
+  Let $R$ be a cyclic ring. Then the additive subgroups of $R$, the subrings of $R$, and the two-sided ideals of $R$ coincide.
 ] <prop:ideals-cyclic-ring>
 
 #proof[
-  Let $a$ generate $(R, +)$, so that $R = {k a : k in bb(Z)}$ and $a^2 = m a$ for some integer $m$.
-  An additive subgroup $I$ of $R$ is cyclic (#link(<thm:cyclic-subgroups>)[§3.2]), say $I = {k n a : k in bb(Z)}$ for some $n >= 0$.
+  Every subring is an additive subgroup by definition, and every ideal is a subring by #link(<prop:ideal-subring>)[§9.1]. Conversely, let $I$ be an additive subgroup of $R$, and let $a$ generate $(R, +)$, so that $R = {k a : k in bb(Z)}$ and $a^2 = m a$ for some integer $m$.
+  The subgroup $I$ is cyclic (#link(<thm:cyclic-subgroups>)[§3.2]), say $I = {k n a : k in bb(Z)}$ for some $n >= 0$.
 
   For $r = s a in R$ and $x = k n a in I$ one has
   $
     r x = s k n a^2 = s k n m a = (s k m)(n a) in I,
   $
   and the same computation with the factors exchanged gives $x r in I$.
-  Hence $I$ is a two-sided ideal, and the converse is the definition.
+  Hence every additive subgroup is a two-sided ideal, and the three classes coincide.
 ]
 
-So in a cyclic ring the ideal theory collapses into the subgroup theory of Chapter 3: the ideals of $bb(Z)$ are the sets $n bb(Z)$ (#link(<ex:ideals-in-z>)[below]), and those of $bb(Z)_m$ the sets $k bb(Z)_m$.
+So in a cyclic ring the ideal and subring theories collapse into the subgroup theory of Chapter 3: the ideals of $bb(Z)$ are the sets $n bb(Z)$ (#link(<ex:ideals-in-z>)[below]), and those of $bb(Z)_m$ the sets $k bb(Z)_m$.
 In particular the ideals of $bb(Z)_n$ can be counted: by #link(<thm:cyclic-subgroups>)[the subgroup structure of cyclic groups] there is exactly one for each divisor of $n$.
 
 Being an ideal, like being normal, is a relative property, and relative properties rarely compose.
@@ -7730,9 +7710,9 @@ The Gaussian integers carry the interesting one: the previous chapter promised t
 
 Boundaries: polynomial rings, their division algorithm and Gauss's lemma belong to *Polynomial Rings*; the construction of fields as $k[x] \/ (f)$ belongs to *Field Extensions*; the structure theorem for finitely generated modules over a PID belongs to *Finitely Generated Modules over PIDs*.
 
-== Divisibility and Associates // 整除与相伴
+== Basic Concepts // 基本概念
 
-=== The Relation of Divisibility
+=== Divisibility and Associates // 整除与相伴
 
 #definition(name: "Divisibility")[
   Let $R$ be an integral domain and $a, b in R$.
@@ -7772,7 +7752,7 @@ In $bb(Z)$ the trivial divisors of $6$ are $±1$ and $±6$, and the proper divis
   (1) $a = a dot 1$, and $c = b c' = a (c c')$ if $b = a c'$.
 
   (2) If $a = b u$ and $b = a v$ with units $u, v$, then $a = a (u v)$.
-  For $a != 0$ cancellation (#link(<prop:cancellation-domain>)[§8.3]) gives $u v = 1$, so both are units and $a tilde^"asso" b$; for $a = b = 0$ the statement is void.
+  For $a != 0$ cancellation (#link(<prop:regular-properties>)[§8.3]) gives $u v = 1$, so both are units and $a tilde^"asso" b$; for $a = b = 0$ the statement is void.
 
   (3) If $u$ is a unit then $a = u (u^(-1) a)$; and $0 | b$ means $b = 0 dot c$ for some $c$, that is, $b = 0$.
 
@@ -7797,12 +7777,23 @@ In $bb(Z)$ the trivial divisors of $6$ are $±1$ and $±6$, and the proper divis
   So $b$ is a proper divisor.
 ]
 
+=== Irreducible and Prime Elements // 不可约元与素元
+
 Two statements about a nonzero $a$ are therefore the same statement: $a$ has a proper divisor, and $a$ admits a factorization into two nonunits.
 Irreducibility is the negation of both, once the two degenerate factors are excluded.
 
-=== The Dictionary
+#definition(name: "Irreducible Element")[
+  A nonzero nonunit $a$ of an integral domain $R$ is *irreducible* if $a = b c$ implies that $b$ is a unit or $c$ is a unit.
+] <def:irreducible>
 
-The whole chapter rests on one translation, which is worth stating before any proof.
+In the language of divisors, $a$ is irreducible exactly when it has no proper divisor, that is, when each of its divisors is trivial (#link(<def:trivial-divisor>)[trivial divisors], #link(<prop:proper-divisor>)[proper divisors]).
+The restriction to nonzero nonunits is what makes the two formulations agree: every factorization of a unit is trivial, and $0 = 0 dot 0$ is a factorization into nonunits.
+
+#definition(name: "Prime Element")[
+  A nonzero nonunit $p$ of an integral domain $R$ is *prime* if, for all $a, b in R$, $p | a b$ implies $p | a$ or $p | b$.
+] <def:prime-element>
+
+Element-theoretic notions have ideal-theoretic counterparts, and the chapter rests on the translation between them.
 
 #note(title: "Elements read as ideals")[
   Let $R$ be an integral domain.
@@ -7819,17 +7810,6 @@ The whole chapter rests on one translation, which is worth stating before any pr
 
 The dictionary is the reason a chapter on divisibility belongs after a chapter on ideals.
 Statements about factors are statements about inclusions, and the tools of §9.3–§9.4 — the correspondence theorem, the two quotient criteria — become tools about elements.
-
-#definition(name: "Irreducible Element")[
-  A nonzero nonunit $a$ of an integral domain $R$ is *irreducible* if $a = b c$ implies that $b$ is a unit or $c$ is a unit.
-] <def:irreducible>
-
-In the language of divisors, $a$ is irreducible exactly when it has no proper divisor, that is, when each of its divisors is trivial (#link(<def:trivial-divisor>)[trivial divisors], #link(<prop:proper-divisor>)[proper divisors]).
-The restriction to nonzero nonunits is what makes the two formulations agree: every factorization of a unit is trivial, and $0 = 0 dot 0$ is a factorization into nonunits.
-
-#definition(name: "Prime Element")[
-  A nonzero nonunit $p$ of an integral domain $R$ is *prime* if, for all $a, b in R$, $p | a b$ implies $p | a$ or $p | b$.
-] <def:prime-element>
 
 #proposition(name: "Associates of an Irreducible Element")[
   Let $R$ be an integral domain, $p in R$ irreducible and $epsilon in R^times$ a unit.
@@ -7969,7 +7949,7 @@ The other half needs the existence of factorizations as a separate hypothesis, a
   Suppose $p_1 dots.c p_r = q_1 dots.c q_s$ with all factors irreducible, and induct on $r + s$; the case $r = s = 0$ is the empty product $1 = 1$.
   The element $p_1$ is prime by the second condition, so it divides some $q_j$; renumbering the $q$'s, assume $p_1 | q_1$, say $q_1 = u p_1$.
   Here $u$ is a unit, because $q_1$ is irreducible and $p_1$ is not a unit.
-  Cancelling the nonzero $p_1$ (#link(<prop:cancellation-domain>)[cancellation]) gives
+  Cancelling the nonzero $p_1$ (#link(<prop:regular-properties>)[cancellation]) gives
   $p_2 dots.c p_r = (u q_2) q_3 dots.c q_s$,
   and $u q_2$ is irreducible by #link(<prop:irreducible-associate>)[the proposition on associates of irreducibles], so both sides are products of irreducibles again, with $r + s - 2$ factors in all.
   The induction hypothesis gives $r - 1 = s - 1$ and a matching of the factors up to order and associates, and $p_1 tilde^"asso" q_1$ completes it.
@@ -8106,7 +8086,7 @@ It is also the reason the two words are worth keeping apart: they agree in $bb(Z
   Suppose $p_1 dots.c p_r = q_1 dots.c q_s$ with all factors irreducible.
   By #link(<lem:pid-irreducible-maximal>)[the lemma on irreducible ideals], $(p_1)$ is maximal, hence prime by #link(<thm:pid-prime-maximal>)[the theorem above]; so $p_1$ is prime by the dictionary, and divides $q_1 dots.c q_s$.
   Hence $p_1 | q_j$ for some $j$; as $q_j$ is irreducible, $p_1$ and $q_j$ are associates.
-  Cancel $p_1$ by #link(<prop:cancellation-domain>)[cancellation] and repeat: the two lists are exhausted together, so $r = s$ and the factors agree up to order and associates.
+  Cancel $p_1$ by #link(<prop:regular-properties>)[cancellation] and repeat: the two lists are exhausted together, so $r = s$ and the factors agree up to order and associates.
 ]
 
 #proposition(name: "Greatest Common Divisors and Bézout's Identity in a PID")[
