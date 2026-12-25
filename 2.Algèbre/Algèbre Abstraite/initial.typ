@@ -5770,11 +5770,11 @@ Independence matters: the three directions cannot be run into one chain, because
 That lattice, and the strictness of each of its arrows, is drawn in #link(<fig:ring-hierarchy>)[the hierarchy figure] of *Integral Domains and Fields*.
 
 The exposition runs as follows.
-*Definition of Rings* fixes the axioms and the language of units and zero divisors.
+*Definition of Rings* fixes the axioms, the language of units and zero divisors, and a gallery of examples — direct products, matrices, function rings, group rings, endomorphism rings and the Gaussian integers.
 *Subrings and Ring Homomorphisms* supplies the two structural notions every later argument uses.
 *Integral Domains and Fields* strengthens the multiplicative half and measures how far it can go.
 *Characteristic and Prime Fields* extracts the first numerical invariant of a ring.
-*Constructions of Rings* assembles new rings — products, matrices, function rings, group rings — from old ones.
+*Residue Class Rings Modulo $n$* studies the arithmetic of $bb(Z)_n$ and places it in the general theory of cyclic rings.
 *Field of Fractions* closes the chapter with the converse movement: every integral domain embeds in a field, which is the door to Part III.
 
 Two boundaries are respected throughout.
@@ -5838,8 +5838,47 @@ Every computation in this chapter — multiplying out, factoring, evaluating $0 
   In the zero ring below the distinction disappears, since $0_R = 1_R$.
 ] <note:zero-and-one>
 
+#definition(name: "Order of a Ring")[
+  The *order* of a ring $R$, written $abs(R)$, is the cardinality of its underlying set, that is, the order of the additive group $(R, +)$ in the sense of #link(<def:order-group>)[§2.2].
+] <def:order-ring>
+
+Nothing new is being counted: a ring is finite, countable or of infinite order exactly when its additive group is, and every statement about $(R, +)$ proved in the group-theoretic half of this book applies to $R$ verbatim.
+Two of those statements are used below. Lagrange's theorem makes the additive order of every element divide $abs(R)$ (#link(<cor:lagrange-order-divides>)[§3.3]), and in a unital ring the same divisor constrains the characteristic (#link(<prop:char-characterisations>)[§8.4]). For a matrix ring the count is $abs(M_(n)(R)) = abs(R)^(n^2)$ (#link(<def:matrix-ring>)[§8.1]), an $n times n$ array being a choice of $n^2$ entries.
+
+#definition(name: "Direct Product of Rings")[
+  Let $R$ and $S$ be rings.
+  Their *direct product* $R times S$ is the product of the underlying sets with componentwise operations: $(r, s) + (r', s') = (r + r', s + s')$ and $(r, s)(r', s') = (r r', s s')$.
+] <def:product-ring>
+
+#proposition(name: "Properties of the Direct Product")[
+  Let $R$ and $S$ be rings.
+  + the projections $pi_R: R times S -> R$ and $pi_S$ are surjective ring
+    homomorphisms, and the injections $iota_R: R -> R times S$, $r |-> (r, 0)$, and $iota_S$ preserve sums and products;
+  + *universal property*: a map $f: T -> R times S$ is a ring homomorphism
+    if and only if both components $pi_R compose f$ and $pi_S compose f$ are;
+  + if $R$ and $S$ are unital, then $(R times S)^times = R^times times
+    S^times$ and $"char"(R times S) = "lcm"("char" R, "char" S)$, with $"lcm"(0, n) = 0$;
+  + if $R != {0}$ and $S != {0}$, then $R times S$ is not an integral
+    domain.
+] <prop:product-ring-properties>
+
+#proof[
+  (1) Both operations are componentwise, so each projection preserves them by construction, and surjectivity is immediate.
+  The injections preserve sums and products for the same reason.
+
+  (2) A map into a product is determined by its two components, and componentwise preservation of $+$ and $dot$ is exactly preservation by each component.
+
+  (3) The element $(r, s)$ is a unit precisely when there are $r', s'$ with $r r' = r' r = 1$ and $s s' = s' s = 1$, which is the statement about units.
+  For the characteristic, $n dot (1, 1) = (n dot 1_R, n dot 1_S)$ vanishes exactly when both characteristics divide $n$ (#link(<prop:char-characterisations>)[§8.4]), that is, when their least common multiple does.
+
+  (4) The elements $(1, 0)$ and $(0, 1)$ are nonzero, and their product is $(0, 0)$.
+]
+
+One subtlety is worth naming: $iota_R$ sends $1_R$ to $(1_R, 0_S)$, which is not the identity of $R times S$.
+So $iota_R$ is a ring homomorphism in the sense of (R1)–(R3) but not a homomorphism of unital rings — exactly the distinction isolated in #link(<def:ring-homomorphism>)[*Subrings and Ring Homomorphisms*].
+
 === Units And Zero Divisors
-$bb(Z)$ under ordinary addition and multiplication is the prototype of a commutative unital ring, and "commutative unital ring" is the default setting of commutative algebra.
+In ring theory, units and zero divisors are the two core notions measuring the multiplicative half of a ring: they determine whether cancellation and division are possible, and they distinguish integral domains, division rings and fields from arbitrary rings.
 
 #definition(name: "Units")[
   Let $R$ be a unital ring.
@@ -5872,15 +5911,24 @@ In $bb(Z)$ the units are $±1$; in $bb(Q)$, $bb(R)$ and $bb(C)$ every nonzero el
 In a commutative ring the three notions coincide, and in a non-commutative ring they may differ.
 The element $0$ is a zero divisor in every ring $R != {0}$, and only there: the definition of a zero divisor excludes $0$ itself precisely so that "$a b = 0$ with $a, b != 0$" expresses a genuine failure of cancellation.
 
-#proposition(name: "Cancellation by Regular Elements")[
-  Let $R$ be a ring and $a in R$ a regular element. Then for all $b, c in R$,
-  $
-    a b = a c quad ==> quad b = c, quad quad b a = c a quad ==> quad b = c.
-  $
-] <prop:cancellation-regular>
+#proposition(name: "Regular Elements Form a Semigroup")[
+  Let $R$ be a ring. The product of two regular elements of $R$ is regular; hence the regular elements form a semigroup under multiplication. If $R$ is a nonzero unital ring, they also contain $1$ and form a monoid.
+] <prop:regular-semigroup>
 
 #proof[
-  If $a b = a c$, then $a (b - c) = 0$ by #link(<prop:ring-arithmetic>)[§8.1]. Since $a$ is not a left zero divisor, this forces $b - c = 0$, so $b = c$. If $b a = c a$, then $(b - c) a = 0$, and the absence of right zero divisors likewise gives $b = c$.
+  Let $a, b in R$ be regular and suppose $(a b) c = 0$ with $c != 0$. Then $a (b c) = 0$; since $a$ is not a left zero divisor, $b c = 0$, and since $b$ is not a left zero divisor, $c = 0$, a contradiction. Similarly, $c (a b) = 0$ with $c != 0$ gives $(c a) b = 0$, hence $c a = 0$ and then $c = 0$. Thus $a b$ is neither a left nor a right zero divisor; it is nonzero because $a b = 0$ would force $b = 0$ or $a = 0$, impossible for regular elements. Hence $a b$ is regular. Associativity is inherited from $R$, and in a nonzero unital ring $1$ is regular.
+]
+
+#property(name: "Regular Elements")[
+  Let $R$ be a ring and $a in R$ regular.
+  + *(Cancellation.)* For all $b, c in R$, $a b = a c$ implies $b = c$, and $b a = c a$ implies $b = c$.
+  + *(Two-sided annihilation.)* For every $x in R$, $a x a = 0$ if and only if $x = 0$.
+] <prop:regular-properties>
+
+#proof[
+  (1) If $a b = a c$, then $a (b - c) = 0$ by #link(<prop:ring-arithmetic>)[§8.1]. Since $a$ is not a left zero divisor, this forces $b - c = 0$, so $b = c$. If $b a = c a$, then $(b - c) a = 0$, and the absence of right zero divisors likewise gives $b = c$.
+
+  (2) If $x = 0$ then $a x a = 0$. Conversely, suppose $a x a = 0$. If $x a != 0$, then $a (x a) = 0$ exhibits $a$ as a left zero divisor; if $x a = 0$ with $x != 0$, then $a$ is a right zero divisor. Both are impossible, so $x = 0$.
 ]
 
 #caution(title: "Units and zero divisors are disjoint")[
@@ -5889,6 +5937,26 @@ The element $0$ is a zero divisor in every ring $R != {0}$, and only there: the 
   So no unit is a zero divisor.
   The converse exclusion is not exhaustive: in $bb(Z)$ every nonzero element is a non-zero-divisor, yet only $±1$ are units, so an element may be neither.
 ] <caution:units-not-zero-divisors>
+
+#definition(name: "Nilpotent and Idempotent Elements")[
+  Let $R$ be a ring. An element $a in R$ is *nilpotent* if $a^k = 0$ for some integer $k >= 1$, and *idempotent* if $a^2 = a$.
+] <def:nilpotent-idempotent>
+
+#proposition(name: "Nilpotent and Idempotent Elements versus Units and Zero Divisors")[
+  Let $R$ be a unital ring.
+  + If $a != 0$ is nilpotent, then $a$ is a zero divisor and $1 - a$ is a unit.
+  + If $a != 0, 1$ is idempotent, then $a$ is a zero divisor, and $1 - a$ is again a nonzero nonunit idempotent and a zero divisor.
+] <prop:nilpotent-idempotent>
+
+#proof[
+  (1) Choose the least $k >= 1$ with $a^k = 0$. Since $a != 0$, we have $k >= 2$, and $a^(k-1) != 0$. Thus $a dot a^(k-1) = 0$ shows that $a$ is a zero divisor. Moreover
+  $
+    (1 - a)(1 + a + dots.c + a^(k-1)) = 1 - a^k = 1,
+  $
+  and the same product in the reverse order equals $1$ because powers of $a$ commute with $1 - a$. Hence $1 - a$ is a unit, with inverse $1 + a + dots.c + a^(k-1)$.
+
+  (2) Let $a != 0, 1$ satisfy $a^2 = a$. Then $a(1 - a) = a - a^2 = 0$ with $1 - a != 0$, so $a$ is a zero divisor. Also $(1 - a)^2 = 1 - 2 a + a^2 = 1 - a$, so $1 - a$ is idempotent; it is nonzero because $a != 1$ and is not $1$ because $a != 0$. Applying the same argument to $1 - a$ shows that it is a zero divisor as well. In particular $1 - a$ is not a unit, in contrast with the nilpotent case where $1 - a$ is a unit.
+]
 
 #property(name: "Arithmetic in a Ring")[
   Let $R$ be a ring and $a, b, c in R$.
@@ -5920,6 +5988,8 @@ Item (3) is the licence to subtract inside products, and it is used constantly b
   So the familiar expansion $(a + b)^2 = a^2 + 2 a b + b^2$ is a theorem about *commutative* rings only, and the binomial theorem of #link(<prop:frobenius>)[the Frobenius map] is stated under that hypothesis for the same reason.
 ]
 
+=== Examples of Rings // 环的例子
+
 Rings are cheap to manufacture, and a first inventory shows how varied the multiplicative half can be.
 The structures already met in this book supply most of the entries.
 
@@ -5933,36 +6003,137 @@ The structures already met in this book supply most of the entries.
 - $bb(N)$ under the usual operations is *not* a ring: (R1) fails, since
   positive integers have no additive inverse.
 - $M_(n)(R)$ of square matrices over a unital ring: unital and, for $n >= 2$,
-  non-commutative (#link(<def:matrix-ring>)[§8.6]).
+  non-commutative (#link(<def:matrix-ring>)[§8.1]).
 - $R^X$, the set of all maps $X -> R$ with pointwise operations: as
-  commutative as $R$ is (#link(<def:function-ring>)[§8.6]).
+  commutative as $R$ is (#link(<def:function-ring>)[§8.1]).
 - The quaternions $bb(H)$: a division ring that is not a field
   (#link(<ex:quaternion-ring>)[§8.3]).
 
-The inventory counts the elements of a ring in only one entry, and the count is worth a name of its own.
+#example(name: "The zero ring and zero multiplication.")[
+  The *zero ring* is $R = {0}$ with the only possible operations, $0 + 0 = 0$ and $0 dot 0 = 0$; it is unital with $1 = 0$. Conversely, if $1 = 0$ in a unital ring, then $a = a dot 1 = a dot 0 = 0$ for every $a$ (#link(<prop:ring-arithmetic>)[the property above]), so $R = {0}$: the zero ring is the only ring in which the identity collapses.
 
-#note(title: "The order of a ring")[
-  The *order* of a ring $R$, written $abs(R)$, is the cardinality of its underlying set, that is, the order of the additive group $(R, +)$ in the sense of #link(<def:order-group>)[§2.2].
-  Nothing new is being counted: a ring is finite, countable or of infinite order exactly when its additive group is, and every statement about $(R, +)$ proved in the group-theoretic half of this book applies to $R$ verbatim.
+  By contrast, a ring $R$ has *zero multiplication* if $a b = 0$ for all $a, b in R$. This imposes no restriction on the size of $R$: every abelian group becomes such a ring once all products are declared to vanish, and the result need not be the zero ring. For $R = 2 bb(Z)_4 = {0, 2}$ the multiplication vanishes identically, there is no identity, and $abs(R) = 2$. Thus the zero ring has zero multiplication, but the converse fails.
 
-  Two of those statements are used below.
-  Lagrange's theorem makes the additive order of every element divide $abs(R)$ (#link(<cor:lagrange-order-divides>)[§3.3]), and in a unital ring the same divisor constrains the characteristic (#link(<prop:char-characterisations>)[§8.4]).
-  For a matrix ring the count is $abs(M_(n)(R)) = abs(R)^(n^2)$ (#link(<def:matrix-ring>)[§8.6]), an $n times n$ array being a choice of $n^2$ entries.
-] <note:ring-order>
+  The collapse $1 = 0$ is the one degeneration the definitions tolerate silently, and it is excluded by hand whenever a statement would become vacuous: an integral domain will be required nonzero, a field will be one automatically.
+] <ex:zero-ring-zero-multiplication>
 
-#example(name: "The zero ring.")[
-  Let $R = {0}$ with the only possible operations, $0 + 0 = 0$ and $0 dot 0 = 0$.
-  It is a ring, and it is unital with $1 = 0$; it is called the *zero ring* and written $0$.
+#definition(name: "Matrix Ring")[
+  Let $R$ be a ring and $n >= 1$.
+  The *matrix ring* $M_(n)(R)$ is the set of $n times n$ arrays with entries in $R$, with entrywise addition and product $(a_(i j))(b_(i j)) = (sum_k a_(i k) b_(k j))$.
+] <def:matrix-ring>
 
-  Conversely, if $1 = 0$ in a unital ring, then $a = a dot 1 = a dot 0 = 0$ for every $a$ (#link(<prop:ring-arithmetic>)[the property above]), so $R = {0}$.
-  The zero ring is therefore the only ring in which the identity collapses, and "$R$ is nonzero" is the same as "$1 != 0$" once unitality is assumed.
+#proposition(name: "Properties of the Matrix Ring")[
+  Let $R$ be a unital ring, $n >= 2$, and $E_(i j)$ the matrix with entry $1_R$ in position $(i, j)$ and $0_R$ elsewhere.
+  + $M_(n)(R)$ is a unital ring, with identity the identity matrix $I_n$;
+  + its units are the invertible matrices, and for $R = F$ a field these
+    are exactly $"GL"_(n)(F)$ (#link(<def:general-linear-group>)[§2.2]);
+  + if $1_R != 0_R$, then $M_(n)(R)$ is not commutative, since
+    $E_11 E_12 = E_12$ while $E_12 E_11 = 0$;
+  + $M_(n)(R)$ has zero divisors, since $E_11 E_22 = 0$.
+] <prop:matrix-ring-properties>
+
+#proof[
+  (1) Addition is entrywise, hence an abelian group.
+  The product is associative because every entry of $(A B) C$ and of $A (B C)$ is the same finite sum indexed by triples $(i, k, l)$; distributivity is the distributivity of $R$ applied to finite sums, and $I_n$ is neutral by the definition of the product.
+
+  (2) A unit is by definition a matrix possessing a two-sided inverse in $M_(n)(R)$, which is invertibility; over a field the elementary theory of matrices identifies these with $"GL"_(n)(F)$.
+
+  (3) Direct computation with elementary matrices; $E_12 != 0$ because $1_R != 0_R$.
+
+  (4) The same computation, the two factors having disjoint support.
 ]
 
-#definition(name: "Ring with Zero Multiplication")[
-  A ring $R$ has *zero multiplication* if $a b = 0$ for all $a, b in R$.
-] <def:zero-multiplication-ring>
+#note(title: "The full matrix ring")[
+  $M_(n)(R)$ is also called the *full matrix ring* over $R$, the adjective separating it from its subrings of diagonal or triangular matrices.
+  Its order is $abs(R)^(n^2)$ (#link(<def:order-ring>)[the order of a ring]), and for $n >= 2$ it fails every multiplicative strengthening at once: it is not commutative, and it has zero divisors, both witnessed by the elementary matrices above.
 
-The collapse $1 = 0$ is the one degeneration the definitions tolerate silently, and it is excluded by hand whenever a statement would become vacuous: an integral domain will be required nonzero, a field will be one automatically.
+  In this sense the full matrix ring is the opposite extreme of a field, and it shows that no finiteness hypothesis can rescue it: over a finite field $F$ the ring $M_(n)(F)$ is finite, yet it is not a field, and #link(<cor:finite-no-zero-divisor-field>)[the finite-ring corollary] locates the obstruction exactly in $E_11 E_22 = 0$.
+] <note:full-matrix-ring>
+
+#definition(name: "Ring of Functions")[
+  Let $R$ be a ring and $X$ a set.
+  The *ring of functions* $R^X$ is the set of all maps $X -> R$ with pointwise operations, $(f + g)(x) = f(x) + g(x)$ and $(f g)(x) = f(x) g(x)$.
+] <def:function-ring>
+
+Each axiom of $R$ is verified point by point in $X$, so $R^X$ inherits all of them, commutativity and unitality included — the constant map $x |-> 1_R$ is the identity.
+Subsets cut out by a pointwise condition stable under $+$ and $dot$ are subrings: the continuous functions when $X$ is a topological space and $R = bb(R)$, the bounded functions, the functions vanishing at a fixed point.
+Rings of functions are for this reason the standard source of examples and counterexamples in analysis.
+
+#example(name: "Units, idempotents and zero divisors in $R^X$.")[
+  Suppose $R$ is unital. A function $f in R^X$ is a unit if and only if $f(x) in R^times$ for every $x in X$, with pointwise inverse $x |-> f(x)^(-1)$.
+
+  For $A subset.eq X$ let $chi_A$ be the indicator function of $A$.
+  Then $chi_A chi_B = chi_(A inter B)$, so whenever $A$ is neither empty nor all of $X$, the functions $chi_A$ and $chi_(X backslash A)$ are nonzero zero divisors.
+
+  Conversely, if $R$ is a domain and $f^2 = f$, then $f(x)^2 = f(x)$ for each $x$, leaving only $0$ and $1$ as possible values; so the idempotents of $R^X$ are exactly the indicators.
+  An idempotent other than $0$ and $1$ is therefore both a zero divisor and a witness that $R^X$ is not a domain.
+] <ex:function-ring-idempotents>
+
+#definition(name: "Group Ring")[
+  Let $R$ be a unital ring and $G$ a finite group.
+  The *group ring* $R[G]$ is the set of formal sums $sum_(g in G) a_g g$ with coefficients $a_g in R$, with componentwise addition and the product determined by the group law, $(sum_(g in G) a_g g)(sum_(h in G) b_h h) = sum_(g, h) a_g b_h (g h)$.
+] <def:group-ring>
+
+Additively, $R[G]$ is the direct product of $abs(G)$ copies of $R$ (#link(<def:direct-sum>)[§7.1] for the abelian case); the twist lies entirely in the multiplication, which mixes the coordinates according to the group law.
+For $u in R^times$ and $g in G$, the element $u g$ is a unit with inverse $u^(-1) g^(-1)$.
+If $G$ is nontrivial and $R != {0}$, choose $g != 1$ of order $m >= 2$; then $(1 - g)(1 + g + dots.c + g^(m-1)) = 1 - g^m = 0$, so $R[G]$ has zero divisors.
+
+#example(name: "$bb(F)_3[C_2]$ is a product of two copies of $bb(F)_3$.")[
+  Let $C_2 = {1, g}$ with $g^2 = 1$, and $F = bb(F)_3$, where $2$ is invertible.
+  The map $phi: F[C_2] -> F times F$, $a + b g |-> (a + b, a - b)$ preserves sums, and since $(a + b g)(c + d g) = (a c + b d) + (a d + b c) g$ maps to $((a + b)(c + d), (a - b)(c - d))$, it preserves products too.
+  The inverse is $(u, v) |-> (u + v)/2 + ((u - v)/2) g$, so $phi$ is a ring isomorphism.
+
+  Over $bb(Z)$ the same formula is injective but not surjective: its image is the set of pairs $(u, v)$ with $u equiv v$ modulo $2$.
+  So $bb(Z)[C_2]$ embeds in $bb(Z) times bb(Z)$ without being isomorphic to it — a discrepancy resolved in *Polynomial Rings* by reading $bb(Z)[C_2]$ as $bb(Z)[x] \/ (x^2 - 1)$.
+] <ex:group-ring-c2>
+
+#definition(name: "Endomorphism Ring")[
+  Let $M$ be an abelian group.
+  The set $"End"(M)$ of group homomorphisms $M -> M$ is a ring under pointwise addition, $(f + g)(m) = f(m) + g(m)$, and composition as multiplication.
+] <def:endomorphism-ring>
+
+The verification is short: pointwise addition inherits the abelian group structure of $M$, composition is associative, and the two distributive laws are the identities $(f + g) compose h = f compose h + g compose h$ and $f compose (g + h) = f compose g + f compose h$, valid because all maps involved are homomorphisms.
+The identity of $"End"(M)$ is $"id"_M$, so the endomorphism ring of an abelian group is unital even though $M$ itself need carry no ring structure.
+Its units are exactly the automorphisms of $M$ (#link(<def:endomorphism-automorphism>)[§1.3]), forming the group $"Aut"(M)$.
+Zero divisors may or may not occur: $"End"(bb(Z)) tilde.equiv bb(Z)$ has none, while for $M = bb(Z)_2 times bb(Z)_2$ the endomorphism ring is $M_2(bb(F)_2)$ and has zero divisors $E_11 E_22 = 0$.
+
+#example(name: [$"End"_(F)(V)$ is a matrix ring.])[
+  Let $V$ be a finite-dimensional vector space over a field $F$, with basis $B$ of $n$ elements.
+  Sending an endomorphism $T$ to its matrix relative to $B$ is a ring isomorphism $"End"_(F)(V) tilde.equiv M_(n)(F)$: sums of endomorphisms go to sums of matrices, composites to products.
+  Matrix rings are therefore not artificial objects but what endomorphisms look like once a basis is chosen — a viewpoint developed in *Basic Concepts of Modules*, where it becomes the statement that the endomorphism ring of a free module of rank $n$ is $M_(n)(R)$.
+] <ex:end-v-mn>
+
+The table collects the verdicts; the entries follow from the definitions and propositions above.
+
+#tex-table(
+  ([Construction], [Commutative], [Unital], [Domain], [Field]),
+  ([$R times S$], [iff both are], [iff both are], [never], [never]),
+  ([$M_(n)(R)$, $n >= 2$], [no], [iff $R$ is], [no], [no]),
+  ([$R^X$, $abs(X) >= 2$], [iff $R$ is], [iff $R$ is], [rarely], [no]),
+  ([$R[G]$], [iff $R$ and $G$ are], [iff $R$ is], [no], [no]),
+  ([$"End"(M)$], [rarely], [yes], [no], [no]),
+)
+
+#note(title: "The fourth construction")[
+  A fourth machine is missing from the list, deliberately: the quotient $R \/ I$.
+  Dividing a ring by a subring requires the subring to absorb multiplication, that is, to be an ideal (#link(<note:kernel-ideal-preview>)[the kernel note in *Subrings and Ring Homomorphisms*]).
+  Quotients, together with the homomorphism theorems that describe them, form the content of *Ideals and Quotient Rings*.
+] <note:quotient-preview>
+
+The integers supply examples of many phenomena in ring theory; they do not supply a surprising one.
+The Gaussian integers will, and they are worth introducing once.
+
+#definition(name: "Gaussian Integers")[
+  The *Gaussian integers* are $bb(Z)["i"] = {a + b"i" : a, b in bb(Z)} subset.eq bb(C)$.
+] <def:gaussian-integers>
+
+That $bb(Z)["i"]$ is a subring of $bb(C)$ follows from the subring criterion: it is closed under subtraction, and $(a + b"i")(c + d"i") = (a c - b d) + (a d + b c)"i"$ because $"i"^2 = -1$.
+It is a domain and therefore has no zero divisors, but it is not a field: $2$ is not a unit, since $1/2 in.not bb(Z)["i"]$.
+The *norm* $N(z) = z overline(z) = a^2 + b^2$ is multiplicative, $N(z w) = N(z) N(w)$, and an element is a unit exactly when its norm is $1$; this leaves $±1$ and $±"i"$.
+Chapter 10 will show that $bb(Z)["i"]$ is Euclidean for this norm, hence a principal ideal domain.
+
+Two quotients of $bb(Z)["i"]$ recur in Chapter 9: $bb(Z)["i"] \/ (1 + "i")$ turns out to be $bb(F)_2$ (#link(<ex:zi-quotient>)[§9.3]), and that fact makes $(1 + "i")$ a maximal ideal (#link(<ex:prime-in-zi>)[§9.4]).
+Both computations rest on one identity, $(1 + "i")(1 - "i") = 2$, which will be quoted twice.
 
 == Subrings and Ring Homomorphisms // 子环与环同态
 
@@ -6072,7 +6243,7 @@ Residue class rings, the reduction map $bb(Z) -> bb(Z)_n$, and homomorphisms bet
   Together with the identity it exhausts the automorphisms of $bb(C)$ over $bb(R)$ — a fact re-read in *Galois Theory* as the statement that $"Aut"(bb(C) \/ bb(R))$ has two elements.
 ] <ex:complex-conjugation>
 
-Two further homomorphisms are permanent actors in what follows: the canonical map $bb(Z) -> R$, $n |-> n dot 1_R$, which measures the characteristic of a ring (#link(<eq:characteristic-map>)[§8.4]), and the embedding of an integral domain in its field of fractions (#link(<prop:domain-embeds-frac>)[§8.7]).
+Two further homomorphisms are permanent actors in what follows: the canonical map $bb(Z) -> R$, $n |-> n dot 1_R$, which measures the characteristic of a ring (#link(<eq:characteristic-map>)[§8.4]), and the embedding of an integral domain in its field of fractions (#link(<prop:domain-embeds-frac>)[§8.6]).
 Both are injective or not according to an invariant of the ring, and both are studied where that invariant is defined.
 
 == Integral Domains and Fields // 整环与域
@@ -6408,7 +6579,7 @@ Every field is a division ring, so item (2) covers the commutative case as well,
     ([$bb(F)_p$, $p$ prime], [$p$], [the prime subring is everything]),
     ([$bb(H)$], [$0$], [finite-dimensional over $bb(R)$, still characteristic $0$]),
   )
-  Characteristic counts multiples of $1$, not the size of the ring: $bb(H)$ is a finite-dimensional algebra of characteristic $0$, whereas $bb(Z)_2 times bb(Z)_3$ has characteristic $6$, the least common multiple of the two (#link(<prop:product-ring-properties>)[§8.6]).
+  Characteristic counts multiples of $1$, not the size of the ring: $bb(H)$ is a finite-dimensional algebra of characteristic $0$, whereas $bb(Z)_2 times bb(Z)_3$ has characteristic $6$, the least common multiple of the two (#link(<prop:product-ring-properties>)[§8.1]).
 ] <ex:char-examples>
 
 The Frobenius endomorphism is the technical heart of finite field theory: for $R = bb(F)_p$ it is the identity, for $R = bb(F)_(p^n)$ it generates the Galois group of the extension over $bb(F)_p$, and in every case it provides a ring homomorphism that is invisible to the additive group alone.
@@ -6457,7 +6628,7 @@ Every unital ring contains a smallest subring, namely the one generated by $1_R$
   By #link(<thm:prime-subring>)[the theorem above] the prime subring is $bb(Z)_p$, and by #link(<thm:zn-field-iff-prime>)[§8.5] this is a field exactly when $p$ is prime, which #link(<prop:characteristic-domain-division-ring>)[characteristic of a domain] guarantees.
 ]
 
-The characteristic $0$ case is the mirror image and needs one more construction: the prime subring is then a copy of $bb(Z)$, which is a domain but not a field, and the smallest field containing it is $bb(Q)$ (#link(<cor:prime-field-char-zero>)[§8.7]).
+The characteristic $0$ case is the mirror image and needs one more construction: the prime subring is then a copy of $bb(Z)$, which is a domain but not a field, and the smallest field containing it is $bb(Q)$ (#link(<cor:prime-field-char-zero>)[§8.6]).
 So every field contains exactly one prime field, of which there are two families: $bb(Q)$ and the fields $bb(F)_p$.
 
 == Residue Class Rings Modulo $n$ // 模 $n$ 剩余类环
@@ -6564,7 +6735,7 @@ $
 distributivity turning it into $(k a)(l a) = (k l m) a$.
 Classifying cyclic rings therefore reduces to classifying the possible scalars $m$: one integer, sitting on top of the two models that classify cyclic groups.
 
-Every abelian group becomes a ring with zero multiplication (#link(<def:zero-multiplication-ring>)[the definition in §8.1]) once all products are declared to vanish, so these rings are as numerous as abelian groups.
+Every abelian group becomes a ring with zero multiplication (#link(<ex:zero-ring-zero-multiplication>)[the example in §8.1]) once all products are declared to vanish, so these rings are as numerous as abelian groups.
 They are the degenerate cyclic cases, written $bb(Z)^0$ and $bb(Z)_n^0$ below; both are cyclic, and nonzero as soon as the underlying group is.
 
 The next result uses no more than the additive group.
@@ -6631,155 +6802,6 @@ The multiplicative side enters through the scalar $m$, and for prime order it is
   The scalar is not an invariant: for a unit $u$ modulo $n$ the substitution $k |-> u k$ is an isomorphism from the ring with scalar $m$ to the ring with scalar $u^(-1) m$, so two scalars differing by a unit give isomorphic rings.
   What cyclicity does buy is that the entire multiplication table of a ring collapses to one number, which is why rings of prime order are so few and why no further multiplicative axiom can be imposed on them by hand.
 ] <note:cyclic-rings-and-groups>
-
-== Constructions of Rings // 环的典型构造
-
-Rings are rarely presented as bare sets; they are built from other rings, and a handful of machines account for nearly every example in this book.
-Each machine preserves some of the axioms and destroys others, and knowing which is which spares most of the verification work in practice.
-
-#definition(name: "Direct Product of Rings")[
-  Let $R$ and $S$ be rings.
-  Their *direct product* $R times S$ is the product of the underlying sets with componentwise operations: $(r, s) + (r', s') = (r + r', s + s')$ and $(r, s)(r', s') = (r r', s s')$.
-] <def:product-ring>
-
-#proposition(name: "Properties of the Direct Product")[
-  Let $R$ and $S$ be rings.
-  + the projections $pi_R: R times S -> R$ and $pi_S$ are surjective ring
-    homomorphisms, and the injections $iota_R: R -> R times S$, $r |-> (r, 0)$, and $iota_S$ preserve sums and products;
-  + *universal property*: a map $f: T -> R times S$ is a ring homomorphism
-    if and only if both components $pi_R compose f$ and $pi_S compose f$ are;
-  + if $R$ and $S$ are unital, then $(R times S)^times = R^times times
-    S^times$ and $"char"(R times S) = "lcm"("char" R, "char" S)$, with $"lcm"(0, n) = 0$;
-  + if $R != {0}$ and $S != {0}$, then $R times S$ is not an integral
-    domain.
-] <prop:product-ring-properties>
-
-#proof[
-  (1) Both operations are componentwise, so each projection preserves them by construction, and surjectivity is immediate.
-  The injections preserve sums and products for the same reason.
-
-  (2) A map into a product is determined by its two components, and componentwise preservation of $+$ and $dot$ is exactly preservation by each component.
-
-  (3) The element $(r, s)$ is a unit precisely when there are $r', s'$ with $r r' = r' r = 1$ and $s s' = s' s = 1$, which is the statement about units.
-  For the characteristic, $n dot (1, 1) = (n dot 1_R, n dot 1_S)$ vanishes exactly when both characteristics divide $n$ (#link(<prop:char-characterisations>)[§8.4]), that is, when their least common multiple does.
-
-  (4) The elements $(1, 0)$ and $(0, 1)$ are nonzero, and their product is $(0, 0)$.
-]
-
-One subtlety is worth naming: $iota_R$ sends $1_R$ to $(1_R, 0_S)$, which is not the identity of $R times S$.
-So $iota_R$ is a ring homomorphism in the sense of (R1)–(R3) but not a homomorphism of unital rings — exactly the distinction isolated in #link(<def:ring-homomorphism>)[*Subrings and Ring Homomorphisms*].
-
-#definition(name: "Matrix Ring")[
-  Let $R$ be a ring and $n >= 1$.
-  The *matrix ring* $M_(n)(R)$ is the set of $n times n$ arrays with entries in $R$, with entrywise addition and product $(a_(i j))(b_(i j)) = (sum_k a_(i k) b_(k j))$.
-] <def:matrix-ring>
-
-#proposition(name: "Properties of the Matrix Ring")[
-  Let $R$ be a unital ring, $n >= 2$, and $E_(i j)$ the matrix with entry $1_R$ in position $(i, j)$ and $0_R$ elsewhere.
-  + $M_(n)(R)$ is a unital ring, with identity the identity matrix $I_n$;
-  + its units are the invertible matrices, and for $R = F$ a field these
-    are exactly $"GL"_(n)(F)$ (#link(<def:general-linear-group>)[§2.2]);
-  + if $1_R != 0_R$, then $M_(n)(R)$ is not commutative, since
-    $E_11 E_12 = E_12$ while $E_12 E_11 = 0$;
-  + $M_(n)(R)$ has zero divisors, since $E_11 E_22 = 0$.
-] <prop:matrix-ring-properties>
-
-#proof[
-  (1) Addition is entrywise, hence an abelian group.
-  The product is associative because every entry of $(A B) C$ and of $A (B C)$ is the same finite sum indexed by triples $(i, k, l)$; distributivity is the distributivity of $R$ applied to finite sums, and $I_n$ is neutral by the definition of the product.
-
-  (2) A unit is by definition a matrix possessing a two-sided inverse in $M_(n)(R)$, which is invertibility; over a field the elementary theory of matrices identifies these with $"GL"_(n)(F)$.
-
-  (3) Direct computation with elementary matrices; $E_12 != 0$ because $1_R != 0_R$.
-
-  (4) The same computation, the two factors having disjoint support.
-]
-
-#note(title: "The full matrix ring")[
-  $M_(n)(R)$ is also called the *full matrix ring* over $R$, the adjective separating it from its subrings of diagonal or triangular matrices.
-  Its order is $abs(R)^(n^2)$ (#link(<note:ring-order>)[the order of a ring]), and for $n >= 2$ it fails every multiplicative strengthening at once: it is not commutative, and it has zero divisors, both witnessed by the elementary matrices above.
-
-  In this sense the full matrix ring is the opposite extreme of a field, and it shows that no finiteness hypothesis can rescue it: over a finite field $F$ the ring $M_(n)(F)$ is finite, yet it is not a field, and #link(<cor:finite-no-zero-divisor-field>)[the finite-ring corollary] locates the obstruction exactly in $E_11 E_22 = 0$.
-] <note:full-matrix-ring>
-
-#definition(name: "Ring of Functions")[
-  Let $R$ be a ring and $X$ a set.
-  The *ring of functions* $R^X$ is the set of all maps $X -> R$ with pointwise operations, $(f + g)(x) = f(x) + g(x)$ and $(f g)(x) = f(x) g(x)$.
-] <def:function-ring>
-
-Each axiom of $R$ is verified point by point in $X$, so $R^X$ inherits all of them, commutativity and unitality included — the constant map $x |-> 1_R$ is the identity.
-Subsets cut out by a pointwise condition stable under $+$ and $dot$ are subrings: the continuous functions when $X$ is a topological space and $R = bb(R)$, the bounded functions, the functions vanishing at a fixed point.
-Rings of functions are for this reason the standard source of examples and counterexamples in analysis.
-
-#example(name: "Idempotents and zero divisors in $R^X$.")[
-  For $A subset.eq X$ let $chi_A$ be the indicator function of $A$.
-  Then $chi_A chi_B = chi_(A inter B)$, so whenever $A$ is neither empty nor all of $X$, the functions $chi_A$ and $chi_(X backslash A)$ are nonzero zero divisors.
-
-  Conversely, if $R$ is a domain and $f^2 = f$, then $f(x)^2 = f(x)$ for each $x$, leaving only $0$ and $1$ as possible values; so the idempotents of $R^X$ are exactly the indicators.
-  An idempotent other than $0$ and $1$ is therefore both a zero divisor and a witness that $R^X$ is not a domain.
-] <ex:function-ring-idempotents>
-
-#definition(name: "Group Ring")[
-  Let $R$ be a unital ring and $G$ a finite group.
-  The *group ring* $R[G]$ is the set of formal sums $sum_(g in G) a_g g$ with coefficients $a_g in R$, with componentwise addition and the product determined by the group law, $(sum_(g in G) a_g g)(sum_(h in G) b_h h) = sum_(g, h) a_g b_h (g h)$.
-] <def:group-ring>
-
-Additively, $R[G]$ is the direct product of $abs(G)$ copies of $R$ (#link(<def:direct-sum>)[§7.1] for the abelian case); the twist lies entirely in the multiplication, which mixes the coordinates according to the group law.
-
-#example(name: "$bb(F)_3[C_2]$ is a product of two copies of $bb(F)_3$.")[
-  Let $C_2 = {1, g}$ with $g^2 = 1$, and $F = bb(F)_3$, where $2$ is invertible.
-  The map $phi: F[C_2] -> F times F$, $a + b g |-> (a + b, a - b)$ preserves sums, and since $(a + b g)(c + d g) = (a c + b d) + (a d + b c) g$ maps to $((a + b)(c + d), (a - b)(c - d))$, it preserves products too.
-  The inverse is $(u, v) |-> (u + v)/2 + ((u - v)/2) g$, so $phi$ is a ring isomorphism.
-
-  Over $bb(Z)$ the same formula is injective but not surjective: its image is the set of pairs $(u, v)$ with $u equiv v$ modulo $2$.
-  So $bb(Z)[C_2]$ embeds in $bb(Z) times bb(Z)$ without being isomorphic to it — a discrepancy resolved in *Polynomial Rings* by reading $bb(Z)[C_2]$ as $bb(Z)[x] \/ (x^2 - 1)$.
-] <ex:group-ring-c2>
-
-#definition(name: "Endomorphism Ring")[
-  Let $M$ be an abelian group.
-  The set $"End"(M)$ of group homomorphisms $M -> M$ is a ring under pointwise addition, $(f + g)(m) = f(m) + g(m)$, and composition as multiplication.
-] <def:endomorphism-ring>
-
-The verification is short: pointwise addition inherits the abelian group structure of $M$, composition is associative, and the two distributive laws are the identities $(f + g) compose h = f compose h + g compose h$ and $f compose (g + h) = f compose g + f compose h$, valid because all maps involved are homomorphisms.
-The identity of $"End"(M)$ is $"id"_M$, so the endomorphism ring of an abelian group is unital even though $M$ itself need carry no ring structure.
-
-#example(name: [$"End"_(F)(V)$ is a matrix ring.])[
-  Let $V$ be a finite-dimensional vector space over a field $F$, with basis $B$ of $n$ elements.
-  Sending an endomorphism $T$ to its matrix relative to $B$ is a ring isomorphism $"End"_(F)(V) tilde.equiv M_(n)(F)$: sums of endomorphisms go to sums of matrices, composites to products.
-  Matrix rings are therefore not artificial objects but what endomorphisms look like once a basis is chosen — a viewpoint developed in *Basic Concepts of Modules*, where it becomes the statement that the endomorphism ring of a free module of rank $n$ is $M_(n)(R)$.
-] <ex:end-v-mn>
-
-The table collects the verdicts; the entries follow from the definitions and the propositions of this section.
-
-#tex-table(
-  ([Construction], [Commutative], [Unital], [Domain], [Field]),
-  ([$R times S$], [iff both are], [iff both are], [never], [never]),
-  ([$M_(n)(R)$, $n >= 2$], [no], [iff $R$ is], [no], [no]),
-  ([$R^X$, $abs(X) >= 2$], [iff $R$ is], [iff $R$ is], [rarely], [no]),
-  ([$R[G]$], [iff $R$ and $G$ are], [iff $R$ is], [no], [no]),
-  ([$"End"(M)$], [rarely], [yes], [no], [no]),
-)
-
-#note(title: "The fourth construction")[
-  A fourth machine is missing from the list, deliberately: the quotient $R \/ I$.
-  Dividing a ring by a subring requires the subring to absorb multiplication, that is, to be an ideal (#link(<note:kernel-ideal-preview>)[the kernel note in *Subrings and Ring Homomorphisms*]).
-  Quotients, together with the homomorphism theorems that describe them, form the content of *Ideals and Quotient Rings*.
-] <note:quotient-preview>
-
-The integers supply examples of many phenomena in ring theory; they do not supply a surprising one.
-The Gaussian integers will, and they are worth introducing once.
-
-#definition(name: "Gaussian Integers")[
-  The *Gaussian integers* are $bb(Z)["i"] = {a + b"i" : a, b in bb(Z)} subset.eq bb(C)$.
-] <def:gaussian-integers>
-
-That $bb(Z)["i"]$ is a subring of $bb(C)$ follows from the subring criterion: it is closed under subtraction, and $(a + b"i")(c + d"i") = (a c - b d) + (a d + b c)"i"$ because $"i"^2 = -1$.
-It is a domain but not a field: $2$ is not a unit, since $1/2 in.not bb(Z)["i"]$.
-The *norm* $N(z) = z overline(z) = a^2 + b^2$ is multiplicative, $N(z w) = N(z) N(w)$, and an element is a unit exactly when its norm is $1$; this leaves $±1$ and $±"i"$.
-Chapter 10 will show that $bb(Z)["i"]$ is Euclidean for this norm, hence a principal ideal domain.
-
-Two quotients of $bb(Z)["i"]$ recur in Chapter 9: $bb(Z)["i"] \/ (1 + "i")$ turns out to be $bb(F)_2$ (#link(<ex:zi-quotient>)[§9.3]), and that fact makes $(1 + "i")$ a maximal ideal (#link(<ex:prime-in-zi>)[§9.4]).
-Both computations rest on one identity, $(1 + "i")(1 - "i") = 2$, which will be quoted twice.
 
 == Field of Fractions // 分式域
 
@@ -7642,7 +7664,7 @@ The element $a$ of the lemma is the explicit solution of a pair of congruences, 
   Distinct prime powers generate comaximal ideals of $bb(Z)$: $p^a bb(Z) + q^b bb(Z) = gcd(p^a, q^b) bb(Z) = bb(Z)$ when $p != q$.
   So #link(<thm:crt-general>)[the general theorem] applies, and #link(<ex:zn-quotient>)[the identification $bb(Z) \/ m bb(Z) = bb(Z)_m$] turns the quotients into residue rings.
 
-  For the counting statement, #link(<prop:product-ring-properties>)[§8.6] gives $(A times B)^times = A^times times B^times$, so the unit group of $bb(Z)_n$ is the product of the unit groups of the factors, and the orders multiply.
+  For the counting statement, #link(<prop:product-ring-properties>)[§8.1] gives $(A times B)^times = A^times times B^times$, so the unit group of $bb(Z)_n$ is the product of the unit groups of the factors, and the orders multiply.
   Each factor contributes $phi(p^a) = p^(a - 1)(p - 1)$.
 ]
 
@@ -7667,7 +7689,7 @@ The element $a$ of the lemma is the explicit solution of a pair of congruences, 
   Since $bb(Z)_n$ is a product of rings $bb(Z)_(p^a)$, a computation modulo $n$ splits into independent computations modulo the prime powers, each cheaper, and the pieces are recombined through the isomorphism.
 
   *Structure.*
-  The theorem produces rings that are products of fields without being fields; $bb(Z)_15 tilde.equiv bb(F)_3 times bb(F)_5$ is the smallest example, and it is the standard source of non-trivial idempotents (#link(<ex:function-ring-idempotents>)[§8.6]) and of zero divisors that no prime divides.
+  The theorem produces rings that are products of fields without being fields; $bb(Z)_15 tilde.equiv bb(F)_3 times bb(F)_5$ is the smallest example, and it is the standard source of non-trivial idempotents (#link(<ex:function-ring-idempotents>)[§8.1]) and of zero divisors that no prime divides.
 ] <note:crt-applications>
 
 #note(title: "Closing remarks: towards divisibility")[
@@ -8010,7 +8032,7 @@ The examples in the rest of the chapter are all of the second kind, and the ladd
 ] <ex:z-pid>
 
 #example(name: "The Gaussian integers.")[
-  The Gaussian integers $bb(Z)["i"]$ (#link(<def:gaussian-integers>)[§8.6]) are a PID: with the norm $N(a + b"i") = a^2 + b^2$, dividing $z$ by $w != 0$ and rounding the coordinates of $z\/w$ produces a remainder $r$ with $N(r) < N(w)$, so $bb(Z)["i"]$ is Euclidean and hence a PID (#link(<ex:gaussian-euclidean>)[§10.4], #link(<thm:ed-pid>)[§10.4]).
+  The Gaussian integers $bb(Z)["i"]$ (#link(<def:gaussian-integers>)[§8.1]) are a PID: with the norm $N(a + b"i") = a^2 + b^2$, dividing $z$ by $w != 0$ and rounding the coordinates of $z\/w$ produces a remainder $r$ with $N(r) < N(w)$, so $bb(Z)["i"]$ is Euclidean and hence a PID (#link(<ex:gaussian-euclidean>)[§10.4], #link(<thm:ed-pid>)[§10.4]).
   Like $bb(Z)$, it is not a field.
 ] <ex:zi-pid>
 
@@ -8148,7 +8170,7 @@ What the identity buys is the ability to replace an element by a strictly smalle
 
 #example(name: [$bb(Z)["i"]$ is Euclidean.])[
   Take $delta = N$ with $N(a + b"i") = a^2 + b^2$, and let $z, w in bb(Z)["i"]$ with $w != 0$.
-  The quotient $z \/ w$ lies in $bb(Q)("i")$, the field of fractions of $bb(Z)["i"]$ (#link(<note:fraction-examples>)[§8.7]).
+  The quotient $z \/ w$ lies in $bb(Q)("i")$, the field of fractions of $bb(Z)["i"]$ (#link(<note:fraction-examples>)[§8.6]).
   Round its two coordinates to the nearest integers: this produces $q in bb(Z)["i"]$ with
   $abs("Re"(z/w - q)) <= 1/2$ and $abs("Im"(z/w - q)) <= 1/2$.
   Then $r = z - q w$ satisfies
@@ -8158,7 +8180,7 @@ What the identity buys is the ability to replace an element by a strictly smalle
   and when $r = 0$ the identity holds trivially.
 
   So $bb(Z)["i"]$ is Euclidean, hence a PID and a UFD by #link(<cor:ed-ufd>)[the corollary below].
-  This is the promise made when the Gaussian integers were introduced in #link(<def:gaussian-integers>)[§8.6].
+  This is the promise made when the Gaussian integers were introduced in #link(<def:gaussian-integers>)[§8.1].
 ] <ex:gaussian-euclidean>
 
 #figure(
@@ -8259,7 +8281,7 @@ The elements are therefore finite formal linear combinations of the powers $1, x
   The sequence $(a_0, dots, a_n, 0, dots)$ is written $a_0 + a_1 x + dots.c + a_n x^n$, and $x = (0, 1, 0, dots)$ is the *indeterminate*.
 ] <def:polynomial-ring>
 
-The verification that $R[x]$ is a ring is the verification carried out for the group ring in #link(<def:group-ring>)[§8.6], with the additive monoid $bb(N)$ in place of a finite group: $R[x]$ is the monoid ring $R[bb(N)]$, its product is the convolution of #link(<eq:poly-construction>)[the display], and associativity is associativity of addition of exponents together with distributivity in $R$.
+The verification that $R[x]$ is a ring is the verification carried out for the group ring in #link(<def:group-ring>)[§8.1], with the additive monoid $bb(N)$ in place of a finite group: $R[x]$ is the monoid ring $R[bb(N)]$, its product is the convolution of #link(<eq:poly-construction>)[the display], and associativity is associativity of addition of exponents together with distributivity in $R$.
 So $R[x]$ is a ring, commutative exactly when $R$ is, and unital exactly when $R$ is, with identity the constant polynomial $1_R$.
 The map $iota: R -> R[x]$ sending $a$ to the constant polynomial $a$ is an injective ring homomorphism, and one usually writes $a$ for $iota(a)$.
 
@@ -8426,7 +8448,7 @@ Irreducibility depends on the field: $x^2 + 1$ is irreducible over $bb(R)$ and f
 ] <cor:rational-functions>
 
 #proof[
-  $k[x]$ is a domain, so #link(<thm:fraction-field>)[§8.7] applies and produces $"Frac"(k[x])$; its elements are quotients $f\/g$ of polynomials with $g != 0$, which is the description of $k(x)$.
+  $k[x]$ is a domain, so #link(<thm:fraction-field>)[§8.6] applies and produces $"Frac"(k[x])$; its elements are quotients $f\/g$ of polynomials with $g != 0$, which is the description of $k(x)$.
 ]
 
 == Content and Gauss's Lemma // 内容与 Gauss 引理
@@ -9107,7 +9129,7 @@ So the four identities are precisely the statement that a module is a representa
 
 #proof[
   Given a module structure, put $rho(r)(m) = r m$.
-  The first axiom of #link(<eq:module-axioms>)[the display] says $rho(r)$ lies in $"End"(M)$, the ring of #link(<def:endomorphism-ring>)[§8.6]; the second says $rho$ is additive; the third and fourth say $rho(r s) = rho(r) compose rho(s)$ and $rho(1_R) = "id"_(M)$.
+  The first axiom of #link(<eq:module-axioms>)[the display] says $rho(r)$ lies in $"End"(M)$, the ring of #link(<def:endomorphism-ring>)[§8.1]; the second says $rho$ is additive; the third and fourth say $rho(r s) = rho(r) compose rho(s)$ and $rho(1_R) = "id"_(M)$.
   Conversely, given $rho$, define $r m = rho(r)(m)$ and read the four module axioms off the corresponding identities for $rho$, using that each $rho(r)$ is a group homomorphism.
 ]
 
@@ -9275,7 +9297,7 @@ An isomorphism is a bijective homomorphism whose inverse is a homomorphism; an e
   *(4)* Both maps preserve sums and scalars, so their composite does.
 
   *(5)* Pointwise sums of $R$-linear maps are $R$-linear, and the abelian group axioms are inherited from $N$.
-  Composition is associative and distributes over pointwise addition because the maps are additive, and $"id"_(M)$ is the identity; so $"End"_(R)(M)$ is a ring of the kind constructed in #link(<def:endomorphism-ring>)[§8.6].
+  Composition is associative and distributes over pointwise addition because the maps are additive, and $"id"_(M)$ is the identity; so $"End"_(R)(M)$ is a ring of the kind constructed in #link(<def:endomorphism-ring>)[§8.1].
 ]
 
 The fifth item closes a circle: #link(<thm:module-as-endomorphism>)[§17.1] described a module by a homomorphism $R -> "End"(M)$, and here $"End"$ is taken with respect to that very module structure, so $"End"_(R)(M)$ is generally a *smaller* ring than $"End"(M)$ (the endomorphisms of $M$ as an abelian group).
@@ -9481,7 +9503,7 @@ Chapter 18 turns it into a matrix: when $R$ is a principal ideal domain, $K$ is 
 
 The commutativity hypothesis is not cosmetic.
 For a non-commutative $R$, an $R$-linear endomorphism of the *left* module $R^n$ is right multiplication by a matrix, and the resulting ring is $M_(n)(R^(op))$; to obtain $M_(n)(R)$ one uses right modules instead.
-Both agree when $R$ is commutative, which covers the case $R = F$ of #link(<ex:end-v-mn>)[§8.6] and the principal ideal domains of Chapter 18.
+Both agree when $R$ is commutative, which covers the case $R = F$ of #link(<ex:end-v-mn>)[§8.1] and the principal ideal domains of Chapter 18.
 
 #note(title: "Why not every module has a basis")[
   Over a field every module is a vector space and therefore free.
@@ -9692,7 +9714,7 @@ Both agree when $R$ is commutative, which covers the case $R = F$ of #link(<ex:e
 //     - 含幺环与交换环；含幺与否的约定（Noether 传统 vs 1960 后并入定义）
 //     - 单位与单位群、零因子
 //     - 环中的基本算术、零环
-//     - 环的阶 = 加法群的阶（note:ring-order）
+//     - 环的阶 = 加法群的阶（def:order-ring）
 //     - 循环环：定义、零乘环、素数阶/平方自由阶必循环、循环环分类（与循环群对照）
 
 //   Section 8.2: 子环与环同态 (Subrings and Ring Homomorphisms)
@@ -9714,7 +9736,7 @@ Both agree when $R$ is commutative, which covers the case $R = F$ of #link(<ex:e
 //     - 特征的三种等价说法（$1_R$、任意元素/加法群指数、$\ker\chi_R$）；非幺环只剩指数
 //     - 无零因子环的公共加法阶（非幺环版本）
 //     - 整环的特征为 0 或素数；除环（故域）特征为 0 或素数
-//     - 素子环与素域（特征 p 情形）；特征 0 情形留给 §8.7
+//     - 素子环与素域（特征 p 情形）；特征 0 情形留给 §8.6
 //     - 特征 p 的二项式系数与 Frobenius 自同态
 //     - 双面板图 fig:characteristic-embedding
 
@@ -9811,7 +9833,7 @@ Both agree when $R$ is commutative, which covers the case $R = F$ of #link(<ex:e
 //     - 带余除法（骨架证明；详证指向数论笔记）
 //     - $k[x]$ 是 ED（兑现 Ch 10），从而 PID 与 UFD
 //     - 不可约多项式（任意域，含 $\bb(F)_p$）；二三次的根判别
-//     - 商 $k(x)$ 为有理函数域（兑现 §8.7）
+//     - 商 $k(x)$ 为有理函数域（兑现 §8.6）
 
 //   Section 11.3: 内容与 Gauss 引理 (Content and Gauss's Lemma)
 //     - 内容、本原多项式
