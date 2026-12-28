@@ -3317,6 +3317,670 @@ When the backward error is small but the condition number is large, the computed
 
 = Iterative Methods for Linear Systems // 线性方程组迭代法
 
+#counter(math.equation).update(0)
+
+Chapter 7 solved $A x = b$ by factoring $A$ once. For a dense matrix the cost is $O(n^3)$ operations and $O(n^2)$ storage, and for a sparse matrix the factorization may fill in most of the zeros.
+When $n$ is large and $A$ is sparse, the alternative is to generate a sequence of approximations that converges to $x$, using only matrix-vector products with $A$.
+Each step then costs $O(n^2)$ operations for a dense matrix and $O("nnz")$ for a sparse one, where $"nnz"$ is the number of nonzero entries, and no factorization is stored.
+
+Every method of the first four sections has the form of a *stationary iteration*: a splitting $A = M - N$ with $M$ nonsingular leads to $x^((k+1)) = B x^((k)) + f$ with $B = M^(-1) N$, and the convergence is governed by the spectral radius $rho(B)$.
+The methods differ only in the choice of $M$: Jacobi takes the diagonal of $A$, Gauss–Seidel takes its lower triangular part, and SOR relaxes the latter by a parameter $omega$.
+The matrix conditions that guarantee $rho(B) < 1$ are collected in *Convergence Theorems*.
+
+The last section leaves stationary splittings for *Krylov subspace methods*, which select the best approximation from a growing subspace instead of applying a fixed iteration matrix.
+The conjugate gradient method does this for symmetric positive definite matrices with a three-term recurrence, GMRES does it for general matrices using the Arnoldi orthogonalization, and preconditioning uses the factorizations of Chapter 7 to reduce the condition number seen by the iteration.
+
+One warning on terminology: the *iterative refinement* of #link(<prop:iterative-refinement>)[*Iterative Refinement*] is not an iterative method in the sense of this chapter.
+Refinement assumes that a direct factorization of $A$ has already been computed, and its iterations remove the rounding error of that factorization.
+The methods below start from an initial guess and converge to the solution without forming a factorization.
+
+== Basic Iteration and Convergence // 基本迭代格式与收敛性
+
+The general construction is a splitting of the matrix.
+
+#definition(name: "Stationary Iteration")[
+  Let $A = M - N$ with $M in bb(R)^(n times n)$ nonsingular.
+  The *stationary iteration* associated with the splitting is
+  #eq[$
+    x^((k+1)) = B x^((k)) + f, quad B = M^(-1) N, quad f = M^(-1) b.
+  $] <eq:stationary-iteration>
+  The matrix $B$ is the *iteration matrix* of the method.
+] <def:stationary-iteration>
+
+The exact solution satisfies $x = B x + f$, because $M x - N x = A x = b$.
+Subtracting this identity from the iteration gives the error equation
+#eq[$
+  e^((k)) = x^((k)) - x = B^k e^((0)), quad e^((0)) = x^((0)) - x.
+$] <eq:iteration-error>
+Everything about the convergence of the method is therefore contained in the powers of $B$.
+
+#theorem(name: "Convergence of a Stationary Iteration")[
+  The stationary iteration @eq:stationary-iteration converges for every initial value $x^((0))$ if and only if
+  $
+    rho(B) < 1,
+  $
+  where $rho$ is the spectral radius of #link(<def:spectral-radius>)[*Spectral Radius*].
+] <thm:stationary-iteration-convergence>
+
+#proof[
+  Assume $rho(B) < 1$ and choose $epsilon > 0$ with $rho(B) + epsilon < 1$.
+  By #link(<thm:spectral-radius-norm>)[*Spectral Radius and Norms*] there is an induced norm with $||B|| <= rho(B) + epsilon < 1$.
+  Then @eq:iteration-error gives
+  $
+    ||e^((k))|| = ||B^k e^((0))|| <= ||B||^k ||e^((0))|| -> 0,
+  $
+  so $x^((k)) -> x$ for every $x^((0))$.
+
+  Conversely, suppose $rho(B) >= 1$ and let $lambda$ be an eigenvalue with $abs(lambda) >= 1$ and $v != 0$ an eigenvector.
+  Starting from $x^((0)) = x + v$ gives $e^((0)) = v$ and $e^((k)) = lambda^k v$, which does not tend to zero.
+  Hence the iteration fails to converge for this initial value.
+]
+
+In practice one rarely computes the spectral radius to decide convergence; a norm estimate is enough, and the following corollary is the tool used in the convergence theorems of the later sections.
+
+#corollary(name: "Norm Criterion for Convergence")[
+  If there is an induced norm with $||B|| < 1$, then the stationary iteration converges for every initial value.
+] <cor:norm-convergence-criterion>
+
+#proof[
+  By #link(<thm:spectral-radius-norm>)[*Spectral Radius and Norms*], $rho(B) <= ||B|| < 1$, and #link(<thm:stationary-iteration-convergence>)[*Convergence of a Stationary Iteration*] applies.
+]
+
+When the iteration converges, its speed is governed by the spectral radius as well.
+
+#proposition(name: "Average Convergence Rate")[
+  Let $B$ be the iteration matrix of a convergent stationary iteration.
+  Then in every matrix norm,
+  $
+    lim_(k -> oo) ||B^k||^(1 slash k) = rho(B),
+  $
+  and for every initial value the error satisfies $lim sup_(k -> oo) ||e^((k))||^(1 slash k) <= rho(B)$, with equality for generic initial values whose component in the leading eigenspace does not vanish.
+  The *average convergence rate* is
+  $
+    R(B) = -ln rho(B).
+  $
+  The number of correct decimal digits gained per iteration is asymptotically $-log_10 rho(B)$.
+] <prop:convergence-rate>
+
+#proof[
+  For every $epsilon > 0$, #link(<thm:spectral-radius-norm>)[*Spectral Radius and Norms*] gives an induced norm with $||B|| <= rho(B) + epsilon$, hence $||B^k||^(1 slash k) <= rho(B) + epsilon$.
+  On the other hand $rho(B)^k = rho(B^k) <= ||B^k||$, so $lim inf ||B^k||^(1 slash k) >= rho(B)$.
+  Letting $epsilon -> 0$ gives the limit for the matrix norm, and @eq:iteration-error gives the statement for $e^((k))$: the limsup is at most the limit, with equality when $e^((0))$ has a nonzero component in an eigenspace of an eigenvalue of modulus $rho(B)$.
+  The digit count is #link(<prop:digits-per-step>)[*Digits Gained per Step*] with $p = 1$ and $C = rho(B)$.
+]
+
+#proposition(name: "Iterations for a Given Accuracy")[
+  To reduce the error by a factor $10^(-d)$ in a stationary iteration with spectral radius $rho(B) < 1$, about
+  $
+    k >= (d)/(-log_10 rho(B))
+  $
+  iterations are needed.
+] <prop:iterations-for-digits>
+
+#proof[
+  By @eq:iteration-error the error decreases asymptotically by the factor $rho(B)$ per step; requiring $rho(B)^k <= 10^(-d)$ and taking logarithms gives the bound.
+]
+
+#caution[
+  A small residual $||b - A x^((k))||$ does not by itself certify a small error.
+  Since $A(x - x^((k))) = r^((k))$, we have $||x - x^((k))|| <= ||A^(-1)|| ||r^((k))||$, and the relative error is bounded by $kappa(A)$ times the relative residual.
+  When $kappa(A)$ is large, the residual can be tiny while the error is not, exactly as in #link(<thm:fundamental-inequality>)[*The Fundamental Inequality*].
+  A stopping rule combines the relative residual with the increment $||x^((k+1)) - x^((k))||$ and a tolerance related to the required accuracy.
+]
+
+#example(name: "Iteration matrices of two $2 times 2$ systems")[
+  For $A_1 = mat(4, 1; 1, 3)$ and $M = D = "diag"(4, 3)$,
+  $
+    B_1 = D^(-1)(L + U) = mat(0, -1/4; -1/3, 0), quad rho(B_1) = 1/sqrt(12) approx 0.2887,
+  $
+  so the iteration converges; the average rate is $-ln(0.2887) approx 1.24$ and the number of digits gained per step is $-log_10(0.2887) approx 0.54$.
+  For $A_2 = mat(1, 2; 2, 1)$ the same construction gives
+  $
+    B_2 = mat(0, -2; -2, 0), quad rho(B_2) = 2 > 1,
+  $
+  so the iteration diverges for almost every initial value, although $A_2$ is nonsingular.
+] <ex:iteration-matrix>
+
+== Jacobi and Gauss–Seidel Methods // Jacobi 与 Gauss–Seidel 迭代
+
+Two choices of the splitting $A = M - N$ give the classical methods.
+Write
+$
+  A = D - L - U,
+$
+where $D = "diag"(a_(11), dots.c, a_(n n))$ collects the diagonal, $L$ is the strictly lower triangular part of $-A$ (so $L_(i j) = -a_(i j)$ for $i > j$ and zero otherwise), and $U$ is the strictly upper triangular part of $-A$ (so $U_(i j) = -a_(i j)$ for $i < j$ and zero otherwise).
+Then $A = D - L - U$ and $A x = b$ reads $D x = (L + U) x + b$.
+
+#definition(name: "Jacobi Method")[
+  Assume $a_(i i) != 0$ for all $i$.
+  The *Jacobi method* takes $M = D$ and $N = L + U$:
+  #eq[$
+    x_i^((k+1)) = (b_i - sum_(j != i) a_(i j) x_j^((k)))/(a_(i i)), quad i = 1, dots.c, n,
+  $] <eq:jacobi-component>
+  or, in matrix form,
+  #eq[$
+    x^((k+1)) = B_J x^((k)) + D^(-1) b, quad B_J = D^(-1)(L + U) = I - D^(-1) A.
+  $] <eq:jacobi-matrix>
+] <def:jacobi-method>
+
+#definition(name: "Gauss–Seidel Method")[
+  With the same splitting, the *Gauss–Seidel method* takes $M = D - L$ and $N = U$:
+  #eq[$
+    x_i^((k+1)) = (b_i - sum_(j < i) a_(i j) x_j^((k+1)) - sum_(j > i) a_(i j) x_j^((k)))/(a_(i i)), quad i = 1, dots.c, n,
+  $] <eq:gs-component>
+  or
+  #eq[$
+    x^((k+1)) = B_("GS") x^((k)) + (D - L)^(-1) b, quad B_("GS") = (D - L)^(-1) U.
+  $] <eq:gs-matrix>
+] <def:gauss-seidel-method>
+
+Each iteration of either method costs $O(n^2)$ operations for a dense matrix and $O("nnz")$ for a sparse one, because it is a matrix-vector product plus a triangular solve with a diagonal or bidiagonal matrix.
+The Gauss–Seidel method uses the components already updated in the current sweep, so it can overwrite the old vector in place; the Jacobi method needs both the old and the new vector and is therefore more memory-intensive, but its components can be computed in parallel.
+
+For tridiagonal matrices the two methods are related in a precise way.
+
+#theorem(name: "Gauss–Seidel and Jacobi on Tridiagonal Matrices")[
+  Let $A = D - L - U$ be tridiagonal with all $a_(i i) != 0$.
+  Then
+  $
+    rho(B_("GS")) = rho(B_J)^2.
+  $
+  In particular, Gauss–Seidel converges if and only if Jacobi converges, and when both converge each Gauss–Seidel step squares the asymptotic error factor.
+] <thm:gs-jacobi-rate>
+
+#proof[
+  Permute the indices into odd and even positions. Because $A$ is tridiagonal, every nonzero off-diagonal entry connects an odd index to an even one, so the matrix has the block form
+  $
+    A = mat(D_1, -C; -B, D_2)
+  $
+  with $D_1, D_2$ diagonal and $B, C$ rectangular.
+  With $D = "diag"(D_1, D_2)$, $L = mat(0, 0; B, 0)$ and $U = mat(0, C; 0, 0)$, the iteration matrices are
+  $
+    B_J = mat(0, D_1^(-1) C; D_2^(-1) B, 0), quad
+    B_("GS") = (D - L)^(-1) U = mat(0, D_1^(-1) C; 0, D_2^(-1) B D_1^(-1) C).
+  $
+  Thus the nonzero eigenvalues of $B_("GS")$ are those of $D_2^(-1) B D_1^(-1) C$, while
+  $
+    B_J^2 = mat(D_1^(-1) C D_2^(-1) B, 0; 0, D_2^(-1) B D_1^(-1) C)
+  $
+  has the same nonzero eigenvalues, together with those of $D_1^(-1) C D_2^(-1) B$, which coincide with them.
+  Hence $rho(B_("GS")) = rho(B_J^2) = rho(B_J)^2$.
+]
+
+#example(name: "Jacobi and Gauss–Seidel on a $3 times 3$ tridiagonal system")[
+  Let
+  $
+    A = mat(4, 1, 0; 1, 4, 1; 0, 1, 4).
+  $
+  With $D = 4 I$, the Jacobi matrix is $B_J = mat(0, -1/4, 0; -1/4, 0, -1/4; 0, -1/4, 0)$, whose eigenvalues are $0$ and $plus.minus sqrt(2) slash 4$, so $rho(B_J) = sqrt(2) slash 4 approx 0.3536$.
+  By #link(<thm:gs-jacobi-rate>)[*Gauss–Seidel and Jacobi on Tridiagonal Matrices*], $rho(B_("GS")) = rho(B_J)^2 = 1 slash 8 = 0.125$.
+  The exact solution of $A x = (1, 1, 1)^"T"$ is $x = (3 slash 14, 1 slash 7, 3 slash 14)^"T" approx (0.2143, 0.1429, 0.2143)^"T"$.
+  Jacobi reduces the error by a factor of about $0.354$ per step, Gauss–Seidel by $0.125$; both converge, and Gauss–Seidel is about twice as fast in iterations.
+] <ex:jacobi-gs-comparison>
+
+#note(title: "Parallelism and storage")[
+  The Jacobi update of all components uses only values from the previous sweep, so the $n$ components can be computed independently; on a parallel computer it is the natural choice.
+  Gauss–Seidel is sequential in its natural ordering, but for matrices with a bipartite graph (in particular tridiagonal matrices) a red-black ordering groups the unknowns into two independent sets and restores parallelism.
+  The choice between the two is therefore a trade-off between convergence speed and parallelism, and the comparison of spectral radii above is the quantitative part of that trade-off.
+]
+
+#tex-table(
+  ("Method", [$M$], [$B$], "Cost per step", "Converges when"),
+  ("Jacobi", [$D$], [$D^(-1)(L+U)$], [$O(n^2)$ or $O("nnz")$], [$rho(B_J) < 1$]),
+  ("Gauss–Seidel", [$D - L$], [$(D-L)^(-1)U$], [$O(n^2)$ or $O("nnz")$], [$rho(B_("GS")) < 1$]),
+  ("SOR", [$(D - omega L) slash omega$], [$(D - omega L)^(-1)((1-omega)D + omega U)$], [$O(n^2)$ or $O("nnz")$], [$rho(B_omega) < 1$]),
+)
+
+== Successive Over-Relaxation // SOR 松弛法
+
+Gauss–Seidel replaces $x_i^((k))$ by the value computed from the latest sweep.
+The replacement can be tempered or amplified by a parameter, and a suitable amplification accelerates the convergence substantially.
+
+#definition(name: "Successive Over-Relaxation")[
+  Let $omega in bb(R)$ be the *relaxation parameter*.
+  The *successive over-relaxation* (SOR) method sets
+  #eq[$
+    x_i^((k+1)) = x_i^((k)) + omega (b_i - sum_(j < i) a_(i j) x_j^((k+1)) - sum_(j >= i) a_(i j) x_j^((k)))/(a_(i i)), quad i = 1, dots.c, n,
+  $] <eq:sor-component>
+  or, in matrix form,
+  #eq[$
+    (D - omega L) x^((k+1)) = [(1 - omega) D + omega U] x^((k)) + omega b,
+  $] <eq:sor-matrix>
+  with iteration matrix
+  $
+    B_omega = (D - omega L)^(-1) [(1 - omega) D + omega U].
+  $
+] <def:sor-method>
+
+For $omega = 1$ the method is Gauss–Seidel.
+Values $0 < omega < 1$ are *under-relaxation*, which is occasionally useful for matrices that are not diagonally dominant; values $1 < omega < 2$ are *over-relaxation*, which is the useful range for the matrices of practice.
+The iteration is consistent for every $omega$, because $(D - omega L) - [(1 - omega) D + omega U] = A$.
+
+The first restriction on $omega$ is necessary for every matrix.
+
+#theorem(name: "Necessary Condition for SOR Convergence")[
+  If the SOR method converges, then
+  $
+    0 < omega < 2.
+  $
+] <thm:sor-necessary-condition>
+
+#proof[
+  The matrix $B_omega$ is the product of $(D - omega L)^(-1)$ and $(1 - omega) D + omega U$.
+  The first factor is lower triangular with diagonal entries $1 slash a_(i i)$, and the second is upper triangular with diagonal entries $(1 - omega) a_(i i)$.
+  Hence
+  $
+    "det" B_omega = ((1 - omega)^n "det" D)/("det" D) = (1 - omega)^n.
+  $
+  If $rho(B_omega) < 1$, then $abs("det" B_omega) = product_i abs(lambda_i) < 1$, so $abs(1 - omega) < 1$, that is $0 < omega < 2$.
+]
+
+For symmetric positive definite matrices this condition is also sufficient.
+
+#theorem(name: "Ostrowski–Reich Theorem")[
+  Let $A$ be symmetric positive definite.
+  Then the SOR method converges for every initial value if and only if $0 < omega < 2$.
+] <thm:sor-spd-convergence>
+
+#proof[
+  The necessity is #link(<thm:sor-necessary-condition>)[*Necessary Condition for SOR Convergence*].
+  Assume $0 < omega < 2$.
+  Write the iteration as $M x^((k+1)) = N x^((k)) + b$ with
+  $
+    M = (D)/(omega) - L, quad N = (1)/(omega) - 1 D + U, quad M - N = A.
+  $
+  Since $A$ is symmetric, $U = L^"T"$ and $x^"T" L x = (x^"T" D x - x^"T" A x) slash 2$, so
+  $
+    x^"T" M x = (1/omega - 1/2) x^"T" D x + (1)/(2) x^"T" A x > 0, quad x != 0,
+  $
+  because $1 slash omega - 1 slash 2 > 0$.
+  Thus $M$ is positive definite, and $B_omega = M^(-1) N = I - M^(-1) A$.
+  The matrix $M^(-1) A$ is similar to $M^(-1 slash 2) A M^(-1 slash 2)$, so its eigenvalues $mu$ are positive and real.
+  For an eigenvector $x$ of $M^(-1) A$,
+  $
+    mu = (x^"T" A x)/(x^"T" M x) in (0, 2),
+  $
+  the upper bound following from $2 x^"T" M x - x^"T" A x = (2 slash omega - 1) x^"T" D x > 0$.
+  The eigenvalues of $B_omega$ are $1 - mu$, and $0 < mu < 2$ gives $abs(1 - mu) < 1$.
+]
+
+For the matrices of the previous section the whole spectrum can be located, and the optimal $omega$ follows.
+
+#theorem(name: "Optimal Relaxation Parameter")[
+  Let $A = D - L - U$ be tridiagonal with $rho(B_J) = mu < 1$.
+  Then the SOR method converges for every $0 < omega < 2$, and the spectral radius is minimized at
+  #eq[$
+    omega_("opt") = (2)/(1 + sqrt(1 - mu^2)), quad rho(B_(omega_("opt"))) = omega_("opt") - 1.
+  $] <eq:sor-optimal-omega>
+] <thm:sor-optimal-omega>
+
+#proof[
+  Permute $A$ into the odd-even block form $mat(D_1, -C; -B, D_2)$ as in the proof of #link(<thm:gs-jacobi-rate>)[*Gauss–Seidel and Jacobi on Tridiagonal Matrices*], and let $P = D_1^(-1) C$, $Q = D_2^(-1) B$.
+  A direct computation gives
+  $
+    B_omega = mat((1 - omega) I, omega P; omega(1 - omega) Q, omega^2 Q P + (1 - omega) I).
+  $
+  For an eigenvector $(x, y)$ with eigenvalue $lambda$, the first block row gives $omega P y = (lambda + omega - 1) x$, and substituting into the second row yields
+  $
+    (lambda + omega - 1)^2 = lambda omega^2 nu,
+  $
+  where $nu$ is an eigenvalue of $Q P$; the nonzero eigenvalues of $Q P$ are the squares of those of $B_J$, so $nu = mu_i^2$ for some eigenvalue $mu_i$ of $B_J$.
+
+  For $omega in (0, 2)$ and $mu_i in [0, mu]$, write the relation as a quadratic in $lambda$:
+  $
+    lambda^2 + [2(omega - 1) - omega^2 mu_i^2] lambda + (omega - 1)^2 = 0.
+  $
+  Its discriminant is $omega^2 mu_i^2 [omega^2 mu_i^2 - 4(omega - 1)]$.
+  When the discriminant is negative the roots are complex conjugate with modulus $omega - 1$ (for $omega > 1$); when it is nonnegative the largest root is decreasing in $omega$ until the discriminant vanishes.
+  Hence the minimum of the maximum modulus occurs at the double root, where
+  $
+    4(omega - 1) = omega^2 mu^2.
+  $
+  Solving for $omega in (1, 2)$ gives $omega = 2 slash (1 + sqrt(1 - mu^2))$, and the common value of the roots is $lambda = omega - 1$.
+]
+
+#example(name: "SOR on the $3 times 3$ tridiagonal system")[
+  For the matrix $A = mat(4, 1, 0; 1, 4, 1; 0, 1, 4)$ of the previous example, $mu = rho(B_J) = sqrt(2) slash 4 approx 0.3536$.
+  Formula @eq:sor-optimal-omega gives
+  $
+    omega_("opt") = 2/(1 + sqrt(1 - 1/8)) approx 1.0334, quad rho(B_(omega_("opt"))) = omega_("opt") - 1 approx 0.0334.
+  $
+  This is far below the Gauss–Seidel value $0.125$: SOR with the optimal parameter gains about $1.48$ digits per step against $0.90$ for Gauss–Seidel.
+] <ex:sor-comparison>
+
+#note(title: "Estimating the optimal relaxation parameter")[
+  Formula @eq:sor-optimal-omega assumes a tridiagonal (consistently ordered) matrix and requires $mu = rho(B_J)$.
+  For a general sparse matrix the optimal parameter is not known in closed form, and one uses the spectral radius of the Jacobi matrix of a model problem or a few pilot iterations to estimate $mu$.
+  The gain is largest when $mu$ is close to one, as happens for discretizations of differential equations, where $omega_("opt")$ approaches $2$ and $rho(B_(omega_("opt")))$ approaches $1$; in that regime the iteration still converges slowly, which is one motivation for the Krylov methods of the last section.
+  Choosing $omega$ too large is not merely suboptimal: by #link(<thm:sor-necessary-condition>)[*Necessary Condition for SOR Convergence*] the iteration diverges for $omega >= 2$.
+]
+
+#figure(
+  image("img/sor-convergence.svg", width: 96%),
+  caption: [Left: spectral radius $rho(B_omega)$ as a function of $omega in (0, 2)$ for a consistently ordered tridiagonal matrix with $mu = rho(B_J) = 0.8$; the minimum is attained at $omega_("opt") = 1.25$ with $rho = 0.25$. Right: errors of Jacobi, Gauss–Seidel and SOR with the optimal $omega$ on the model problem $A = "tridiag"(-1, 4, -1)$ of order $20$ with exact solution $bold(1)$. The slopes of the straight lines on the logarithmic scale are $log_10 rho(B)$ of the three methods.],
+) <fig:sor-convergence>
+
+== Convergence Theorems // 收敛定理
+
+The criterion $rho(B) < 1$ is exact but requires the spectrum.
+The theorems of this section give matrix conditions that imply $rho(B) < 1$ without computing eigenvalues; they are sufficient, not necessary, and they cover the matrices that arise from differential equations.
+
+#definition(name: "Diagonal Dominance")[
+  A matrix $A in bb(R)^(n times n)$ is *strictly diagonally dominant* if
+  $
+    abs(a_(i i)) > sum_(j != i) abs(a_(i j)), quad i = 1, dots.c, n.
+  $
+  It is *weakly diagonally dominant* if the inequalities hold with $>=$, and *irreducibly diagonally dominant* if it is irreducible, weakly diagonally dominant, and strictly dominant in at least one row.
+] <def:diagonal-dominance>
+
+#definition(name: "Irreducible Matrix")[
+  A matrix $A in bb(R)^(n times n)$ is *irreducible* if its directed graph, with an edge $i -> j$ whenever $a_(i j) != 0$, is strongly connected: for every pair $i, j$ there is a path of nonzero entries from $i$ to $j$.
+  Equivalently, there is no permutation matrix $P$ for which $P A P^"T"$ is block upper triangular with two nonempty square diagonal blocks.
+] <def:irreducible-matrix>
+
+The key ingredient for the irreducible case is a property of nonnegative matrices.
+
+#lemma(name: "Irreducible Nonnegative Matrix with Row Sums at Most One")[
+  Let $M >= 0$ be irreducible with $M bold(1) <= bold(1)$ and with strict inequality in at least one row.
+  Then $rho(M) < 1$.
+] <lem:irreducible-nonnegative-rho>
+
+#proof[
+  By the Perron–Frobenius theorem, $M$ has a positive eigenvalue $rho(M)$ with a positive eigenvector $v$, so $M v = rho(M) v$.
+  Let $v_k = max_i v_i$.
+  Then
+  $
+    rho(M) v_k = sum_j m_(k j) v_j <= (sum_j m_(k j)) v_k <= v_k,
+  $
+  so $rho(M) <= 1$.
+  If $rho(M) = 1$, equality must hold throughout: row $k$ has sum one and every $j$ with $m_(k j) > 0$ satisfies $v_j = v_k$.
+  The same argument at those $j$ shows that all indices reachable from $k$ have $v_j = v_k$ and row sum one; irreducibility makes every index reachable, contradicting the strict inequality in some row.
+  Hence $rho(M) < 1$.
+]
+
+#theorem(name: "Strict Diagonal Dominance Implies Convergence")[
+  If $A$ is strictly diagonally dominant, then the Jacobi and Gauss–Seidel methods converge for every initial value.
+] <thm:sdd-convergence>
+
+#proof[
+  *Jacobi.*
+  The entries of $B_J$ are $(B_J)_(i j) = -a_(i j) slash a_(i i)$ for $j != i$ and zero on the diagonal, so
+  $
+    ||B_J||_oo = max_i sum_(j != i) (abs(a_(i j)))/(abs(a_(i i))) < 1,
+  $
+  and #link(<cor:norm-convergence-criterion>)[*Norm Criterion for Convergence*] gives convergence.
+
+  *Gauss–Seidel.*
+  Suppose $B_("GS") x = lambda x$ with $x != 0$ and $abs(lambda) >= 1$.
+  From $U x = lambda (D - L) x$, in components
+  $
+    -sum_(j > i) a_(i j) x_j = lambda (a_(i i) x_i + sum_(j < i) a_(i j) x_j), quad i = 1, dots.c, n.
+  $
+  Choose $k$ with $abs(x_k) = max_i abs(x_i) > 0$.
+  Taking absolute values in the $k$-th equation and dividing by $abs(lambda) abs(x_k)$ gives
+  $
+    abs(a_(k k)) <= (1)/(abs(lambda)) sum_(j > k) abs(a_(k j)) + sum_(j < k) abs(a_(k j)) <= sum_(j != k) abs(a_(k j)),
+  $
+  contradicting strict diagonal dominance.
+  Hence every eigenvalue satisfies $abs(lambda) < 1$.
+]
+
+#theorem(name: "Irreducible Diagonal Dominance Implies Convergence")[
+  If $A$ is irreducibly diagonally dominant, then the Jacobi and Gauss–Seidel methods converge for every initial value.
+] <thm:idd-convergence>
+
+#proof[
+  *Jacobi.*
+  The matrix $abs(B_J)$ is nonnegative and irreducible because $A$ is irreducible; its row sums are at most one, with strict inequality in the row where $A$ is strictly dominant.
+  By #link(<lem:irreducible-nonnegative-rho>)[*Irreducible Nonnegative Matrix with Row Sums at Most One*], $rho(abs(B_J)) < 1$, and $rho(B_J) <= rho(abs(B_J)) < 1$.
+
+  *Gauss–Seidel.*
+  The maximum-modulus argument of the proof of #link(<thm:sdd-convergence>)[*Strict Diagonal Dominance Implies Convergence*] gives $abs(lambda) <= 1$ for every eigenvalue of $B_("GS")$.
+  If $abs(lambda) = 1$, equality must hold in that argument at the index of maximal modulus, and the equality propagates along the nonzero off-diagonal entries: all reached components have the same modulus, and each reached row is weakly dominant with equality.
+  If $abs(lambda) > 1$ were possible, every reached row would have no entry above the diagonal; irreducibility then forces the matrix to be diagonal, and convergence is immediate.
+  For $abs(lambda) = 1$, irreducibility carries the equality to the strictly dominant row, contradicting the strict inequality.
+  Hence $rho(B_("GS")) < 1$.
+]
+
+Symmetric positive definite matrices satisfy a different condition.
+
+#theorem(name: "Gauss–Seidel Converges for Symmetric Positive Definite Matrices")[
+  Let $A$ be symmetric positive definite.
+  Then the Gauss–Seidel method converges for every initial value.
+] <thm:spd-gs-convergence>
+
+#proof[
+  Since $A$ is symmetric, $U = L^"T"$.
+  Let $B_("GS") x = lambda x$ with $x != 0$, so $U x = lambda (D - L) x$.
+  Taking the inner product with $x$ and writing $d = x^"T" D x > 0$, $c = x^"T" L x$ and $a = x^"T" A x = d - 2 c > 0$, we obtain
+  $
+    c = lambda (d - c).
+  $
+  Since $d - c = (d + a) slash 2 > 0$, this gives $lambda = c slash (d - c) = (d - a) slash (d + a)$, and therefore $abs(lambda) < 1$.
+]
+
+Positive definiteness does not imply convergence of Jacobi, and the exact condition is again a definiteness condition.
+
+#proposition(name: "Jacobi for Symmetric Positive Definite Matrices")[
+  Let $A$ be symmetric positive definite.
+  Then the Jacobi method converges if and only if $2 D - A$ is positive definite.
+] <prop:jacobi-spd-condition>
+
+#proof[
+  $B_J = I - D^(-1) A$ is similar to $I - D^(-1 slash 2) A D^(-1 slash 2)$, which is symmetric.
+  Its eigenvalues are $1 - mu_i$, where $mu_i$ are the eigenvalues of $D^(-1 slash 2) A D^(-1 slash 2)$; these are positive because $A$ is positive definite.
+  Hence $rho(B_J) < 1$ if and only if $0 < mu_i < 2$ for every $i$, which is equivalent to $2 D - A$ being positive definite.
+]
+
+#example(name: "A symmetric positive definite matrix for which Jacobi diverges")[
+  Let
+  $
+    A = mat(1, 1, 1; 1, 2, 1; 1, 1, 2).
+  $
+  Its leading principal minors are $1$, $1$ and $1$, so $A$ is symmetric positive definite.
+  The Jacobi iteration matrix is
+  $
+    B_J = mat(0, -1, -1; -1/2, 0, -1/2; -1/2, -1/2, 0),
+  $
+  whose eigenvalues are $0.5$ and $(-0.5 plus.minus sqrt(4.25)) slash 2 approx 0.7808, -1.2808$; hence $rho(B_J) approx 1.2808 > 1$ and Jacobi diverges.
+  The Gauss–Seidel matrix has $rho(B_("GS")) = 0.5 < 1$ and converges, as #link(<thm:spd-gs-convergence>)[*Gauss–Seidel Converges for Symmetric Positive Definite Matrices*] guarantees.
+  Positive definiteness alone does not imply convergence of the Jacobi method; the additional condition $2 D - A$ positive definite of #link(<prop:jacobi-spd-condition>)[*Jacobi for Symmetric Positive Definite Matrices*] is needed.
+] <ex:spd-jacobi-fails>
+
+#caution[
+  The conditions of this section are sufficient, not necessary.
+  A matrix that fails strict or irreducible diagonal dominance can still have $rho(B_J) < 1$ or $rho(B_("GS")) < 1$, and the final test remains the spectral radius criterion of #link(<thm:stationary-iteration-convergence>)[*Convergence of a Stationary Iteration*].
+  The sufficient conditions are useful because they can be checked without computing eigenvalues, and because the matrices produced by discretizations of differential equations are usually diagonally dominant.
+]
+
+== Krylov Subspace Methods // Krylov 子空间方法
+
+The stationary methods converge slowly when the spectral radius of $B$ is close to one, and the condition number of a discretized differential equation grows with the mesh size.
+Krylov methods replace the fixed iteration matrix by a subspace that grows with the iteration, and choose the best approximation in that subspace.
+For symmetric positive definite matrices the conjugate gradient method is optimal in the energy norm and requires only a short recurrence; for general matrices GMRES minimizes the residual norm using an orthonormal basis of the same subspace.
+
+#definition(name: "Krylov Subspace")[
+  Let $A in bb(R)^(n times n)$ and $r_0 != 0$.
+  The $k$-th *Krylov subspace* generated by $A$ and $r_0$ is
+  #eq[$
+    K_k(A, r_0) = "span"{r_0, A r_0, dots.c, A^(k-1) r_0}.
+  $] <eq:krylov-subspace>
+] <def:krylov-subspace>
+
+A Krylov method starts from an initial guess $x_0$, sets $r_0 = b - A x_0$, and chooses $x_k in x_0 + K_k(A, r_0)$.
+Equivalently $x_k = x_0 + p_(k-1)(A) r_0$ for a polynomial $p_(k-1)$ of degree at most $k - 1$, and the residual is $r_k = q_k(A) r_0$ with $q_k(0) = 1$ and degree at most $k$.
+Each iteration needs one matrix-vector product with $A$ and a few vector operations, so the cost per step is $O("nnz")$ for a sparse matrix.
+
+For symmetric positive definite $A$ the optimal choice in the $A$-norm is the conjugate gradient method.
+
+#definition(name: "Conjugate Gradient Method")[
+  Let $A$ be symmetric positive definite, $x_0$ an initial guess, $r_0 = b - A x_0$ and $p_0 = r_0$.
+  For $k = 0, 1, dots.c$ set
+  #eq[$
+    alpha_k = (r_k^"T" r_k)/(p_k^"T" A p_k), quad
+    x_(k+1) = x_k + alpha_k p_k, quad
+    r_(k+1) = r_k - alpha_k A p_k,
+    \
+    beta_k = (r_(k+1)^"T" r_(k+1))/(r_k^"T" r_k), quad
+    p_(k+1) = r_(k+1) + beta_k p_k.
+  $] <eq:cg-algorithm>
+] <def:cg-method>
+
+The directions $p_k$ are *conjugate* (or $A$-orthogonal) and the residuals are mutually orthogonal.
+
+#proposition(name: "Orthogonality of the Conjugate Gradient Iterates")[
+  In exact arithmetic, the conjugate gradient method satisfies
+  $
+    r_i^"T" r_j = 0, quad p_i^"T" A p_j = 0 quad (i != j).
+  $
+] <prop:cg-orthogonality>
+
+#proof[
+  The proof is by induction on $k$.
+  From $r_(k+1) = r_k - alpha_k A p_k$ and the definition of $alpha_k$,
+  $
+    r_(k+1)^"T" p_k = r_k^"T" p_k - alpha_k p_k^"T" A p_k = r_k^"T" r_k - r_k^"T" r_k = 0,
+  $
+  using $p_k = r_k + beta_(k-1) p_(k-1)$ and $r_k^"T" p_(k-1) = 0$.
+  For $i < k$, $r_i = p_i - beta_(i-1) p_(i-1)$ lies in the span of $p_i$ and $p_(i-1)$, so $p_k^"T" A r_i = 0$ once the $A$-orthogonality holds for earlier indices; then
+  $
+    r_(k+1)^"T" r_i = r_k^"T" r_i - alpha_k p_k^"T" A r_i = 0.
+  $
+  For the $A$-orthogonality, $A p_k = (r_k - r_(k+1)) slash alpha_k$, so for $i < k$,
+  $
+    p_(k+1)^"T" A p_k = r_(k+1)^"T" A p_k + beta_k p_k^"T" A p_k = (r_(k+1)^"T"(r_k - r_(k+1)))/(alpha_k) + beta_k p_k^"T" A p_k = 0
+  $
+  by the choice of $beta_k$, and $p_(k+1)^"T" A p_i = r_(k+1)^"T" A p_i = 0$ for $i < k$ by the same relation.
+]
+
+#theorem(name: "Convergence of the Conjugate Gradient Method")[
+  Let $A$ be symmetric positive definite with eigenvalues $0 < lambda_min <= dots.c <= lambda_max$ and $kappa = lambda_max slash lambda_min$.
+  In exact arithmetic the conjugate gradient method terminates in at most $n$ steps, and its iterates satisfy
+  $
+    ||x - x_k||_A <= 2 ((sqrt(kappa) - 1)/(sqrt(kappa) + 1))^k ||x - x_0||_A, quad ||e||_A = sqrt(e^"T" A e).
+  $
+] <thm:cg-convergence>
+
+#proof[
+  The iterate $x_k$ minimizes $||x - x_k||_A$ over the affine subspace $x_0 + K_k(A, r_0)$.
+  Indeed, by #link(<prop:cg-orthogonality>)[*Orthogonality of the Conjugate Gradient Iterates*], $r_k$ is orthogonal to $K_k(A, r_0)$, and $r_k = -A(x - x_k)$ means that $x - x_k$ is $A$-orthogonal to $K_k(A, r_0)$, which is the normal equation of the projection in the $A$-inner product.
+
+  Every $x in x_0 + K_k(A, r_0)$ gives an error $e_k = q_k(A) e_0$ with $q_k(0) = 1$ and degree at most $k$.
+  Since $A$ has an orthonormal eigenbasis,
+  $
+    ||e_k||_A <= min_(q(0) = 1) max_(lambda in [lambda_min, lambda_max]) abs(q(lambda)) ||e_0||_A.
+  $
+  The minimizer is a scaled Chebyshev polynomial: with
+  $
+    t = (lambda_max + lambda_min - 2 lambda)/(lambda_max - lambda_min),
+  $
+  the polynomial $q(lambda) = T_k(t) slash T_k((kappa + 1) slash (kappa - 1))$ satisfies $q(0) = 1$, and $abs(T_k(t)) <= 1$ on $[lambda_min, lambda_max]$ by #link(<prop:chebyshev-properties>)[*Properties of the Chebyshev Polynomials*].
+  For $kappa > 1$, the standard lower bound $T_k(s) >= (1 slash 2)(s + sqrt(s^2 - 1))^k$ at $s = (kappa + 1) slash (kappa - 1)$ gives
+  $
+    (1)/(T_k((kappa + 1)/(kappa - 1))) <= 2 ((sqrt(kappa) - 1)/(sqrt(kappa) + 1))^k,
+  $
+  which is the stated bound.
+  The Krylov subspaces are nested and have dimension at most $n$; since a symmetric positive definite matrix has at most $n$ distinct eigenvalues, the polynomial $q(lambda) = product_i (1 - lambda slash lambda_i)$, taken over the distinct eigenvalues $lambda_i$, has degree at most $n$ and satisfies $q(0) = 1$ and $q(A) = 0$, so the exact solution is reached in at most $n$ steps (and earlier when eigenvalues are repeated).
+]
+
+#example(name: "Conjugate gradient in two steps")[
+  Let $A = mat(4, 1; 1, 3)$, $b = (1, 2)^"T"$ and $x_0 = (0, 0)^"T"$.
+  Then $r_0 = p_0 = (1, 2)^"T"$, $alpha_0 = 5 slash 20 = 1 slash 4$, so
+  $
+    x_1 = (1/4, 1/2)^"T", quad r_1 = (-1/2, 1/4)^"T", quad beta_0 = 1/16, quad p_1 = (-7/16, 3/8)^"T".
+  $
+  The next step gives $alpha_1 = 4 slash 11$ and
+  $
+    x_2 = x_1 + (4/11) p_1 = (1/11, 7/11)^"T" = A^(-1) b,
+  $
+  with residual $r_2 = 0$.
+  The method reaches the exact solution in two steps, which is the finite termination of #link(<thm:cg-convergence>)[*Convergence of the Conjugate Gradient Method*] for a $2 times 2$ matrix.
+] <ex:cg-two-steps>
+
+For a general matrix the same subspace is used, but the orthogonality is enforced explicitly by the Arnoldi process.
+
+#definition(name: "Arnoldi Process")[
+  Let $A in bb(R)^(n times n)$ and $v_1 = r_0 slash ||r_0||_2 != 0$.
+  For $j = 1, dots.c, k$ set
+  $
+    w = A v_j, quad h_(i j) = v_i^"T" w quad (i = 1, dots.c, j), quad
+    w = w - sum_(i=1)^j h_(i j) v_i, quad h_(j+1, j) = ||w||_2, quad v_(j+1) = w slash h_(j+1, j).
+  $
+  Then $V_k = [v_1 space dots.c space v_k]$ has orthonormal columns spanning $K_k(A, r_0)$, and
+  #eq[$
+    A V_k = V_(k+1) H_(k+1, k),
+  $] <eq:arnoldi-relation>
+  where $H_(k+1, k)$ is upper Hessenberg.
+] <def:arnoldi-process>
+
+The inner loop of the Arnoldi process is exactly the modified Gram–Schmidt orthogonalization of #link(<eq:mgs>)[@eq:mgs] applied to the columns $A v_j$.
+If $h_(j+1, j) = 0$, the Krylov subspace is invariant under $A$ and the process terminates with an exact solution of the linear system.
+
+#definition(name: "GMRES")[
+  Let $x_0$ be an initial guess, $r_0 = b - A x_0$, $beta = ||r_0||_2$ and $V_k$ be the basis produced by the Arnoldi process.
+  The *generalized minimal residual* (GMRES) method chooses
+  #eq[$
+    y_k = "argmin"_(y in bb(R)^k) ||beta e_1 - H_(k+1, k) y||_2, quad x_k = x_0 + V_k y_k.
+  $] <eq:gmres-minimization>
+  Equivalently, $x_k$ minimizes $||b - A x||_2$ over $x in x_0 + K_k(A, r_0)$.
+] <def:gmres>
+
+The equivalence follows from @eq:arnoldi-relation: for $x = x_0 + V_k y$,
+$
+  b - A x = r_0 - A V_k y = beta v_1 - V_(k+1) H_(k+1, k) y = V_(k+1)(beta e_1 - H_(k+1, k) y),
+$
+and the columns of $V_(k+1)$ are orthonormal, so the residual norm equals the norm in @eq:gmres-minimization.
+The residual norm therefore decreases monotonically with $k$, and in exact arithmetic the method terminates in at most $n$ steps.
+The price is memory: $V_k$ requires $O(n k)$ storage and the orthogonalization costs $O(k^2 n)$ operations per step, so the method is usually restarted after $m$ steps (GMRES($m$)), which discards the subspace and starts again from the current iterate.
+
+Large sparse systems are rarely solved without preconditioning.
+
+#definition(name: "Preconditioner")[
+  A *preconditioner* for $A$ is a nonsingular matrix $M approx A$ such that the system is solved in the form
+  $
+    M^(-1) A x = M^(-1) b,
+  $
+  or, when $M$ is symmetric positive definite, in the symmetric form
+  $
+    M^(-1 slash 2) A M^(-1 slash 2) y = M^(-1 slash 2) b, quad x = M^(-1 slash 2) y.
+  $
+] <def:preconditioner>
+
+#proposition(name: "Preconditioned Conjugate Gradient")[
+  Let $A$ and $M$ be symmetric positive definite.
+  Applying the conjugate gradient method to the symmetric preconditioned system is the *preconditioned conjugate gradient* (PCG) method, and its iterates satisfy
+  $
+    ||x - x_k||_A <= 2 ((sqrt(kappa(M^(-1) A)) - 1)/(sqrt(kappa(M^(-1) A)) + 1))^k ||x - x_0||_A.
+  $
+] <prop:preconditioned-cg>
+
+#proof[
+  The matrix $M^(-1 slash 2) A M^(-1 slash 2)$ is symmetric positive definite and similar to $M^(-1) A$, so it has the same eigenvalues and condition number.
+  Applying #link(<thm:cg-convergence>)[*Convergence of the Conjugate Gradient Method*] to the preconditioned system gives the bound, and the $A$-norm of the error is unchanged by the change of variable $tilde(e) = M^(1 slash 2) e$ because $tilde(e)^"T" tilde(A) tilde(e) = e^"T" A e$.
+]
+
+The preconditioner is where the factorizations of Chapter 7 reappear.
+Taking $M = D$ gives the Jacobi preconditioner; taking $M = D - omega L$ gives the symmetric Gauss–Seidel (SSOR) preconditioner for symmetric $A$; taking $M$ to be an incomplete LU or incomplete Cholesky factorization gives a sparse approximation of $A$ whose triangular solves are cheap.
+The closer $M$ is to $A$, the smaller $kappa(M^(-1) A)$ and the fewer iterations are needed; the extreme choice $M = A$ gives one iteration at the cost of a direct factorization, which is exactly the trade-off between the direct methods of Chapter 7 and the iterative methods of this chapter.
+
+#note(title: "Krylov methods and orthogonalization")[
+  The Arnoldi process is the modified Gram–Schmidt process of #link(<eq:mgs>)[@eq:mgs] applied to the Krylov matrix $[r_0 space A r_0 space dots.c space A^(k-1) r_0]$; @eq:arnoldi-relation is the QR factorization of $A V_k$ in disguised form, with $Q = V_(k+1)$ and the rectangular factor $H_(k+1, k)$, which is the matrix form of #link(<def:qr-factorization>)[*QR Factorization*].
+  For symmetric $A$ the Hessenberg matrix becomes tridiagonal, and the three-term recurrence of the conjugate gradient method is the same three-term recurrence as that of orthogonal polynomials in #link(<thm:three-term-recurrence>)[*Three-Term Recurrence*], with respect to the discrete measure defined by the spectral decomposition of $A$.
+  The Lanczos process makes this correspondence explicit; the conjugate gradient method is its specialization to solving $A x = b$.
+]
+
+#figure(
+  image("img/cg-geometry.svg", width: 68%),
+  caption: [Contours of the quadratic form $phi(x) = 1 slash 2 x^"T" A x - b^"T" x$ for $A = mat(4, 1; 1, 3)$ and $b = (1, 2)^"T"$. The steepest descent path (gray) zigzags around the minimizer; the first conjugate gradient step coincides with the first steepest descent step, and the second direction $p_1$ is $A$-orthogonal to $p_0$ and reaches $x^*$ in one more step.],
+) <fig:cg-geometry>
+
+#note(title: "Restarted GMRES and the choice of solver")[
+  GMRES($m$) bounds the memory by restarting after $m$ steps; a small $m$ keeps the cost per cycle low but slows convergence, and a large $m$ approaches the full method.
+  For a symmetric positive definite system the conjugate gradient method is the default: it has a short recurrence, $O(n)$ storage, and a sharp convergence bound in terms of $kappa_2(A)$.
+  For a general nonsymmetric system, GMRES with a preconditioner is the standard choice, while the stationary methods of the first four sections remain useful as preconditioners and as simple solvers for strongly diagonally dominant matrices.
+  Direct methods are preferable when $n$ is moderate, when many right-hand sides are solved with one matrix, or when the factorization is needed for other purposes; iterative methods are preferable when $n$ is large and $A$ is sparse.
+]
+
 = Eigenvalue Problems // 特征值问题
 
 #part("Nonlinear Equations and Numerical ODEs") // 非线性方程与常微分方程数值解
