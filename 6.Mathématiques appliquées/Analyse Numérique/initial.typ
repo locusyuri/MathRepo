@@ -2694,6 +2694,646 @@ Orthogonal polynomials do this for the square norm, orthogonal matrices do it fo
 
 = Numerical Differentiation and Integration // 数值微分与数值积分
 
+#counter(math.equation).update(0)
+
+The second part of the notes began with interpolation: a finite table of values is replaced by a polynomial that reproduces it.
+The present chapter takes the next step and differentiates or integrates the interpolating polynomial.
+A difference quotient is the derivative of the linear interpolant through two nearby points; a quadrature rule is the integral of the interpolant through its nodes.
+This single idea unifies the whole chapter: the truncation error of a differentiation formula is the derivative of the interpolation remainder, and the truncation error of a quadrature rule is the integral of that remainder.
+
+Two features distinguish the two operations.
+Differentiation amplifies both truncation and roundoff: the truncation error grows with $h$ and the roundoff error grows as $1 slash h$, so there is an optimal step size, as already seen in *Algorithm Design Techniques*.
+Integration averages the values, so it is far better conditioned; the roundoff error of a quadrature rule is $O(u)$ times the sum of the absolute weights, and the main issue is the choice of nodes and weights.
+
+The chapter follows this order:
+
+- *Numerical differentiation* gives the forward, backward and central quotients, their error orders, higher-order stencils, and the balance between truncation and roundoff.
+- *Newton–Cotes formulas* integrate interpolants at equally spaced nodes; the trapezoidal and Simpson rules are the basic examples, and the degree of exactness measures their accuracy.
+- *Composite quadrature and multiple integrals* repeat a low-order rule on subintervals and take tensor products on rectangles.
+- *Richardson extrapolation and Romberg integration* cancel the leading error terms of a sequence of approximations.
+- *Gaussian quadrature* chooses the nodes and weights together, attaining degree $2n - 1$; the nodes are the zeros of the orthogonal polynomials of Chapter 5.
+- *Adaptive quadrature* estimates the local error and refines only where it is needed.
+
+== Numerical Differentiation // 数值微分
+
+The derivative is the limit of a difference quotient; a numerical approximation replaces the limit by a finite step $h$.
+The choice of the stencil determines the truncation error, and the size of $h$ balances truncation against roundoff.
+
+#definition(name: "Difference Quotients")[
+  For $h != 0$, the *forward*, *backward* and *central* difference quotients of $f$ at $x$ are
+  #eq[$
+    D_+ f(x; h) = (f(x + h) - f(x))/(h), quad
+    D_- f(x; h) = (f(x) - f(x - h))/(h), quad
+    D_0 f(x; h) = (f(x + h) - f(x - h))/(2 h).
+  $] <eq:difference-quotients>
+] <def:difference-quotients>
+
+#proposition(name: "Truncation Errors of the Difference Quotients")[
+  Let $f in C^4$ near $x$.
+  Then
+  #eq[$
+    D_+ f(x; h) = f'(x) + (h)/(2) f''(x) + (h^2)/(6) f'''(x) + O(h^3),
+    \
+    D_- f(x; h) = f'(x) - (h)/(2) f''(x) + (h^2)/(6) f'''(x) + O(h^3),
+    \
+    D_0 f(x; h) = f'(x) + (h^2)/(6) f'''(x) + O(h^4).
+  $] <eq:difference-expansions>
+  Thus the forward and backward quotients are first-order accurate, while the central quotient is second-order accurate.
+] <prop:difference-quotient-errors>
+
+#proof[
+  Taylor's formula at $x$ gives
+  $
+    f(x + h) = f(x) + h f'(x) + (h^2)/(2) f''(x) + (h^3)/(6) f'''(x) + O(h^4),
+  $
+  and the expansion with $-h$ is obtained by replacing $h$ by $-h$.
+  Subtracting $f(x)$ and dividing by $h$ gives the forward expansion; replacing $h$ by $-h$ gives the backward expansion; subtracting the two expansions and dividing by $2 h$ cancels the $h$ term and gives the central expansion.
+]
+
+The same Taylor expansions show how to build stencils of higher order: combining several values cancels the first derivatives of $f$ in the error.
+The five-point stencil cancels the $h^2$ term of the central quotient, and the three-point stencil approximates the second derivative:
+#eq[$
+  (f(x - 2h) - 8 f(x - h) + 8 f(x + h) - f(x + 2h))/(12 h) = f'(x) - (h^4)/(30) f^((5))(x) + O(h^6),
+$] <eq:five-point-derivative>
+#eq[$
+  (f(x + h) - 2 f(x) + f(x - h))/(h^2) = f''(x) + (h^2)/(12) f^((4))(x) + O(h^4).
+$] <eq:second-derivative>
+These formulas are the derivatives of the interpolating polynomial through the corresponding nodes; their error is the derivative of the interpolation remainder of #link(<thm:interpolation-error>)[*Interpolation Error*].
+The price is a larger stencil and a larger constant, and for equally spaced nodes the high-order derivative formulas become unstable as the order grows.
+
+#note(title: "Optimal step for the central difference")[
+  The forward quotient was analysed in *Algorithm Design Techniques*: truncation $O(h)$ and roundoff $O(epsilon slash h)$ balance at $h^* = 2 sqrt(epsilon slash M)$, as shown in #link(<prop:optimal-step-size>)[*Optimal Step Size for a Difference Quotient*] and #link(<fig:optimal-step-size>)[the figure there].
+  For the central quotient the truncation error is $(M h^2) slash 6$ and the roundoff error is $epsilon slash h$, since the two function values carry absolute error at most $epsilon$ and the difference is divided by $2 h$.
+  Balancing
+  $
+    E(h) = (M h^2)/(6) + (epsilon)/(h)
+  $
+  gives
+  #eq[$
+    h^* = (3 epsilon slash M)^(1 slash 3), quad E(h^*) = O(epsilon^(2 slash 3)).
+  $] <eq:central-optimal-step>
+  In double precision with $M$ of order one this is $h^* approx 7 times 10^(-6)$ and a best error of order $10^(-11)$, three orders of magnitude better than the forward quotient.
+  The gain comes at the cost of an extra function evaluation and of a stronger dependence on the smoothness bound $M$.
+]
+
+#example(name: "Three difference quotients for $x^3$")[
+  Let $f(x) = x^3$ at $x = 1$, so $f'(1) = 3$.
+  For $h = 0.1$,
+  $
+    D_+ = (1.1^3 - 1)/(0.1) = 3.31, quad D_- = (1 - 0.9^3)/(0.1) = 2.71, quad D_0 = (1.1^3 - 0.9^3)/(0.2) = 3.01,
+  $
+  with errors $0.31$, $-0.29$ and $0.01$.
+  For $h = 0.01$ the errors are $0.0301$, $-0.0299$ and $0.0001$.
+  Halving $h$ divides the forward and backward errors by about $10$ and the central error by about $100$, confirming the orders $1$ and $2$ of #link(<prop:difference-quotient-errors>)[*Truncation Errors of the Difference Quotients*].
+] <ex:difference-quotients>
+
+#note(title: "Differentiating an interpolant")[
+  Differentiating the interpolation error @eq:interpolation-error does not simply differentiate the remainder term, because the intermediate point $xi$ depends on $x$.
+  The safe statement is that the error of a difference formula is controlled by the derivatives of $f$ of order one higher than the degree of the interpolant, and by the Lebesgue constant of the stencil.
+  This is why the discussion of *Hermite Interpolation* about estimating derivatives from tabulated data applies here: a derivative computed from noisy values inherits the noise divided by $h$, and the balance between interpolation accuracy and differentiation accuracy is the same one analysed in this section.
+]
+
+The error expansion also suggests a way to improve accuracy without reducing $h$: the leading term of $D_+$ is $c_1 h$, and combining $D_+(h)$ with $D_+(h slash 2)$ can cancel it.
+Indeed,
+$
+  2 D_+(h slash 2) - D_+(h) = f'(x) + O(h^2),
+$
+which is the simplest instance of the extrapolation developed in *Richardson Extrapolation and Romberg Integration*.
+
+== Newton–Cotes Formulas // Newton–Cotes 公式
+
+A quadrature rule replaces the integral by a weighted sum of values of $f$ at chosen nodes.
+When the weights are obtained by integrating the interpolant, the rule inherits the accuracy of the interpolant on polynomials.
+
+#definition(name: "Quadrature Rule")[
+  A *quadrature rule* on $[a, b]$ with nodes $x_0, dots.c, x_n in [a, b]$ and weights $A_0, dots.c, A_n in bb(R)$ is
+  #eq[$
+    Q(f) = sum_(i=0)^n A_i f(x_i).
+  $] <eq:quadrature-rule>
+  It is *interpolatory* if
+  $
+    A_i = integral_a^b ell_i(x) dif x,
+  $
+  where $ell_i$ is the Lagrange basis of #link(<def:lagrange-basis>)[*Lagrange Basis*] for the nodes.
+] <def:quadrature-rule>
+
+#definition(name: "Degree of Exactness")[
+  The *degree of exactness* (or *algebraic degree*) of a quadrature rule $Q$ is the largest integer $m$ such that
+  $
+    Q(p) = integral_a^b p(x) dif x quad "for every polynomial" p "of degree at most" m.
+  $
+] <def:algebraic-degree>
+
+#definition(name: "Newton–Cotes Formula")[
+  A *Newton–Cotes formula* is an interpolatory quadrature rule with equally spaced nodes
+  $
+    x_i = a + i h, quad h = (b - a)/(n), quad i = 0, dots.c, n.
+  $
+  Its weights are
+  #eq[$
+    A_i = (b - a) C_i^((n)), quad C_i^((n)) = (1)/(n) integral_0^n product_(j != i) (t - j)/(i - j) dif t.
+  $] <eq:newton-cotes-weights>
+  The formula is *closed* when the endpoints are nodes ($x_0 = a$, $x_n = b$) and *open* otherwise.
+] <def:newton-cotes>
+
+#proposition(name: "Degree of Exactness of Newton–Cotes Formulas")[
+  A Newton–Cotes formula with $n + 1$ nodes has degree of exactness at least $n$.
+  If $n$ is even, its degree of exactness is at least $n + 1$.
+] <prop:newton-cotes-degree>
+
+#proof[
+  Since the weights are integrals of the Lagrange basis, the rule integrates every polynomial of degree at most $n$ exactly, which gives the first claim.
+  If $n$ is even, the nodes are symmetric about the midpoint $m = (a + b) slash 2$, and the weights satisfy $A_i = A_(n-i)$.
+  A polynomial $p$ of degree at most $n + 1$ decomposes as $p = p_e + p_o$ about $m$, where $p_e$ has degree at most $n$ and $p_o$ is odd.
+  The even part is integrated exactly by the first claim; the odd part integrates to zero over the symmetric interval, and $sum_i A_i p_o(x_i) = 0$ by the symmetry of the nodes and weights.
+  Hence the rule is exact for $p$.
+]
+
+The two lowest-order closed formulas are the trapezoidal and Simpson rules.
+
+#theorem(name: "Trapezoidal Rule and Its Error")[
+  Let $f in C^2[a, b]$.
+  The *trapezoidal rule* is
+  #eq[$
+    T(f) = (b - a)/(2) (f(a) + f(b)),
+  $] <eq:trapezoidal-rule>
+  and there exists $xi in (a, b)$ such that
+  $
+    integral_a^b f(x) dif x - T(f) = - ((b - a)^3)/(12) f''(xi).
+  $
+] <thm:trapezoidal-error>
+
+#proof[
+  Let $p_1$ be the linear interpolant of $f$ at $a$ and $b$; integrating its Lagrange basis gives $T(f) = integral_a^b p_1(x) dif x$.
+  By #link(<thm:interpolation-error>)[*Interpolation Error*],
+  $
+    f(x) - p_1(x) = (f''(xi_x))/(2) (x - a)(x - b)
+  $
+  for some $xi_x$ between $a$ and $b$.
+  The polynomial $(x - a)(x - b)$ is nonpositive on $[a, b]$, so the mean value theorem for integrals gives a single $xi in (a, b)$ with
+  $
+    integral_a^b (f - p_1) = (f''(xi))/(2) integral_a^b (x - a)(x - b) dif x = - ((b - a)^3)/(12) f''(xi).
+  $
+]
+
+#theorem(name: "Simpson's Rule and Its Error")[
+  Let $f in C^4[a, b]$ and $m = (a + b) slash 2$.
+  *Simpson's rule* is
+  #eq[$
+    S(f) = (b - a)/(6) (f(a) + 4 f(m) + f(b)),
+  $] <eq:simpson-rule>
+  and there exists $xi in (a, b)$ such that
+  $
+    integral_a^b f(x) dif x - S(f) = - ((b - a)^5)/(2880) f^((4))(xi).
+  $
+] <thm:simpson-error>
+
+#proof[
+  Let $H$ be the Hermite interpolant of degree at most $3$ at the nodes $a, m, m, b$: it matches $f$ at $a$ and $b$ and matches $f$ and $f'$ at $m$.
+  Integrating the Hermite basis of #link(<def:hermite-interpolation>)[*Hermite Interpolation*] gives $integral_a^b H = S(f)$: the basis function for $f'(m)$ is odd about $m$ and integrates to zero, and the remaining weights are $(b - a) slash 6$, $4(b - a) slash 6$ and $(b - a) slash 6$.
+  By #link(<thm:hermite-error>)[*Hermite Interpolation Error*],
+  $
+    f(x) - H(x) = (f^((4))(xi_x))/(4!) (x - a)(x - m)^2 (x - b).
+  $
+  The product $(x - a)(x - m)^2 (x - b)$ is nonpositive on $[a, b]$, and
+  $
+    integral_a^b (x - a)(x - m)^2 (x - b) dif x = - (4)/(15) ((b - a)/(2))^5.
+  $
+  The mean value theorem for integrals therefore gives
+  $
+    integral_a^b (f - H) = (f^((4))(xi))/(24) dot (- (4)/(15)) ((b - a)/(2))^5 = - ((b - a)^5)/(2880) f^((4))(xi).
+  $
+]
+
+#tex-table(
+  ("Rule", [$n$], [Weights (times $b - a$)], "Degree", "Error"),
+  ("Trapezoidal", [$1$], [$1/2, 1/2$], [$1$], [$-(b - a)^3 f''(xi) slash 12$]),
+  ("Simpson", [$2$], [$1/6, 4/6, 1/6$], [$3$], [$-(b - a)^5 f^((4))(xi) slash 2880$]),
+  ("Simpson 3/8", [$3$], [$1/8, 3/8, 3/8, 1/8$], [$3$], [$-(b - a)^5 f^((4))(xi) slash 6480$]),
+  ("Boole", [$4$], [$7/90, 32/90, 12/90, 32/90, 7/90$], [$5$], [$-(b - a)^7 f^((6))(xi) slash 1935360$]),
+)
+
+#example(name: "Trapezoidal and Simpson rules on a cubic")[
+  For $integral_0^1 x^3 dif x = 1 slash 4$:
+  $
+    T(x^3) = (1)/(2) (0 + 1) = (1)/(2), quad S(x^3) = (1)/(6) (0 + 4 dot (1)/(8) + 1) = (1)/(4).
+  $
+  The trapezoidal rule has error $1 slash 4$, while Simpson's rule is exact because $x^3$ has degree $3$, the degree of exactness of #link(<prop:newton-cotes-degree>)[*Degree of Exactness of Newton–Cotes Formulas*].
+] <ex:newton-cotes-comparison>
+
+#note(title: "High-order Newton–Cotes and Runge")[
+  The degree of exactness grows with $n$, but the weights of high-order closed Newton–Cotes formulas grow and alternate in sign, and the rule converges only for functions analytic in a large region.
+  For a general continuous function the high-order formulas inherit the Runge phenomenon of #link(<fig:runge-phenomenon>)[the interpolation figure]: the interpolant oscillates near the endpoints and so does its integral.
+  The practical remedy is not to raise $n$ but to repeat a low-order rule on small subintervals, which is the subject of the next section.
+]
+
+== Composite Quadrature and Multiple Integrals // 复化求积与多重积分
+
+High-order Newton–Cotes formulas are unstable on general functions, but a low-order rule repeated on small subintervals is both stable and accurate.
+The error of the resulting composite rule is a power of the mesh size, and the exponent is the order of the underlying rule.
+
+#definition(name: "Composite Trapezoidal Rule")[
+  Let $a = x_0 < x_1 < dots.c < x_n = b$ with $h = (b - a)/n$.
+  The *composite trapezoidal rule* is
+  #eq[$
+    T_n(f) = h [1/2 f(x_0) + sum_(i=1)^(n-1) f(x_i) + 1/2 f(x_n)].
+  $] <eq:composite-trapezoidal>
+] <def:composite-trapezoidal>
+
+#theorem(name: "Error of the Composite Trapezoidal Rule")[
+  Let $f in C^2[a, b]$.
+  Then there exists $xi in (a, b)$ such that
+  $
+    integral_a^b f(x) dif x - T_n(f) = - ((b - a))/(12) h^2 f''(xi).
+  $
+  In particular $T_n(f) -> integral_a^b f$ as $n -> oo$, with error $O(h^2)$.
+] <thm:composite-trapezoidal-error>
+
+#proof[
+  Apply #link(<thm:trapezoidal-error>)[*Trapezoidal Rule and Its Error*] to each panel $[x_(i-1), x_i]$ of length $h$:
+  $
+    integral_(x_(i-1))^(x_i) f(x) dif x - (h)/(2)(f(x_(i-1)) + f(x_i)) = - (h^3)/(12) f''(xi_i)
+  $
+  for some $xi_i in (x_(i-1), x_i)$.
+  Summing over the $n$ panels and using $n h = b - a$ gives
+  $
+    integral_a^b f - T_n(f) = - (h^3)/(12) sum_(i=1)^n f''(xi_i) = - ((b - a))/(12) h^2 (1)/(n) sum_(i=1)^n f''(xi_i).
+  $
+  Since $f''$ is continuous, the average of its values lies between its minimum and maximum on $[a, b]$, so it equals $f''(xi)$ for some $xi in (a, b)$.
+]
+
+#definition(name: "Composite Simpson Rule")[
+  Let $n$ be even and $x_i = a + i h$ with $h = (b - a)/n$.
+  The *composite Simpson rule* is
+  #eq[$
+    S_n(f) = (h)/(3) [f(x_0) + 4 sum_(i "odd") f(x_i) + 2 sum_(i "even") f(x_i) + f(x_n)],
+  $] <eq:composite-simpson>
+  where the odd sum runs over $i = 1, 3, dots.c, n - 1$ and the even sum over $i = 2, 4, dots.c, n - 2$.
+] <def:composite-simpson>
+
+#theorem(name: "Error of the Composite Simpson Rule")[
+  Let $f in C^4[a, b]$ and $n$ even.
+  Then there exists $xi in (a, b)$ such that
+  $
+    integral_a^b f(x) dif x - S_n(f) = - ((b - a))/(180) h^4 f^((4))(xi).
+  $
+  In particular the error is $O(h^4)$.
+] <thm:composite-simpson-error>
+
+#proof[
+  Apply #link(<thm:simpson-error>)[*Simpson's Rule and Its Error*] to each of the $n slash 2$ panels of length $2 h$:
+  $
+    integral_(x_(2k))^(x_(2k+2)) f(x) dif x - (h)/(3)(f(x_(2k)) + 4 f(x_(2k+1)) + f(x_(2k+2))) = - (h^5)/(90) f^((4))(xi_k).
+  $
+  Summing over $k = 0, dots.c, n slash 2 - 1$ gives
+  $
+    integral_a^b f - S_n(f) = - (h^5)/(90) sum_(k=0)^(n slash 2 - 1) f^((4))(xi_k) = - ((b - a))/(180) h^4 (1)/(n slash 2) sum_(k) f^((4))(xi_k).
+  $
+  By continuity of $f^((4))$, the average equals $f^((4))(xi)$ for some $xi in (a, b)$.
+]
+
+Halving $h$ reduces the composite trapezoidal error by a factor of about $4$ and the composite Simpson error by a factor of about $16$, which is the practical meaning of the orders $2$ and $4$.
+
+#example(name: "Composite rules for $integral_0^1 e^x dif x$")[
+  The exact value is $e - 1 approx 1.718281828$.
+  The errors of the composite rules are:
+  #tex-table(
+    ([$n$], [$T_n$ error], [$S_n$ error]),
+    ([$2$], [$3.56 times 10^(-2)$], [$5.79 times 10^(-4)$]),
+    ([$4$], [$8.94 times 10^(-3)$], [$3.70 times 10^(-5)$]),
+    ([$8$], [$2.24 times 10^(-3)$], [$2.33 times 10^(-6)$]),
+    ([$16$], [$5.59 times 10^(-4)$], [$1.46 times 10^(-7)$]),
+  )
+  Doubling $n$ divides the trapezoidal error by about $4$ and the Simpson error by about $16$, as predicted by #link(<thm:composite-trapezoidal-error>)[*Error of the Composite Trapezoidal Rule*] and #link(<thm:composite-simpson-error>)[*Error of the Composite Simpson Rule*].
+] <ex:composite-quadrature>
+
+For functions of two variables the same idea applies one dimension at a time.
+
+#definition(name: "Tensor-Product Quadrature")[
+  Let $Q_x$ and $Q_y$ be quadrature rules on $[a, b]$ and $[c, d]$ with nodes $x_i$, weights $A_i$ and nodes $y_j$, weights $B_j$.
+  The *tensor-product rule* on the rectangle $R = [a, b] times [c, d]$ is
+  #eq[$
+    Q(f) = sum_i sum_j A_i B_j f(x_i, y_j).
+  $] <eq:tensor-product>
+] <def:tensor-product-quadrature>
+
+#theorem(name: "Error of a Tensor-Product Rule")[
+  Let $Q_x$ have degree of exactness at least $m$ and error $O(h_x^(m+1))$ on smooth functions, and let $Q_y$ have degree of exactness at least $m$ and error $O(h_y^(m+1))$.
+  Then the tensor-product rule has degree of exactness at least $m$ in each variable and, for $f in C^(m+1)(R)$,
+  $
+    integral_R f - Q(f) = O(h_x^(m+1) + h_y^(m+1)).
+  $
+] <thm:tensor-product-error>
+
+#proof[
+  Let $I_x$ and $I_y$ denote the exact integrals.
+  By Fubini's theorem, $integral_R f = I_x I_y f$, and
+  $
+    I_x I_y f - Q_x Q_y f = (I_x - Q_x) I_y f + Q_x (I_y - Q_y) f.
+  $
+  The first term is the error of $Q_x$ applied to the smooth function $g(x) = I_y f(x, dot.c)$, which is $O(h_x^(m+1))$.
+  For the second term, $Q_x$ is exact on constants, so its weights sum to $b - a$, and the error $I_y f(x, dot.c) - Q_y f(x, dot.c)$ is $O(h_y^(m+1))$ uniformly in $x$; applying $Q_x$ keeps that order.
+  Exactness on polynomials of degree at most $m$ in each variable follows by applying the one-dimensional exactness in $x$ and in $y$ successively.
+]
+
+For example, on the unit square, the tensor-product composite trapezoidal rule with $n = 2$ and $n = 4$ in each direction gives errors $1.24 times 10^(-1)$ and $3.08 times 10^(-2)$ for $integral_0^1 integral_0^1 e^(x + y) dif x dif y = (e - 1)^2$, again decreasing by a factor of about $4$ when the mesh is halved.
+On a non-rectangular domain one either maps the domain to a rectangle or integrates the indicator of the domain; in the latter case the integrand is discontinuous and the high-order convergence is lost, which is one motivation for the adaptive rules of the last section.
+
+#figure(
+  image("img/quadrature-convergence.svg", width: 78%),
+  caption: [Absolute errors of the composite trapezoidal and composite Simpson rules for $integral_0^1 e^x dif x$ as functions of the number of subintervals $n$ on a log-log scale. The slopes are $-2$ and $-4$, confirming the orders $O(h^2)$ and $O(h^4)$.],
+) <fig:quadrature-convergence>
+
+== Richardson Extrapolation and Romberg Integration // Richardson 外推与 Romberg 积分
+
+The error of a composite rule is a sum of powers of $h$.
+If two approximations at $h$ and $h slash 2$ share the same expansion, a linear combination cancels the leading term and produces a higher-order formula from the same values; Romberg integration applies this idea systematically to the trapezoidal rule.
+
+#definition(name: "Richardson Extrapolation")[
+  Let $A(h)$ approximate $A$ with an asymptotic expansion
+  $
+    A(h) = A + c_1 h^(p_1) + c_2 h^(p_2) + dots.c, quad 0 < p_1 < p_2 < dots.c,
+  $
+  where the coefficients $c_j$ do not depend on $h$.
+  The *Richardson extrapolation* of $A(h)$ and $A(h slash 2)$ is
+  #eq[$
+    R(h) = (2^(p_1) A(h slash 2) - A(h))/(2^(p_1) - 1).
+  $] <eq:richardson>
+] <def:richardson-extrapolation>
+
+#proposition(name: "Order Improvement by Richardson Extrapolation")[
+  Under the expansion above,
+  $
+    R(h) = A + d_2 h^(p_2) + d_3 h^(p_3) + dots.c,
+  $
+  so the leading error term $h^(p_1)$ is cancelled and the order improves from $p_1$ to at least $p_2$.
+] <prop:richardson-elimination>
+
+#proof[
+  Substituting the expansion of $A(h slash 2)$ into @eq:richardson gives
+  $
+    2^(p_1) A(h slash 2) - A(h) = (2^(p_1) - 1) A + c_2 (2^(p_1 - p_2) - 1) h^(p_2) + dots.c,
+  $
+  because the $h^(p_1)$ terms cancel.
+  Dividing by $2^(p_1) - 1$ gives the stated expansion.
+]
+
+The forward difference of #link(<def:difference-quotients>)[*Difference Quotients*] has $p_1 = 1$ and $p_2 = 2$, so
+$
+  2 D_+(h slash 2) - D_+(h) = f'(x) + O(h^2)
+$
+is the Richardson extrapolation of the forward difference; repeating the construction with $p_1 = 2$ produces the fourth-order central stencil @eq:five-point-derivative.
+
+For the trapezoidal rule the expansion contains only even powers of $h$.
+
+#theorem(name: "Asymptotic Expansion of the Composite Trapezoidal Rule")[
+  Let $f in C^(2m+2)[a, b]$ and $h = (b - a)/n$.
+  Then there exist constants $a_2, a_4, dots.c, a_(2m)$ depending on $f$ and $[a, b]$, but not on $h$, such that
+  $
+    T_n(f) = integral_a^b f(x) dif x + a_2 h^2 + a_4 h^4 + dots.c + a_(2m) h^(2m) + O(h^(2m+2)).
+  $
+] <thm:trapezoidal-expansion>
+
+#proof[
+  The Euler–Maclaurin summation formula applied to the uniform grid gives
+  $
+    T_n(f) = integral_a^b f(x) dif x + sum_(r=1)^m (B_(2r))/((2r)!) [f^((2r-1))(b) - f^((2r-1))(a)] h^(2r) + O(h^(2m+2)),
+  $
+  where $B_(2r)$ are the Bernoulli numbers.
+  The odd powers of $h$ cancel between the two endpoints, so only even powers appear; the constants $a_(2r)$ are the bracketed endpoint differences.
+]
+
+#definition(name: "Romberg Integration")[
+  Let $h_k = (b - a)/2^k$ and $R_(k,0) = T_(2^k)(f)$ be the composite trapezoidal approximations.
+  *Romberg integration* defines, for $k >= 1$ and $1 <= j <= k$,
+  #eq[$
+    R_(k,j) = (4^j R_(k,j-1) - R_(k-1,j-1))/(4^j - 1) = R_(k,j-1) + (R_(k,j-1) - R_(k-1,j-1))/(4^j - 1).
+  $] <eq:romberg-recursion>
+  The values form a lower triangular table, and $R_(k,k)$ is the diagonal entry used as the final approximation.
+] <def:romberg-integration>
+
+#theorem(name: "Convergence of Romberg Integration")[
+  Let $f in C^(2m+2)[a, b]$ and fix $j >= 0$.
+  Then for $k >= j$,
+  $
+    integral_a^b f - R_(k,j) = O(h_k^(2j+2)),
+  $
+  where $h_k = (b - a)/2^k$.
+] <thm:romberg-convergence>
+
+#proof[
+  Proceed by induction on $j$.
+  For $j = 0$, $R_(k,0) = T_(2^k)$ has error $O(h_k^2)$ by #link(<thm:composite-trapezoidal-error>)[*Error of the Composite Trapezoidal Rule*].
+  Suppose $R_(k,j-1) = I + a_(2j) h_k^(2j) + O(h_k^(2j+2))$ for some constant $a_(2j)$, where $I$ is the exact integral.
+  Since $h_(k-1) = 2 h_k$,
+  $
+    R_(k-1,j-1) = I + a_(2j) (2 h_k)^(2j) + O(h_k^(2j+2)) = I + 4^j a_(2j) h_k^(2j) + O(h_k^(2j+2)).
+  $
+  Substituting into @eq:romberg-recursion cancels the $h_k^(2j)$ term, leaving $R_(k,j) = I + O(h_k^(2j+2))$.
+]
+
+#example(name: "Romberg table for $integral_0^1 e^x dif x$")[
+  Starting from $R_(0,0) = T_1 = (1 + e) slash 2$, the recursion @eq:romberg-recursion gives the table
+  $
+    mat(
+      1.8591409, 0, 0, 0, 0;
+      1.7539311, 1.7188612, 0, 0, 0;
+      1.7272219, 1.7183188, 1.7182827, 0, 0;
+      1.7205186, 1.7182842, 1.7182818, 1.7182818, 0;
+      1.7188411, 1.7182820, 1.7182818, 1.7182818, 1.7182818
+    ).
+  $
+  The exact value is $e - 1 approx 1.7182818285$.
+  The first column converges linearly at rate $1 slash 4$ per row, the second column at rate $1 slash 16$, and the diagonal reaches full accuracy after four refinements; this is #link(<thm:romberg-convergence>)[*Convergence of Romberg Integration*] with $j = 0, 1, dots.c$.
+] <ex:romberg-table>
+
+#note(title: "Romberg versus adaptive methods")[
+  Romberg integration is a non-adaptive acceleration of the trapezoidal rule: it uses the same uniform mesh and improves the order by extrapolation.
+  It is very effective for smooth integrands, but the high-order columns amplify the effect of non-smoothness, singularities or noisy data, and the error estimates are based on the asymptotic expansion rather than on a rigorous local bound.
+  The adaptive strategy of the last section instead spends its evaluations where the integrand is difficult, and the two approaches can be combined by applying extrapolation to the accepted panels of an adaptive rule.
+]
+
+== Gaussian Quadrature // Gauss 型求积公式
+
+A Newton–Cotes rule fixes the nodes and uses the weights only to integrate the interpolant, which gives degree $n$ or $n + 1$ with $n + 1$ nodes.
+If the nodes are also free, there are twice as many parameters as conditions for degree $n$, and the degree of exactness can be doubled; the optimal nodes turn out to be the zeros of orthogonal polynomials.
+
+#definition(name: "Gaussian Quadrature")[
+  Let $w$ be a positive weight on $(a, b)$ and let $n >= 1$.
+  A quadrature rule
+  #eq[$
+    Q_n(f) = sum_(i=1)^n w_i f(x_i)
+  $] <eq:gaussian-quadrature>
+  is *Gaussian* if its degree of exactness is at least $2 n - 1$.
+] <def:gaussian-quadrature>
+
+#theorem(name: "Existence and Uniqueness of Gaussian Quadrature")[
+  Let $w$ be a positive weight on $(a, b)$ and let $p_n$ be the degree-$n$ orthogonal polynomial for $w$ of #link(<def:orthogonal-polynomials>)[*Orthogonal Polynomials*].
+  Let $x_1, dots.c, x_n$ be the zeros of $p_n$ and let
+  $
+    w_i = integral_a^b w(x) ell_i(x) dif x, quad i = 1, dots.c, n,
+  $
+  where $ell_i$ are the Lagrange basis polynomials for these nodes.
+  Then $Q_n$ is exact for every polynomial of degree at most $2 n - 1$, and it is the unique Gaussian rule with $n$ nodes.
+] <thm:gauss-quadrature-existence>
+
+#proof[
+  By #link(<thm:orthogonal-polynomial-zeros>)[*Zeros of Orthogonal Polynomials*], the zeros $x_i$ are real, simple and lie in $(a, b)$.
+  The rule is interpolatory, so it is exact for every polynomial of degree at most $n - 1$.
+  Let $q$ be a polynomial of degree at most $2 n - 1$ and divide it by $p_n$:
+  $
+    q = p_n s + r, quad deg s <= n - 1, quad deg r <= n - 1.
+  $
+  Since $p_n(x_i) = 0$, $Q_n(q) = Q_n(r)$; since $r$ has degree at most $n - 1$, $Q_n(r) = integral_a^b w r$; and since $p_n$ is orthogonal to every polynomial of degree at most $n - 1$, $integral_a^b w p_n s = 0$.
+  Hence $Q_n(q) = integral_a^b w q$, which is the stated exactness.
+
+  For uniqueness, let $(x_i, w_i)$ be a Gaussian rule with $n$ nodes and let $pi(x) = product_(i=1)^n (x - x_i)$.
+  For every polynomial $s$ of degree at most $n - 1$, the product $pi s$ has degree at most $2 n - 1$, so
+  $
+    integral_a^b w pi s = Q_n(pi s) = sum_(i=1)^n w_i pi(x_i) s(x_i) = 0.
+  $
+  Thus $pi$ is orthogonal to all polynomials of degree at most $n - 1$, so $pi$ is a nonzero multiple of $p_n$; the nodes are the zeros of $p_n$.
+  The weights are then determined by the interpolatory condition because the rule is exact for degree at most $n - 1$.
+]
+
+#proposition(name: "Positivity of Gaussian Weights")[
+  The weights of a Gaussian quadrature rule are positive.
+] <prop:gauss-weight-positivity>
+
+#proof[
+  The polynomial $ell_i^2$ has degree $2 n - 2 <= 2 n - 1$, so it is integrated exactly:
+  $
+    w_i = sum_(j=1)^n w_j ell_i(x_j)^2 = integral_a^b w(x) ell_i(x)^2 dif x > 0,
+  $
+  because $ell_i(x_i) = 1$ and $ell_i(x_j) = 0$ for $j != i$, and the weight $w$ is positive.
+]
+
+The most important case is the unit weight on $[-1, 1]$, where the orthogonal polynomials are the Legendre polynomials.
+
+#theorem(name: "Gauss–Legendre Quadrature and Its Error")[
+  For the weight $w = 1$ on $[-1, 1]$, the Gaussian nodes are the zeros of the Legendre polynomial $P_n$ of #link(<prop:classical-orthogonal-polynomials>)[*Classical Orthogonal Polynomials*].
+  If $f in C^(2n)[-1, 1]$, then
+  $
+    integral_(-1)^1 f(x) dif x - Q_n(f) = ((2^(2n+1) (n!)^4))/((2n+1) [(2n)!]^3) f^((2n))(xi)
+  $
+  for some $xi in (-1, 1)$.
+  On $[a, b]$, the affine change of variable gives the error
+  #eq[$
+    integral_a^b f(x) dif x - Q_n(f) = ((b - a)^(2n+1) (n!)^4)/((2n+1) [(2n)!]^3) f^((2n))(xi).
+  $] <eq:gauss-legendre-error>
+] <thm:gauss-legendre-error>
+
+#proof[
+  Let $H$ be the Hermite interpolant of degree at most $2n - 1$ at the $n$ nodes $x_i$, each taken as a double node: $H(x_i) = f(x_i)$ and $H'(x_i) = f'(x_i)$.
+  Integrating the Hermite basis shows that $integral_(-1)^1 H = Q_n(f)$, because the basis functions for $f'(x_i)$ integrate to zero by symmetry and the basis functions for $f(x_i)$ integrate to the Gaussian weights.
+  By #link(<thm:hermite-error>)[*Hermite Interpolation Error*],
+  $
+    f(x) - H(x) = (f^((2n))(xi_x))/((2n)!) omega(x)^2, quad omega(x) = product_(i=1)^n (x - x_i).
+  $
+  The polynomial $omega$ is a constant multiple of $P_n$: if $P_n$ has leading coefficient $(2n)! slash (2^n (n!)^2)$, then $omega = c P_n$ with $c = 2^n (n!)^2 slash (2n)!$.
+  Since $omega^2 >= 0$, the mean value theorem for integrals gives
+  $
+    integral_(-1)^1 (f - H) = (f^((2n))(xi))/((2n)!) integral_(-1)^1 omega(x)^2 dif x = (f^((2n))(xi))/((2n)!) c^2 integral_(-1)^1 P_n(x)^2 dif x.
+  $
+  Using $integral_(-1)^1 P_n(x)^2 dif x = 2 slash (2n + 1)$ from #link(<prop:classical-orthogonal-polynomials>)[*Classical Orthogonal Polynomials*] gives the stated constant.
+]
+
+#tex-table(
+  ([$n$], [Nodes $x_i$], [Weights $w_i$]),
+  ([$1$], [$0$], [$2$]),
+  ([$2$], [$plus.minus 1 slash sqrt(3)$], [$1, 1$]),
+  ([$3$], [$0$, $plus.minus sqrt(3 slash 5)$], [$8 slash 9$, $5 slash 9, 5 slash 9$]),
+)
+
+#example(name: "Gauss–Legendre quadrature of $e^x$")[
+  For $integral_(-1)^1 e^x dif x = e - e^(-1) approx 2.350402387$:
+  with $n = 2$, the nodes are $plus.minus 1 slash sqrt(3)$ and the weights are $1$, so
+  $
+    Q_2 = e^(1 slash sqrt(3)) + e^(-1 slash sqrt(3)) approx 2.342696088,
+  $
+  with error $-7.71 times 10^(-3)$.
+  With $n = 3$,
+  $
+    Q_3 = (8)/(9) + (5)/(9) (e^(sqrt(3 slash 5)) + e^(-sqrt(3 slash 5))) approx 2.350336929,
+  $
+  with error $-6.55 times 10^(-5)$.
+  The rule with $n$ nodes is exact for polynomials of degree $2n - 1$ and its error is governed by the $2n$-th derivative, as #link(<thm:gauss-legendre-error>)[*Gauss–Legendre Quadrature and Its Error*] states.
+] <ex:gauss-legendre>
+
+#note(title: "Composite Gauss and Gauss–Kronrod")[
+  On a large interval or for a non-smooth integrand one divides $[a, b]$ into panels and applies a low-order Gauss rule on each panel; the resulting composite Gauss rule converges faster than composite Simpson for smooth integrands because each panel has degree $2n - 1$.
+  Gaussian nodes for different $n$ are not nested, so an adaptive Gauss method cannot reuse evaluations when it changes the order; the standard remedy is the Gauss–Kronrod pair, in which a $(2n + 1)$-point Kronrod rule extends an $n$-point Gauss rule and provides an embedded error estimate.
+  The Clenshaw–Curtis rule based on the Chebyshev points of #link(<def:chebyshev-polynomial>)[*Chebyshev Polynomial*] has nested nodes and is a common alternative for high-order adaptive quadrature.
+]
+
+== Adaptive Quadrature // 自适应求积
+
+A composite rule uses the same mesh everywhere, which wastes evaluations where the integrand is smooth and may be insufficient where it varies rapidly.
+Adaptive quadrature estimates the local error on each subinterval and subdivides only those subintervals whose error is too large.
+
+#proposition(name: "Local Error Estimate for Simpson's Rule")[
+  Let $S(a, b)$ be Simpson's rule on $[a, b]$ and let
+  $
+    S_2(a, b) = S(a, m) + S(m, b), quad m = (a + b)/(2),
+  $
+  be the two-panel composite Simpson rule.
+  For $f in C^4[a, b]$,
+  #eq[$
+    integral_a^b f - S_2(a, b) = (S_2(a, b) - S(a, b))/(15) + O((b - a)^6).
+  $] <eq:simpson-error-estimate>
+] <prop:simpson-error-estimate>
+
+#proof[
+  Let $I$ be the exact integral and write the leading error of Simpson's rule as $I - S(a, b) = C (b - a)^5 + O((b - a)^6)$ with $C = -f^((4))(xi) slash 2880$.
+  The two-panel rule applies Simpson to two intervals of half the length, so its error is
+  $
+    I - S_2(a, b) = 2 C ((b - a)/(2))^5 + O((b - a)^6) = (C)/(16) (b - a)^5 + O((b - a)^6).
+  $
+  Therefore
+  $
+    S_2(a, b) - S(a, b) = (I - S(a, b)) - (I - S_2(a, b)) = (15)/(16) C (b - a)^5 + O((b - a)^6),
+  $
+  and dividing by $15$ gives the stated estimate.
+]
+
+#definition(name: "Adaptive Simpson Quadrature")[
+  Given $[a, b]$ and a tolerance $"tol" > 0$, the *adaptive Simpson procedure* computes $S(a, b)$ and $S_2(a, b)$.
+  If
+  #eq[$
+    abs(S_2(a, b) - S(a, b)) <= 15 "tol",
+  $] <eq:adaptive-simpson>
+  it accepts $S_2(a, b)$ (or the extrapolated value $S_2(a, b) + (S_2(a, b) - S(a, b)) slash 15$); otherwise it splits $[a, b]$ at $m = (a + b) slash 2$ and applies the same procedure to $[a, m]$ and $[m, b]$ with tolerance $"tol" slash 2$ each.
+] <def:adaptive-quadrature>
+
+#theorem(name: "Error Control of Adaptive Simpson Quadrature")[
+  Let $f in C^4[a, b]$ and let the local error estimate of #link(<prop:simpson-error-estimate>)[*Local Error Estimate for Simpson's Rule*] be used to decide acceptance.
+  Then the procedure terminates for every $"tol" > 0$, and the sum of the estimated errors of the accepted panels is at most $"tol"$ up to the higher-order terms.
+] <thm:adaptive-error-control>
+
+#proof[
+  When a panel is accepted, its error estimate $abs(S_2 - S) slash 15$ is at most the tolerance allocated to it; when it is split, the tolerance $"tol"$ is divided into $"tol" slash 2$ for each child, so by induction the allocated tolerances of the leaves sum to the original $"tol"$.
+  Summing the accepted error estimates therefore gives at most $"tol"$, up to the $O(h^6)$ remainder in @eq:simpson-error-estimate.
+  For $f in C^4$, the local estimate is $O(L^5)$ on a panel of length $L$, while the allocated tolerance is proportional to $L$; hence for $L$ small enough the test succeeds, and the procedure terminates after finitely many splits.
+]
+
+#example(name: "Adaptive Simpson for $sqrt(x)$")[
+  Let $f(x) = sqrt(x)$ on $[0, 1]$ with $"tol" = 10^(-4)$.
+  The exact integral is $2 slash 3 approx 0.6666667$.
+  Adaptive Simpson accepts nine panels, with depths up to $8$ near the singular point $x = 0$, and returns $0.6666608$ with error about $5.9 times 10^(-6)$.
+  The refinement is concentrated near $0$, where the fourth derivative of $sqrt(x)$ blows up; on the smooth part of the interval the panels are left coarse.
+] <ex:adaptive-simpson>
+
+#figure(
+  image("img/adaptive-quadrature.svg", width: 92%),
+  caption: [Adaptive Simpson subdivision for $f(x) = 1 slash (1 + 100 (x - 0.3)^2)$ on $[0, 1]$ with tolerance $10^(-4)$. Top: the graph with the accepted panel endpoints, colored by refinement depth. Bottom: panel lengths on a logarithmic scale, showing the concentration of panels around the peak at $x = 0.3$.],
+) <fig:adaptive-quadrature>
+
+#note(title: "Adaptive Gauss–Kronrod and safeguards")[
+  Production adaptive integrators usually replace Simpson by an embedded Gauss–Kronrod pair: a $15$-point Kronrod rule contains the $7$ Gauss nodes and supplies an error estimate from the difference of the two rules.
+  The global strategy keeps a priority queue of panels ordered by estimated error and splits the worst panel until the total estimated error is below $"tol"$, which distributes the work more efficiently than the depth-first recursion of @eq:adaptive-simpson.
+  Practical safeguards include a maximum depth, a minimum panel width, a safety factor on the error estimate (the asymptotic estimate can underestimate for non-smooth integrands), and splitting the interval at known singularities or discontinuities before the adaptive phase begins.
+]
+
 #part("Numerical Linear Algebra") // 数值线性代数
 
 = Direct Methods for Linear Systems // 线性方程组直接法
