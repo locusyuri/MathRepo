@@ -1062,6 +1062,155 @@ The escape from these difficulties is to drop the orbit rather than to patch it.
 If the electron is a wave, the allowed states are the standing waves of that wave in the Coulomb potential, and the quantum conditions become boundary conditions instead of extra assumptions.
 That step is taken in *Matter Waves and the Uncertainty Principle* and completed in *The Schrödinger Equation and Stationary States*, with the hydrogen spectrum recovered from first principles in *The Hydrogen Atom*.
 
+= Matter Waves and the Uncertainty Principle <ch:matter-waves> // 物质波与不确定关系
+
+The previous chapter ended with a proposal rather than a theory.
+Radiation had been shown to have both a wave face and a particle face, and the old quantum theory had been shown to rest on assumptions imposed from outside mechanics.
+The last note of *The Photoelectric Effect and Light Quanta* left the question open: if radiation has both faces, why should matter not have both as well?
+The end of *Atomic Spectra and Bohr's Model* left a second question: if the orbit is to be dropped, where does the quantisation condition come from?
+
+This chapter answers both questions in the form in which they were first posed, and stops one step short of a formalism.
+De Broglie's hypothesis assigns a wavelength and a frequency to every free particle, and the standing-wave reading of Bohr's orbits turns a quantisation postulate into a boundary condition.
+The hypothesis is then pushed to its consequence: a particle localised in space cannot be a single plane wave but a superposition of many, and the dispersion of matter waves makes such a superposition spread in time.
+The resulting trade-off between localisation and momentum sharpness is the uncertainty relation, which ends the classical trajectory picture and leaves the state of a particle to be described by a wave function.
+
+No new mathematics is developed here: the chapter uses only relativistic kinematics and the Fourier correspondence between a localised profile and its spectrum, taken from the harmonic analysis notebook.
+Throughout the chapter $h$ is Planck's constant, $planck = h / (2 pi)$, $k = (2 pi)/lambda$ is the angular wavenumber and $omega = 2 pi nu$ is the angular frequency; the combinations $p = planck k$ and $E = planck omega$ are used from the start.
+The formal status of the wave function is postponed to *Postulates of Quantum Mechanics*, and the equation that governs it to *The Schrödinger Equation and Stationary States*.
+
+== De Broglie Matter Waves // 德布罗意物质波
+
+In *The Photoelectric Effect and Light Quanta* the photon was given a momentum $p = h / lambda$ (@eq:photon-momentum), and Compton scattering confirmed that this momentum is exchanged like that of a particle.
+The wave picture of light had become unavoidable through interference and diffraction, and the particle picture through the photoelectric effect and Compton scattering.
+Neither picture can be removed, and neither can be made to contain the other within classical physics.
+
+The question de Broglie asked in 1924 was the symmetric one: if a wave of light carries particle properties, does a particle of matter carry wave properties?
+The answer proposed was a single quantitative rule, borrowed from the photon relation and applied to any free particle.
+
+#postulate(name: "de Broglie Relations")[
+  A free particle of momentum $p$ and energy $E$ has an associated wave of wavelength $lambda$ and frequency $nu$ given by
+  #eq[$
+    lambda = h/p = (2 pi planck)/p, quad nu = E/h = E/(2 pi planck).
+  $] <eq:de-broglie>
+  Equivalently, with $k = (2 pi)/lambda$ and $omega = 2 pi nu$,
+  $
+    p = planck k, quad E = planck omega.
+  $
+]
+
+The first relation is the photon formula $p = h / lambda$ of @eq:photon-momentum turned around; the second extends the Einstein frequency condition $E = h nu$ from radiation to matter.
+Neither follows from anything available in 1924: they are a hypothesis, and their justification is agreement with experiment and, eventually, derivation from a wave equation.
+In *The Schrödinger Equation and Stationary States* the same relations will reappear as the wave parameters of a free-particle plane wave, so what is postulated here becomes a consequence of the theory built there.
+
+A free particle of definite momentum and energy is therefore assigned a plane wave.
+
+#definition(name: "Plane de Broglie Wave")[
+  A free particle of definite momentum $bold(p) = planck bold(k)$ and definite energy $E = planck omega$ is assigned the plane wave
+  #eq[$
+    psi(bold(x), t) = A e^("i"(bold(k) dot bold(x) - omega t)),
+  $] <eq:de-broglie-wave>
+  where $A$ is a complex amplitude and $bold(k)$ is parallel to $bold(p)$.
+] <def:plane-matter-wave>
+
+The wave of @eq:de-broglie-wave fills all space with the same intensity $abs(A)^2$ and carries a single sharp momentum $planck bold(k)$.
+It is the exact analogue of a monochromatic plane electromagnetic wave, and it is just as unlocalised: a particle with a perfectly definite momentum is nowhere in particular.
+Whether such a wave can describe a real particle is the subject of *Wave Packets and Dispersion*; for now it is the elementary building block out of which localised states will be assembled.
+
+For a relativistic particle the momentum and energy are $p = gamma m v$ and $E = gamma m c^2$, with $gamma = 1 / sqrt(1 - v^2 / c^2)$, so the wavelength is
+$
+  lambda = h / (gamma m v).
+$
+In the nonrelativistic limit the energy separates into a rest term and a kinetic term,
+$
+  E = m c^2 + (p^2)/(2 m) + dots.c,
+$
+and with $E = planck omega$ and $p = planck k$ this gives
+$
+  omega = (m c^2)/planck + (planck k^2)/(2 m).
+$
+The first term is independent of $k$; it shifts every frequency by the same amount, contributes the same phase to every plane wave, and therefore drops out of interference and out of the group velocity computed in the next section.
+The $k$-dependent part is the free-particle dispersion relation of nonrelativistic quantum mechanics.
+It is common to drop the rest term and write $E$ for the kinetic energy alone; this is legitimate for all interference phenomena but changes the phase velocity.
+For a massless particle the same relations reduce to $E = p c$ and $lambda = h / p$, the photon formula of @eq:photon-momentum.
+
+#example(name: "Electron wavelengths")[
+  An electron accelerated from rest through $U = 100 "V"$ gains kinetic energy $e U = 100 "eV"$, which is negligible compared with its rest energy $m_e c^2 = 511 "keV"$.
+  With $p = sqrt(2 m_e e U)$ and @eq:de-broglie,
+  $
+    lambda = h / sqrt(2 m_e e U) = (1.226 "nm") / sqrt(U \/ "V") = 0.123 "nm".
+  $
+  This is comparable with the spacing of atoms in a crystal, which is why electrons of a few hundred electronvolts diffract from crystals.
+  At $1 "MeV"$ the nonrelativistic formula fails: the total energy is $E = 1.511 "MeV"$, so $p c = sqrt(E^2 - m_e^2 c^4) = 1.422 "MeV"$ and
+  $
+    lambda = (h c)/(p c) = (1240 "eV" dot "nm")/(1.422 times 10^6 "eV") = 0.87 "pm".
+  $
+  A relativistic electron therefore has a wavelength two orders of magnitude shorter than an electron of $100 "eV"$, and probes nuclear rather than atomic dimensions.
+] <ex:electron-wavelength>
+
+The hypothesis was testable because the predicted wavelength of an electron is of the order of a crystal spacing, where diffraction was already well understood for X-rays.
+In 1927 Davisson and Germer scattered a beam of electrons from a nickel crystal and recorded the intensity as a function of angle.
+Instead of a smooth distribution they found a pronounced maximum at $50 degree$ for electrons of $54 "eV"$, and the position of that maximum moved with the accelerating voltage.
+A beam of particles had produced a diffraction pattern, with the crystal playing the role of the grating.
+
+#example(name: "The Davisson-Germer peak")[
+  Electrons of kinetic energy $54 "eV"$ have $p = sqrt(2 m_e E_k)$ and, by @eq:de-broglie, wavelength $lambda = 0.167 "nm"$.
+  Scattering from a surface layer whose atomic rows are spaced $d = 0.215 "nm"$ apart produces a maximum when the path difference $d sin theta$ between neighbouring rows is an integer number of wavelengths, that is $d sin theta = n lambda$.
+  At $theta = 50 degree$ and $n = 1$ the condition gives $lambda = d sin 50 degree = 0.215 times 0.766 "nm" = 0.165 "nm"$, in agreement with the de Broglie value to about one per cent.
+  Here $theta$ is the angle between the incident beam and the detector, as in the experiment, and the relevant grating is the row structure of the surface.
+] <ex:davisson-germer>
+
+Later experiments sent higher-energy electrons through thin metal foils and produced concentric rings identical to X-ray powder patterns.
+The same diffraction has since been observed with neutrons, with atoms, and with molecules large enough to carry thousands of atoms, so the wave face is a universal property of matter rather than a peculiarity of the electron.
+For a body of mass $1 "g"$ moving at $1 "m/s"$ the de Broglie wavelength is $6.6 times 10^(-31) "m"$, which is why matter waves are invisible at everyday scales.
+
+Interference is sharper evidence than diffraction because it shows that a single particle interferes with itself.
+When electrons are sent through a double slit one at a time, each electron arrives at a single point of the screen, yet the arrival points accumulate into the same fringe pattern produced by a bright beam.
+The pattern is built by individual localised events, and its spacing is fixed by the de Broglie wavelength exactly as for light in *Young's Double Slit* of the optics notebook.
+
+If a detector is placed at one slit to record which way each electron passed, the fringes disappear and the two slits act as two independent sources.
+The fringe visibility falls continuously as the amount of which-way information available increases, so the wave and particle behaviours trade against each other rather than coexisting in one measurement.
+
+#note(title: "Complementarity")[
+  Bohr's complementarity principle states that the wave and particle descriptions are mutually exclusive but jointly necessary: an experiment that reveals interference forbids path information, and an experiment that reveals the path destroys the fringes.
+  The electron is neither a classical wave nor a classical particle with a hidden label; a description consistent with both faces is provided by a state amplitude whose squared modulus gives detection probabilities in *Postulates of Quantum Mechanics*, and whose superpositions produce the fringes.
+  Complementarity is therefore a statement about what measurements can jointly reveal, not a licence to switch between two classical models.
+]
+
+One consequence of the de Broglie relation can be checked at once, because it removes an assumption that *The Quantum Hypothesis* had to impose without justification.
+Bohr's third postulate required the angular momentum of a circular orbit to be $m_e v r = n planck$.
+If the electron is a wave on a circle, the circumference must contain an integer number of de Broglie wavelengths for the wave to close on itself.
+
+#proposition(name: "Bohr Orbits as Standing Waves")[
+  A wave of wavelength $lambda_n$ on a circular orbit of radius $r_n$ closes on itself if and only if
+  #eq[$
+    2 pi r_n = n lambda_n, quad n = 1, 2, 3, dots,
+  $] <eq:bohr-standing-wave>
+  and with $lambda_n = h / p_n = (2 pi planck)/p_n$ this condition is equivalent to $m_e v r_n = n planck$.
+] <prop:bohr-standing-wave>
+
+#proof(name: "of the standing-wave condition")[
+  *Step 1 — closing condition.* A wave on a circle returns to its starting phase only if the circumference contains an integer number of wavelengths, $2 pi r_n = n lambda_n$.
+
+  *Step 2 — insert de Broglie.* With @eq:de-broglie in the form $lambda_n = (2 pi planck)/p_n$, the condition becomes $2 pi r_n = n (2 pi planck)/(p_n)$, hence $p_n r_n = n planck$.
+
+  *Step 3 — identify the momentum.* For the electron $p_n = m_e v_n$, so $m_e v_n r_n = n planck$, which is the third postulate of Bohr's model in *Atomic Spectra and Bohr's Model*.
+]
+
+The derivation is a consistency check rather than a proof of Bohr's model: it takes the circular orbit for granted and borrows the wave picture only to fix the quantum number.
+It nevertheless shows why the condition $m_e v r_n = n planck$ has the form it has — angular momentum is quantised because the circumference accommodates an integer number of wavelengths — and it is the exact sense in which a quantum condition becomes a boundary condition, as anticipated at the end of *The Quantum Hypothesis*.
+
+The picture fails where Bohr's model fails: a three-dimensional atom has spherical standing waves rather than a wave on a circle, the angular momentum eigenvalues are $l(l+1)planck^2$ with $l = 0, 1, 2, dots$, and Bohr's condition selects only the circular states of maximum projection.
+The square well and the harmonic oscillator will show the same mechanism in full: the energy levels of *One-Dimensional Potentials* and *The Harmonic Oscillator* come from requiring a wave to vanish at a wall or to decay at infinity, not from an extra postulate.
+The hydrogen spectrum itself is recovered from first principles in *The Hydrogen Atom*.
+
+#note(title: "What the hypothesis does not supply")[
+  The de Broglie relations fix the wavelength of a free particle but provide no equation that determines how a matter wave propagates in a potential; that equation is established in *The Schrödinger Equation and Stationary States*.
+  They assign a complex amplitude to the wave but do not say what the amplitude means, nor why a wave spread over two slits should deposit electrons at particular points of a screen; the interpretation is given by the postulates of *Postulates of Quantum Mechanics*, after the linear-algebraic language of *The Mathematical Language of Quantum Mechanics*.
+  They also give no rule for superposing waves of different momenta, which is precisely what a localised particle requires; that is the problem taken up in *Wave Packets and Dispersion*.
+]
+
+The next section asks what a localised matter wave looks like when many plane waves of different $k$ are superposed.
+
 // ==========================================================================
 // References (参考文献)
 // ==========================================================================
