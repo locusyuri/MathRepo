@@ -3983,6 +3983,696 @@ The closer $M$ is to $A$, the smaller $kappa(M^(-1) A)$ and the fewer iterations
 
 = Eigenvalue Problems // 特征值问题
 
+#counter(math.equation).update(0)
+
+The two previous chapters solved linear systems by factorization and by iteration. This chapter computes the eigenvalues and eigenvectors of a square matrix, and it uses both ideas: orthogonal similarities reduce the matrix to a simple form, and an iteration extracts the eigenvalues from that form.
+The algebraic theory — eigenvalues, eigenvectors, diagonalization, the spectral theorem and the Gershgorin disks — is in *Algèbre Linéaire*. Here the questions are numerical: where are the eigenvalues, how sensitive are they, and how can they be computed accurately.
+
+The difficulty is different from that of a linear system. Eigenvalues are roots of the characteristic polynomial, and the coefficients of that polynomial are much more sensitive than the eigenvalues themselves; computing the characteristic polynomial and then its roots is therefore a bad algorithm.
+The right approach uses transformations that preserve eigenvalues exactly: orthogonal similarity $A -> Q^"T" A Q$ for symmetric matrices, and similarity $A -> S^(-1) A S$ for general matrices.
+For a symmetric matrix the spectral theorem guarantees real eigenvalues, an orthonormal eigenbasis, and a condition number equal to one; for a general matrix the eigenvalues may be complex and extremely sensitive.
+
+The chapter proceeds from bounds to algorithms:
+
+- *Eigenvalue bounds and sensitivity* collects a priori bounds (Gershgorin disks, Rayleigh quotients, spectral radius) and the condition number of a simple eigenvalue.
+- *Power and inverse power methods* are the simplest iterations; they converge at a rate governed by the spectral gap and are the vector analogues of the stationary iterations of Chapter 8.
+- *The Jacobi method* uses plane rotations to diagonalize a symmetric matrix, one off-diagonal entry at a time.
+- *Householder reduction* uses reflectors to bring a general matrix to Hessenberg form and a symmetric matrix to tridiagonal form.
+- *The QR algorithm* combines the QR factorization with shifts to drive a Hessenberg or tridiagonal matrix to triangular or diagonal form.
+- *The singular value decomposition* reduces the computation of singular values to a symmetric eigenproblem, and yields the pseudoinverse and the best low-rank approximation.
+
+== Eigenvalue Bounds and Sensitivity // 特征值的界与敏感性
+
+Before computing eigenvalues one can often locate them, and before trusting a computed eigenvalue one must know how it reacts to perturbations of the matrix.
+
+The classical localization tool is the Gershgorin disk, proved in *Algèbre Linéaire*.
+
+#note(title: "Gershgorin disks, recalled")[
+  For $A in bb(C)^(n times n)$, the *Gershgorin disk* of row $i$ is
+  #eq[$
+    abs(z - a_(i i)) <= R_i, quad R_i = sum_(j != i) abs(a_(i j)).
+  $] <eq:gershgorin-disks>
+  Every eigenvalue of $A$ lies in the union of the $n$ disks, and a connected region formed by $k$ disks contains exactly $k$ eigenvalues counted with multiplicity.
+  Both statements are proved in *Algèbre Linéaire*; they are recalled here because they give bounds before any computation.
+  For a symmetric matrix the disks are centered on the real axis, so the union of the intervals $[a_(i i) - R_i, a_(i i) + R_i]$ contains all eigenvalues.
+]
+
+For symmetric matrices the eigenvalues have a variational characterization that is more informative than Gershgorin bounds.
+
+#definition(name: "Rayleigh Quotient")[
+  For a symmetric matrix $A in bb(R)^(n times n)$ and a nonzero vector $x in bb(R)^n$, the *Rayleigh quotient* is
+  $
+    R(x) = (x^"T" A x)/(x^"T" x).
+  $
+] <def:rayleigh-quotient>
+
+#proposition(name: "Rayleigh Quotient Bounds")[
+  Let $A$ be symmetric with eigenvalues $lambda_min = lambda_1 <= dots.c <= lambda_n = lambda_max$ and orthonormal eigenvectors $v_1, dots.c, v_n$.
+  Then for every $x != 0$,
+  $
+    lambda_min <= R(x) <= lambda_max,
+  $
+  with equality if and only if $x$ is an eigenvector for $lambda_min$ or $lambda_max$.
+  In particular $lambda_max = max_(x != 0) R(x)$ and $lambda_min = min_(x != 0) R(x)$.
+] <prop:rayleigh-bounds>
+
+#proof[
+  By the spectral theorem of *Algèbre Linéaire*, the eigenvectors form an orthonormal basis, so $x = sum_i c_i v_i$ and
+  $
+    R(x) = (sum_i lambda_i c_i^2)/(sum_i c_i^2).
+  $
+  This is a weighted average of the eigenvalues with weights $c_i^2 slash sum_j c_j^2$, hence it lies between $lambda_min$ and $lambda_max$.
+  Equality holds exactly when all weight is concentrated on eigenvectors of $lambda_min$ or $lambda_max$.
+]
+
+The spectral radius of Chapter 8 gives a first bound for any matrix.
+
+For any induced norm, $rho(A) <= ||A||$ by #link(<thm:spectral-radius-norm>)[*Spectral Radius and Norms*]; for symmetric $A$ the eigenvalues are real and $rho(A) = ||A||_2$ by #link(<prop:induced-norm-formulas>)[*Formulas for the Induced Norms*].
+The trace and determinant of $A$ give the exact constraints $sum_i lambda_i = "tr" A$ and $product_i lambda_i = "det" A$, which are useful checks on computed eigenvalues but do not locate them individually.
+Gershgorin disks and Rayleigh quotient bounds are the practical a priori estimates.
+
+The sensitivity of a simple eigenvalue is measured by the angle between its left and right eigenvectors.
+
+#definition(name: "Condition Number of a Simple Eigenvalue")[
+  Let $lambda$ be a simple eigenvalue of $A in bb(R)^(n times n)$ with right eigenvector $x$ and left eigenvector $y$, so
+  $
+    A x = lambda x, quad y^"T" A = lambda y^"T", quad ||x||_2 = ||y||_2 = 1.
+  $
+  The *condition number* of $lambda$ is
+  #eq[$
+    kappa(lambda) = (1)/(abs(y^"T" x)).
+  $] <eq:eigenvalue-condition-number>
+] <def:eigenvalue-condition-number>
+
+For a symmetric matrix one can take $y = plus.minus x$, so $kappa(lambda) = 1$; for a general matrix the left and right eigenvectors can be nearly orthogonal, and $kappa(lambda)$ can be enormous.
+
+#theorem(name: "Perturbation of a Simple Eigenvalue")[
+  Let $lambda$ be a simple eigenvalue of $A$ with normalized right and left eigenvectors $x, y$ as above, and let $E$ be a perturbation.
+  For sufficiently small $E$, $A + E$ has a unique eigenvalue $mu$ near $lambda$, and
+  #eq[$
+    mu - lambda = (y^"T" E x)/(y^"T" x) + O(||E||^2), quad abs(mu - lambda) <= kappa(lambda) ||E||_2 + O(||E||^2).
+  $] <eq:eigenvalue-perturbation>
+] <thm:eigenvalue-perturbation>
+
+#proof[
+  Let $z = x + u$ be a normalized eigenvector of $A + E$ for $mu$, with $u = O(||E||)$ by continuity of a simple eigenvalue.
+  From $(A + E) z = mu z$, multiplying on the left by $y^"T"$ and using $y^"T" A = lambda y^"T"$ gives
+  $
+    lambda y^"T" z + y^"T" E z = mu y^"T" z,
+  $
+  hence $(mu - lambda) y^"T" z = y^"T" E z$.
+  Since $y^"T" z = y^"T" x + O(||E||)$ and $y^"T" x != 0$, this gives the stated expansion.
+  The bound follows from $abs(y^"T" E x) <= ||y||_2 ||E||_2 ||x||_2 = ||E||_2$.
+]
+
+The bound is sharp for a symmetric matrix as well, and for symmetric matrices it holds for all eigenvalues simultaneously.
+
+#theorem(name: "Weyl's Perturbation Theorem")[
+  Let $A, E$ be symmetric and let $lambda_1(A) <= dots.c <= lambda_n(A)$ and $lambda_1(A + E) <= dots.c <= lambda_n(A + E)$ be their eigenvalues.
+  Then
+  $
+    abs(lambda_i(A + E) - lambda_i(A)) <= ||E||_2, quad i = 1, dots.c, n.
+  $
+] <thm:weyl-perturbation>
+
+#proof[
+  For symmetric matrices the eigenvalues satisfy the min-max characterization
+  $
+    lambda_k(A) = min_("dim" S = k) max_(x in S, x != 0) (x^"T" A x)/(x^"T" x),
+  $
+  which follows from the spectral theorem by taking $S$ to be the span of the $k$ eigenvectors of smallest eigenvalue.
+  For every subspace $S$,
+  $
+    max_(x in S, x != 0) (x^"T" (A + E) x)/(x^"T" x) <= max_(x in S, x != 0) (x^"T" A x)/(x^"T" x) + ||E||_2,
+  $
+  and taking the minimum over $S$ gives $lambda_k(A + E) <= lambda_k(A) + ||E||_2$.
+  Exchanging $A$ and $A + E$ gives $lambda_k(A) <= lambda_k(A + E) + ||E||_2$, which proves the claim.
+]
+
+#corollary(name: "Conditioning of Symmetric Eigenvalues")[
+  The eigenvalues of a symmetric matrix are perfectly conditioned: $kappa(lambda) = 1$ for every simple eigenvalue, and every perturbation $E$ moves each eigenvalue by at most $||E||_2$.
+] <cor:eigenvalue-conditioning>
+
+#example(name: "A sensitive eigenvalue")[
+  Let
+  $
+    A = mat(1, 100; 0, 2), quad E = mat(0, 0; epsilon, 0).
+  $
+  The eigenvalues of $A$ are $1$ and $2$, and the right eigenvector of $lambda = 1$ is $x = (1, 0)^"T"$.
+  The left eigenvector solves $A^"T" y = y$, giving $y = (1, -100)^"T" slash sqrt(10001)$, so
+  $
+    y^"T" x = 1/sqrt(10001), quad kappa(1) = sqrt(10001) approx 100.
+  $
+  Indeed the characteristic polynomial of $A + E$ is $(1 - lambda)(2 - lambda) - 100 epsilon = 0$, whose root near $1$ is
+  $
+    mu = 1 - 100 epsilon + O(epsilon^2).
+  $
+  A perturbation of size $epsilon$ in one entry moves the eigenvalue by about $100 epsilon$, exactly as #link(<thm:eigenvalue-perturbation>)[*Perturbation of a Simple Eigenvalue*] predicts.
+] <ex:eigenvalue-conditioning>
+
+#caution[
+  A defective eigenvalue is even more sensitive than #link(<def:eigenvalue-condition-number>)[*Condition Number of a Simple Eigenvalue*] suggests.
+  For $A = mat(1, 1; 0, 1)$ the double eigenvalue $1$ has only one eigenvector, and a perturbation of size $epsilon$ in the lower-left entry moves the eigenvalues to $1 plus.minus sqrt(epsilon)$, a change of order $sqrt(epsilon) >> epsilon$.
+  Eigenvalue problems should therefore be attacked with orthogonal transformations whenever the matrix is symmetric, and with care for the Jordan structure otherwise.
+]
+
+#figure(
+  image("img/gershgorin-disks.svg", width: 76%),
+  caption: [Gershgorin disks in the complex plane for the matrix $mat(2, 0.6, 0, 0; -0.4, 2, 0, 0; 0, 0, -1, 0.5; 0, 0, -0.6, -1)$. The two connected regions each contain two disks and, by the second Gershgorin theorem, exactly two eigenvalues, plotted as crosses.],
+) <fig:gershgorin-disks>
+
+== Power and Inverse Power Methods // 幂法与反幂法
+
+The simplest way to compute an eigenvalue is to iterate with the matrix itself.
+The power method is a stationary iteration in the sense of Chapter 8, applied to vectors instead of to the solution of a linear system, and its rate is governed by the spectral gap.
+
+#definition(name: "Power Method")[
+  Let $A in bb(R)^(n times n)$ and $v^((0)) != 0$.
+  The *power method* generates
+  #eq[$
+    w^((k+1)) = A v^((k)), quad v^((k+1)) = (w^((k+1)))/(||w^((k+1))||_2),
+  $] <eq:power-iteration>
+  and estimates the eigenvalue by the Rayleigh quotient
+  #eq[$
+    mu_k = ((v^((k)))^"T" A v^((k)))/((v^((k)))^"T" v^((k))).
+  $] <eq:rayleigh-estimate>
+] <def:power-method>
+
+The normalization in @eq:power-iteration prevents overflow and underflow; without it the iterates would grow or decay like $lambda_1^k$.
+
+#theorem(name: "Convergence of the Power Method")[
+  Let $A in bb(R)^(n times n)$ have eigenvalues $lambda_1, dots.c, lambda_n$ with
+  $
+    abs(lambda_1) > abs(lambda_2) >= dots.c >= abs(lambda_n),
+  $
+  and suppose $lambda_1$ is real and simple.
+  If $v^((0))$ has a nonzero component in the direction of the eigenvector $x_1$ of $lambda_1$, then
+  $
+    v^((k)) -> plus.minus (x_1)/(||x_1||_2), quad mu_k -> lambda_1,
+  $
+  and the error of $v^((k))$ is $O(r^k)$ with $r = abs(lambda_2 slash lambda_1)$.
+  If $A$ is symmetric, the error of the Rayleigh quotient $mu_k$ is $O(r^(2k))$.
+] <thm:power-convergence>
+
+#proof[
+  Write $v^((0)) = sum_i c_i x_i$ in an eigenbasis of $A$, with $c_1 != 0$.
+  Then
+  $
+    A^k v^((0)) = lambda_1^k (c_1 x_1 + sum_(i >= 2) c_i (lambda_i slash lambda_1)^k x_i).
+  $
+  Since $abs(lambda_i slash lambda_1) <= r < 1$ for $i >= 2$, the bracket converges to $c_1 x_1$; normalization gives the stated limit of $v^((k))$, up to the sign of $c_1 lambda_1^k$.
+  The Rayleigh quotient is a continuous function of the normalized vector away from $v^"T" v = 0$, so it converges to $lambda_1$.
+  For symmetric $A$ the eigenbasis is orthonormal and the error of $v^((k))$ is orthogonal to $x_1$ to first order, so the cross term in $R(v^((k)))$ vanishes and the error is $O(r^(2k))$.
+]
+
+The convergence factor $r = abs(lambda_2 slash lambda_1)$ is small only when the spectral gap between the dominant and the second eigenvalue is large.
+
+#definition(name: "Inverse Power Method")[
+  Let $sigma in bb(R)$ be a shift for which $A - sigma I$ is nonsingular.
+  The *inverse power method* generates
+  #eq[$
+    (A - sigma I) w^((k+1)) = v^((k)), quad v^((k+1)) = (w^((k+1)))/(||w^((k+1))||_2).
+  $] <eq:inverse-iteration>
+  Each step solves a linear system with the same matrix $A - sigma I$, whose LU factorization is computed once.
+] <def:inverse-power-method>
+
+#theorem(name: "Convergence of the Inverse Power Method")[
+  Let $lambda_j$ be a simple eigenvalue of $A$ and let $sigma$ be a shift such that
+  $
+    abs(lambda_j - sigma) < abs(lambda_i - sigma), quad i != j.
+  $
+  Then the inverse power method converges to the eigenvector $x_j$ of $lambda_j$ from any initial vector with a nonzero component in $x_j$, and the Rayleigh quotient converges to $lambda_j$.
+  The convergence factor is
+  $
+    max_(i != j) (abs(lambda_j - sigma))/(abs(lambda_i - sigma)).
+  $] <thm:inverse-power-convergence>
+
+#proof[
+  The matrix $B = (A - sigma I)^(-1)$ has eigenvalues $(lambda_i - sigma)^(-1)$, and $abs(lambda_j - sigma)^(-1) > abs(lambda_i - sigma)^(-1)$ for $i != j$ by hypothesis.
+  Thus $lambda_j$ gives the dominant eigenvalue of $B$, and the iteration @eq:inverse-iteration is the power method for $B$.
+  The result follows from #link(<thm:power-convergence>)[*Convergence of the Power Method*].
+]
+
+#example(name: "Power method for a $2 times 2$ matrix")[
+  Let $A = mat(4, 1; 1, 3)$ and $v^((0)) = (1, 0)^"T"$.
+  Its eigenvalues are $(7 plus.minus sqrt(5)) slash 2 approx 4.6180$ and $2.3820$.
+  The power iterates and Rayleigh quotients are
+  $
+    v^((1)) approx (0.9701, 0.2425)^"T", quad mu_1 approx 4.4118,
+  $
+  $
+    v^((2)) approx (0.9247, 0.3807)^"T", quad mu_2 approx 4.5592,
+  $
+  and after six iterations $mu_6 approx 4.6177$, with convergence factor about $2.3820 slash 4.6180 approx 0.516$.
+] <ex:power-method>
+
+#example(name: "Inverse power method with a shift")[
+  For the same matrix $A = mat(4, 1; 1, 3)$, take the shift $sigma = 2.4$, which is close to the smaller eigenvalue $2.3820$.
+  Starting from $v^((0)) = (1, 0)^"T"$, one step of @eq:inverse-iteration gives $v^((1)) approx (-0.5145, 0.8575)^"T"$ with Rayleigh quotient $mu_1 approx 2.38235$, and two steps give $mu_2 approx 2.38196604$, already accurate to eight digits.
+  The convergence factor is $abs(2.3820 - 2.4) slash abs(4.6180 - 2.4) approx 0.0081$.
+] <ex:inverse-power>
+
+#note(title: "Choosing the shift")[
+  With $sigma = 0$ the inverse power method computes the eigenvalue of smallest modulus; with $sigma$ close to a target eigenvalue it converges very rapidly to that eigenvalue and its eigenvector.
+  If $sigma$ is chosen adaptively as the current Rayleigh quotient, $sigma_k = mu_k$, the resulting *Rayleigh quotient iteration* has cubic convergence for symmetric matrices.
+  The price is a new factorization of $A - sigma_k I$ at every step, whereas a fixed shift requires only one factorization for the whole iteration.
+]
+
+#note(title: "Power iteration and Krylov subspaces")[
+  The power iterates generate the Krylov subspace $K_k(A, v^((0))) = "span"{v^((0)), A v^((0)), dots.c, A^(k-1) v^((0))}$ of #link(<def:krylov-subspace>)[*Krylov Subspace*], and the power method keeps only the last vector.
+  Arnoldi's method and Lanczos' method keep an orthonormal basis of the same subspace and extract Ritz values, which approximate the extremal eigenvalues much better than the Rayleigh quotient of a single vector; the Arnoldi relation of #link(<eq:arnoldi-relation>)[@eq:arnoldi-relation] is the natural refinement of @eq:power-iteration.
+]
+
+== Jacobi Method for Symmetric Matrices // 对称矩阵的 Jacobi 旋转法
+
+For a symmetric matrix the orthogonal similarities of Chapter 7 preserve symmetry and eigenvalues.
+The Jacobi method uses plane rotations to zero one off-diagonal entry at a time, and its simplicity makes it a standard method for small and medium-sized symmetric problems.
+
+#definition(name: "Jacobi Rotation Method")[
+  Let $A in bb(R)^(n times n)$ be symmetric and let $p != q$.
+  A *Jacobi rotation* in the $(p, q)$ plane is the orthogonal matrix $J = J(p, q, theta)$ equal to $I$ except for the $2 times 2$ block
+  $
+    mat(c, s; -s, c), quad c = cos theta, quad s = sin theta,
+  $
+  in rows and columns $p, q$.
+  The *Jacobi method* performs the orthogonal similarities
+  #eq[$
+    A' = J^"T" A J, quad V' = V J,
+  $] <eq:jacobi-update>
+  with $theta$ chosen so that $a'_(p q) = 0$, starting from $A_0 = A$ and $V_0 = I$, and repeats the choice of pairs $(p, q)$ until the off-diagonal entries are negligible.
+] <def:jacobi-rotation-method>
+
+The angle is determined by the $2 times 2$ block. With $a = a_(p p)$, $b = a_(q q)$ and $d = a_(p q)$, the transformed entry is
+$
+  a'_(p q) = d (c^2 - s^2) + c s (a - b),
+$
+so $a'_(p q) = 0$ is equivalent to
+#eq[$
+  tan 2 theta = (2 a_(p q))/(a_(q q) - a_(p p)).
+$] <eq:jacobi-angle>
+For a stable computation one sets $tau = (a_(q q) - a_(p p)) slash (2 a_(p q))$ and
+$
+  t = "sign"(tau)/(abs(tau) + sqrt(1 + tau^2)), quad c = (1)/(sqrt(1 + t^2)), quad s = t c,
+$
+which gives $abs(theta) <= pi slash 4$ and avoids cancellation in $c$ and $s$.
+
+#proposition(name: "Properties of a Jacobi Rotation")[
+  Let $J$ be a Jacobi rotation with angle satisfying @eq:jacobi-angle and let $A$ be symmetric.
+  Then $J^"T" A J$ is symmetric, $a'_(p q) = a'_(q p) = 0$, all entries outside rows and columns $p, q$ are unchanged, and
+  $
+    sum_(i != j) (a'_(i j))^2 = sum_(i != j) (a_(i j))^2 - 2 a_(p q)^2.
+  $
+  The diagonal entries become
+  $
+    a'_(p p) = a_(p p) - t a_(p q), quad a'_(q q) = a_(q q) + t a_(p q),
+  $
+  with $t = tan theta$.
+] <prop:jacobi-rotation-properties>
+
+#proof[
+  Since $J$ is orthogonal, $J^"T" A J$ is orthogonally similar to $A$, hence symmetric and with the same eigenvalues and Frobenius norm.
+  The formula for $a'_(p q)$ is the one used to choose $theta$, and the formulas for $a'_(p p)$ and $a'_(q q)$ follow by expanding the $2 times 2$ block product and using $tan 2 theta = 2 t slash (1 - t^2)$.
+  The diagonal contribution to the squared Frobenius norm increases by $2 a_(p q)^2$, while the off-diagonal contribution decreases by the same amount because the total Frobenius norm is preserved and $a'_(p q) = 0$.
+]
+
+#theorem(name: "Convergence of the Jacobi Method")[
+  Let $A$ be symmetric and suppose that at each step $(p, q)$ is chosen so that $abs(a_(p q))$ is maximal among the off-diagonal entries.
+  Then the off-diagonal entries of $A_k$ tend to zero, and $A_k$ converges to a diagonal matrix whose diagonal entries are the eigenvalues of $A$.
+] <thm:jacobi-convergence>
+
+#proof[
+  Let $S_k = sum_(i != j) (a_(i j)^((k)))^2$ and $N = n(n - 1) slash 2$.
+  Since there are $N$ unordered off-diagonal pairs and $a_(p q)^((k))$ is the largest in modulus,
+  $
+    S_k <= 2 N (a_(p q)^((k)))^2.
+  $
+  By #link(<prop:jacobi-rotation-properties>)[*Properties of a Jacobi Rotation*],
+  $
+    S_(k+1) = S_k - 2 (a_(p q)^((k)))^2 <= S_k (1 - 1/N).
+  $
+  Hence $S_k -> 0$ geometrically, so every off-diagonal entry tends to zero.
+  The diagonal entries remain bounded because the Frobenius norm is preserved, and each $A_k$ is orthogonally similar to $A$; the limit is therefore a diagonal matrix with the eigenvalues of $A$ on its diagonal.
+]
+
+#example(name: "One Jacobi rotation diagonalizes a $2 times 2$ matrix")[
+  Let $A = mat(4, 1; 1, 3)$.
+  Then $a = 4$, $b = 3$, $d = 1$, and @eq:jacobi-angle gives $tan 2 theta = 2 slash (3 - 4) = -2$, so $theta approx -31.7$ degrees, $c approx 0.8507$, $s approx -0.5257$ and $t approx -0.6180$.
+  Formula @eq:jacobi-update gives
+  $
+    J^"T" A J = mat(4.6180, 0; 0, 2.3820) approx mat((7 + sqrt(5))/2, 0; 0, (7 - sqrt(5))/2),
+  $
+  which is diagonal: one rotation produces both eigenvalues.
+] <ex:jacobi-2x2>
+
+#note(title: "Cyclic and parallel Jacobi")[
+  A *sweep* applies rotations to all $N = n(n-1) slash 2$ pairs in some fixed order; cyclic Jacobi converges as well, and its asymptotic convergence is quadratic.
+  Each rotation changes only rows and columns $p, q$, so it costs $O(n)$ operations; a sweep costs $O(n^3)$, and a few sweeps usually suffice.
+  Because rotations with disjoint pairs act on disjoint rows and columns, several can be performed in parallel, which makes Jacobi attractive on parallel computers.
+  Compared with the QR algorithm of the next sections, Jacobi is simpler and often more accurate for small matrices, but for large dense matrices the Hessenberg reduction followed by shifted QR is faster.
+]
+
+== Householder Reduction // Householder 化简
+
+The QR algorithm is cheap on Hessenberg matrices and on symmetric tridiagonal matrices.
+The Householder reflectors of Chapter 7 transform a general matrix to Hessenberg form and a symmetric matrix to tridiagonal form by orthogonal similarity, without changing the eigenvalues.
+
+#definition(name: "Upper Hessenberg Form")[
+  A matrix $H in bb(R)^(n times n)$ is *upper Hessenberg* if
+  #eq[$
+    h_(i j) = 0 quad "for" i > j + 1,
+  $] <eq:hessenberg-form>
+  that is, all entries below the first subdiagonal vanish.
+  A symmetric upper Hessenberg matrix is tridiagonal.
+] <def:hessenberg-form>
+
+#definition(name: "Householder Reduction")[
+  For $k = 1, dots.c, n - 2$, let $x = (a_(k+1, k), dots.c, a_(n, k))^"T"$ and let $H_k$ be the orthogonal matrix equal to $I$ except for a Householder reflector of #link(<def:householder-reflector>)[*Householder Reflector*] on the indices $k+1, dots.c, n$ chosen so that the transformed column has zeros below the subdiagonal.
+  The *Householder reduction* applies the orthogonal similarities
+  #eq[$
+    A <- H_k A H_k, quad k = 1, dots.c, n - 2.
+  $] <eq:hessenberg-similarity>
+] <def:hessenberg-reduction>
+
+#theorem(name: "Hessenberg Reduction")[
+  Every $A in bb(R)^(n times n)$ is orthogonally similar to an upper Hessenberg matrix:
+  $
+    Q^"T" A Q = H, quad Q "orthogonal", quad H "upper Hessenberg".
+  $
+  The reduction uses $n - 2$ Householder reflectors and costs about $10 n^3 slash 3$ operations.
+] <thm:hessenberg-reduction>
+
+#proof[
+  At step $k$ the reflector $H_k$ acts on rows and columns $k+1, dots.c, n$.
+  In column $k$ it zeros the entries $a_(k+2, k), dots.c, a_(n, k)$; columns $1, dots.c, k-1$ already have zeros below the subdiagonal and are not changed because $H_k$ mixes only rows $k+1, dots.c, n$, where those columns vanish.
+  After $n - 2$ steps the matrix is upper Hessenberg, and each step is an orthogonal similarity, so the eigenvalues are preserved.
+  The cost is dominated by the application of each reflector to the trailing submatrix, whose sizes sum to $sum_(k=1)^(n-2) O((n - k)^2) = O(n^3)$ with the stated constant.
+]
+
+#theorem(name: "Symmetric Tridiagonalization")[
+  Every symmetric $A in bb(R)^(n times n)$ is orthogonally similar to a symmetric tridiagonal matrix:
+  $
+    Q^"T" A Q = T, quad T = T^"T", quad t_(i j) = 0 "for" abs(i - j) > 1.
+  $
+  The reduction uses $n - 2$ Householder reflectors and costs about $4 n^3 slash 3$ operations.
+] <thm:tridiagonal-reduction>
+
+#proof[
+  The reduction of #link(<thm:hessenberg-reduction>)[*Hessenberg Reduction*] preserves symmetry because $H_k^"T" = H_k$, so $H_k A H_k$ is symmetric at every step.
+  A symmetric upper Hessenberg matrix is tridiagonal, since its entries above and below the first subdiagonal vanish.
+  Only one triangle needs to be stored and updated, which halves the operation count of the general case.
+]
+
+#example(name: "Householder tridiagonalization of a $3 times 3$ matrix")[
+  Let
+  $
+    A = mat(5, 3, 4; 3, 4, 1; 4, 1, 2).
+  $
+  Here $x = (3, 4)^"T"$, $||x||_2 = 5$, and $v = x + 5 e_1 = (8, 4)^"T"$.
+  The reflector on the last two indices is
+  $
+    H = mat(1, 0, 0; 0, -3/5, -4/5; 0, -4/5, 3/5),
+  $
+  and
+  $
+    H A H = mat(5, -5, 0; -5, 92/25, 31/25; 0, 31/25, 58/25),
+  $
+  which is symmetric tridiagonal.
+] <ex:householder-tridiagonalization>
+
+#note(title: "Householder versus Givens")[
+  Householder reflectors act on a whole column at once, so they are the natural choice for dense matrices; the reduction of #link(<thm:hessenberg-reduction>)[*Hessenberg Reduction*] uses $n - 2$ of them.
+  Givens rotations of #link(<def:givens-rotation>)[*Givens Rotation*] affect only two rows, so they are preferable for sparse or banded matrices and for parallel computation, and they are the natural tool for the implicit QR iteration on Hessenberg and tridiagonal matrices.
+  Both transformations are orthogonal, so both preserve the $2$-norm and the condition number.
+]
+
+== The QR Algorithm // QR 算法
+
+The QR algorithm is the standard method for the complete eigenvalue problem.
+It uses the QR factorization of Chapter 7 as an orthogonal similarity and, with shifts and the reductions of the previous section, computes all eigenvalues of a dense matrix efficiently.
+
+#definition(name: "QR Iteration")[
+  Starting from $A_0 = A$, the *QR iteration* generates
+  #eq[$
+    A_k = Q_k R_k, quad A_(k+1) = R_k Q_k,
+  $] <eq:qr-iteration>
+  where $A_k = Q_k R_k$ is a QR factorization with $R_k$ having nonnegative diagonal entries.
+] <def:qr-iteration>
+
+The update $A_(k+1) = R_k Q_k = Q_k^"T" A_k Q_k$ is an orthogonal similarity, so every $A_k$ has the same eigenvalues as $A$.
+The next proposition records the accumulated orthogonal factor and the connection with powers of $A$.
+
+#proposition(name: "Properties of QR Iteration")[
+  Let $A_k$ be generated by @eq:qr-iteration and let $tilde(Q)_k = Q_0 Q_1 dots.c Q_(k-1)$.
+  Then
+  $
+    A_k = tilde(Q)_k^"T" A tilde(Q)_k, quad A^k = tilde(Q)_k (R_(k-1) dots.c R_0).
+  $
+  In particular, $tilde(Q)_k$ is the orthogonal factor in the QR factorization of $A^k$.
+  If $A$ is symmetric, every $A_k$ is symmetric; if $A$ is upper Hessenberg, every $A_k$ is upper Hessenberg.
+] <prop:qr-iteration-properties>
+
+#proof[
+  The first identity follows by induction: for $k = 0$ it is $A_0 = A$, and $A_(k+1) = Q_k^"T" A_k Q_k = (tilde(Q)_k Q_k)^"T" A (tilde(Q)_k Q_k)$.
+  For the second, $A^k = A_0^k = (Q_0 R_0) dots.c (Q_(k-1) R_(k-1)) = tilde(Q)_k (R_(k-1) dots.c R_0)$ by the same induction.
+  Symmetry is preserved because $Q_k^"T" A_k Q_k$ is an orthogonal similarity.
+  The Hessenberg form is preserved because the QR factorization of an unreduced upper Hessenberg matrix has a Hessenberg orthogonal factor, so $R_k Q_k$ is again upper Hessenberg.
+]
+
+#theorem(name: "Convergence of the Basic QR Iteration")[
+  Let $A in bb(R)^(n times n)$ have eigenvalues with strictly distinct moduli,
+  $
+    abs(lambda_1) > abs(lambda_2) > dots.c > abs(lambda_n) > 0,
+  $
+  and suppose the eigenvector matrix $X$ has a QR factorization $X = Q_X R_X$ with $R_X$ upper triangular and nonsingular.
+  Then the QR iteration @eq:qr-iteration converges to an upper triangular matrix $T$ with diagonal entries $lambda_1, dots.c, lambda_n$ in decreasing order of modulus.
+  If $A$ is symmetric, the limit is diagonal.
+] <thm:qr-convergence>
+
+#proof[
+  Write $A = X Lambda X^(-1)$ with $X = Q_X R_X$, where the columns of $X$ are ordered by decreasing modulus of eigenvalues.
+  By #link(<prop:qr-iteration-properties>)[*Properties of QR Iteration*], $A^k = tilde(Q)_k tilde(R)_k$ with $tilde(Q)_k = Q_0 dots.c Q_(k-1)$ and $tilde(R)_k = R_(k-1) dots.c R_0$, while
+  $
+    A^k = X Lambda^k X^(-1) = Q_X R_X Lambda^k R_X^(-1) Q_X^"T".
+  $
+  Comparing the two factorizations, the columns of $R_X Lambda^k$ are dominated by the terms with the largest $abs(lambda_i)$, so $tilde(Q)_k$ tends to $Q_X$ up to diagonal signs as $k -> oo$.
+  Therefore
+  $
+    A_k = tilde(Q)_k^"T" A tilde(Q)_k -> Q_X^"T" A Q_X = R_X Lambda R_X^(-1),
+  $
+  which is upper triangular, as a product of upper triangular matrices, with diagonal entries $lambda_i$.
+  When $A$ is symmetric, each $A_k$ is symmetric by #link(<prop:qr-iteration-properties>)[*Properties of QR Iteration*], and a symmetric upper triangular matrix is diagonal.
+]
+
+The basic iteration converges linearly, with rates governed by the ratios $abs(lambda_(i+1)/lambda_i)$; it can be very slow when two eigenvalues have comparable modulus.
+A shift accelerates the convergence dramatically.
+
+#definition(name: "Shifted QR Iteration")[
+  With a shift $mu_k in bb(R)$ (or $bb(C)$), the *shifted QR iteration* is
+  #eq[$
+    A_k - mu_k I = Q_k R_k, quad A_(k+1) = R_k Q_k + mu_k I.
+  $] <eq:shifted-qr>
+] <def:shifted-qr>
+
+The shifted step is still an orthogonal similarity: $A_(k+1) = Q_k^"T" A_k Q_k$.
+The shift changes the rate, not the eigenvalues; it is chosen to approximate an eigenvalue of the trailing block.
+
+#definition(name: "Wilkinson Shift")[
+  Let $A_k$ be symmetric tridiagonal and let $mu$ be the eigenvalue of the trailing $2 times 2$ block
+  $
+    mat(a_(n-1, n-1), a_(n-1, n); a_(n, n-1), a_(n n))
+  $
+  that is closer to $a_(n n)^((k))$.
+  Using $mu$ as the shift $mu_k$ in @eq:shifted-qr is the *Wilkinson shift*.
+] <def:wilkinson-shift>
+
+#theorem(name: "Convergence with Wilkinson Shift")[
+  Let $A$ be symmetric tridiagonal with distinct eigenvalues.
+  Then the QR iteration with Wilkinson shift converges, and the subdiagonal entries converge to zero quadratically:
+  $
+    abs(a_(n, n-1)^((k+1))) <= C abs(a_(n, n-1)^((k)))^2
+  $
+  for some constant $C$ and all sufficiently large $k$.
+] <thm:qr-shift-convergence>
+
+#proof[
+  For small $b = a_(n, n-1)^((k))$, the eigenvalues of the trailing $2 times 2$ block are perturbations of $a_(n n)^((k))$ by $O(b^2)$.
+  The Wilkinson shift is the one closer to $a_(n n)^((k))$, so $mu_k$ approximates an eigenvalue of $A$ to second order.
+  The shifted QR step then produces a new subdiagonal entry $a_(n, n-1)^((k+1))$ of the same order as the error $abs(mu_k - lambda)$, which is $O(b^2)$; this gives the quadratic bound.
+  The proof of the full statement tracks the shift and the $2 times 2$ block through the iteration; the essential mechanism is the second-order approximation of the eigenvalue by the Wilkinson shift.
+]
+
+#example(name: "QR iteration on a $2 times 2$ matrix")[
+  For $A = mat(4, 1; 1, 3)$ the unshifted QR iteration gives
+  $
+    A_1 approx mat(4.4118, -0.6471; -0.6471, 2.5882), quad
+    A_2 approx mat(4.5592, 0.3580; 0.3580, 2.4408),
+  $
+  and after seven iterations
+  $
+    A_7 approx mat(4.6180, -0.0134; -0.0134, 2.3820),
+  $
+  whose diagonal entries approach the eigenvalues $(7 plus.minus sqrt(5)) slash 2 approx 4.6180, 2.3820$.
+  The off-diagonal entry changes sign and decays by the factor $2.3820 slash 4.6180 approx 0.516$ per step, which is the linear rate of #link(<thm:qr-convergence>)[*Convergence of the Basic QR Iteration*].
+] <ex:qr-iteration-2x2>
+
+#note(title: "Implicit QR and deflation")[
+  In practice the QR iteration is applied to the Hessenberg form of #link(<thm:hessenberg-reduction>)[*Hessenberg Reduction*] (or the tridiagonal form of #link(<thm:tridiagonal-reduction>)[*Symmetric Tridiagonalization*]).
+  When a subdiagonal entry satisfies $abs(a_(i+1, i)) <= u ||A||$, it is set to zero and the matrix splits into two smaller blocks; this is called *deflation*, and each eigenvalue is extracted when a $1 times 1$ or $2 times 2$ block has been isolated.
+  The *implicit* QR step realizes the shifted similarity $A_k -> Q_k^"T" A_k Q_k$ by a sequence of Givens rotations that chase the resulting bulge down the Hessenberg or tridiagonal matrix, without forming the full QR factorization; a step costs $O(n^2)$ on a Hessenberg matrix and $O(n)$ on a tridiagonal matrix.
+  The total cost is dominated by the initial reduction of #link(<thm:hessenberg-reduction>)[*Hessenberg Reduction*], $O(n^3)$, plus $O(n^2)$ per iteration.
+]
+
+#figure(
+  image("img/qr-convergence.svg", width: 78%),
+  caption: [Bottom subdiagonal entry $abs(a_(n, n-1)^((k)))$ during the extraction of the smallest eigenvalue of the symmetric tridiagonal matrix $A = "tridiag"(-1, 2, -1)$ of order ten, before deflation. The unshifted iteration decreases the entry linearly, while the Wilkinson-shifted iteration decreases it quadratically; the vertical axis is logarithmic.],
+) <fig:qr-convergence>
+
+== Singular Value Decomposition // 奇异值分解
+
+The singular value decomposition extends the spectral theorem to rectangular matrices.
+It computes the singular values and singular vectors of $A$, and it yields the pseudoinverse and the best low-rank approximation; for a square matrix it reduces to the symmetric eigenproblem for $A^"T" A$, but the numerical algorithms avoid forming that product.
+
+#definition(name: "Singular Value Decomposition")[
+  Let $A in bb(R)^(m times n)$ with $m >= n$.
+  A factorization
+  #eq[$
+    A = U Sigma V^"T",
+  $] <eq:svd>
+  where $U in bb(R)^(m times m)$ and $V in bb(R)^(n times n)$ are orthogonal and $Sigma in bb(R)^(m times n)$ is diagonal with entries
+  $
+    sigma_1 >= sigma_2 >= dots.c >= sigma_r > 0 = sigma_(r+1) = dots.c = sigma_n,
+  $
+  is a *singular value decomposition* of $A$.
+  The numbers $sigma_i$ are the *singular values*, the columns of $U$ are the *left singular vectors*, and the columns of $V$ are the *right singular vectors*.
+] <def:svd>
+
+#theorem(name: "Existence of the SVD")[
+  Every $A in bb(R)^(m times n)$ has a singular value decomposition.
+  The singular values are uniquely determined; the singular vectors are unique up to signs and up to rotations within subspaces belonging to repeated singular values.
+] <thm:svd-existence>
+
+#proof[
+  The matrix $A^"T" A in bb(R)^(n times n)$ is symmetric positive semidefinite.
+  By the spectral theorem of *Algèbre Linéaire*, there is an orthonormal basis $v_1, dots.c, v_n$ with
+  $
+    A^"T" A v_i = lambda_i v_i, quad lambda_1 >= dots.c >= lambda_n >= 0.
+  $
+  Set $sigma_i = sqrt(lambda_i)$ and $u_i = A v_i slash sigma_i$ for $sigma_i > 0$.
+  Then $u_i^"T" u_j = v_i^"T" A^"T" A v_j slash (sigma_i sigma_j) = lambda_i delta_(i j) slash (sigma_i sigma_j) = delta_(i j)$, so $u_1, dots.c, u_r$ are orthonormal.
+  Extend them to an orthonormal basis $u_1, dots.c, u_m$ of $bb(R)^m$; then $A v_i = sigma_i u_i$ for $i <= r$ and $A v_i = 0$ for $i > r$, which says exactly $A = U Sigma V^"T"$.
+  Uniqueness of the singular values follows because $lambda_i$ are the eigenvalues of $A^"T" A$, and the vector statement follows from the freedom in an orthonormal eigenbasis for repeated eigenvalues.
+]
+
+The decomposition is related to symmetric eigenproblems in several ways.
+
+- $A^"T" A = V Sigma^2 V^"T"$ and $A A^"T" = U Sigma^2 U^"T"$, so the singular values are the square roots of the eigenvalues of $A^"T" A$ or $A A^"T"$.
+- For symmetric $A$, the singular values are the absolute values of the eigenvalues.
+- The singular values are the positive eigenvalues of the symmetric block matrix $mat(0, A; A^"T", 0)$.
+- The rank of $A$ is the number of nonzero singular values, $||A||_2 = sigma_1$, and $kappa_2(A) = sigma_1 slash sigma_n$; the last identity is the geometric picture of #link(<fig:conditioning-geometry>)[*Geometry of the Condition Number*].
+
+The best low-rank approximation is obtained by truncating the SVD.
+
+#theorem(name: "Eckart–Young Theorem")[
+  Let $A = U Sigma V^"T"$ with singular values $sigma_1 >= dots.c >= sigma_r > 0$, and let
+  $
+    A_k = sum_(i=1)^k sigma_i u_i v_i^"T"
+  $
+  be the truncated SVD of rank $k$.
+  Then $A_k$ is a best approximation of $A$ of rank at most $k$ in both the $2$-norm and the Frobenius norm:
+  $
+    ||A - A_k||_2 = sigma_(k+1), quad ||A - A_k||_F = sqrt(sum_(i=k+1)^r sigma_i^2).
+  $
+] <thm:eckart-young>
+
+#proof[
+  For the $2$-norm, let $B$ have rank at most $k$.
+  The null space of $B$ has dimension at least $n - k$, and the span of $v_1, dots.c, v_(k+1)$ has dimension $k + 1$, so there is a nonzero vector $x$ in their intersection.
+  Normalize $||x||_2 = 1$ and write $x = sum_(i=1)^(k+1) c_i v_i$.
+  Then $B x = 0$ and
+  $
+    ||(A - B) x||_2 = ||A x||_2 = sqrt(sum_(i=1)^(k+1) sigma_i^2 c_i^2) >= sigma_(k+1),
+  $
+  so $||A - B||_2 >= sigma_(k+1)$; equality is attained by $A_k$.
+  The Frobenius statement follows from the singular value inequality $sum_i (sigma_i(A) - sigma_i(B))^2 <= ||A - B||_F^2$ (Mirsky's inequality), with $sigma_i(B) = 0$ for $i > k$.
+]
+
+#proposition(name: "Perturbation of Singular Values")[
+  Let $A, E in bb(R)^(m times n)$.
+  Then for every $i$,
+  $
+    abs(sigma_i(A + E) - sigma_i(A)) <= ||E||_2.
+  $
+] <prop:singular-value-perturbation>
+
+#proof[
+  The symmetric block matrix $mat(0, A; A^"T", 0)$ has eigenvalues $plus.minus sigma_i(A)$ and zeros, and the same is true for $A + E$.
+  The perturbation $mat(0, E; E^"T", 0)$ has $2$-norm $||E||_2$, so #link(<thm:weyl-perturbation>)[*Weyl's Perturbation Theorem*] gives the bound.
+]
+
+The pseudoinverse solves least-squares problems and systems with rank-deficient matrices.
+
+#definition(name: "Moore–Penrose Pseudoinverse")[
+  Let $A = U Sigma V^"T"$ be the SVD of $A$, with $Sigma^+$ obtained from $Sigma$ by replacing each positive $sigma_i$ by $1 slash sigma_i$ and leaving the zeros unchanged.
+  The *pseudoinverse* of $A$ is
+  #eq[$
+    A^(+) = V Sigma^+ U^"T".
+  $] <eq:pseudoinverse>
+] <def:pseudoinverse>
+
+#proposition(name: "Pseudoinverse and Least Squares")[
+  Let $A in bb(R)^(m times n)$ and $b in bb(R)^m$.
+  Then $x = A^(+) b$ minimizes $||A x - b||_2$, and among all minimizers it has the smallest $2$-norm.
+  Moreover $A A^(+)$ is the orthogonal projection onto $"range"(A)$ and $A^(+) A$ is the orthogonal projection onto $"range"(A^"T")$.
+  If $A$ has full column rank, then $A^(+) = (A^"T" A)^(-1) A^"T"$ and $x = A^(+) b$ is the unique least-squares solution.
+] <prop:pseudoinverse-least-squares>
+
+#proof[
+  Write $b = b_1 + b_2$ with $b_1 in "range"(A)$ and $b_2 in "range"(A)^perp$.
+  In the SVD basis, $A^(+) b$ solves $A x = b_1$ with $x in "range"(A^"T")$, so $A x = b_1$ and $b - A x = b_2$ is orthogonal to $"range"(A)$, which is the normal equation of the least-squares problem.
+  Any other minimizer differs by a vector in $"ker"(A)$, so $x = A^(+) b$ is the minimum-norm minimizer.
+  When $A$ has full column rank, $"ker"(A) = {0}$, the minimizer is unique, and the normal equations $(A^"T" A) x = A^"T" b$ give the stated formula.
+]
+
+#example(name: "SVD of a $2 times 2$ matrix")[
+  Let $A = mat(3, 0; 4, 5)$.
+  Then
+  $
+    A^"T" A = mat(25, 20; 20, 25), quad "eigenvalues" 45, 5,
+  $
+  so the singular values are $sigma_1 = 3 sqrt(5)$ and $sigma_2 = sqrt(5)$.
+  An orthonormal eigenbasis of $A^"T" A$ is $v_1 = (1, 1)^"T" slash sqrt(2)$ and $v_2 = (1, -1)^"T" slash sqrt(2)$, and the left singular vectors are $u_1 = A v_1 slash sigma_1 = (1, 3)^"T" slash sqrt(10)$ and $u_2 = A v_2 slash sigma_2 = (3, -1)^"T" slash sqrt(10)$.
+  Hence
+  $
+    U = 1/sqrt(10) mat(1, 3; 3, -1), quad Sigma = mat(3 sqrt(5), 0; 0, sqrt(5)), quad V = 1/sqrt(2) mat(1, 1; 1, -1),
+  $
+  and $U Sigma V^"T" = A$.
+] <ex:svd-2x2>
+
+#note(title: "Golub–Kahan bidiagonalization")[
+  Forming $A^"T" A$ and computing its eigenvalues would square the condition number, as shown in #link(<prop:normal-equation-conditioning>)[*Conditioning of the Normal Equations*] and #link(<cor:qr-condition-number>)[*Conditioning of the QR Factorization*].
+  The Golub–Kahan algorithm avoids this: Householder reflectors from the left and right reduce $A$ to a bidiagonal matrix $B = U_1^"T" A V_1$, and an implicit shifted QR iteration on the bidiagonal matrix computes its singular values, which are those of $A$.
+  The reduction costs $O(m n^2)$ operations for $m >= n$, and the bidiagonal QR step costs $O(n)$ per iteration; the singular values are well conditioned by #link(<prop:singular-value-perturbation>)[*Perturbation of Singular Values*].
+  A one-sided Jacobi method is an alternative that computes small singular values with high relative accuracy.
+]
+
+#note(title: "Low-rank approximation and data")[
+  By #link(<thm:eckart-young>)[*Eckart–Young Theorem*], truncating the SVD at $k$ singular values gives the best rank-$k$ approximation of $A$ in the $2$-norm and the Frobenius norm, with error $sigma_(k+1)$.
+  This is the mathematical basis of low-rank compression, principal component analysis and latent semantic analysis: a matrix whose singular values decay rapidly is well represented by a few singular triples.
+  The same decomposition provides the pseudoinverse of #link(<def:pseudoinverse>)[*Moore–Penrose Pseudoinverse*] and the stable solution of rank-deficient least-squares problems.
+]
+
+#tex-table(
+  ("Method", "Computes", "Matrix class", "Convergence", "Cost"),
+  ("Power", "dominant eigenpair", "general", [linear, rate $abs(lambda_2 slash lambda_1)$], [$O(n^2)$ per step]),
+  ("Inverse power", [eigenpair nearest $sigma$], "general", [linear, rate $max abs(lambda_j - sigma)/abs(lambda_i - sigma)$], [$O(n^2)$ after LU]),
+  ("Jacobi", "all eigenpairs", "symmetric", "quadratic per sweep", [$O(n^3)$]),
+  ("Householder + QR", "all eigenpairs", "general / symmetric", [quadratic (shifted, symmetric)], [$O(n^3)$ + $O(n^2)$ per step]),
+  ("SVD (Golub–Kahan)", "singular values and vectors", "rectangular", [quadratic (shifted)], [$O(m n^2)$]),
+)
+
+This concludes the numerical linear algebra part of the notes.
+Chapter 7 decomposed matrices, Chapter 8 iterated with them, and this chapter combined the two ideas to compute eigenvalues and singular values; the same orthogonal transformations and factorizations return in the numerical treatment of differential equations in Part IV.
+
 #part("Nonlinear Equations and Numerical ODEs") // 非线性方程与常微分方程数值解
 
 = Nonlinear Equations // 非线性方程求根
