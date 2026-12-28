@@ -1211,6 +1211,103 @@ The hydrogen spectrum itself is recovered from first principles in *The Hydrogen
 
 The next section asks what a localised matter wave looks like when many plane waves of different $k$ are superposed.
 
+== Wave Packets and Dispersion // 波包与色散
+
+A plane wave is the simplest matter wave and the least physical one, because its amplitude is spread over all space.
+A real particle is localised, so its wave must be built from a range of plane waves, each with its own wavenumber and hence its own phase velocity.
+The superposition of many plane waves is called a wave packet.
+
+#definition(name: "Wave Packet")[
+  A *wave packet* is a superposition of plane de Broglie waves with a continuous spectrum of wavenumbers,
+  #eq[$
+    psi(x, t) = 1 / (2 pi) integral_(-oo)^(oo) A(k) e^("i"(k x - omega(k) t)) dif k,
+  $] <eq:wave-packet>
+  where $A(k)$ is the spectral amplitude and $omega(k)$ is fixed by the de Broglie relations of *De Broglie Matter Waves*.
+] <def:wave-packet>
+
+The profile of @eq:wave-packet is the inverse Fourier transform of the harmonic analysis notebook, with the factor $1 / (2 pi)$ on the inverse transform and the direct transform of the initial profile giving the spectral amplitude,
+$
+  A(k) = integral_(-oo)^(oo) psi(x, 0) e^(-"i" k x) dif x.
+$
+In three dimensions $x$ is replaced by $bold(x)$ and $k$ by $bold(k)$, the product $k x$ becomes $bold(k) dot bold(x)$, and the integration runs over $dif^3 k$; one dimension is enough to see the structure.
+
+The function $abs(A(k))^2$ is the spectrum of the packet: it gives the weight with which wavenumber $k$ enters the superposition, in the same sense in which a Fourier spectrum gives the weight of each harmonic in *Dispersion, Fourier Methods and Normal Modes* of the optics notebook.
+A packet narrow in $x$ is necessarily wide in $k$, and a packet close to a single wavenumber is necessarily extended in space.
+The Plancherel theorem of the harmonic analysis notebook preserves the squared norm of the profile under the transform, so the packet cannot be concentrated in both $x$ and $k$ at once; the quantitative form of this exclusion is proved there as *Heisenberg's Uncertainty Principle*, and its physical reading is the subject of *The Heisenberg Uncertainty Relation*.
+
+Every component $e^("i"(k x - omega(k) t))$ is a plane wave with a definite wavenumber, so it travels with its own phase velocity $v_(p)(k) = omega(k)/k$.
+The packet as a whole is carried by the group velocity $v_(g)(k) = (dif omega)/(dif k)$; the definitions of the two velocities in a dispersive medium are those of *Dispersion and Group Velocity* in the optics notebook.
+What distinguishes matter waves is the form of the dispersion relation $omega(k)$, which is nonlinear even for a free particle.
+
+For a free nonrelativistic particle the rest term of *De Broglie Matter Waves* is dropped and the dispersion relation is
+#eq[$
+  omega(k) = (planck k^2)/(2 m).
+$] <eq:matter-dispersion>
+The relativistic dispersion relation is $omega(k) = sqrt(c^2 k^2 + (m^2 c^4)/(planck^2))$; it tends to $c k$ for $m = 0$ and to @eq:matter-dispersion plus the constant rest frequency for small $k$.
+Because $omega(k)$ is quadratic rather than linear, different wavenumbers travel at different speeds and the packet deforms as it moves.
+
+#proposition(name: "Group Velocity of a Matter Wave")[
+  The centre of a wave packet built from de Broglie waves moves with the group velocity
+  $
+    v_g = (dif omega)/(dif k) = p/m = v
+  $
+  in the nonrelativistic case, and with $v_g = (p c^2)/E = v$ in the relativistic case, where $v$ is the velocity of the particle.
+  The phase velocity is $v_p = omega/k = E/p$, equal to $v/2$ nonrelativistically and to $c^2/v$ relativistically.
+] <prop:de-broglie-group-velocity>
+
+#proof(name: "of the group velocity")[
+  *Step 1 — nonrelativistic case.* Differentiating @eq:matter-dispersion,
+  $
+    v_g = (dif omega)/(dif k) = (planck k)/m = p/m = v.
+  $
+
+  *Step 2 — relativistic case.* From $omega(k) = sqrt(c^2 k^2 + (m^2 c^4)/(planck^2))$,
+  $
+    v_g = (dif omega)/(dif k) = (c^2 k)/omega = (p c^2)/E.
+  $
+  Since $E = gamma m c^2$ and $p = gamma m v$, the right-hand side is $v$.
+
+  *Step 3 — phase velocity.* With $v_p = omega/k = E/p$, the nonrelativistic $E = p^2 / (2 m)$ gives $v_p = p / (2 m) = v/2$, while the relativistic $E = gamma m c^2$ gives $v_p = (gamma m c^2)/(gamma m v) = c^2/v$.
+]
+
+The equality $v_g = v$ is the first quantitative link between the wave picture and classical mechanics: the envelope of the packet travels with the velocity of the particle that the packet is meant to describe.
+The internal oscillations of the carrier wave move with $v_p$ and have no classical counterpart.
+
+#caution(title: "Phase velocity does not violate relativity")[
+  In the relativistic case $v_p = E/p = c^2/v$ exceeds $c$ whenever $v < c$; this is not a contradiction because phase velocity is not the speed of a signal.
+  A phase velocity records how fast a crest of the infinite plane wave advances, and an infinite plane wave carries no information; what travels with the particle is the envelope of a packet, at $v_g = v < c$.
+  The same point explains the energy convention: restoring the rest energy adds $m c^2 / planck$ to the frequency, hence $m c^2 / p$ to $v_p$, while leaving $v_g = (dif omega)/(dif k)$ unchanged because the added term is independent of $k$.
+]
+
+#example(name: "Spreading of a localised wave packet")[
+  A packet whose initial spatial width is $sigma_0$ contains a spread of wavenumbers of order $Delta k approx 1 / sigma_0$.
+  The group velocity of a nonrelativistic matter wave is $v_(g)(k) = planck k / m$, so components differing by $Delta k$ separate at a relative speed $Delta v_g = planck Delta k / m approx planck / (m sigma_0)$.
+  After a time $t$ the packet has broadened by $Delta x approx Delta v_g t = (planck t)/(m sigma_0)$, which equals the original width when
+  $
+    t approx tau = (m sigma_0^2)/planck.
+  $
+  For an electron localised to $sigma_0 = 0.1 "nm"$, $tau approx 10^(-16) "s"$; for a $1 "g"$ body localised to $sigma_0 = 1 mu "m"$, $tau approx 10^(19) "s"$, far longer than the age of the universe.
+  The same estimate for general dispersive waves appears in *Spreading of a Wave Packet* of the optics notebook; the exact Gaussian solution is worked out in *The Free Particle and Wave Packets*.
+] <ex:packet-spreading>
+
+@fig:wave-packet-dispersion draws the two faces of the same packet: the broadening envelope in space and the wavenumber spectrum that causes it.
+
+#figure(
+  image("img/wave-packet-dispersion.svg", width: 96%),
+  caption: [Spreading and spectrum of a de Broglie wave packet. (a) A Gaussian packet at three successive times; the envelope translates at the group velocity $v_g$ and broadens because the components disperse. (b) The corresponding wavenumber spectrum $A(k)$: a narrow packet in space is a wide spectrum in $k$, and the two widths satisfy $Delta x dot Delta k >= 1/2$.],
+  supplement: [Fig.],
+) <fig:wave-packet-dispersion>
+
+#note(title: "Plane waves are not normalizable")[
+  A single plane wave has $abs(psi)^2 = abs(A)^2$ at every point and hence $integral abs(psi)^2 dif x = oo$; it describes a uniform beam of infinite extent rather than one particle.
+  A physical particle must therefore be described by a packet, and a packet of finite width necessarily contains a range of $k$ and hence a range of momentum.
+  The Plancherel theorem forbids both widths from vanishing together: the sharper the localisation, the broader the momentum distribution.
+]
+
+The wave packet therefore settles one point before any probability interpretation is available: localisation and sharp momentum are incompatible requirements on a matter wave.
+What it does not yet supply is the rule that assigns a probability to a detection event, or the rule for adding the amplitudes of two paths; those belong to *The Mathematical Language of Quantum Mechanics* and *Postulates of Quantum Mechanics*.
+The next section turns the incompatibility into the inequality that bears Heisenberg's name.
+
 // ==========================================================================
 // References (参考文献)
 // ==========================================================================
