@@ -1,6 +1,6 @@
 # 第 2 章「Matter Waves and the Uncertainty Principle // 物质波与不确定关系」写作大纲
 
-> 状态：章首导言与 §2.1–§2.3 正文已全部写入（`6.Mathématiques appliquées/Mécanique quantique/initial.typ` L1065–L1443）；`img/wave-packet-dispersion.svg` 与 `img/single-slit-uncertainty.svg` 暂为占位图，待编写 `scripts/wave-packet-dispersion.py`、`scripts/single-slit-uncertainty.py`。
+> 状态：章首导言与 §2.1–§2.3 正文已全部写入（`6.Mathématiques appliquées/Mécanique quantique/initial.typ` L1065–L1443）；`wave-packet-dispersion.svg` 已由 `scripts/wave-packet-dispersion.py` 生成并替换占位图，`single-slit-uncertainty.svg` 暂为占位图，待编写 `scripts/single-slit-uncertainty.py`。
 > 任务类型：**A 类新章规划**（该章目前仅有蓝图注释，正文尚无任何内容）。
 > 教材基线：李艳华、王新顺《大学物理教程（下册）》第 2 版，第 21.2 节（@li2026）。
 > 已确认决策：§2.2 采用「波包 + 群速度 + 定性展宽」，Gaussian 精确演化留给 §5.4；§2.3 以物理论证与例题为主，严格 Robertson/Fourier 证明后置 §4.6；配 2 张 A 级核心图。
