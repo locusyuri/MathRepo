@@ -1308,6 +1308,139 @@ The wave packet therefore settles one point before any probability interpretatio
 What it does not yet supply is the rule that assigns a probability to a detection event, or the rule for adding the amplitudes of two paths; those belong to *The Mathematical Language of Quantum Mechanics* and *Postulates of Quantum Mechanics*.
 The next section turns the incompatibility into the inequality that bears Heisenberg's name.
 
+== The Heisenberg Uncertainty Relation // 海森堡不确定关系
+
+The wave packet of *Wave Packets and Dispersion* is narrow in space only at the price of containing a wide range of wavenumbers.
+That statement was made for one shape and one dimension; Heisenberg's relation is the general form of the trade-off and the reason the classical trajectory cannot survive in quantum mechanics.
+It was first stated by Heisenberg in 1927 as a consequence of the quantum-mechanical measurement process; here it is stated as a law about any matter wave and supported by wave packets, diffraction and order-of-magnitude arguments.
+The derivation from the postulates, in the form of the Robertson inequality, is given in *The General Uncertainty Relation*.
+
+#law(name: "Heisenberg Uncertainty Relation")[
+  For a particle described by a matter wave, the root-mean-square widths $Delta x$ and $Delta p$ of its position and momentum distributions about their mean values satisfy
+  #eq[$
+    Delta x dot Delta p >= planck / 2.
+  $] <eq:uncertainty>
+]
+
+For a wave packet of profile $psi(x)$ and spectrum $A(k)$ the position width is the root-mean-square deviation of $abs(psi)^2$ about its mean, and the momentum width is $planck$ times the corresponding deviation of $abs(A)^2$ about its mean wavenumber.
+The bound is a theorem about the Fourier transform of the profile, proved for general square-integrable functions as *Heisenberg's Uncertainty Principle* in the harmonic analysis notebook and recovered from the postulates in *The General Uncertainty Relation*; for a wave packet it is the quantitative form of the reciprocity noted in *Wave Packets and Dispersion*.
+The factor $1 / 2$ is carried by the angular wavenumber $k$; with ordinary frequency $nu$ or wavelength $lambda$ the numerical coefficient changes.
+
+#note(title: "What the relation says")[
+  - It is not a statement about the accuracy of an instrument. The widths are properties of the state prepared, not of the apparatus used to read it; an ideal measurement cannot evade them because the state itself has no narrower joint distribution.
+  - It is not the claim that a particle has a definite position and momentum that we are unable to know simultaneously. A state with definite position and definite momentum does not exist; the bound forbids the state, not merely the knowledge of it.
+  - It concerns a single state and a pair of conjugate observables; widths of two different particles, or of the same particle at two different times, are not constrained by @eq:uncertainty.
+  - Because $planck = 1.055 times 10^(-34) "J" dot "s"$, the product is invisible for macroscopic objects: a bead of mass $10^(-3) "kg"$ localised to $10^(-6) "m"$ has a minimum momentum spread of order $10^(-28) "kg" dot "m" dot "s"^(-1)$, which is undetectable.
+]
+
+The simplest quantitative illustration is diffraction through a slit, which prepares a state localised in the transverse direction and then lets the wave spread.
+
+#example(name: "Single-slit diffraction and momentum spread")[
+  A plane matter wave of wavelength $lambda$ and momentum $p = h / lambda$ falls on a slit of width $a$.
+  Passage through the slit localises the particle transversely to $Delta x approx a$.
+  The diffracted wave is concentrated in angles up to the first minimum of the single-slit pattern, $sin theta_1 = lambda / a$, so the transverse momentum acquires a spread
+  $
+    Delta p_x approx p sin theta_1 approx (p lambda)/a = h/a.
+  $
+  The product is therefore $Delta x dot Delta p_x approx h$, of the order required by @eq:uncertainty; the exact coefficient depends on the shape of the packet and on the definition of width.
+  The argument sets no bound on $Delta p_x$ alone: a narrower slit gives a wider diffracted beam, and a wider slit gives a narrower one.
+  The diffraction pattern itself is that of *Fraunhofer Diffraction: The Single Slit* in the optics notebook; only its interpretation is new.
+] <ex:single-slit>
+
+The two limits are drawn in @fig:single-slit-uncertainty: a wide slit leaves the transverse position poorly fixed and produces a narrow beam, while a narrow slit fixes the position well and spreads the beam over a wide angle.
+
+#figure(
+  image("img/single-slit-uncertainty.svg", width: 96%),
+  caption: [Single-slit argument for the uncertainty relation. (a) A slit wide compared with the wavelength localises the transverse position weakly, so the diffracted beam is narrow and $Delta p_x$ is small. (b) A slit comparable with the wavelength localises the position strongly, so the beam spreads over a wide angle and $Delta p_x$ is large. In both panels $Delta x dot Delta p_x approx h$.],
+  supplement: [Fig.],
+) <fig:single-slit-uncertainty>
+
+Heisenberg's own thought experiment replaces the slit by a microscope observing an electron, with light scattered from the electron entering the objective.
+
+#example(name: "The Heisenberg microscope")[
+  Suppose a microscope resolves the position of an electron by means of photons of wavelength $lambda$ entering a lens whose half-aperture angle is $epsilon$.
+  The resolving power is $Delta x approx lambda / (2 sin epsilon)$.
+  The scattered photon carries momentum $h / lambda$, and the transverse recoil it can impart lies within a range of order $Delta p approx (2 h sin epsilon)/lambda$.
+  Multiplying gives $Delta x dot Delta p approx h$, again of the order required by @eq:uncertainty.
+  Shorter-wavelength photons sharpen $Delta x$ but raise the photon momentum and hence $Delta p$; a wider aperture improves $Delta x$ at fixed wavelength but broadens the range of recoil.
+  The argument makes the trade-off intuitive, but it overstates the role of the observer: the width $Delta p$ belongs to the state prepared by the interaction, not to a disturbance that occurs only when the measurement is read.
+] <ex:heisenberg-microscope>
+
+The bound is attained only by a Gaussian profile; the next example checks the constant $1 / 2$ and shows where it comes from.
+
+#example(name: "The minimum-uncertainty Gaussian packet")[
+  Take the normalised Gaussian profile at a fixed time,
+  $
+    psi(x) = (pi sigma^2)^(-1 / 4) e^(-x^2 / (2 sigma^2)).
+  $
+  By the Fourier transform of a Gaussian in the harmonic analysis notebook, its spectral amplitude is a Gaussian of reciprocal width,
+  $
+    A(k) prop e^(-(sigma^2 k^2)/2).
+  $
+  The variances computed from $abs(psi)^2$ and $abs(A)^2$ are $Delta x = sigma / sqrt(2)$ and $Delta k = 1 / (sqrt(2) sigma)$.
+  With $p = planck k$ this gives $Delta x dot Delta p = planck Delta x dot Delta k = planck / 2$, so the Gaussian packet saturates @eq:uncertainty.
+  The Gaussian is therefore called a minimum-uncertainty packet; its free evolution keeps the Gaussian form with a time-dependent width, as is worked out in *The Free Particle and Wave Packets*, and its oscillator counterpart is the coherent state of *Coherent States*.
+] <ex:gaussian-packet>
+
+The factor $1 / 2$ in @eq:uncertainty is therefore not an experimental uncertainty but the exact minimum product for a Gaussian; every other shape gives a larger product.
+
+A second relation carrying the same name is obtained by replacing the spatial pair $(x, k)$ with the temporal pair $(t, omega)$, but the replacement is formal and the resulting statement has a different logical status.
+
+#law(name: "Energy-Time Uncertainty Relation")[
+  The energy width $Delta E$ of a state and the time $Delta t$ over which it persists are related by
+  #eq[$
+    Delta E dot Delta t approx planck.
+  $] <eq:energy-time>
+  For a state decaying exponentially with lifetime $tau$, the width $Gamma$ of its energy distribution satisfies the sharp relation $Gamma tau = planck$.
+]
+
+#caution(title: "The energy-time relation has a different status")[
+  Time is a parameter rather than an observable in nonrelativistic quantum mechanics, and no self-adjoint operator represents it; the relation is therefore not the Robertson inequality of *The General Uncertainty Relation* applied to a commutator.
+  It expresses two distinct facts that happen to carry the same name: the frequency spread that any pulse of finite duration must have, and the connection between the lifetime and the linewidth of an unstable state.
+  The precise formulations of the two facts are given in *The General Uncertainty Relation*; the relation must not be read as implying a time operator, because no such operator exists in the nonrelativistic theory.
+]
+
+#example(name: "Natural linewidth")[
+  An excited atomic state with lifetime $tau approx 10^(-8) "s"$ has an energy width
+  $
+    Gamma = planck / tau approx (1.055 times 10^(-34) "J" dot "s") / (10^(-8) "s") approx 1.1 times 10^(-26) "J" approx 6.6 times 10^(-8) "eV".
+  $
+  For a visible transition of photon energy $E approx 2 "eV"$, the relative width $Gamma / E approx 3 times 10^(-8)$ gives a wavelength width $Delta lambda approx 2 times 10^(-5) "nm"$ at $lambda = 500 "nm"$.
+  Natural broadening is therefore negligible compared with Doppler broadening at ordinary temperatures; the first is derived in *Einstein Coefficients and Radiative Transitions*, the second in *Dispersion and Absorption* of the optics notebook, and together they set the linewidth discussed in *Properties of Laser Light*.
+] <ex:line-width>
+
+The uncertainty relation also fixes the size and the ground-state energy of a bound system, because confining a particle raises its kinetic energy.
+
+#example(name: "Zero-point energy and the stability of the atom")[
+  Suppose an electron is confined to a region of size $a$ around the nucleus. Its momentum is then uncertain by at least $Delta p approx planck / a$, so its kinetic energy is at least of order $Delta p^2 / (2 m_e) approx planck^2 / (2 m_e a^2)$.
+  Adding the Coulomb attraction gives the estimate
+  $
+    E(a) approx (planck^2)/(2 m_e a^2) - (e^2)/(4 pi epsilon_0 a).
+  $
+  Minimising with respect to $a$ gives
+  $
+    a = (4 pi epsilon_0 planck^2)/(m_e e^2) = a_0, quad E_min = - (m_e e^4)/(2 (4 pi epsilon_0)^2 planck^2) = -13.6 "eV",
+  $
+  which reproduces the Bohr radius of @eq:bohr-radius and the ground-state energy of #link(<thm:bohr-energy>)[*Bohr Energy Levels*] to the accuracy of an order-of-magnitude argument.
+  The collapse $a -> 0$ is impossible because the kinetic term diverges as $1 / a^2$, faster than the Coulomb term falls as $1 / a$; the uncertainty relation is what forbids the electron from settling on the nucleus.
+  The same estimate with the nuclear size $a approx 10^(-14) "m"$ gives a confinement energy of order $10^2 "MeV"$, far above nuclear binding energies, which is why electrons are not constituents of nuclei; the electron emitted in beta decay is created in the decay, as discussed in *Nuclear Stability and Decay Modes*.
+] <ex:zero-point-stability>
+
+The same argument applied to a particle in a quadratic well gives the zero-point energy of a harmonic oscillator: minimising $planck^2 / (2 m x^2) + (1/2) m omega^2 x^2$ over the width $x$ gives $x^2 approx planck / (m omega)$ and $E approx planck omega / 2$.
+The exact result, and its relation to the classical energy, is obtained in *The Harmonic Oscillator*.
+
+The uncertainty relation, the spreading of wave packets and the standing-wave reading of quantisation combine into a single verdict on the old quantum theory.
+
+#caution(title: "Why the orbit is abandoned")[
+  - *The packet does not stay localised.* A wave packet of width $sigma_0$ spreads on the time scale $tau approx m sigma_0^2 / planck$; for an electron confined to atomic dimensions this is of order $10^(-16) "s"$, so no persistent trajectory exists.
+  - *Position and momentum cannot both be sharp.* The inequality above forbids a joint distribution narrow in both variables, so a state cannot be labelled by a point $(x(t), p(t))$ of phase space.
+  - *Stationary states are standing waves.* The quantisation conditions of Bohr's model are replaced by boundary conditions on a wave, as seen in *De Broglie Matter Waves* and carried out in *The Schrödinger Equation and Stationary States*.
+]
+
+What replaces the orbit is a complex wave function whose superpositions interfere and whose squared modulus gives the probability of a detection.
+That language is the subject of *The Mathematical Language of Quantum Mechanics* and *Postulates of Quantum Mechanics*, and the equation that propagates it is the subject of *The Schrödinger Equation and Stationary States*.
+The rest of the notebook is the working out of this replacement.
+
 // ==========================================================================
 // References (参考文献)
 // ==========================================================================
