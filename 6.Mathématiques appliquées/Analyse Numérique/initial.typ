@@ -5837,4 +5837,636 @@ In one dimension it reduces to the secant method.
   The same gradient/Hessian distinction separates root-finding Newton from the optimization Newton of *Optimisation Convexe*.
 ]
 
+= Numerical Methods for ODEs: One-Step and Multistep // 常微分方程数值解：单步法与多步法
+
+#counter(math.equation).update(0)
+
+The previous chapter found the zero of a function or of a system of functions.
+This chapter finds a function itself: given $f$ and an initial state $y_0$, determine $y$ on $[t_0, T]$ such that
+$
+  y'(t) = f(t, y(t)), quad y(t_0) = y_0.
+$
+This is the initial value problem of *Équation Différentielle Ordinaire*, where the Picard–Lindelöf theorem guarantees a unique solution under a Lipschitz condition on $f$.
+That theory is quoted here; the numerical problem is to construct approximations $y_n$ to $y(t_n)$ on a grid $t_n = t_0 + n h$.
+
+The construction always starts from the same identity: integrating the differential equation over one step gives
+#eq[$
+  y(t_(n+1)) = y(t_n) + integral_(t_n)^(t_(n+1)) f(t, y(t)) dif t.
+$] <eq:integral-equation>
+A numerical method replaces the integral by a quadrature rule, or the differential equation by a difference quotient, and thereby turns the continuous problem into a recurrence for the approximations $y_n$.
+
+Two families organize the chapter.
+*One-step methods* compute $y_(n+1)$ from $y_n$ alone: the Euler family in the next section and the Runge–Kutta methods after it.
+*Multistep methods* use several previous approximations and are obtained by integrating an interpolating polynomial through past values of $f$; the Adams methods are their prototype.
+Both families rely on the tools of Part II, and both are analysed with the second meaning of order distinguished in *Rates of Convergence*, where the small quantity is the step size $h$.
+
+The chapter closes with the convergence theory of *Consistency and Convergence*: a method converges as $h -> 0$ precisely when it is consistent and zero-stable, and its order is then the order of its local truncation error.
+The absolute stability of a method at a fixed step size, the stiffness phenomenon and boundary value problems belong to the next chapter.
+
+== One-Step Methods: Euler Family // 单步法：Euler 族
+
+Fix a step $h = (T - t_0) slash N$ and set $t_n = t_0 + n h$ for $n = 0, 1, dots.c, N$.
+The approximations are $y_n approx y(t_n)$.
+
+#definition(name: "One-Step Method")[
+  Let $f$ be continuous on a strip containing the solution.
+  A *one-step method* computes $y_(n+1)$ from $y_n$ alone by
+  #eq[$
+    y_(n+1) = y_n + h Phi(t_n, y_n, y_(n+1), h),
+  $] <eq:one-step-method>
+  where $Phi$ is the *increment function*.
+  The method is *explicit* if $Phi$ does not depend on $y_(n+1)$, and *implicit* otherwise.
+] <def:one-step-method>
+
+The increment function is the average slope that the method attributes to the interval $[t_n, t_(n+1)]$.
+Different choices of $Phi$ produce the methods below, and all of them can be read from @eq:integral-equation.
+
+The *explicit Euler method* replaces the integral in @eq:integral-equation by the left endpoint rule:
+#eq[$
+  y_(n+1) = y_n + h f(t_n, y_n).
+$] <eq:explicit-euler>
+Geometrically it follows the tangent line at $(t_n, y_n)$ over the step, which is the linear Taylor approximation of $y(t_(n+1))$ at $t_n$.
+
+The *implicit Euler method* uses the right endpoint rule:
+#eq[$
+  y_(n+1) = y_n + h f(t_(n+1), y_(n+1)).
+$] <eq:implicit-euler>
+The unknown $y_(n+1)$ appears on both sides, so each step requires the solution of an equation; this is the price of the better stability properties discussed in the next chapter.
+
+The *trapezoidal method* applies the trapezoidal rule of *Newton–Cotes Formulas* to @eq:integral-equation:
+#eq[$
+  y_(n+1) = y_n + h/2 [f(t_n, y_n) + f(t_(n+1), y_(n+1))].
+$] <eq:trapezoidal-method>
+It is implicit as well, and its integrand is linear across the step.
+
+The *improved Euler method* (also called Heun's method) makes the trapezoidal method explicit by predicting $y_(n+1)$ with one explicit Euler step:
+#eq[$
+  y_(n+1)^* = y_n + h f(t_n, y_n), quad
+  y_(n+1) = y_n + h/2 [f(t_n, y_n) + f(t_(n+1), y_(n+1)^*)].
+$] <eq:improved-euler>
+The predictor supplies a right endpoint value, and the corrector is one application of the trapezoidal rule; the result is an explicit method of order two, as shown below.
+
+The accuracy of a method is measured by the residual left when the exact solution is substituted into the formula.
+
+#definition(name: "Local Truncation Error and Order")[
+  Let $y$ be the exact solution of the initial value problem and let $tau_n$ be defined by
+  #eq[$
+    tau_n = (y(t_(n+1)) - y(t_n))/h - Phi(t_n, y(t_n), y(t_(n+1)), h).
+  $] <eq:local-truncation-error>
+  The quantity $tau_n$ is the *local truncation error* of the one-step method @eq:one-step-method at $t_n$.
+  The method has *order* $p$ if $tau_n = O(h^p)$ as $h -> 0$ for every sufficiently smooth solution.
+] <def:local-truncation-error>
+
+The local error, the error committed in one step starting from exact data at $t_n$, is $h tau_n$: it is $O(h^(p+1))$ for a method of order $p$.
+The global error $e_n = y(t_n) - y_n$ accumulates these local errors over $N = O(1 slash h)$ steps and is $O(h^p)$ for a convergent method of order $p$, as proved in *Consistency and Convergence*.
+The order $p$ here is the second meaning of order in *Rates of Convergence*: the small quantity is the step size $h$, not the current error of an iteration.
+
+#proposition(name: "Orders of the Euler Family")[
+  Let $y in C^3[t_0, T]$ be the exact solution.
+  Then the explicit and implicit Euler methods have order $1$, and the trapezoidal and improved Euler methods have order $2$.
+  For the two Euler methods the leading terms are $tau_n = 1/2 y''(xi_n) h$ and $tau_n = -1/2 y''(eta_n) h$ respectively.
+] <prop:euler-orders>
+
+#proof[
+  For the explicit Euler method, Taylor's formula at $t_n$ gives
+  $
+    y(t_(n+1)) = y(t_n) + h y'(t_n) + h^2/2 y''(xi_n),
+  $
+  and $y'(t_n) = f(t_n, y(t_n))$, so @eq:local-truncation-error gives $tau_n = 1/2 y''(xi_n) h = O(h)$.
+
+  For the implicit Euler method, expand at $t_(n+1)$ instead:
+  $
+    y(t_n) = y(t_(n+1)) - h y'(t_(n+1)) + h^2/2 y''(eta_n),
+  $
+  hence $(y(t_(n+1)) - y(t_n))/h = y'(t_(n+1)) - h/2 y''(eta_n)$ and $tau_n = -1/2 y''(eta_n) h = O(h)$.
+
+  For the trapezoidal method, @eq:integral-equation and #link(<thm:trapezoidal-error>)[*Trapezoidal Rule and Its Error*] give
+  $
+    y(t_(n+1)) - y(t_n) = h/2 [y'(t_n) + y'(t_(n+1))] - h^3/12 y'''(xi_n),
+  $
+  so $tau_n = -h^2/12 y'''(xi_n) = O(h^2)$.
+
+  For the improved Euler method, the predictor satisfies $y(t_(n+1)) - y_(n+1)^* = h^2/2 y''(zeta_n)$ when the step starts at $y(t_n)$.
+  Since $f$ is Lipschitz in $y$, $f(t_(n+1), y_(n+1)^*) = f(t_(n+1), y(t_(n+1))) + O(h^2)$, and the trapezoidal identity above gives $tau_n = O(h^2)$.
+]
+
+#example(name: "The Euler family on a linear test problem")[
+  Consider
+  $
+    y' = y - t^2 + 1, quad y(0) = 1/2, quad t in [0, 1],
+  $
+  whose exact solution is $y(t) = (t + 1)^2 - 1/2 e^t$, so $y(1) = 2.6408590858$.
+  With $h = 1/10$ the four methods give:
+  #tex-table(
+    ([Method], [$y_(10)$], [Error]),
+    ([Explicit Euler], [$2.54375452$], [$9.71 times 10^(-2)$]),
+    ([Implicit Euler], [$2.75281120$], [$1.12 times 10^(-1)$]),
+    ([Trapezoidal], [$2.63972429$], [$1.14 times 10^(-3)$]),
+    ([Improved Euler], [$2.63479729$], [$6.06 times 10^(-3)$]),
+  )
+  The first two errors are of size $O(h)$, the last two of size $O(h^2)$; halving $h$ divides them by about $2$ and $4$ respectively, as #link(<prop:euler-orders>)[*Orders of the Euler Family*] predicts.
+] <ex:euler-family>
+
+#note(title: "Solving an implicit step")[
+  An implicit step is an equation for $y_(n+1)$.
+  If $Phi$ is Lipschitz in its last argument with constant $L$, the map $y -> y_n + h Phi(t_n, y_n, y, h)$ is a contraction for $h L < 1$, so the equation has a unique solution and fixed-point iteration converges; this is the contraction theorem recalled in *Fixed-Point Iteration and Acceleration*.
+  For larger steps, or when $f$ is nonlinear in $y$, one Newton iteration solves the equation with the derivative $1 - h (partial Phi)/(partial y_(n+1))$, which is the scalar Newton method of *Newton's Method*.
+  For systems the same equation is solved by the multivariate Newton method, as described in *Systems of ODEs and Higher-Order Equations*.
+]
+
+== Runge–Kutta Methods // Runge–Kutta 方法
+
+The Euler family reaches order two at best, and improving the order within one step requires information about the derivatives of $f$ along the solution.
+Taylor methods expand $y(t_(n+1))$ in powers of $h$ and compute $y', y'', dots.c$ from $f$ by the chain rule, which becomes impractical beyond low order.
+Runge–Kutta methods obtain the same effect without derivatives by evaluating $f$ at several auxiliary points inside the step and combining the values with suitable weights.
+
+#definition(name: "Runge–Kutta Method")[
+  An $s$-stage *Runge–Kutta method* has the form
+  #eq[$
+    y_(n+1) = y_n + h sum_(i=1)^s b_i k_i, quad
+    k_i = f(t_n + c_i h, y_n + h sum_(j=1)^s a_(i j) k_j),
+  $] <eq:runge-kutta>
+  with coefficients $a_(i j)$, $b_i$ and $c_i = sum_(j=1)^s a_(i j)$.
+  The coefficients are arranged in the *Butcher tableau*.
+  The method is *explicit* if $a_(i j) = 0$ for $j >= i$, and *implicit* otherwise.
+] <def:runge-kutta>
+
+For an explicit method the stages are computed in order, each using only the previous stages; for an implicit method all $k_i$ are coupled and a system of equations must be solved at each step.
+
+#proposition(name: "Order Conditions for Runge–Kutta Methods")[
+  Let $f$ be sufficiently smooth and let $c_i = sum_j a_(i j)$.
+  The method @eq:runge-kutta has order $2$ if and only if
+  $
+    sum_(i=1)^s b_i = 1, quad sum_(i=1)^s b_i c_i = 1/2,
+  $
+  order $3$ if in addition
+  $
+    sum_(i=1)^s b_i c_i^2 = 1/3, quad sum_(i,j=1)^s b_i a_(i j) c_j = 1/6,
+  $
+  and order $4$ if in addition to all of the above
+  #eq[$
+    sum_(i=1)^s b_i c_i^3 = 1/4, quad
+    sum_(i,j=1)^s b_i c_i a_(i j) c_j = 1/8, quad
+    sum_(i,j=1)^s b_i a_(i j) c_j^2 = 1/12, quad
+    sum_(i,j,k=1)^s b_i a_(i j) a_(j k) c_k = 1/24.
+  $] <eq:rk4-conditions>
+] <prop:rk-order-conditions>
+
+#proof[
+  Write $D = partial_t + f partial_y$ for differentiation along the solution, so that $y' = f$, $y'' = D f$, $y''' = D^2 f$ and $y'''' = D^3 f$.
+  Expanding the stages of @eq:runge-kutta gives
+  $
+    k_i = f + h c_i D f + O(h^2), quad
+    y_(n+1) = y_n + h (sum_i b_i) f + h^2 (sum_i b_i c_i) D f + O(h^3),
+  $
+  while the exact solution has
+  $
+    y(t_n + h) = y(t_n) + h f + h^2/2 D f + O(h^3).
+  $
+  Matching the coefficients of $h f$ and $h^2 D f$ gives the two conditions for order $2$.
+  At order $h^3$ the expansion contains two independent combinations of the partial derivatives of $f$, and matching their coefficients gives $sum_i b_i c_i^2 = 1/3$ and $sum_(i,j) b_i a_(i j) c_j = 1/6$.
+  The four additional conditions in @eq:rk4-conditions come from the same comparison at order $h^4$.
+]
+
+#definition(name: "Classical Fourth-Order Runge–Kutta Method")[
+  The *classical fourth-order Runge–Kutta method* (RK4) is the explicit four-stage method with stages
+  #eq[$
+    k_1 &= f(t_n, y_n), \
+    k_2 &= f(t_n + h/2, y_n + h/2 k_1), \
+    k_3 &= f(t_n + h/2, y_n + h/2 k_2), \
+    k_4 &= f(t_n + h, y_n + h k_3),
+  $] <eq:rk4-stages>
+  and update
+  #eq[$
+    y_(n+1) = y_n + h/6 (k_1 + 2 k_2 + 2 k_3 + k_4).
+  $] <eq:rk4>
+] <def:classical-rk4>
+
+The Butcher tableau of RK4 is
+
+#tex-table(
+  ([$c_i$], [$a_(i 1)$], [$a_(i 2)$], [$a_(i 3)$], [$a_(i 4)$]),
+  ([$0$], [$0$], [ ], [ ], [ ]),
+  ([$1 slash 2$], [$1 slash 2$], [$0$], [ ], [ ]),
+  ([$1 slash 2$], [$0$], [$1 slash 2$], [$0$], [ ]),
+  ([$1$], [$0$], [$0$], [$1$], [$0$]),
+  ([$b_i$], [$1 slash 6$], [$1 slash 3$], [$1 slash 3$], [$1 slash 6$]),
+)
+
+#theorem(name: "Order of the Classical Runge–Kutta Method")[
+  Let $f$ be sufficiently smooth.
+  The method @eq:rk4 has order $4$: its local truncation error is $O(h^4)$.
+] <thm:rk4-order>
+
+#proof[
+  The tableau of #link(<def:classical-rk4>)[*Classical Fourth-Order Runge–Kutta Method*] has $c = (0, 1/2, 1/2, 1)$ and $b = (1/6, 1/3, 1/3, 1/6)$.
+  We verify the conditions of #link(<prop:rk-order-conditions>)[*Order Conditions for Runge–Kutta Methods*]:
+  $
+    sum_i b_i = 1, quad
+    sum_i b_i c_i = 1/2, quad
+    sum_i b_i c_i^2 = 1/3,
+  $
+  $
+    sum_(i,j) b_i a_(i j) c_j = 1/6, quad
+    sum_i b_i c_i^3 = 1/4, quad
+    sum_(i,j) b_i c_i a_(i j) c_j = 1/8,
+  $
+  $
+    sum_(i,j) b_i a_(i j) c_j^2 = 1/12, quad
+    sum_(i,j,k) b_i a_(i j) a_(j k) c_k = 1/24.
+  $
+  For instance $sum_i b_i c_i = 1/3 times 1/2 + 1/3 times 1/2 + 1/6 times 1 = 1/2$, and $A c = (0, 0, 1/4, 1/2)^"T"$, so $sum_(i,j) b_i a_(i j) c_j = 1/3 times 1/4 + 1/6 times 1/2 = 1/6$; the remaining sums are similar.
+]
+
+#example(name: "Runge–Kutta methods on the test problem")[
+  On the problem of #link(<ex:euler-family>)[*The Euler family on a linear test problem*] with $h = 1/10$, the explicit Euler, improved Euler and RK4 errors at $t = 1$ are
+  #tex-table(
+    ([Method], [Error at $h = 1/10$], [Error at $h = 1/20$], [Ratio]),
+    ([Explicit Euler], [$9.71 times 10^(-2)$], [$5.02 times 10^(-2)$], [$1.94$]),
+    ([Improved Euler], [$6.06 times 10^(-3)$], [$1.55 times 10^(-3)$], [$3.91$]),
+    ([RK4], [$2.36 times 10^(-6)$], [$1.50 times 10^(-7)$], [$15.7$]),
+  )
+  The ratios approach $2$, $4$ and $16$, confirming orders $1$, $2$ and $4$.
+] <ex:rk4-comparison>
+
+#definition(name: "Embedded Runge–Kutta Pair")[
+  An *embedded pair* consists of two Runge–Kutta methods of orders $p$ and $p + 1$ sharing the same stages $k_i$:
+  $
+    y_(n+1) = y_n + h sum_(i=1)^s b_i k_i, quad
+    hat(y)_(n+1) = y_n + h sum_(i=1)^s hat(b)_i k_i.
+  $
+] <def:embedded-rk>
+
+#note(title: "Embedded pairs and step-size control")[
+  The difference $hat(y)_(n+1) - y_(n+1)$ estimates the local error of the lower-order member of the pair, and it costs no extra evaluations because the stages are shared.
+  The classical *Runge–Kutta–Fehlberg* pair RKF45 uses six stages for orders $4$ and $5$; the *Dormand–Prince* pair 5(4) uses seven stages and is the default of many solvers (the pair behind ode45).
+  A step is accepted when the scaled error estimate is below a tolerance $"tol"$, and the next step is chosen by
+  $
+    h_("new") = h ("tol"/"est")^(1/(p+1)),
+  $
+  clipped by safety factors and a maximum growth factor.
+  The estimate controls the local error of one step, not the global error; halving the tolerance does not necessarily halve the global error.
+]
+
+#note(title: "Order barriers for explicit Runge–Kutta methods")[
+  An explicit $s$-stage Runge–Kutta method cannot have order greater than $s$, and for $s >= 5$ the maximum order is strictly less than $s$: order $5$ requires at least six stages, and order $6$ at least seven.
+  The classical RK4 therefore attains the best order per stage among low-order explicit methods, which is one reason for its popularity.
+  Implicit Runge–Kutta methods are not subject to this barrier and can reach high order with few stages, at the cost of solving a system at every step.
+]
+
+== Multistep Methods // 多步法
+
+A one-step method discards all previous approximations once $y_(n+1)$ is computed.
+A multistep method keeps the last $k$ approximations and uses them to reach a higher order without additional evaluations of $f$ inside the current step.
+The construction is the quadrature idea of @eq:integral-equation combined with the interpolation theory of *Interpolation Error and Runge Phenomenon*.
+
+#definition(name: "Linear Multistep Method")[
+  A *linear $k$-step method* for $y' = f(t, y)$ has the form
+  #eq[$
+    sum_(j=0)^k alpha_j y_(n+j) = h sum_(j=0)^k beta_j f(t_(n+j), y_(n+j)),
+  $] <eq:linear-multistep>
+  with $alpha_k != 0$ and $alpha_0$, $beta_0$ not both zero.
+  The method is *explicit* if $beta_k = 0$, and *implicit* otherwise.
+] <def:linear-multistep>
+
+The coefficient $alpha_k$ is usually normalized to $1$.
+The method is explicit when $y_(n+1)$ can be computed from earlier values alone, and implicit when $y_(n+1)$ also appears through $f(t_(n+1), y_(n+1))$.
+The polynomials $rho(xi) = sum_(j=0)^k alpha_j xi^j$ and $sigma(xi) = sum_(j=0)^k beta_j xi^j$ are the characteristic polynomials of the method; they govern consistency and stability in *Consistency and Convergence*.
+
+The Adams–Bashforth methods integrate the interpolating polynomial of $f$ through the $k$ past values $f_n, f_(n-1), dots.c, f_(n-k+1)$ over $[t_n, t_(n+1)]$.
+
+#definition(name: "Adams–Bashforth Methods")[
+  The *$k$-step Adams–Bashforth method* is
+  #eq[$
+    y_(n+1) = y_n + h sum_(j=0)^(k-1) b_j f(t_(n-j), y_(n-j)),
+  $] <eq:adams-bashforth>
+  where $b_j = integral_0^1 ell_(j)(s) dif s$ and $ell_j$ are the Lagrange basis polynomials for the nodes $0, -1, dots.c, -(k-1)$.
+] <def:adams-bashforth>
+
+The Adams–Moulton methods add $t_(n+1)$ to the interpolation nodes and are therefore implicit.
+
+#definition(name: "Adams–Moulton Methods")[
+  The *$k$-step Adams–Moulton method* is
+  #eq[$
+    y_(n+1) = y_n + h sum_(j=0)^k c_j f(t_(n+1-j), y_(n+1-j)),
+  $] <eq:adams-moulton>
+  where $c_j = integral_0^1 hat(ell)_(j)(s) dif s$ and $hat(ell)_j$ are the Lagrange basis polynomials for the nodes $1, 0, -1, dots.c, -(k-1)$.
+] <def:adams-moulton>
+
+The coefficients of the first four Adams–Bashforth methods are
+
+#tex-table(
+  ([$k$], [$b_0$], [$b_1$], [$b_2$], [$b_3$]),
+  ([$1$], [$1$], [ ], [ ], [ ]),
+  ([$2$], [$3 slash 2$], [$-1 slash 2$], [ ], [ ]),
+  ([$3$], [$23 slash 12$], [$-16 slash 12$], [$5 slash 12$], [ ]),
+  ([$4$], [$55 slash 24$], [$-59 slash 24$], [$37 slash 24$], [$-9 slash 24$]),
+)
+
+and those of the first four Adams–Moulton methods are
+
+#tex-table(
+  ([$k$], [$c_0$], [$c_1$], [$c_2$], [$c_3$], [$c_4$]),
+  ([$1$], [$1 slash 2$], [$1 slash 2$], [ ], [ ], [ ]),
+  ([$2$], [$5 slash 12$], [$8 slash 12$], [$-1 slash 12$], [ ], [ ]),
+  ([$3$], [$9 slash 24$], [$19 slash 24$], [$-5 slash 24$], [$1 slash 24$], [ ]),
+  ([$4$], [$251 slash 720$], [$646 slash 720$], [$-264 slash 720$], [$106 slash 720$], [$-19 slash 720$]),
+)
+
+The $k = 1$ Adams–Bashforth method is explicit Euler, and the $k = 1$ Adams–Moulton method is the trapezoidal method.
+
+#theorem(name: "Order of the Adams Methods")[
+  Let $f$ be sufficiently smooth.
+  The $k$-step Adams–Bashforth method has order $k$, and the $k$-step Adams–Moulton method has order $k + 1$.
+] <thm:adams-order>
+
+#proof[
+  Let $p$ be the polynomial of degree $k - 1$ that interpolates $f(t, y(t))$ at the nodes $t_n, t_(n-1), dots.c, t_(n-k+1)$.
+  By #link(<thm:interpolation-error>)[*Interpolation Error*], for $t in [t_n, t_(n+1)]$,
+  $
+    f(t, y(t)) - p(t) = (f^((k))(xi_t))/(k!) product_(j=0)^(k-1) (t - t_(n-j)),
+  $
+  and each factor is $O(h)$, so the right side is $O(h^k)$ uniformly in $t$.
+  Since $b_j = integral_0^1 ell_(j)(s) dif s$, the integral of $p$ over $[t_n, t_(n+1)]$ is exactly the sum in @eq:adams-bashforth.
+  Integrating @eq:integral-equation and using the interpolation error gives
+  $
+    y(t_(n+1)) - y(t_n) - h sum_(j=0)^(k-1) b_j f(t_(n-j), y(t_(n-j))) = integral_(t_n)^(t_(n+1)) (f - p) dif t = O(h^(k+1)).
+  $
+  Dividing by $h$ gives $tau_n = O(h^k)$, so the Adams–Bashforth method has order $k$.
+
+  For the Adams–Moulton method, $p$ interpolates $f(t, y(t))$ at the $k + 1$ nodes $t_(n+1), t_n, dots.c, t_(n-k+1)$.
+  The interpolation error now has $k + 1$ factors and is $O(h^(k+1))$, so its integral over the step is $O(h^(k+2))$ and $tau_n = O(h^(k+1))$.
+  The order is $k + 1$.
+]
+
+#definition(name: "Predictor–Corrector Method")[
+  A *predictor–corrector method* uses an explicit formula, the *predictor*, to compute $y_(n+1)^((0))$, evaluates $f_(n+1)^((0)) = f(t_(n+1), y_(n+1)^((0)))$, and then applies an implicit formula, the *corrector*, to obtain $y_(n+1)^((m+1))$:
+  #eq[$
+    y_(n+1)^((0)) = y_n + h sum_(j=0)^(k-1) b_j f_(n-j), quad
+    y_(n+1)^((m+1)) = y_n + h sum_(j=0)^k c_j f_(n+1-j)^((m)),
+  $] <eq:predictor-corrector>
+  where $f_(n+1)^((m)) = f(t_(n+1), y_(n+1)^((m)))$ and $f_(n+1-j) = f(t_(n+1-j), y_(n+1-j))$ for $j >= 1$.
+] <def:predictor-corrector>
+
+In the common PECE scheme, one prediction is followed by one evaluation, one correction and one final evaluation of $f$ at the corrected value for use in the next step.
+In practice one correction ($m = 1$) is enough; iterating the corrector to convergence solves the implicit equation, and converges when $h L abs(c_0) < 1$.
+
+#proposition(name: "Order of the Predictor–Corrector Pair")[
+  Suppose the predictor has order $k$ and the corrector has order $k + 1$.
+  Then the value produced by one correction in @eq:predictor-corrector has local truncation error $O(h^(k+1))$, the same order as the corrector.
+] <prop:pece-order>
+
+#proof[
+  Let $y$ be the exact solution and let $y_(n+1)^((0))$ be the predictor value computed from exact data at $t_n$.
+  Since the predictor has order $k$, its local error is $y_(n+1)^((0)) - y(t_(n+1)) = O(h^(k+1))$.
+  The corrector applied to $y_(n+1)^((0))$ differs from the corrector applied to $y(t_(n+1))$ by
+  $
+    h c_0 [f(t_(n+1), y_(n+1)^((0))) - f(t_(n+1), y(t_(n+1)))] = O(h times h^(k+1)) = O(h^(k+2)),
+  $
+  by the Lipschitz continuity of $f$ in $y$.
+  The corrector applied to the exact value has local truncation error $O(h^(k+1))$, hence local error $O(h^(k+2))$; the difference $O(h^(k+2))$ is of the same size, so the corrected value has local error $O(h^(k+2))$ and order $k + 1$.
+]
+
+#note(title: "Starting values")[
+  A $k$-step method needs $y_1, dots.c, y_(k-1)$ in addition to $y_0$, and these are not supplied by the initial condition.
+  They are generated by a one-step method, usually RK4 or another method of at least order $k$, on the first $k - 1$ steps.
+  The starting errors must be at least $O(h^k)$ so that they do not dominate the global error $O(h^k)$ of a $k$-step method; a starter of order $p$ has error $O(h^(p+1))$ on the fixed number of starting steps, so $p >= k - 1$ suffices.
+  One-step methods are *self-starting*: they need only $y_0$, which is why they are used both on their own and as starters for multistep methods.
+]
+
+#example(name: "Adams methods on the test problem")[
+  For the problem of #link(<ex:euler-family>)[*The Euler family on a linear test problem*] with $h = 1/10$, using RK4 for the starting values:
+  #tex-table(
+    ([Method], [$y_(10)$], [Error]),
+    ([AB2], [$2.64559265$], [$4.73 times 10^(-3)$]),
+    ([AB2–AM2, PECE], [$2.64100337$], [$1.44 times 10^(-4)$]),
+    ([AB4], [$2.64088638$], [$2.73 times 10^(-5)$]),
+    ([RK4], [$2.64085672$], [$2.36 times 10^(-6)$]),
+  )
+  The AB2–AM2 pair is third order, since the AM2 corrector is third order; the AB4 method is fourth order, with an error about ten times the RK4 error at the same step, while each step costs one new evaluation of $f$ once it is started.
+] <ex:adams-methods>
+
+#figure(
+  image("img/adams-construction.svg", width: 82%),
+  caption: [Construction of the Adams formulas on the step $[t_n, t_(n+1)]$. The exact integrand $f(t, y(t))$ is replaced by the cubic interpolant through the four past values (Adams–Bashforth) or by the quartic interpolant that also uses $t_(n+1)$ (Adams–Moulton); the area under the interpolant over the step is the increment of $y$.],
+) <fig:adams-construction>
+
+== Systems of ODEs and Higher-Order Equations // 方程组与高阶方程
+
+Every method so far was written for a scalar equation.
+The formulas carry over unchanged to a system, because they only use addition, scalar multiplication and evaluation of $f$.
+
+#eq[$
+  y' = f(t, y), quad y(t_0) = y_0, quad y in bb(R)^m,
+$] <eq:vector-ivp>
+
+Here $y = (y_1, dots.c, y_m)^"T"$ and $f: [t_0, T] times bb(R)^m -> bb(R)^m$.
+The existence and uniqueness theorem of *Équation Différentielle Ordinaire* applies under a Lipschitz condition $||f(t, y) - f(t, z)|| <= L ||y - z||$, with any norm of *Vector and Matrix Norms*.
+The one-step and multistep formulas are applied componentwise; the Runge–Kutta stages $k_i$ are vectors and the Butcher tableau is unchanged.
+The error and order definitions use the norm $||y(t_n) - y_n||$.
+
+A higher-order equation
+$
+  y^((m)) = g(t, y, y', dots.c, y^((m-1)))
+$
+is converted into a first-order system by setting $u_1 = y$, $u_2 = y'$, $dots.c$, $u_m = y^((m-1))$.
+The system is
+#eq[$
+  u_1' = u_2, quad u_2' = u_3, quad dots.c, quad u_(m-1)' = u_m, quad u_m' = g(t, u_1, dots.c, u_m),
+$] <eq:higher-order-system>
+with initial values $u_1(t_0) = y_0$, $u_2(t_0) = y_0'$, $dots.c$, $u_(m)(t_0) = y_0^((m-1))$.
+This is the equivalence theorem of *Équation Différentielle Ordinaire*, written in the variables used by the numerical methods; no theory is reproved here.
+
+#example(name: "The harmonic oscillator as a first-order system")[
+  The equation $y'' + y = 0$ with $y(0) = 1$ and $y'(0) = 0$ becomes, with $u_1 = y$ and $u_2 = y'$,
+  $
+    u_1' = u_2, quad u_2' = -u_1, quad (u_1(0), u_2(0)) = (1, 0).
+  $
+  Applying RK4 with $h = 0.1$ gives $u_1(1) approx 0.54030297$ against $cos 1 approx 0.54030231$, an error $6.6 times 10^(-7)$.
+  Halving $h$ reduces the error to $4.3 times 10^(-8)$, a factor about $16$; the energy $1/2(u_1^2 + u_2^2)$ equals $0.5$ to within $7 times 10^(-8)$.
+  The near conservation of energy is a consequence of the fourth-order accuracy on this smooth periodic orbit, not an exact invariant of the discrete method.
+] <ex:harmonic-oscillator>
+
+#note(title: "Implicit steps for systems")[
+  For a system, an implicit step
+  $
+    y_(n+1) = y_n + h Phi(t_n, y_n, y_(n+1), h)
+  $
+  is a system of $m$ nonlinear equations for the $m$ components of $y_(n+1)$.
+  Newton's method of *Systems of Nonlinear Equations* solves it: with $G(y) = y - y_n - h Phi(t_n, y_n, y, h)$, the iteration is
+  $
+    (I - h (partial Phi)/(partial y)(t_n, y_n, y^((k)), h)) Delta y^((k)) = -G(y^((k))),
+  $
+  and each iteration requires a linear solve of size $m$, done by the LU factorization of *LU and Cholesky Factorizations*.
+  For the trapezoidal method $Phi = 1/2 [f(t_n, y_n) + f(t, y)]$, so the Jacobian is $I - h/2 (partial f)/(partial y)$; for implicit Euler it is $I - h (partial f)/(partial y)$.
+  This is where the root-finding methods of the previous chapter enter the numerical solution of differential equations.
+]
+
+#note(title: "Stiffness: a first look")[
+  Consider the linear test equation $y' = lambda y$ with $lambda < 0$.
+  Explicit Euler gives $y_(n+1) = (1 + h lambda) y_n$.
+  If $abs(1 + h lambda) > 1$, the numerical solution grows in magnitude while the exact solution decays: the step size is restricted by stability rather than by accuracy.
+  For $lambda = -100$ the condition is $h < 0.02$.
+  The restriction persists for non-autonomous equations with a smooth solution: for
+  $
+    y' = -100(y - cos t) - sin t, quad y(0) = 1,
+  $
+  the exact solution is $y(t) = cos t$, yet explicit Euler with $h = 0.021$ gives an error $1.7 times 10^(-2)$ at $t = 1$ while $h = 0.02$ gives $4.6 times 10^(-5)$.
+  Such problems are called *stiff*; implicit methods remove the stability restriction at the price of solving an equation at every step.
+  The systematic theory — absolute stability, stability regions, A-stability and the backward differentiation formulas — belongs to the next chapter.
+]
+
+== Consistency and Convergence // 相容性与收敛性
+
+The examples of the previous sections suggest that the global error decreases like $h^p$ when the method has order $p$.
+This section states and proves when that happens, and shows that consistency alone is not enough.
+
+#definition(name: "Convergence of a Numerical Method")[
+  Let $y_n$ be the numerical solution on $[t_0, T]$ with step $h = (T - t_0) slash N$.
+  The method is *convergent* if
+  $
+    max_(0 <= n <= N) ||y_n - y(t_n)|| -> 0 quad "as" h -> 0,
+  $
+  and it has *order* $p$ if the maximum is $O(h^p)$.
+] <def:ode-convergence>
+
+#definition(name: "Truncation Error of a Linear Multistep Method")[
+  For the linear multistep method @eq:linear-multistep and the exact solution $y$, the *local truncation error* at $t_n$ is
+  #eq[$
+    tau_n = 1/h sum_(j=0)^k [alpha_j y(t_(n+j)) - h beta_j f(t_(n+j), y(t_(n+j)))].
+  $] <eq:lmm-truncation-error>
+  The method has *order* $p$ if $tau_n = O(h^p)$.
+] <def:lmm-truncation-error>
+
+For $k = 1$ this is exactly @eq:local-truncation-error with $Phi = beta_0 f(t_n, y_n) + beta_1 f(t_(n+1), y_(n+1))$.
+
+#proposition(name: "Consistency Conditions")[
+  Let $rho(xi) = sum_(j=0)^k alpha_j xi^j$ and $sigma(xi) = sum_(j=0)^k beta_j xi^j$.
+  A linear multistep method is *consistent* (has order at least $1$) if and only if
+  #eq[$
+    rho(1) = 0, quad rho'(1) = sigma(1).
+  $] <eq:consistency-conditions>
+  It has order at least $2$ if in addition
+  $
+    rho''(1) + rho'(1) = 2 sigma'(1).
+  $
+] <prop:lmm-consistency>
+
+#proof[
+  Expand $y(t_(n+j))$ and $y'(t_(n+j))$ at $t_n$:
+  $
+    y(t_(n+j)) = y(t_n) + j h y'(t_n) + (j h)^2/2 y''(t_n) + O(h^3),
+  $
+  and $f(t_(n+j), y(t_(n+j))) = y'(t_(n+j)) = y'(t_n) + j h y''(t_n) + O(h^2)$.
+  Substituting into @eq:lmm-truncation-error gives
+  $
+    tau_n = (rho(1))/h y(t_n) + [rho'(1) - sigma(1)] y'(t_n) + h [(rho''(1) + rho'(1))/2 - sigma'(1)] y''(t_n) + O(h^2),
+  $
+  where $sum_j j alpha_j = rho'(1)$, $sum_j j^2 alpha_j = rho''(1) + rho'(1)$ and $sum_j j beta_j = sigma'(1)$.
+  For $tau_n = O(h)$ the coefficients of $h^(-1)$ and $h^0$ must vanish, which is @eq:consistency-conditions; order $2$ requires the coefficient of $h$ to vanish as well.
+]
+
+#definition(name: "Zero-Stability")[
+  A linear multistep method is *zero-stable* if every root $xi$ of $rho$ satisfies $abs(xi) <= 1$, and every root with $abs(xi) = 1$ is simple.
+  This is the *root condition*.
+] <def:zero-stability>
+
+The name refers to the test equation $y' = 0$, for which the method reduces to the homogeneous recurrence $sum_j alpha_j y_(n+j) = 0$; its solutions are combinations of $n^m xi^n$ and remain bounded precisely under the root condition.
+Zero-stability is equivalent to the requirement that perturbations of the starting values produce perturbations of the numerical solution that stay bounded as $h -> 0$.
+
+#theorem(name: "Convergence of One-Step Methods")[
+  Let $Phi(t, y, h)$ be continuous and Lipschitz in $y$ with constant $L$, and consider the explicit one-step method $y_(n+1) = y_n + h Phi(t_n, y_n, h)$.
+  Suppose the local truncation error satisfies $abs(tau_n) <= tau$ for all $n$ and all sufficiently small $h$.
+  Then the global error satisfies
+  $
+    abs(y_n - y(t_n)) <= (tau)/L (e^(L(t_n - t_0)) - 1)
+  $
+  when $L > 0$, and in particular the method converges with order $p$ whenever it has order $p$.
+] <thm:one-step-convergence>
+
+#proof[
+  Let $e_n = y(t_n) - y_n$.
+  Then
+  $
+    e_(n+1) = [y(t_(n+1)) - y(t_n) - h Phi(t_n, y(t_n), h)] + [y(t_n) - y_n] + h[Phi(t_n, y(t_n), h) - Phi(t_n, y_n, h)].
+  $
+  The first bracket is $h tau_n$ by @eq:local-truncation-error, the second is $e_n$, and the third is bounded by $h L abs(e_n)$.
+  Hence
+  #eq[$
+    abs(e_(n+1)) <= (1 + h L) abs(e_n) + h tau, quad e_0 = 0.
+  $] <eq:one-step-error-recursion>
+  Induction gives
+  $
+    abs(e_n) <= tau/L [(1 + h L)^n - 1] <= tau/L (e^(L n h) - 1) = tau/L (e^(L(t_n - t_0)) - 1),
+  $
+  using $1 + x <= e^x$ for $x = h L$.
+  If the method has order $p$, then $tau = O(h^p)$ and the right side is $O(h^p)$.
+]
+
+For an implicit method the equation for $y_(n+1)$ can be solved uniquely when $h L$ is small, and the same argument with $L$ replaced by $2 L$ gives the same conclusion.
+
+#theorem(name: "Dahlquist Equivalence Theorem")[
+  A linear multistep method is convergent if and only if it is consistent and zero-stable.
+  Moreover, if it is zero-stable and has order $p$, then the global error is $O(h^p)$.
+] <thm:dahlquist-equivalence>
+
+#proof(name: "sketch")[
+  *Sufficiency.* Let $e_n = y(t_n) - y_n$.
+  Substituting @eq:lmm-truncation-error into @eq:linear-multistep shows that $e_n$ satisfies the inhomogeneous linear recurrence
+  $
+    sum_(j=0)^k alpha_j e_(n+j) = h sum_(j=0)^k beta_j [f(t_(n+j), y(t_(n+j))) - f(t_(n+j), y_(n+j))] + h tau_n.
+  $
+  The root condition implies that the powers of the companion matrix of the recurrence are bounded uniformly in $h$; hence the perturbation of the starting values and the forcing terms $h tau_n$ are propagated with a bounded factor.
+  Summing the forcing terms over the $N = O(1 slash h)$ steps gives $max_n abs(e_n) <= C (sum_j h abs(tau_j) + "starting error")$, which is $O(h^p)$ if the method has order $p$ and the starting values are accurate to $O(h^p)$.
+
+  *Necessity.* If $rho$ has a root with $abs(xi) > 1$, apply the method to $y' = 0$ with $y_0 = 1$ and a small perturbation of $y_1$; the perturbation grows like $abs(xi)^n$ and the method does not converge.
+  If a root on the unit circle is multiple, the perturbation grows like $n$, which also prevents convergence.
+  If the method is not consistent, then $tau_n$ does not tend to zero, and even exact starting data produce an error that does not vanish.
+]
+
+#note(title: "The order barrier")[
+  Dahlquist's first barrier states that a zero-stable $k$-step linear multistep method has order at most $k + 2$, and at most $k + 1$ when $k$ is even; an explicit $k$-step method has order at most $k$.
+  The Adams methods attain the bounds: the $k$-step Adams–Bashforth method has order $k$ and the $k$-step Adams–Moulton method has order $k + 1$.
+  The barrier is the reason why the order of a multistep method cannot be increased indefinitely at fixed $k$ without losing zero-stability.
+]
+
+#example(name: "Global errors and observed orders")[
+  For $y' = y - t^2 + 1$, $y(0) = 1/2$ on $[0, 1]$, the errors at $T = 1$ are:
+  #tex-table(
+    ([$h$], [Euler], [Improved Euler], [RK4], [AB2]),
+    ([$1 slash 10$], [$9.71 times 10^(-2)$], [$6.06 times 10^(-3)$], [$2.36 times 10^(-6)$], [$4.73 times 10^(-3)$]),
+    ([$1 slash 20$], [$5.02 times 10^(-2)$], [$1.55 times 10^(-3)$], [$1.50 times 10^(-7)$], [$1.30 times 10^(-3)$]),
+    ([$1 slash 40$], [$2.55 times 10^(-2)$], [$3.91 times 10^(-4)$], [$9.48 times 10^(-9)$], [$3.40 times 10^(-4)$]),
+  )
+  Halving $h$ reduces the errors by factors about $2$, $4$, $16$ and $4$, confirming orders $1$, $2$, $4$ and $2$.
+  The AB2 values use RK4 for the starting value.
+] <ex:ode-convergence>
+
+#figure(
+  image("img/ode-convergence.svg", width: 80%),
+  caption: [Global errors at $t = 1$ for $y' = y - t^2 + 1$, $y(0) = 1/2$, as functions of the step size $h$ on a log-log scale. The slopes $1$, $2$, $4$ and $2$ are the orders of explicit Euler, improved Euler, RK4 and AB2.],
+) <fig:ode-convergence>
+
+#example(name: "A consistent but unstable method")[
+  Consider the two-step method
+  $
+    y_(n+1) = 4 y_n - 3 y_(n-1) - 2 h f(t_n, y_n).
+  $
+  Its characteristic polynomials are $rho(xi) = xi^2 - 4 xi + 3 = (xi - 1)(xi - 3)$ and $sigma(xi) = -2 xi$.
+  Since $rho(1) = 0$ and $rho'(1) = 2 - 4 = -2 = sigma(1)$, the method is consistent by #link(<prop:lmm-consistency>)[*Consistency Conditions*].
+  The root $xi = 3$ lies outside the unit circle, so the method is not zero-stable and, by #link(<thm:dahlquist-equivalence>)[*Dahlquist Equivalence Theorem*], not convergent.
+  Applied to $y' = -y$, $y(0) = 1$ with $h = 0.05$ and a perturbation $10^(-8)$ in $y_1$, the numerical value at $t = 1$ is about $-9.0 times 10^6$ instead of $e^(-1) approx 0.368$; the perturbation is amplified by a factor close to $3$ at each step.
+] <ex:unstable-lmm>
+
+#note(title: "Convergence versus absolute stability")[
+  Convergence is a statement about $h -> 0$ with the final time $T$ fixed; it says nothing about the error at a fixed positive $h$.
+  For the test equation $y' = lambda y$, the growth factor of explicit Euler is $1 + h lambda$, and the method is convergent for every fixed $lambda$ as $h -> 0$, yet for a fixed $h$ the factor exceeds one in magnitude whenever $h > 2 slash abs(lambda)$.
+  The analysis of such restrictions, the stability regions and the methods that avoid them is the subject of *Absolute Stability and Stability Regions* and *Stiff Equations and BDF Methods*.
+  In particular, a convergent method can be useless for a stiff problem at a step size chosen for accuracy.
+]
+
+The chapter constructed the Euler family and Runge–Kutta methods as one-step methods, the Adams methods as multistep methods, and extended both to systems and higher-order equations.
+The convergence theory identified consistency and zero-stability as the two properties that make a method converge, and the order of the local truncation error as the order of the global error.
+The next chapter turns to the behaviour at a fixed step size, where stability rather than consistency decides whether a method is usable.
+
 #bibliography("references.bib", title: "References", full: true)
