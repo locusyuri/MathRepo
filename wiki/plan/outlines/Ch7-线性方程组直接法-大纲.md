@@ -1,6 +1,7 @@
 # 第 7 章「Direct Methods for Linear Systems // 线性方程组直接法」写作大纲
 
-> 状态：规划完成，待确认后写入 `6.Mathématiques appliquées/Analyse Numérique/initial.typ`。
+> 状态：正文已按本大纲写入 `6.Mathématiques appliquées/Analyse Numérique/initial.typ`。
+> 两张配图已由 `6.Mathématiques appliquées/Analyse Numérique/scripts/` 下的脚本生成（`pivoting-small-pivot.svg`、`householder-reflection.svg`）。
 > 任务类型：**A 类新章规划**（该章目前仅有蓝图注释 L214–L231，正文为占位一级标题 L2699）。
 > 已确认决策：§7.3 带状矩阵与稀疏存储简讲；§7.6 陈述 Wilkinson 后向误差定理并给证明思路；配 2 张图。
 

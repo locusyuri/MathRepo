@@ -2698,6 +2698,623 @@ Orthogonal polynomials do this for the square norm, orthogonal matrices do it fo
 
 = Direct Methods for Linear Systems // 线性方程组直接法
 
+#counter(math.equation).update(0)
+
+Part I built the tools for judging a computation — norms, condition numbers, backward error — and Part II used them on functions.
+This part uses them on matrices.
+The problem is the linear system $A x = b$ with $A in bb(R)^(n times n)$ invertible, and a *direct method* is one that reaches the answer in finitely many operations, in contrast with the iterative methods of the next chapter.
+
+Every direct method of this chapter has the same shape: factor the matrix once, then solve two triangular systems.
+Gauss elimination produces the factorization $A = L U$ as a by-product of the elimination.
+For a symmetric positive definite matrix the same idea yields the Cholesky factorization $A = L L^"T"$ at half the cost and without pivoting.
+For a tridiagonal matrix the factorization has a one-dimensional shape and costs $O(n)$ operations, which is the Thomas algorithm.
+For least-squares problems and for ill-conditioned systems, orthogonal transformations give the QR factorization $A = Q R$, which never amplifies the $2$-norm error.
+
+The chapter is organized around two questions.
+The first is *which factorization*: the answer is dictated by the structure of the matrix, and the comparison is the object of the section on tridiagonal systems and of the summary table of costs.
+The second is *how stable the computation is*: the elimination can blow up when a pivot is small, pivoting controls the growth, and the error analysis of the last section ties the computed solution to the condition number and to the growth factor, exactly as announced in *Stability of Algorithms*.
+
+== Gaussian Elimination // Gauss 消去法
+
+The algebraic procedure is already known from *Algèbre Linéaire*, where it proves existence and computes ranks.
+Here the same procedure is studied as an algorithm: how many operations it costs, what it computes in matrix form, and what happens to it in floating-point arithmetic.
+
+#definition(name: "Gaussian Elimination")[
+  Let $A in bb(R)^(n times n)$ be nonsingular and let $b in bb(R)^n$.
+  Write the augmented matrix $(A | b)$ and denote by $a_(i j)^((k))$ the entries before step $k$, with $a_(i j)^((1)) = a_(i j)$.
+  At step $k = 1, dots.c, n - 1$, assuming $a_(k k)^((k)) != 0$, the *multipliers* are
+  #eq[$
+    l_(i k) = (a_(i k)^((k)))/(a_(k k)^((k))), quad i = k + 1, dots.c, n,
+  $] <eq:ge-multiplier>
+  and the entries below the diagonal are eliminated by
+  #eq[$
+    a_(i j)^((k+1)) = a_(i j)^((k)) - l_(i k) a_(k j)^((k)), quad b_i^((k+1)) = b_i^((k)) - l_(i k) b_k^((k)),
+  $] <eq:ge-update>
+  for $i = k + 1, dots.c, n$ and $j = k + 1, dots.c, n$.
+  The resulting upper triangular system $U x = tilde(b)$ is then solved by back substitution:
+  $
+    x_n = (b_n^((n)))/(a_(n n)^((n))), quad x_i = (b_i^((i)) - sum_(j = i + 1)^n a_(i j)^((i)) x_j)/(a_(i i)^((i))), quad i = n - 1, dots.c, 1.
+  $
+] <def:gaussian-elimination>
+
+The procedure is exactly the elimination method of *Algèbre Linéaire*, restricted to the row operations that preserve the upper triangular form, and it is stopped halfway: the reduced row echelon form of Gauss–Jordan elimination is not needed, because back substitution finishes the job once the matrix is triangular.
+
+The cost is dominated by the elimination, and it is easy to count.
+
+#proposition(name: "Operation Count of Gaussian Elimination")[
+  For a dense $n times n$ system, Gaussian elimination requires
+  $
+    (n(n - 1))/2 "divisions", quad (n(n - 1)(2n - 1))/6 "multiplications", quad (n(n - 1)(2n - 1))/6 "subtractions"
+  $
+  in the elimination, and about $n^2$ further operations in the back substitution.
+  Hence the total is $2 n^3 slash 3 + O(n^2)$ operations.
+] <prop:ge-operation-count>
+
+#proof[
+  At step $k$ there are $n - k$ multipliers, each requiring one division.
+  For each of the $n - k$ rows below the pivot, the update rule of @eq:ge-update applies to the $n - k$ trailing entries, so each row costs $n - k$ multiplications and $n - k$ subtractions.
+  Summing over $k = 1, dots.c, n - 1$:
+  $
+    sum_(k=1)^(n-1) (n - k) = (n(n - 1))/2, quad sum_(k=1)^(n-1) (n - k)^2 = (n(n - 1)(2n - 1))/6.
+  $
+  The back substitution performs $n$ divisions, $n(n - 1) slash 2$ multiplications and as many subtractions, which is $O(n^2)$ and negligible compared with the cubic term.
+]
+
+The leading term is $2 n^3 slash 3$, that is $n^3 slash 3$ multiplications and $n^3 slash 3$ additions: two thirds of the work of a full matrix multiplication of the same size.
+All later sections measure their savings against this figure.
+
+The elimination is a sequence of elementary matrix multiplications, and writing it that way produces the factorization that is used in the rest of the chapter.
+
+Let $l_k = (0, dots.c, 0, l_(k+1, k), dots.c, l_(n k))^"T"$ collect the multipliers of step $k$, and let $M_k = I - l_k e_k^"T"$.
+Since $e_k^"T" l_k = 0$, the matrix $M_k$ is invertible with inverse $M_k^(-1) = I + l_k e_k^"T"$, and the elimination reads
+$
+  M_(n-1) dots.c M_1 A = U, quad A = M_1^(-1) dots.c M_(n-1)^(-1) U = L U,
+$
+where the product of the inverses telescopes to
+$
+  L = I + sum_(k=1)^(n-1) l_k e_k^"T" = mat(
+    1, 0, dots.c, 0;
+    l_(21), 1, dots.c, 0;
+    dots.v, dots.v, dots.down, dots.v;
+    l_(n 1), l_(n 2), dots.c, 1
+  ),
+$
+a unit lower triangular matrix whose entries below the diagonal are the multipliers. Thus the elimination computes the factorization
+$
+  A = L U
+$
+of #link(<def:lu-factorization>)[*LU Factorization*] below, without ever forming $L$ explicitly: the multipliers are the entries that would have been set to zero.
+
+This is the reason the factorization is the central object of direct methods.
+Once $A = L U$ is known, any number of right-hand sides can be solved with two triangular substitutions, and the factorization can be inspected for stability through the size of its entries.
+
+#example(name: "A small pivot destroys accuracy")[
+  Consider
+  $
+    mat(10^(-4), 1; 1, 1) mat(x_1; x_2) = mat(1; 2).
+  $
+  The exact solution is $x approx (1.0001, 0.9999)^"T"$.
+  Without pivoting, the first step uses the multiplier $l_(21) = 10^4$, and the updated entries are $a_(22)^((2)) = 1 - 10^4 = -9999$ and $b_2^((2)) = 2 - 10^4 = -9998$.
+  In three-digit floating-point arithmetic these become $-1.00 times 10^4$ and $-1.00 times 10^4$, so back substitution gives $x_2 = 1.00$ and then
+  $
+    x_1 = (1 - 1.00 times 1.00) slash 10^(-4) = 0,
+  $
+  an error of order one although the exact solution is close to $(1, 1)$.
+
+  If the two rows are exchanged first, the multiplier becomes $l_(21) = 10^(-4)$, the updated entries are $0.9999$ and $0.9998$, and three-digit arithmetic gives $x_2 = 1.00$, $x_1 = 1.00$, accurate to the working precision.
+  The loss of the first computation is the cancellation analyzed in *Catastrophic Cancellation*: subtracting two numbers of size $10^4$ that agree in their leading digits leaves only the rounding noise.
+] <ex:ge-small-pivot>
+
+#caution[
+  The elimination as stated breaks down if $a_(k k)^((k)) = 0$, and it loses all accuracy if the pivot is small compared with the entries it eliminates.
+  Both failures are avoided by choosing a different row — or column — as pivot, which is the subject of the next section.
+  In floating-point arithmetic the condition $a_(k k)^((k)) != 0$ is not sufficient: the pivot must be large enough relative to the other entries of its column for the multipliers to stay bounded.
+]
+
+== Pivoting Strategies // 选主元策略
+
+The small-pivot example shows that the order of the equations matters, even though the exact solution does not depend on it.
+Choosing the row to eliminate from, at each step, is called *pivoting*.
+
+#definition(name: "Partial Pivoting")[
+  At step $k$ of Gaussian elimination, *partial pivoting* (or *column pivoting*) chooses an index $r in {k, dots.c, n}$ with
+  $
+    abs(a_(r k)^((k))) = max_(k <= i <= n) abs(a_(i k)^((k))),
+  $
+  exchanges rows $k$ and $r$ of the augmented matrix, and then performs the elimination step with pivot $a_(r k)^((k))$.
+  Collecting the row exchanges in a permutation matrix $P$, the elimination produces
+  #eq[$
+    P A = L U, quad abs(l_(i k)) <= 1 quad (i > k).
+  $] <eq:partial-pivoting>
+] <def:partial-pivoting>
+
+The inequality $abs(l_(i k)) <= 1$ is the whole point: the multiplier is a ratio of an entry of the column to the largest entry of that column, so it cannot exceed one in modulus.
+The factorization $P A = L U$ solves $A x = b$ by first permuting $b$, then applying the two triangular substitutions; the permutation is stored as a vector of $n$ indices, not as a dense matrix.
+
+Two variants trade comparisons for stability.
+
+- *Complete pivoting* searches the whole trailing submatrix, choosing $r, s in {k, dots.c, n}$ with $abs(a_(r s)^((k)))$ maximal, and exchanges both rows and columns: $P A Q = L U$.
+  It controls growth better than partial pivoting, but it costs $O(n^3)$ comparisons, destroys the column ordering, and is rarely used in practice.
+- *Scaled partial pivoting* divides the candidate entries by the row scale $s_i = max_j abs(a_(i j))$ and chooses the largest ratio $abs(a_(i k)) slash s_i$.
+  It prevents a row with a large scale from dominating the choice, which matters when the unknowns are measured in different units.
+
+#tex-table(
+  ("Strategy", "Search", "Cost of comparisons", "Ordering preserved", "Use"),
+  ("Partial", [column $k$], [$O(n^2)$], "rows only", "default"),
+  ("Complete", "trailing submatrix", [$O(n^3)$], "rows and columns", "rare"),
+  ("Scaled partial", [column $k$, scaled], [$O(n^2)$], "rows only", "mixed scales"),
+)
+
+The effect of pivoting on the rounding errors is measured by a single number.
+
+#proposition(name: "Growth Factor and Partial Pivoting")[
+  For a matrix $A$ and its elimination, the *growth factor* is
+  #eq[$
+    rho = (max_(i, j, k) abs(a_(i j)^((k))))/(max_(i, j) abs(a_(i j))).
+  $] <eq:growth-factor>
+  With partial pivoting, $rho <= 2^(n-1)$.
+] <prop:pivoting-growth>
+
+#proof[
+  Let $M_k = max_(i, j) abs(a_(i j)^((k)))$ be the largest entry before step $k$, so $M_1 = max_(i, j) abs(a_(i j))$.
+  Every updated entry satisfies
+  $
+    abs(a_(i j)^((k+1))) = abs(a_(i j)^((k)) - l_(i k) a_(k j)^((k))) <= M_k + abs(l_(i k)) M_k <= 2 M_k,
+  $
+  because $abs(l_(i k)) <= 1$ under partial pivoting, and the pivot row and column are not changed by the elimination.
+  Hence $M_(k+1) <= 2 M_k$, and by induction $M_k <= 2^(k-1) M_1$.
+  Taking the maximum over $k <= n$ gives $rho <= 2^(n-1)$.
+]
+
+The bound is a worst case.
+The matrices that attain it, such as the Wilkinson matrices with entries $1$ on the diagonal, $-1$ below it and $1$ in the last column, are rare, and the growth factor observed in practice is usually of order one.
+The backward error of the elimination is proportional to $rho u$; this is made precise in #link(<thm:ge-backward-error>)[*Backward Error of Gaussian Elimination*], and it is why partial pivoting is called backward stable when $rho$ is moderate.
+
+#note(title: "The growth factor in practice")[
+  The bound $rho <= 2^(n-1)$ is attained by the Wilkinson matrix of order $n$, whose last-column entries grow to $2^(n-1)$ during the elimination.
+  Such growth does not occur for typical matrices, and a growth factor of order $1$ to $10$ is common.
+  A large growth factor is nevertheless a warning sign, and a few rows can be exchanged additionally to reduce it; in software the cost of partial pivoting is small and the gain in reliability is large, so partial pivoting is the default.
+]
+
+#figure(
+  image("img/pivoting-small-pivot.svg", width: 92%),
+  caption: [The small-pivot system of the example. Left: without pivoting the multiplier is $10^4$ and the update subtracts numbers of size $10^4$, so three-digit arithmetic returns $(0, 1)$. Right: partial pivoting exchanges the two rows, the multiplier is $10^(-4)$, and the same arithmetic returns $(1.000, 1.000)$ against the exact solution $(1.0001, 0.9999)$.],
+) <fig:pivoting-small-pivot>
+
+== LU and Cholesky Factorizations // LU 与 Cholesky 分解
+
+Gaussian elimination computes a factorization whether or not one asks for it.
+Making the factorization explicit separates the expensive part, which depends only on $A$, from the cheap part, which depends on the right-hand side.
+
+#definition(name: "LU Factorization")[
+  A factorization $A = L U$, with $L$ lower triangular and $U$ upper triangular, is an *LU factorization* of $A$.
+  It is in *Doolittle form* when $L$ has unit diagonal, and in *Crout form* when $U$ has unit diagonal.
+  #eq[$
+    A = L U, quad L "unit lower triangular", quad U "upper triangular".
+  $] <eq:lu-factorization>
+] <def:lu-factorization>
+
+The existence and uniqueness question is settled in *Algèbre Linéaire*: by the property of triangular matrices proved there, a square matrix whose leading principal minors are all nonzero has a unique Doolittle factorization.
+The condition is exactly that the elimination can proceed without pivoting, so the two statements describe the same object; what is new here is the algorithm and its cost.
+
+Comparing the entries of $A = L U$ row by row and column by column gives the Doolittle recursion:
+#eq[$
+  u_(k j) = a_(k j) - sum_(m=1)^(k-1) l_(k m) u_(m j) quad (j >= k), quad
+  l_(i k) = (a_(i k) - sum_(m=1)^(k-1) l_(i m) u_(m k))/(u_(k k)) quad (i > k).
+$] <eq:doolittle-formula>
+The recursion computes the rows of $U$ and the columns of $L$ alternately, starting with $u_(1 j) = a_(1 j)$ and $l_(i 1) = a_(i 1) slash u_(1 1)$.
+The Crout form interchanges the roles of $L$ and $U$.
+Both cost $2 n^3 slash 3$ operations, the same as the elimination, which is not surprising: the entries of $L$ are the multipliers and the entries of $U$ are the pivots of the elimination.
+
+#proposition(name: "Solving with a Factorization")[
+  Let $A = L U$.
+  The solution of $A x = b$ is obtained by solving $L y = b$ by forward substitution and then $U x = y$ by back substitution, at a cost of $2 n^2$ operations.
+  Once $L$ and $U$ are known, any number of right-hand sides costs $2 n^2$ operations each.
+] <prop:lu-solve>
+
+#proof[
+  Since $A x = L (U x)$, setting $y = U x$ gives the triangular system $L y = b$, whose solution is obtained from $y_1 = b_1$ and $y_i = b_i - sum_(j < i) l_(i j) y_j$.
+  Then $U x = y$ is solved from the last equation backwards.
+  Each substitution performs $n(n - 1) slash 2$ multiplications and as many additions, that is $O(n^2)$ operations.
+]
+
+The proposition explains why factorization is the right way to solve several systems with the same matrix.
+It also explains the cost of Newton's method for nonlinear systems in #link(<def:newton-system>)[*Newton's Method for Systems*]: each iteration forms a new Jacobian and solves a new linear system, and the $O(n^3)$ factorization is the dominant cost.
+
+For symmetric positive definite matrices the factorization can be made symmetric, and it is then cheaper and automatically stable.
+
+#definition(name: "Cholesky Factorization")[
+  Let $A in bb(R)^(n times n)$ be symmetric positive definite.
+  A factorization
+  #eq[$
+    A = L L^"T",
+  $] <eq:cholesky-factorization>
+  with $L$ lower triangular and positive diagonal entries is called the *Cholesky factorization* of $A$.
+] <def:cholesky-factorization>
+
+#theorem(name: "Existence and Uniqueness of the Cholesky Factorization")[
+  A symmetric matrix $A in bb(R)^(n times n)$ is positive definite if and only if it has a Cholesky factorization $A = L L^"T"$ with positive diagonal entries, and then the factor $L$ is unique.
+] <thm:cholesky-existence>
+
+#proof[
+  Assume $A = L L^"T"$ with $L$ invertible.
+  For $x != 0$ set $y = L^"T" x != 0$; then $x^"T" A x = ||y||_2^2 > 0$, so $A$ is positive definite.
+
+  Conversely, assume $A$ positive definite and proceed by induction on $n$.
+  For $n = 1$, $a_(11) > 0$ and $l_(11) = sqrt(a_(11))$ is uniquely determined.
+  For $n > 1$, partition
+  $
+    A = mat(a_(11), a_1^"T"; a_1, A_1), quad a_(11) > 0.
+  $
+  If $A = L L^"T"$, then $l_(11) = sqrt(a_(11))$, the first column of $L$ is $l_1 = a_1 slash l_(11)$, and the remaining block satisfies
+  $
+    A_1 - l_1 l_1^"T" = L_2 L_2^"T",
+  $
+  where $L_2$ is the lower-right block of $L$.
+  The Schur complement $S = A_1 - l_1 l_1^"T"$ is positive definite: for $y != 0$ the vector $(-a_1^"T" y slash a_(11), y)$ is nonzero, and its quadratic form with $A$ equals $y^"T" S y > 0$.
+  By the induction hypothesis $S$ has a unique Cholesky factor $L_2$, so $l_(11)$, $l_1$ and $L_2$ are uniquely determined; this proves existence and uniqueness together.
+]
+
+The formulas are obtained by comparing the entries of $A = L L^"T"$:
+#eq[$
+  l_(j j) = sqrt(a_(j j) - sum_(k=1)^(j-1) l_(j k)^2), quad
+  l_(i j) = (a_(i j) - sum_(k=1)^(j-1) l_(i k) l_(j k))/(l_(j j)) quad (i > j).
+$] <eq:cholesky-formula>
+No pivoting is needed: every radicand is positive for a positive definite matrix, and the diagonal entries $l_(j j)^2$ are the pivots of the elimination without pivoting, which are positive by Sylvester's criterion of *Algèbre Linéaire* (the leading principal minors of $A$ are positive).
+
+#proposition(name: "Operation Count of the Cholesky Factorization")[
+  For a dense symmetric positive definite matrix, the Cholesky factorization requires about $n^3 slash 6$ multiplications, $n^3 slash 6$ additions and $n$ square roots.
+  It stores only the lower triangle, about $n^2 slash 2$ entries, and requires no pivoting.
+] <prop:cholesky-operation-count>
+
+#proof[
+  At column $j$, the entries $l_(j k)$ for $k < j$ are already known; forming $l_(j j)$ uses $j - 1$ multiplications, and each $l_(i j)$ for $i > j$ uses $j - 1$ multiplications in the inner sum and one division.
+  Summing over $j = 1, dots.c, n$ gives the stated leading terms, half of the LU count because symmetry eliminates half the entries.
+]
+
+#example(name: "Cholesky factorization of a $3 times 3$ matrix")[
+  Let
+  $
+    A = mat(4, 12, -16; 12, 37, -43; -16, -43, 98).
+  $
+  Its leading principal minors are $4$, $4 dot 37 - 144 = 4$ and $"det" A = 4$, all positive, so $A$ is positive definite by Sylvester's criterion of *Algèbre Linéaire*.
+  The formulas in @eq:cholesky-formula give
+  $
+    l_(11) = 2, quad l_(21) = 6, quad l_(31) = -8, quad l_(22) = sqrt(37 - 36) = 1, quad l_(32) = ( -43 + 48)/1 = 5, quad l_(33) = sqrt(98 - 64 - 25) = 3,
+  $
+  hence
+  $
+    L = mat(2, 0, 0; 6, 1, 0; -8, 5, 3), quad L L^"T" = A.
+  $
+] <ex:cholesky-3x3>
+
+#note(title: "Banded matrices and sparse storage")[
+  When $A$ is banded, with entries only on the diagonal and $p$ subdiagonals and superdiagonals, the factorization without pivoting preserves the bandwidth: the lower factor has only $p$ subdiagonals and the upper factor only $p$ superdiagonals.
+  The operation count drops to $O(n p^2)$ and the storage to $O(n p)$.
+  Partial pivoting within the band preserves the upper bandwidth $p$ but may add one subdiagonal, still $O(n p)$ storage.
+  For a genuinely sparse matrix, the entries are stored by rows or columns in the compressed sparse row (CSR) or compressed sparse column (CSC) format, and the factorization may create new nonzeros, called *fill-in*, which depend on the ordering of the unknowns.
+  Choosing an ordering that limits fill-in is a separate algorithmic problem and is not developed here; the tridiagonal case, in which fill-in is absent, is the subject of the next section.
+]
+
+For a general matrix, the factorization with partial pivoting is $P A = L U$ with $abs(l_(i k)) <= 1$, as in @eq:partial-pivoting.
+For a symmetric positive definite matrix, $A = L L^"T"$ requires no permutation, and any symmetric reordering, if needed, can be applied to $A$ before the factorization while preserving symmetry and positive definiteness.
+
+== Tridiagonal Systems and Thomas Algorithm // 三对角系统与追赶法
+
+A tridiagonal matrix is the simplest banded matrix, and it is the one that occurs most often: the moment equations of the cubic spline in *Cubic Splines* are tridiagonal, and so are the linear systems produced by finite differences in *Finite Difference Methods*.
+For such a matrix the LU factorization has only two diagonals, and the general algorithm collapses to a recursion with $O(n)$ operations.
+
+#definition(name: "Tridiagonal System")[
+  A *tridiagonal system* has the form
+  #eq[$
+    a_i x_(i-1) + b_i x_i + c_i x_(i+1) = d_i, quad i = 1, dots.c, n,
+  $] <eq:tridiagonal-system>
+  with $a_1 = 0$ and $c_n = 0$.
+  The coefficient matrix has $b_i$ on the diagonal, $a_i$ on the subdiagonal and $c_i$ on the superdiagonal.
+] <def:tridiagonal-system>
+
+#definition(name: "Thomas Algorithm")[
+  Assume that the leading principal minors of the tridiagonal matrix are nonzero.
+  Its LU factorization has $L$ unit lower bidiagonal and $U$ upper bidiagonal, and the *Thomas algorithm* computes the solution in two sweeps:
+  forward,
+  $
+    beta_1 = b_1, quad gamma_1 = (d_1)/(beta_1), quad
+    beta_i = b_i - (a_i c_(i-1))/(beta_(i-1)), quad gamma_i = (d_i - a_i gamma_(i-1))/(beta_i) quad (i = 2, dots.c, n),
+  $
+  and backward,
+  $
+    x_n = gamma_n, quad x_i = gamma_i - (c_i)/(beta_i) x_(i+1) quad (i = n - 1, dots.c, 1).
+  $
+  Equivalently, in the notation of the factorization, the multipliers are $m_i = a_i slash beta_(i-1)$, the diagonal of $U$ is $beta_i$ and its superdiagonal is $c_i$.
+] <def:thomas-algorithm>
+
+The recursion of @eq:thomas-recursion is the elimination written in components:
+#eq[$
+  beta_1 = b_1, quad gamma_1 = (d_1)/(beta_1), quad
+  beta_i = b_i - (a_i c_(i-1))/(beta_(i-1)), quad gamma_i = (d_i - a_i gamma_(i-1))/(beta_i).
+$] <eq:thomas-recursion>
+The first sweep is the forward elimination, and the second is the back substitution; the name *chasing* refers to the way the modified right-hand side is carried forward and then chased back.
+
+#proposition(name: "Operation Count of the Thomas Algorithm")[
+  The Thomas algorithm requires about $5 n$ multiplications and divisions and $3 n$ additions and subtractions, hence $8 n + O(1)$ operations in total.
+  Its storage is $O(n)$.
+] <prop:thomas-operation-count>
+
+#proof[
+  The forward sweep performs, for each $i = 2, dots.c, n$, one division for $a_i slash beta_(i-1)$, one multiplication and one subtraction for $beta_i$, and one multiplication, one subtraction and one division for $gamma_i$.
+  The backward sweep performs one multiplication and one subtraction for each of the $n - 1$ remaining unknowns.
+  Counting gives $(5 n - 4)$ multiplications and divisions and $(3 n - 3)$ additions and subtractions.
+]
+
+#theorem(name: "Stability of the Thomas Algorithm")[
+  Let the tridiagonal matrix be strictly diagonally dominant:
+  $
+    abs(b_i) > abs(a_i) + abs(c_i), quad i = 1, dots.c, n.
+  $
+  Then the pivots $beta_i$ satisfy $abs(beta_i) > abs(c_i) > 0$, so the algorithm is well defined without pivoting, and it is backward stable.
+] <thm:thomas-stability>
+
+#proof[
+  We prove $abs(beta_i) > abs(c_i)$ by induction on $i$.
+  For $i = 1$, $abs(beta_1) = abs(b_1) > abs(c_1)$ because $a_1 = 0$.
+  Assume $abs(beta_(i-1)) > abs(c_(i-1))$.
+  Then
+  $
+    abs(beta_i) >= abs(b_i) - abs(a_i) abs(c_(i-1))/abs(beta_(i-1)) > abs(b_i) - abs(a_i) > abs(c_i),
+  $
+  using the induction hypothesis and strict diagonal dominance.
+  Hence no pivot vanishes, and the growth of the entries during the elimination is bounded by the diagonal dominance; the standard backward error analysis of the elimination then gives a relative backward error of order $u$.
+]
+
+The diagonal dominance hypothesis is satisfied by the spline moment matrix of #link(<thm:spline-existence>)[*Existence and Uniqueness of the Cubic Spline*], whose diagonal entries are $2$ and whose off-diagonal entries are positive and sum to one.
+It is also satisfied by the standard three-point discretization of a diffusion equation, which is why the Thomas algorithm is the workhorse of one-dimensional boundary value problems.
+
+#example(name: "A $4 times 4$ tridiagonal system")[
+  Solve
+  $
+    -x_(i-1) + 4 x_i - x_(i+1) = 1, quad i = 1, dots.c, 4, quad x_0 = x_5 = 0.
+  $
+  Here $a_i = -1$, $b_i = 4$, $c_i = -1$ and $d_i = 1$, and the matrix is strictly diagonally dominant since $4 > 2$.
+  The forward sweep gives $beta_1 = 4$, $beta_2 = 4 - 1 slash 4 = 15 slash 4$, $beta_3 = 4 - 4 slash 15 = 56 slash 15$, $beta_4 = 4 - 15 slash 56 = 209 slash 56$, and the back substitution gives
+  $
+    x = (4/11, 5/11, 5/11, 4/11)^"T" approx (0.3636, 0.4545, 0.4545, 0.3636)^"T".
+  $
+] <ex:thomas-system>
+
+#note(title: "Periodic tridiagonal systems")[
+  A periodic tridiagonal system has additional nonzero entries in the two corners of the matrix.
+  Writing it as a tridiagonal matrix plus a rank-two correction, the Sherman–Morrison formula of *Algèbre Linéaire* reduces its solution to two tridiagonal systems, at twice the cost of the Thomas algorithm.
+  This is used for periodic splines and for periodic boundary conditions; the details are an application of the low-rank correction formulas of *Algèbre Linéaire*.
+]
+
+== Orthogonal Factorizations and QR Decomposition // 正交分解与 QR 分解
+
+LU and Cholesky factorizations use triangular matrices and, for general matrices, rely on pivoting to control growth.
+Orthogonal transformations offer a different route: they preserve the $2$-norm and the condition number, so they can zero out entries without amplifying the error.
+The resulting factorization is the QR decomposition, and it is the standard tool for least-squares problems.
+
+An orthogonal matrix $Q$ satisfies $Q^"T" Q = I$, and it preserves the Euclidean inner product and norm: $||Q x||_2 = ||x||_2$ and $||Q A||_2 = ||A||_2$, hence also $kappa_2(Q A) = kappa_2(A)$.
+These are the algebraic properties of orthogonal matrices recorded in *Algèbre Linéaire*; their numerical consequence is that orthogonal transformations never increase the $2$-norm of the error.
+
+#definition(name: "QR Factorization")[
+  Let $A in bb(R)^(m times n)$ with $m >= n$.
+  A factorization
+  #eq[$
+    A = Q R, quad Q in bb(R)^(m times m) "orthogonal", quad R = mat(R_1; 0) in bb(R)^(m times n),
+  $] <eq:qr-factorization>
+  with $R_1$ upper triangular is called a *QR factorization* of $A$.
+  The *thin* form is $A = Q_1 R_1$ with $Q_1 in bb(R)^(m times n)$ having orthonormal columns and $R_1 in bb(R)^(n times n)$ upper triangular.
+] <def:qr-factorization>
+
+#theorem(name: "Existence and Uniqueness of the QR Factorization")[
+  Let $A in bb(R)^(m times n)$ have full column rank.
+  Then $A$ has a unique thin QR factorization $A = Q_1 R_1$ with $R_1$ having positive diagonal entries.
+] <thm:qr-existence>
+
+#proof[
+  The Gram–Schmidt process of *Algèbre Linéaire*, applied to the columns $a_1, dots.c, a_n$ of $A$, produces orthonormal columns $q_1, dots.c, q_n$ and upper triangular coefficients $r_(i j)$ with $a_j = sum_(i <= j) r_(i j) q_i$, and $r_(j j) = ||a_j - sum_(i < j) r_(i j) q_i||_2 > 0$ because the columns are linearly independent.
+  This is the thin factorization.
+
+  For uniqueness, $A^"T" A = R_1^"T" Q_1^"T" Q_1 R_1 = R_1^"T" R_1$.
+  Since $A^"T" A$ is symmetric positive definite, its Cholesky factorization is unique by #link(<thm:cholesky-existence>)[*Existence and Uniqueness of the Cholesky Factorization*], and $R_1$ is the transpose of the Cholesky factor; the positive diagonal fixes the sign, so $R_1$ and $Q_1 = A R_1^(-1)$ are unique.
+]
+
+The proof is constructive but numerically naive.
+The classical Gram–Schmidt (CGS) process computes the coefficients against the original column, while the modified Gram–Schmidt (MGS) process subtracts each component as soon as it is computed:
+#eq[$
+  v = a_j, quad r_(i j) = q_i^"T" v, quad v = v - r_(i j) q_i quad (i = 1, dots.c, j - 1), quad r_(j j) = ||v||_2, quad q_j = v / r_(j j).
+$] <eq:mgs>
+The two processes are equivalent in exact arithmetic, but MGS loses orthogonality at a rate proportional to $u kappa_2(A)$, whereas CGS loses it at a rate proportional to $u kappa_2(A)^2$.
+When $A$ is ill-conditioned, a second pass of orthogonalization against the computed columns restores orthogonality to machine precision; this is called reorthogonalization and is cheap compared with the original factorization.
+
+Householder reflections produce the same factorization without forming $Q_1$ column by column.
+
+#definition(name: "Householder Reflector")[
+  For a nonzero vector $v in bb(R)^m$, the *Householder reflector* associated with $v$ is
+  #eq[$
+    H = I - 2 (v v^"T")/(v^"T" v).
+  $] <eq:householder-matrix>
+  It is symmetric and orthogonal, and it reflects every vector across the hyperplane $v^perp$.
+] <def:householder-reflector>
+
+To zero the entries below a given position in a column $x$, one chooses $v = x + sigma ||x||_2 e_1$, where $sigma = "sign"(x_1)$ (or $sigma = 1$ if $x_1 = 0$); then $H x = -sigma ||x||_2 e_1$.
+The choice of sign avoids cancellation in forming $v$.
+Applying Householder reflectors successively to the columns of $A$ gives the upper triangular $R$, and the product of the reflectors is $Q^"T"$; the reflectors are stored as the vectors $v$ together with their norms, so $Q$ is never formed explicitly.
+The cost for a square matrix is about $4 n^3 slash 3$ operations, roughly twice that of an LU factorization.
+
+#definition(name: "Givens Rotation")[
+  A *Givens rotation* in the $(i, j)$ plane is the orthogonal matrix $G$ equal to the identity except for the $2 times 2$ block
+  #eq[$
+    mat(c, s; -s, c), quad c^2 + s^2 = 1,
+  $] <eq:givens-rotation>
+  in rows and columns $i, j$.
+  It is chosen so that it zeros a prescribed entry: applied to $(a_(i i), a_(j i))^"T"$, it produces $(r, 0)^"T"$ with $r = sqrt(a_(i i)^2 + a_(j i)^2)$.
+] <def:givens-rotation>
+
+A Givens rotation changes only two rows, so it costs $O(n)$ operations and is ideal for sparse or banded matrices, where a Householder reflector would touch many entries; for dense matrices the $O(n^3)$ total cost has a larger constant than Householder, and Householder is preferred.
+
+The main application of the QR factorization in this chapter is the linear least-squares problem.
+
+#proposition(name: "Least Squares by QR Factorization")[
+  Let $A in bb(R)^(m times n)$ have full column rank, $m >= n$, and let $A = Q_1 R_1$ be its thin QR factorization, completed to an orthogonal matrix $Q = [Q_1 space Q_2]$ with $Q_2 in bb(R)^(m times (m - n))$.
+  Then the minimizer of $||A x - b||_2$ over $x in bb(R)^n$ is the solution of the triangular system
+  $
+    R_1 x = Q_1^"T" b,
+  $
+  and the residual satisfies
+  $
+    ||A x - b||_2^2 = ||Q_2^"T" b||_2^2.
+  $
+] <prop:qr-least-squares>
+
+#proof[
+  Since $Q = [Q_1 space Q_2]$ is orthogonal,
+  $
+    ||A x - b||_2^2 = ||Q^"T" (A x - b)||_2^2 = ||mat(R_1 x - Q_1^"T" b; -Q_2^"T" b)||_2^2 = ||R_1 x - Q_1^"T" b||_2^2 + ||Q_2^"T" b||_2^2.
+  $
+  The second term does not depend on $x$, and $R_1$ is invertible, so the first term is minimized, and vanishes, exactly when $R_1 x = Q_1^"T" b$.
+]
+
+#corollary(name: "Conditioning of the QR Factorization")[
+  Under the hypotheses of #link(<thm:qr-existence>)[*Existence and Uniqueness of the QR Factorization*],
+  $
+    kappa_2(R_1) = kappa_2(A).
+  $
+  In particular, the triangular solve in #link(<prop:qr-least-squares>)[*Least Squares by QR Factorization*] faces the condition number of $A$ itself, not its square.
+] <cor:qr-condition-number>
+
+#proof[
+  Orthogonal transformations preserve the singular values and the $2$-norm, so $||Q_1 R_1||_2 = ||R_1||_2$ and the singular values of $R_1$ coincide with those of $A$.
+]
+
+This is the numerical reason for preferring QR to the normal equations.
+By #link(<prop:normal-equation-conditioning>)[*Conditioning of the Normal Equations*], forming $A^"T" A$ squares the condition number; QR works with $R_1$, whose condition number equals that of $A$, and its backward error does not involve $kappa_2(A)$ at all.
+The least-squares problem of *Discrete Least-Squares Fitting* can therefore be solved stably by QR, and the remedy announced there is now explicit.
+
+#example(name: "Gram–Schmidt QR of a $3 times 2$ matrix")[
+  Let
+  $
+    A = mat(1, 1; 1, 0; 0, 1).
+  $
+  The columns are $a_1 = (1, 1, 0)^"T"$ and $a_2 = (1, 0, 1)^"T"$.
+  The Gram–Schmidt process gives
+  $
+    q_1 = 1/sqrt(2) (1, 1, 0)^"T", quad r_(11) = sqrt(2), quad r_(12) = q_1^"T" a_2 = 1/sqrt(2),
+  $
+  and
+  $
+    v_2 = a_2 - r_(12) q_1 = (1/2, -1/2, 1)^"T", quad r_(22) = sqrt(6)/2, quad q_2 = 1/sqrt(6) (1, -1, 2)^"T".
+  $
+  Hence
+  $
+    Q_1 = mat(1/sqrt(2), 1/sqrt(6); 1/sqrt(2), -1/sqrt(6); 0, 2/sqrt(6)), quad
+    R_1 = mat(sqrt(2), 1/sqrt(2); 0, sqrt(6)/2), quad Q_1 R_1 = A.
+  $
+] <ex:qr-gram-schmidt>
+
+#example(name: "Least squares by QR")[
+  With $A$ as in the previous example and $b = (1, 1, 1)^"T"$, minimize $||A x - b||_2$.
+  From the factorization,
+  $
+    Q_1^"T" b = mat(sqrt(2); sqrt(6)/3),
+  $
+  and the triangular system $R_1 x = Q_1^"T" b$ gives $x_2 = 2 slash 3$ and $x_1 = 2 slash 3$.
+  The normal equations $A^"T" A x = A^"T" b$ give the same solution, since
+  $
+    A^"T" A = mat(2, 1; 1, 2), quad A^"T" b = mat(2; 2),
+  $
+  and the residual is $||A x - b||_2 = 1 slash sqrt(3)$.
+  The advantage of QR appears not in this well-conditioned example but in the conditioning: $kappa_2(A^"T" A) = kappa_2(A)^2$ while $kappa_2(R_1) = kappa_2(A)$.
+] <ex:qr-least-squares>
+
+#figure(
+  image("img/householder-reflection.svg", width: 72%),
+  caption: [A Householder reflection in the plane. The vector $x$ is reflected across the hyperplane $v^perp$ onto the line spanned by $e_1$, with $H x = plus.minus ||x||_2 e_1$; the reflection preserves the length, $||H x||_2 = ||x||_2$, and its matrix is $H = I - 2 v v^"T" slash (v^"T" v)$.],
+) <fig:householder-reflection>
+
+== Error Analysis for Direct Methods // 直接法的误差分析
+
+The condition number of *Condition Number and Ill-Conditioned Problems* measures the problem; the analysis of this section measures the algorithm.
+By #link(<thm:fundamental-inequality>)[*The Fundamental Inequality*], if a computed solution $hat(x)$ is the exact solution of a perturbed system $(A + Delta A) hat(x) = b$ with $||Delta A|| <= c u ||A||$, then
+$
+  (||hat(x) - x||)/(||x||) <= kappa(A) c u + O(u^2),
+$
+so the forward error is the product of the condition number and the backward error.
+The task is therefore to bound the backward error of Gaussian elimination, and the bound turns out to involve one new quantity, the growth factor of @eq:growth-factor.
+
+#theorem(name: "Backward Error of Gaussian Elimination")[
+  Let $A in bb(R)^(n times n)$ be nonsingular and let $hat(x)$ be the solution computed by Gaussian elimination with partial pivoting in floating-point arithmetic with unit roundoff $u$.
+  Then there exists a matrix $Delta A$ with
+  $
+    (A + Delta A) hat(x) = b, quad ||Delta A||_oo <= c_n rho_n u ||A||_oo,
+  $
+  where $rho_n$ is the growth factor @eq:growth-factor and $c_n$ is a constant depending only on $n$ (of the order of $n^2$ for the standard elimination).
+] <thm:ge-backward-error>
+
+#proof[
+  The proof is Wilkinson's backward error analysis, and its idea is to read each floating-point operation as an exact operation on slightly perturbed data.
+  At step $k$, the computed multiplier is $hat(l)_(i k) = (a_(i k)^((k)) (1 + delta_1))/(a_(k k)^((k)) (1 + delta_2))$ with $abs(delta_j) <= u$, and each update $hat(a)_(i j)^((k+1)) = (hat(a)_(i j)^((k)) - hat(l)_(i k) hat(a)_(k j)^((k)))(1 + delta_3)$ is exact for a perturbed entry.
+  Collecting the perturbations of one step gives a perturbation of the current matrix of size $O(u)$ times the largest entry present at that step, and the largest entry present anywhere is $rho_n$ times the largest entry of $A$.
+  The perturbations of the $n - 1$ elimination steps and of the back substitution add up, with the combinatorial factors absorbed into $c_n$, to a perturbation of the original matrix bounded by $c_n rho_n u ||A||_oo$.
+  Solving the perturbed triangular system exactly is what the computed back substitution does to first order, which gives the stated relation.
+
+  The full proof bounds every elementary operation one by one and is omitted; the essential content is that the backward error is proportional to $rho_n u$ and not to $kappa(A)$.
+]
+
+#corollary(name: "Backward Stability of Partial Pivoting")[
+  If the growth factor $rho_n$ is bounded by a modest constant, or grows slowly with $n$, then Gaussian elimination with partial pivoting is backward stable in the sense of #link(<def:backward-stability>)[*Backward Stable Algorithm*].
+] <cor:ge-backward-stable>
+
+#proof[
+  By #link(<prop:pivoting-growth>)[*Growth Factor and Partial Pivoting*], partial pivoting gives $rho_n <= 2^(n-1)$ in the worst case, and in practice $rho_n$ is small; substituting the bound of #link(<thm:ge-backward-error>)[*Backward Error of Gaussian Elimination*] into the definition of backward stability gives the result.
+]
+
+The theorem separates the two factors cleanly: $kappa(A)$ belongs to the problem and $rho_n$ belongs to the algorithm.
+A large $kappa(A)$ cannot be repaired by any elimination, while a large $rho_n$ is a defect of the pivoting strategy and can be reduced by exchanging rows.
+The Cholesky factorization of a symmetric positive definite matrix needs no pivoting and has no growth factor beyond the size of the entries of $A$; the Householder QR factorization has a backward error of the form $||Delta A||_2 <= c u ||A||_2$ with $c$ independent of $kappa_2(A)$, because orthogonal transformations preserve the $2$-norm.
+
+When the backward error is small but the condition number is large, the computed solution can still be improved by removing the rounding error of the factorization.
+
+#proposition(name: "Iterative Refinement")[
+  Let $hat(x)$ be an approximate solution, and let $hat(L) hat(U) = P A$ be the computed factorization.
+  *Iterative refinement* repeats the steps
+  #eq[$
+    r = b - A hat(x), quad P A d = r "solved with" hat(L), hat(U), quad hat(x) <- hat(x) + d.
+  $] <eq:iterative-refinement>
+  If the residual $r$ is computed with relative accuracy $w$ and $kappa(A) w < 1$, then one step reduces the relative error of $hat(x)$ to $O(kappa(A) w)$.
+  In particular, with an extended-precision residual one or two steps recover accuracy to working precision whenever $kappa(A) u < 1$.
+] <prop:iterative-refinement>
+
+#proof[
+  Let $e = x - hat(x)$ be the current error and $hat(r)$ the computed residual, so that $hat(r) = r + eta$ with $||eta|| <= w ||b||$.
+  The correction solves $A d = hat(r)$ up to the backward error of the triangular solves, so
+  $
+    x - (hat(x) + d) = e - A^(-1) hat(r) = e - A^(-1)(b - A hat(x) + eta) = -A^(-1) eta.
+  $
+  Hence $||x - (hat(x) + d)|| <= ||A^(-1)|| w ||b|| <= kappa(A) w ||x||$ by the definition of the condition number and $b = A x$.
+  If $w = u^2$ (extended precision residual) and $kappa(A) u < 1$, the new error is of order $kappa(A) u^2 < u$, so one more step reaches the working precision.
+]
+
+#example(name: "Hilbert systems in finite precision")[
+  Let $H_n$ be the Hilbert matrix of *Condition Number and Ill-Conditioned Problems* and let $b = H_n (1, dots.c, 1)^"T"$, so that the exact solution is $x = (1, dots.c, 1)^"T"$.
+  For $n = 5$, $kappa_2(H_5) approx 4.8 times 10^5$ and $kappa_2(H_5) u approx 5 times 10^(-11)$, so a backward stable solver can be expected to lose about ten digits; the computed solution has a forward error of order $10^(-11)$ and a residual of order $u$.
+  For $n = 10$, $kappa_2(H_(10)) approx 1.6 times 10^13$ and $kappa_2(H_(10)) u approx 1.8 times 10^(-3)$, so only about three digits are guaranteed and the forward error is of order $10^(-3)$, while the residual is still of order $u$.
+  For $n = 12$, $kappa_2(H_(12)) approx 1.6 times 10^16$ and $kappa_2(H_(12)) u > 1$, so no digit can be guaranteed at all.
+
+  Iterative refinement with a double-precision residual cannot improve the error, because the residual itself is computed with relative error $u$ and @eq:iterative-refinement then gives $O(kappa u)$ again.
+  With an extended-precision residual, refinement recovers accuracy to working precision for $n = 5$ and $n = 10$ (both satisfy $kappa u < 1$), but fails for $n = 12$ (where $kappa u > 1$).
+] <ex:hilbert-direct-solve>
+
+#caution[
+  Iterative refinement corrects the rounding error of the factorization; it cannot repair an ill-conditioned problem.
+  When $kappa(A) u >= 1$, no algorithm in working precision can guarantee a correct digit, and the only remedies are to reformulate the model, to rescale the unknowns, or to regularize the system, as in *Condition Number and Ill-Conditioned Problems*.
+]
+
+#note(title: "Direct versus iterative methods")[
+  The direct methods of this chapter solve a dense $n times n$ system in $O(n^3)$ operations, independently of its conditioning, and they are the method of choice for small and medium-sized dense systems, for multiple right-hand sides, and for the inner linear solves of Newton's method.
+  For large sparse systems, where the factorization would create too much fill-in, the iterative methods of the next chapter are used; the factorizations of this chapter reappear there as preconditioners, which reduce the condition number seen by the iteration.
+]
+
 = Iterative Methods for Linear Systems // 线性方程组迭代法
 
 = Eigenvalue Problems // 特征值问题
