@@ -3669,6 +3669,176 @@ The zero-point energy $E_0 = planck omega/2$ is split equally between kinetic an
 The first excited state is odd and has one node at the origin, the second excited state is even with two nodes, and in general the parity alternates and the node count increases with $n$.
 These features are the oscillator counterpart of the alternating parity and node count of the infinite square well, and they illustrate the general oscillation theorem for one-dimensional bound states.
 
+== Ladder Operators // 升降算符方法
+
+The series solution of *Analytic Solution and Hermite Polynomials* finds the spectrum by solving a differential equation.
+A more efficient route uses the algebraic structure of the oscillator: the Hamiltonian can be factored into first-order operators, and the commutation relation alone determines the spectrum.
+
+#definition(name: "Ladder Operators")[
+  Let $l$ and $ξ$ be the oscillator length and dimensionless coordinate of *The Oscillator Potential*, and let $hat(D) = (dif)/(dif ξ)$.
+  The *annihilation operator* $hat(a)$ and the *creation operator* $hat(a)^†$ are
+  #eq[$
+    hat(a) = (1)/(sqrt(2))(ξ + hat(D)), quad hat(a)^† = (1)/(sqrt(2))(ξ - hat(D)),
+  $] <eq:ladder-operators>
+  or equivalently, in terms of $hat(x)$ and $hat(p)$,
+  #eq[$
+    hat(a) = sqrt((m omega)/(2 planck)) hat(x) + ("i" hat(p))/sqrt(2 m planck omega), quad hat(a)^† = sqrt((m omega)/(2 planck)) hat(x) - ("i" hat(p))/sqrt(2 m planck omega).
+  $] <eq:ladder-operators-xp>
+  They satisfy the commutation relation
+  #eq[$
+    [hat(a), hat(a)^†] = 1.
+  $] <eq:ladder-commutator>
+] <def:ladder-operators>
+
+The two forms @eq:ladder-operators and @eq:ladder-operators-xp are equivalent because $hat(p) = -"i" planck (dif)/(dif x)$ in the coordinate representation @eq:coordinate-operators and $planck/l = sqrt(m planck omega)$.
+The operator $hat(a)$ is not Hermitian; its adjoint is the creation operator.
+
+#proposition(name: "Factorization of the Harmonic Hamiltonian")[
+  The Hamiltonian @eq:ho-hamiltonian can be written as
+  #eq[$
+    hat(H) = planck omega (hat(a)^† hat(a) + 1/2).
+  $] <eq:ho-factorization>
+] <prop:ho-factorization>
+
+#proof(name: "of the factorization")[
+  The derivative operator $hat(D)$ and the coordinate $ξ$ satisfy $[hat(D), ξ] = 1$.
+  Hence
+  $
+    hat(a)^† hat(a) = (1/2)(ξ - hat(D))(ξ + hat(D)) = (1/2)(ξ^2 - hat(D)^2 - 1),
+  $
+  where the constant term comes from $ξ hat(D) - hat(D) ξ = -1$.
+  Adding $1/2$ and multiplying by $planck omega$ gives
+  $
+    planck omega (hat(a)^† hat(a) + 1/2) = (planck omega)/2 (ξ^2 - hat(D)^2) = hat(H),
+  $
+  which is @eq:ho-factorization.
+]
+
+#definition(name: "Number Operator")[
+  The *number operator* is
+  #eq[$
+    hat(N) = hat(a)^† hat(a).
+  $] <eq:number-operator>
+  It commutes with the Hamiltonian, $[hat(N), hat(H)] = 0$, and its commutators with the ladder operators are
+  #eq[$
+    [hat(N), hat(a)] = -hat(a), quad [hat(N), hat(a)^†] = hat(a)^†.
+  $] <eq:number-commutators>
+] <def:number-operator>
+
+The commutators @eq:number-commutators follow directly from @eq:ladder-commutator; for example $[hat(a)^† hat(a), hat(a)] = hat(a)^† [hat(a), hat(a)] + [hat(a)^†, hat(a)] hat(a) = -hat(a)$.
+
+#proposition(name: "Spectrum of the Harmonic Oscillator by Ladder Operators")[
+  The eigenvalues of $hat(N)$ are the nonnegative integers $n = 0, 1, 2, dots.c$, each nondegenerate.
+  The corresponding orthonormal eigenstates $|n⟩$ satisfy
+  #eq[$
+    hat(a)|n⟩ = sqrt(n)|n - 1⟩, quad hat(a)^†|n⟩ = sqrt(n + 1)|n + 1⟩,
+  $] <eq:ladder-actions>
+  and are generated from the ground state by
+  #eq[$
+    |n⟩ = ((hat(a)^†)^n)/(sqrt(n!)) |0⟩, quad hat(a)|0⟩ = 0.
+  $] <eq:number-states>
+  The energy eigenvalues are @eq:ho-energies, and the coordinate wave function of $|0⟩$ is the Gaussian @eq:ho-ground-state.
+] <prop:ladder-spectrum>
+
+#proof(name: "of the algebraic spectrum")[
+  Suppose $hat(N)|n⟩ = n|n⟩$ with $|n⟩ != 0$.
+  From @eq:number-commutators,
+  $
+    hat(N) hat(a)|n⟩ = (hat(a) hat(N) - hat(a))|n⟩ = (n - 1) hat(a)|n⟩, quad hat(N) hat(a)^†|n⟩ = (n + 1) hat(a)^†|n⟩.
+  $
+  Thus $hat(a)$ lowers and $hat(a)^†$ raises the eigenvalue by one.
+  The norm of $hat(a)|n⟩$ is
+  $
+    ||hat(a)|n⟩||^2 = ⟨n|hat(a)^† hat(a)|n⟩ = n ⟨n|n⟩ = n,
+  $
+  so $n >= 0$ for every eigenstate.
+  Repeating $hat(a)$ would eventually produce a state with negative eigenvalue unless the chain terminates; hence there is a lowest state $|0⟩$ with $hat(a)|0⟩ = 0$, whose eigenvalue is $n = 0$ because $hat(N)|0⟩ = hat(a)^† hat(a)|0⟩ = 0$.
+  Starting from $|0⟩$ and applying $hat(a)^†$ generates states with eigenvalues $0, 1, 2, dots.c$.
+  Since $||hat(a)^†|n⟩||^2 = ⟨n|hat(a) hat(a)^†|n⟩ = ⟨n|(hat(N) + 1)|n⟩ = n + 1$, the normalised state is obtained by $hat(a)^†|n⟩/sqrt(n + 1)$; with $|0⟩$ normalised, induction gives @eq:ladder-actions and @eq:number-states.
+  The equation $hat(a)|0⟩ = 0$ in the coordinate representation is
+  $
+    (1)/(sqrt(2))(ξ φ_0 + φ_0') = 0, quad "hence" quad φ_0' = -ξ φ_0,
+  $
+  whose normalised solution is $φ_0(x) = (pi l^2)^(-1/4) e^(-x^2/(2 l^2))$, namely @eq:ho-ground-state.
+  The Hermite eigenfunctions of *Analytic Solution and Hermite Polynomials* are the same orthonormal basis, so the spectrum is nondegenerate and the above states exhaust it.
+]
+
+#proposition(name: "Matrix Elements of Position and Momentum")[
+  In the number basis,
+  #eq[$
+    hat(x) = (l)/(sqrt(2))(hat(a) + hat(a)^†), quad hat(p) = "i" sqrt((m planck omega)/2)(hat(a)^† - hat(a)).
+  $] <eq:ho-xp-ladder>
+  Therefore
+  #eq[$
+    ⟨m|hat(x)|n⟩ = (l)/(sqrt(2))(sqrt(n) delta_(m,n-1) + sqrt(n+1) delta_(m,n+1)),
+  $] <eq:ho-x-matrix>
+  #eq[$
+    ⟨m|hat(p)|n⟩ = "i" sqrt((m planck omega)/2)(sqrt(n+1) delta_(m,n+1) - sqrt(n) delta_(m,n-1)).
+  $] <eq:ho-p-matrix>
+  In the state $|n⟩$,
+  #eq[$
+    ⟨hat(x)⟩ = ⟨hat(p)⟩ = 0, quad (Delta x)^2 = (planck)/(2 m omega)(2 n + 1), quad (Delta p)^2 = (m planck omega)/(2)(2 n + 1),
+  $] <eq:ho-number-variances>
+  and $(Delta x)(Delta p) = planck(n + 1/2)$.
+] <prop:number-matrix-elements>
+
+#proof(name: "of the matrix elements")[
+  Inverting @eq:ladder-operators-xp gives @eq:ho-xp-ladder.
+  Inserting @eq:ladder-actions between $⟨m|$ and $|n⟩$ gives @eq:ho-x-matrix and @eq:ho-p-matrix; the Kronecker deltas show that only states with $m = n plus.minus 1$ are connected, the exact selection rule $Delta n = plus.minus 1$.
+  For the variances, $⟨hat(a)⟩ = ⟨hat(a)^†⟩ = 0$ and $⟨hat(a)^† hat(a)⟩ = n$, so
+  $
+    ⟨hat(x)^2⟩ = (l^2)/(2) ⟨hat(a)^2 + (hat(a)^†)^2 + 2 hat(N) + 1⟩ = (l^2)/(2)(2 n + 1),
+  $
+  and similarly $⟨hat(p)^2⟩ = (m planck omega/2)(2 n + 1)$; subtracting the square of the means @eq:ho-number-variances gives the stated variances.
+]
+
+The algebraic method obtains the entire spectrum from the commutation relation @eq:ladder-commutator and the positivity of the norm, without solving a differential equation.
+The equal spacing is a direct consequence of $[hat(N), hat(a)^†] = hat(a)^†$: $hat(a)^†$ moves a state to the next level with a fixed energy increment $planck omega$.
+The zero-point energy $planck omega/2$ is likewise not an arbitrary additive constant: it is the energy of the normalized ground state relative to the minimum of the potential, fixed by the commutation relation and tested by the molecular zero-point effects of *Applications: Molecules and Phonons*.
+The algebraic structure generalises to angular momentum in *Angular Momentum Operators* and to bosonic field modes in *Coherent and Squeezed States* of the optics notebook, where the same relation $[hat(a), hat(a)^†] = 1$ creates excitations of a harmonic mode.
+
+== Wave Functions and Probability Densities // 能级、波函数与概率密度
+
+The eigenfunctions @eq:ho-eigenfunctions are Gaussian factors times Hermite polynomials, so they are localized near the origin and decay rapidly outside the classically allowed region.
+For energy $E_n$ the classical turning points are determined by $(1/2) m omega^2 a_n^2 = E_n$, which gives
+#eq[$
+  a_n = sqrt((2 E_n)/(m omega^2)) = l sqrt(2 n + 1).
+$] <eq:ho-turning-points>
+Inside $abs(x) < a_n$ the wave function oscillates with $n$ nodes; outside it decays.
+For large $abs(x)$ the dominant factor of @eq:ho-eigenfunctions is $e^(-x^2/(2 l^2))$, and the Hermite polynomial contributes only a power $x^n$, so the tail is Gaussian rather than a simple exponential.
+This is the quadratic-potential form of the general exponential damping in a classically forbidden region; the WKB decay integral of *The WKB Approximation* gives the same exponent in the semiclassical limit.
+
+The ground state $n = 0$ has no node and is concentrated in the allowed interval $abs(x) < l$; the first excited state $n = 1$ is odd and has a node at the origin; the state $n = 2$ is even with two nodes.
+In general $φ_(n)$ has parity $(-1)^n$, $n$ simple zeros, and $n + 1$ maxima of $abs(φ_(n))^2$ in the classically allowed region.
+The probability density of a stationary state is time independent, in agreement with #link(<prop:stationary-properties>)[*Time Dependence of an Energy Eigenstate*], and its current vanishes because $φ_(n)$ can be chosen real, in agreement with #link(<prop:stationary-current>)[*Current of a Stationary State*].
+
+The classical ensemble of an oscillator with energy $E$ has amplitude $A = sqrt(2 E/(m omega^2))$ and position $x(t) = A cos(omega t + phi)$.
+The particle spends more time near the turning points, where its speed is small, and less time near the origin, where its speed is maximal.
+Over one period $T = 2 pi/omega$, the probability of finding the particle in $dif x$ is twice the transit time divided by $T$; with $θ = omega t + phi$ and $dif x = -A sin θ dif θ$, this yields
+#eq[$
+  rho_"cl"(x) = cases(
+    (1)/(pi sqrt(A^2 - x^2)) & "for" abs(x) < A,
+    0 & "otherwise"
+  )
+$] <eq:ho-classical-density>
+The density diverges at the turning points as $(A - abs(x))^(-1/2)$, but the divergence is integrable because $integral_0^A dif x/sqrt(A^2 - x^2) = pi/2$.
+
+#example(name: "Probability outside the turning point of the ground state")[
+  For $n = 0$, the turning point is $a_0 = l$ and the density is $abs(φ_0(x))^2 = (pi l^2)^(-1/2) e^(-x^2/l^2)$.
+  The probability of finding the particle in the classically forbidden region is therefore
+  $
+    P(abs(x) > l) = (2)/(sqrt(pi)) integral_1^oo e^(-u^2) dif u approx 0.157,
+  $
+  where the substitution $u = x/l$ was used.
+  About $15.7%$ of the ground-state probability lies outside the classically allowed region; the tail is a direct consequence of the Gaussian decay and has no classical analogue.
+] <ex:ho-forbidden-tail>
+
+For large $n$ the quantum density oscillates rapidly between the turning points, while the classical density @eq:ho-classical-density varies smoothly except near the turning points.
+Averaging $abs(φ_(n)(x))^2$ over an interval that contains many oscillations, or measuring with a resolution coarser than the local wavelength, yields the classical envelope $rho_"cl"(x)$ in the sense of distributions.
+The quantum peaks become dense and their envelope approaches the classical $(A^2 - x^2)^(-1/2)$ profile; near the turning points the finite quantum peaks replace the integrable classical singularity over a layer of width comparable with the local oscillation wavelength.
+The energy spacing $E_(n+1) - E_n = planck omega$ is constant, so the relative spacing $planck omega/E_n$ tends to zero as $n -> oo$; moreover the adjacent transition frequency $(E_(n+1) - E_n)/planck = omega$ equals the classical oscillation frequency, which is the spectral content of the correspondence principle of *The Quantum Hypothesis* and *The Classical Limit: Ehrenfest Theorem*.
+The matrix elements @eq:ho-x-matrix select precisely $n -> n plus.minus 1$, so the dipole transitions of the oscillator occur at the classical frequency $omega$.
+
 // ==========================================================================
 // References (参考文献)
 // ==========================================================================
