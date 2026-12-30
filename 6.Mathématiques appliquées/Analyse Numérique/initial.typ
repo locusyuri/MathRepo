@@ -6469,4 +6469,536 @@ The chapter constructed the Euler family and Runge–Kutta methods as one-step m
 The convergence theory identified consistency and zero-stability as the two properties that make a method converge, and the order of the local truncation error as the order of the global error.
 The next chapter turns to the behaviour at a fixed step size, where stability rather than consistency decides whether a method is usable.
 
+= Stability, Stiff Equations and Boundary Value Problems // 稳定性、刚性方程与边值问题
+
+#counter(math.equation).update(0)
+
+The previous chapter studied numerical methods for the initial value problem as $h -> 0$.
+It left two questions open.
+The first is what happens at a fixed step size: a method that converges may still produce a growing numerical solution when $h$ is too large.
+The second is how to solve a boundary value problem, where conditions are imposed at both ends of the interval and no initial slope is given.
+
+The first question is answered by absolute stability.
+On the model equation $y' = lambda y$ the numerical solution is multiplied by a factor $R(h lambda)$ at each step, and the method is usable only when this factor has modulus at most one.
+The set of admissible $z = h lambda$ is the stability region of the method.
+For a stiff equation the eigenvalues of the problem have very different magnitudes, and the step size of an explicit method is restricted by the largest one; the backward differentiation formulas are designed for this situation.
+
+The second question leads to boundary value problems.
+The shooting method turns a boundary condition at $b$ into an equation for the missing initial slope, solved by Newton's method of *Nonlinear Equations* while each trial integration is done by the Runge–Kutta method of *Runge–Kutta Methods*.
+The finite difference method replaces the derivatives by central differences and produces a tridiagonal linear system, solved by the Thomas algorithm of *Tridiagonal Systems and Thomas Algorithm*, or a nonlinear system solved by Newton's method.
+The chapter closes with cubic spline collocation, which returns to *Cubic Splines*, and with Sturm–Liouville eigenvalue problems, discretized into symmetric tridiagonal eigenvalue problems of *Eigenvalue Problems*.
+
+== Absolute Stability and Stability Regions // 绝对稳定性与稳定域
+
+Convergence concerns the limit $h -> 0$ with the final time fixed.
+At a fixed positive $h$, the error of a convergent method may still grow from step to step, and the reason is already visible on the simplest equation.
+
+#definition(name: "Stability Function")[
+  Consider the test equation $y' = lambda y$, $lambda in bb(C)$, and a one-step method @eq:one-step-method with increment function $Phi$.
+  Applying the method to $y' = lambda y$ gives
+  #eq[$
+    y_(n+1) = R(z) y_n, quad z = h lambda,
+  $] <eq:stability-function>
+  where the function $R$ is the *stability function* of the method.
+] <def:stability-function>
+
+For the methods of *One-Step Methods: Euler Family* and *Runge–Kutta Methods* the stability functions are:
+
+#tex-table(
+  ([Method], [$R(z)$], [Stability region]),
+  ([Explicit Euler], [$1 + z$], [$abs(1 + z) <= 1$]),
+  ([Implicit Euler], [$1/(1 - z)$], [$abs(1 - z) >= 1$]),
+  ([Trapezoidal], [$(1 + z/2)/(1 - z/2)$], [$Re z <= 0$]),
+  ([RK4], [$1 + z + z^2/2 + z^3/6 + z^4/24$], [$abs(R(z)) <= 1$]),
+)
+
+The RK4 stability function is the fourth-degree truncation of $e^z$; for an explicit $s$-stage Runge–Kutta method, $R$ is a polynomial of degree at most $s$.
+
+#definition(name: "Absolute Stability")[
+  A one-step method is *absolutely stable* for a given $z = h lambda$ if $abs(R(z)) <= 1$.
+  The set
+  #eq[$
+    S = {z in bb(C) : abs(R(z)) <= 1}
+  $] <eq:absolute-stability>
+  is its *stability region*.
+  For a linear multistep method @eq:linear-multistep, absolute stability at $z$ means that every root $xi$ of
+  $
+    rho(xi) - z sigma(xi) = 0
+  $
+  satisfies $abs(xi) <= 1$, and every root with $abs(xi) = 1$ is simple.
+] <def:absolute-stability>
+
+For $Re lambda < 0$ the exact solution decays; absolute stability is the requirement that the numerical solution does not grow.
+The boundary of $S$ is the curve $abs(R(z)) = 1$ for one-step methods, and the root locus $z = rho(xi)/sigma(xi)$ with $abs(xi) = 1$ for multistep methods.
+The next two definitions isolate the methods that work for every stable eigenvalue without a restriction on $h$.
+
+#definition(name: "A-Stability")[
+  A method is *A-stable* if its stability region contains the closed left half-plane $Re z <= 0$.
+] <def:a-stability>
+
+#definition(name: "L-Stability")[
+  An A-stable method is *L-stable* if in addition $R(z) -> 0$ as $abs(z) -> oo$ with $Re z <= 0$; for a multistep method the amplification factor is required to tend to zero.
+] <def:l-stability>
+
+Implicit Euler is A- and L-stable.
+The trapezoidal method is A-stable but not L-stable, since $R(z) -> -1$ along the negative real axis.
+
+#note(title: "A-stability versus L-stability")[
+  On $y' = lambda y$ with $z = -100$, implicit Euler gives $R(-100) = 1/101 approx 0.0099$, so a fast transient is damped in one step.
+  The trapezoidal method gives $R(-100) = -0.9608$, so the amplitude barely decays and changes sign at every step: the method is stable but oscillatory.
+  This is why L-stability is the stronger requirement for very stiff problems, where the solution should decay to a slow manifold instead of oscillating around it.
+]
+
+#theorem(name: "Stability Region of Explicit Methods")[
+  Let $R$ be a polynomial of degree at least one.
+  Then the set ${z : abs(R(z)) <= 1}$ is bounded.
+  In particular no explicit Runge–Kutta method is A-stable, and for explicit Euler the real stability interval is $-2 <= h lambda <= 0$.
+] <thm:explicit-stability-region>
+
+#proof[
+  A nonconstant polynomial tends to infinity in modulus as $abs(z) -> oo$, so $abs(R(z)) <= 1$ can hold only on a bounded set.
+  For explicit Euler $R(z) = 1 + z$, and $abs(1 + z) <= 1$ is the closed disk with centre $-1$ and radius $1$, whose intersection with the real axis is $[-2, 0]$.
+  The stability function of an explicit $s$-stage Runge–Kutta method is a polynomial in $z$ of degree at most $s$, so the same argument applies.
+]
+
+For a real negative eigenvalue $lambda < 0$, explicit Euler therefore requires $h <= 2 slash abs(lambda)$.
+Implicit Euler and the trapezoidal method are A-stable and have no such restriction; their accuracy still degrades when $h lambda$ is large.
+
+#theorem(name: "Dahlquist's Second Barrier")[
+  An A-stable linear multistep method has order at most $2$.
+  Among the A-stable linear multistep methods of order $2$, the trapezoidal method has the smallest error constant.
+] <thm:dahlquist-second-barrier>
+
+The theorem is the second of Dahlquist's barriers; its proof is a root-locus analysis of $rho(xi) - z sigma(xi)$ and is not reproduced here.
+The barrier applies to linear multistep methods only.
+
+#note(title: "Implicit Runge–Kutta methods and the second barrier")[
+  Implicit Runge–Kutta methods are not linear multistep methods and are not subject to the order barrier.
+  The Gauss–Legendre collocation methods with $s$ stages are implicit Runge–Kutta methods of order $2s$ and are A-stable.
+  They reach high order at the price of a fully coupled system of stages, which is solved by Newton's method and a linear solve at every step.
+]
+
+#figure(
+  image("img/stability-regions.svg", width: 82%),
+  caption: [Stability regions in the complex $z = h lambda$ plane for four methods: (a) explicit Euler, the disk $abs(1 + z) <= 1$; (b) implicit Euler, the exterior of the disk $abs(1 - z) <= 1$; (c) trapezoidal method, the left half-plane; (d) RK4, the set $abs(R(z)) <= 1$. The shaded part is the stability region.],
+) <fig:stability-regions>
+
+== Stiff Equations and BDF Methods // 刚性方程与 BDF 方法
+
+A problem is stiff when its solution is smooth on the scale of interest but the Jacobian has eigenvalues of very large magnitude, so explicit methods are forced to take tiny steps.
+
+#definition(name: "Stiff Equation")[
+  The initial value problem $y' = f(t, y)$ is *stiff* on $[t_0, T]$ if the eigenvalues $lambda_i$ of the Jacobian $(partial f)/(partial y)$ along the solution have negative real parts and the *stiffness ratio*
+  #eq[$
+    (max_i abs(Re lambda_i))/(min_i abs(Re lambda_i))
+  $] <eq:stiff-ratio>
+  is large.
+  The solution varies on a scale much slower than the reciprocal of the largest $abs(Re lambda_i)$.
+] <def:stiff-equation>
+
+For a linear system $y' = A y$ the ratio uses the eigenvalues of $A$; for a nonlinear problem the Jacobian may vary with $t$, and the ratio is taken over the interval.
+The definition is operational: there is no sharp threshold separating stiff from non-stiff problems, and the practical test is whether an explicit method is forced to use a step far smaller than accuracy requires.
+
+#example(name: "Explicit Euler on a stiff equation")[
+  For
+  $
+    y' = -100(y - cos t) - sin t, quad y(0) = 1,
+  $
+  the exact solution is $y(t) = cos t$, and the Jacobian is $-100$.
+  Explicit Euler is stable only for $h <= 2 slash 100 = 0.02$.
+  With $h = 0.021$ the method oscillates with growing amplitude and gives $y(1) approx 0.52342$ instead of $cos 1 approx 0.54030$.
+  With $h = 0.03$ the oscillation is violent; the step size is dictated by stability, not by the accuracy needed for $cos t$.
+  Implicit Euler, being A-stable, has no such restriction: with $h = 0.1$ its error at $t = 1$ is $2.88 times 10^(-4)$.
+] <ex:stiff-explicit>
+
+The backward differentiation formulas replace the derivative at $t_(n+1)$ by the derivative of the polynomial interpolating the recent values of $y$.
+
+#definition(name: "Backward Differentiation Formula")[
+  A *$k$-step backward differentiation formula* (BDF) has the form
+  #eq[$
+    sum_(j=0)^k alpha_j y_(n+1-j) = h beta f(t_(n+1), y_(n+1)),
+  $] <eq:bdf>
+  where the coefficients are determined by differentiating at $t_(n+1)$ the interpolating polynomial of degree $k$ through the values $y_(n+1), y_n, dots.c, y_(n-k+1)$.
+] <def:bdf>
+
+The coefficients of the BDF methods up to $k = 6$ are:
+
+#tex-table(
+  ([$k$], [$alpha_0$], [$alpha_1$], [$alpha_2$], [$alpha_3$], [$alpha_4$], [$alpha_5$], [$alpha_6$], [$beta$]),
+  ([$1$], [$1$], [$-1$], [ ], [ ], [ ], [ ], [ ], [$1$]),
+  ([$2$], [$3 slash 2$], [$-2$], [$1 slash 2$], [ ], [ ], [ ], [ ], [$1$]),
+  ([$3$], [$11 slash 6$], [$-3$], [$3 slash 2$], [$-1 slash 3$], [ ], [ ], [ ], [$1$]),
+  ([$4$], [$25 slash 12$], [$-4$], [$3$], [$-4 slash 3$], [$1 slash 4$], [ ], [ ], [$1$]),
+  ([$5$], [$137 slash 60$], [$-5$], [$5$], [$-10 slash 3$], [$5 slash 4$], [$-1 slash 5$], [ ], [$1$]),
+  ([$6$], [$147 slash 60$], [$-6$], [$15 slash 2$], [$-20 slash 3$], [$15 slash 4$], [$-6 slash 5$], [$1 slash 6$], [$1$]),
+)
+
+The $k = 1$ formula is implicit Euler, and the $k = 2$ formula is
+$
+  3/2 y_(n+1) - 2 y_n + 1/2 y_(n-1) = h f(t_(n+1), y_(n+1)).
+$
+
+#theorem(name: "Properties of the BDF Methods")[
+  The $k$-step BDF method has order $k$.
+  It is zero-stable for $k <= 6$ and not zero-stable for $k >= 7$.
+  It is A-stable only for $k = 1, 2$; for $k = 3, 4, 5, 6$ it is $A(alpha)$-stable with angles about $86$, $73$, $52$ and $18$ degrees respectively.
+  The methods with $k = 1, 2$ are L-stable.
+] <thm:bdf-properties>
+
+#proof[
+  Let $p$ be the interpolating polynomial of degree $k$ through $y(t_(n+1)), y(t_n), dots.c, y(t_(n-k+1))$.
+  By the derivative form of the interpolation error, $y'(t_(n+1)) - p'(t_(n+1)) = O(h^k)$ for $y in C^(k+1)$.
+  Since @eq:bdf sets $p'(t_(n+1)) = f(t_(n+1), y_(n+1))$, the local truncation error is $O(h^k)$ and the order is $k$.
+
+  The zero-stability statement is the root condition for the polynomial $rho$ of each method: it holds for $k <= 6$ and fails at $k = 7$, where a root crosses the unit circle.
+  The A-stability statement follows by checking the boundary $z = rho(e^(i theta))/sigma(e^(i theta))$: it contains the left half-plane for $k = 1, 2$ and leaves it for $k >= 3$, leaving a sector $A(alpha)$ whose opening is the quoted angle.
+  For $k = 1, 2$ the amplification factors tend to zero as $abs(z) -> oo$ with $Re z <= 0$, which is L-stability.
+]
+
+#example(name: "BDF2 on the stiff problem")[
+  For the problem of #link(<ex:stiff-explicit>)[*Explicit Euler on a stiff equation*], BDF2 with $y_1$ from one implicit Euler step gives:
+  #tex-table(
+    ([$h$], [Implicit Euler error], [BDF2 error]),
+    ([$1 slash 10$], [$2.88 times 10^(-4)$], [$2.64 times 10^(-5)$]),
+    ([$1 slash 20$], [$1.41 times 10^(-4)$], [$6.79 times 10^(-6)$]),
+    ([$1 slash 40$], [$6.94 times 10^(-5)$], [$1.72 times 10^(-6)$]),
+  )
+  The BDF2 errors fall by about $4$ when $h$ is halved, confirming the second order, while the implicit Euler errors fall by about $2$.
+] <ex:bdf2-stiff>
+
+#figure(
+  image("img/stiff-solutions.svg", width: 92%),
+  caption: [The stiff equation $y' = -100(y - cos t) - sin t$, $y(0) = 1$, with exact solution $cos t$ (black). Explicit Euler at $h = 0.03$ (blue) oscillates with growing amplitude, while implicit Euler at $h = 0.1$ (red) and BDF2 at $h = 0.1$ (green) follow the exact solution.],
+) <fig:stiff-solutions>
+
+#note(title: "Newton iteration for BDF")[
+  BDF is implicit: @eq:bdf is an equation for $y_(n+1)$.
+  Write $G(y) = sum_(j=0)^k alpha_j y_(n+1-j) - h beta f(t_(n+1), y)$, with the terms $j >= 1$ known.
+  Newton's method solves $G(y) = 0$ with the Jacobian $alpha_0 I - h beta (partial f)/(partial y)(t_(n+1), y)$, and each iteration requires a linear solve of size $m$, done by the LU factorization of *LU and Cholesky Factorizations*.
+  This is the multivariate Newton method of *Systems of Nonlinear Equations* applied inside every step.
+  In stiff problems the Jacobian changes slowly, so a simplified Newton method that reuses one LU factorization over several steps is often used.
+]
+
+== Shooting Methods for BVPs // 边值问题的打靶法
+
+The initial value problem determines the solution from a state at one point.
+A boundary value problem prescribes values at both ends, and the initial slope is unknown; shooting guesses the slope, integrates, and adjusts the guess until the far boundary is matched.
+
+#definition(name: "Two-Point Boundary Value Problem")[
+  A *two-point boundary value problem* asks for $y in C^2[a, b]$ such that
+  #eq[$
+    y'' = f(t, y, y'), quad a <= t <= b, quad y(a) = alpha, quad y(b) = beta.
+  $] <eq:two-point-bvp>
+  The values $alpha$ and $beta$ are the boundary data.
+] <def:two-point-bvp>
+
+Consider first the linear problem
+$
+  y'' = p(t) y' + q(t) y + r(t), quad y(a) = alpha, quad y(b) = beta.
+$
+
+#definition(name: "Linear Shooting")[
+  *Linear shooting* writes the solution as $y = u + c v$, where $u$ solves
+  $
+    u'' = p u' + q u + r, quad u(a) = alpha, quad u'(a) = 0,
+  $
+  and $v$ solves the homogeneous problem
+  $
+    v'' = p v' + q v, quad v(a) = 0, quad v'(a) = 1.
+  $
+] <def:linear-shooting>
+
+#proposition(name: "Linear Shooting Formula")[
+  If $v(b) != 0$, then the solution of the linear boundary value problem is
+  #eq[$
+    y(t) = u(t) + (beta - u(b))/(v(b)) v(t).
+  $] <eq:linear-shooting>
+] <prop:linear-shooting>
+
+#proof[
+  By linearity, $y = u + c v$ satisfies $y'' = p y' + q y + r$ for every constant $c$.
+  The boundary condition at $a$ is $y(a) = u(a) + c v(a) = alpha + 0 = alpha$.
+  The condition at $b$ is $u(b) + c v(b) = beta$, which gives $c = (beta - u(b))/v(b)$.
+  Uniqueness of the boundary value problem then identifies this function as the solution.
+]
+
+If $v(b) = 0$, the boundary value problem is either unsolvable or non-unique; this is the numerical counterpart of the Fredholm alternative of *Équation Différentielle Ordinaire*.
+
+#example(name: "Linear shooting for a second-order problem")[
+  For
+  $
+    y'' = -y, quad y(0) = 1, quad y(pi/2) = 2,
+  $
+  the exact solution is $y(t) = cos t + 2 sin t$.
+  The two initial value problems give $u = cos t$ and $v = sin t$, so $c = (2 - cos(pi/2))/sin(pi/2) = 2$.
+  With RK4 at $h = pi/20$ the computed ratio is $c approx 1.99999418$, and halving $h$ reduces the error by about $16$, as #link(<thm:rk4-order>)[*Order of the Classical Runge–Kutta Method*] predicts.
+] <ex:linear-shooting>
+
+For a nonlinear problem $y'' = f(t, y, y')$ the solution is not linear in the initial slope, so the matching condition becomes a nonlinear equation.
+
+#definition(name: "Nonlinear Shooting")[
+  *Nonlinear shooting* replaces the boundary value problem by the initial value problem
+  $
+    y'' = f(t, y, y'), quad y(a) = alpha, quad y'(a) = s,
+  $
+  whose solution $y(t; s)$ depends on the parameter $s$, and solves the scalar equation
+  $
+    F(s) = y(b; s) - beta = 0.
+  $
+] <def:nonlinear-shooting>
+
+#proposition(name: "Newton's Method for Nonlinear Shooting")[
+  Let $y(t; s)$ be the solution of the initial value problem above and let $z = (partial y)/(partial s)$.
+  Then $z$ solves the *variational equation*
+  #eq[$
+    z'' = f_y(t, y, y') z + f_(y')(t, y, y') z', quad z(a) = 0, quad z'(a) = 1,
+  $] <eq:variational-equation>
+  and $F'(s) = z(b; s)$.
+  Newton's iteration for $F(s) = 0$ is therefore
+  #eq[$
+    s_(k+1) = s_k - (y(b; s_k) - beta)/(z(b; s_k)).
+  $] <eq:shooting-newton>
+] <prop:nonlinear-shooting-newton>
+
+#proof[
+  Set $z = (partial y)/(partial s)$.
+  Differentiating $y'' = f(t, y, y')$ with respect to $s$ and using $z' = (partial^2 y)/(partial t partial s)$ gives
+  $
+    z'' = f_y(t, y, y') z + f_(y')(t, y, y') z',
+  $
+  and the initial conditions $y(a; s) = alpha$, $y'(a; s) = s$ give $z(a) = 0$ and $z'(a) = 1$, which is @eq:variational-equation.
+  Differentiating $F(s) = y(b; s) - beta$ gives $F'(s) = z(b; s)$, and Newton's formula of #link(<def:newton-method>)[*Newton's Method*] gives @eq:shooting-newton.
+  Since $F$ is smooth, the local quadratic convergence of #link(<thm:newton-convergence>)[*Local Quadratic Convergence of Newton's Method*] applies as long as $z(b; s_k) != 0$.
+]
+
+In practice $y$ and $z$ are integrated together as the four-dimensional first-order system $(y, y', z, z')$ of *Systems of ODEs and Higher-Order Equations*, using the Runge–Kutta method of *Runge–Kutta Methods*; each Newton iteration costs one such integration.
+
+#example(name: "Nonlinear shooting for $y'' = 2 y^3$")[
+  The problem
+  $
+    y'' = 2 y^3, quad y(1) = 1, quad y(2) = 1/2
+  $
+  has the exact solution $y(t) = 1/t$, since $y'' = 2/t^3 = 2 y^3$.
+  Here $f_y = 6 y^2$ and $f_(y') = 0$, so the variational equation is $z'' = 6 y^2 z$.
+  Starting from $s_0 = -3/2$ and integrating $(y, y', z, z')$ by RK4 with $h = 0.05$, Newton's iteration gives
+  #tex-table(
+    ([$k$], [$s_k$], [$F(s_k)$]),
+    ([$0$], [$-1.5000000000$], [$-6.795 times 10^(-1)$]),
+    ([$1$], [$-0.9458533720$], [$8.551 times 10^(-2)$]),
+    ([$2$], [$-0.9989815886$], [$1.581 times 10^(-3)$]),
+    ([$3$], [$-1.0000007943$], [$5.426 times 10^(-7)$]),
+    ([$4$], [$-1.0000011444$], [$6.4 times 10^(-14)$]),
+  )
+  and $y(2; s_4) = 0.5000000000$; the exact slope is $s = -1$.
+] <ex:nonlinear-shooting>
+
+#note(title: "Multiple shooting")[
+  A single shooting integration over a long interval can amplify perturbations and lose accuracy, because the initial value problem may be unstable even when the boundary value problem is well conditioned.
+  *Multiple shooting* divides $[a, b]$ into subintervals, guesses the state at each interface, integrates independently on each subinterval, and imposes continuity of the state at the interfaces together with the boundary conditions.
+  The resulting system is block tridiagonal and is solved by Newton's method; it is the bridge between shooting and the finite difference method of the next section.
+]
+
+== Finite Difference Methods for BVPs // 边值问题的有限差分法
+
+The shooting method reduces a boundary value problem to a sequence of initial value problems.
+The finite difference method discretizes the differential equation directly at interior grid points and solves one linear or nonlinear system for all values at once.
+
+Let $t_i = a + i h$ with $h = (b - a)/(n + 1)$ for $i = 0, 1, dots.c, n + 1$, so that $t_0 = a$ and $t_(n+1) = b$.
+The unknowns are $y_i approx y(t_i)$ for $i = 1, dots.c, n$, and the central difference approximations are
+#eq[$
+  y''(t_i) approx (y_(i+1) - 2 y_i + y_(i-1))/h^2, quad y'(t_i) approx (y_(i+1) - y_(i-1))/(2 h),
+$] <eq:central-differences-bvp>
+with truncation errors $O(h^2)$ by the difference quotient expansions of *Numerical Differentiation*.
+
+#definition(name: "Finite Difference Method for a Linear BVP")[
+  Consider the linear boundary value problem
+  $
+    y'' = p(t) y' + q(t) y + r(t), quad y(a) = alpha, quad y(b) = beta.
+  $
+  The *finite difference method* substitutes @eq:central-differences-bvp into the equation at $t_i$ and drops the truncation error, giving
+  #eq[$
+    -(1 + h/2 p_i) y_(i-1) + (2 + h^2 q_i) y_i - (1 - h/2 p_i) y_(i+1) = -h^2 r_i
+  $] <eq:fd-bvp-scheme>
+  for $i = 1, dots.c, n$, with $y_0 = alpha$, $y_(n+1) = beta$ and $p_i = p(t_i)$, $q_i = q(t_i)$, $r_i = r(t_i)$.
+] <def:finite-difference-bvp>
+
+#proposition(name: "Tridiagonal System of the Finite Difference Method")[
+  With $y = (y_1, dots.c, y_n)^"T"$, @eq:fd-bvp-scheme is the $n times n$ tridiagonal system $A y = b$ whose diagonal entries are $2 + h^2 q_i$, subdiagonal entries are $-(1 + h/2 p_i)$, superdiagonal entries are $-(1 - h/2 p_i)$, and
+  $
+    b_1 = -h^2 r_1 + (1 + h/2 p_1) alpha, quad b_i = -h^2 r_i quad (2 <= i <= n - 1), quad b_n = -h^2 r_n + (1 - h/2 p_n) beta.
+  $
+] <prop:fd-bvp-system>
+
+When $abs(h p_i) <= 2$ the sum of the moduli of the off-diagonal entries in row $i$ is $(1 + h p_i/2) + (1 - h p_i/2) = 2$, while the diagonal is $2 + h^2 q_i >= 2$ for $q_i >= 0$.
+The matrix is then irreducibly diagonally dominant, and the system is solved in $O(n)$ operations by the Thomas algorithm of *Tridiagonal Systems and Thomas Algorithm*.
+
+#theorem(name: "Convergence of the Finite Difference Method")[
+  Let $p, q, r in C[a, b]$, $q(t) >= 0$, and let $y in C^4[a, b]$ solve the boundary value problem.
+  Then for all sufficiently small $h$ the system @eq:fd-bvp-scheme is nonsingular and
+  $
+    max_(1 <= i <= n) abs(y(t_i) - y_i) <= C h^2,
+  $
+  where $C$ depends on $p, q, r, y$ and $[a, b]$ but not on $h$.
+] <thm:fd-bvp-convergence>
+
+#proof[
+  Let $e_i = y(t_i) - y_i$ with $e_0 = e_(n+1) = 0$, and let $tau_i = (A y(t) - b)_i slash h^2$.
+  Expanding $y(t_(i-1))$ and $y(t_(i+1))$ about $t_i$ and using $y'' = p y' + q y + r$ gives $tau_i = O(h^2)$ uniformly in $i$.
+  Hence $A e = h^2 tau$.
+
+  For $q >= 0$ and $h max abs(p) <= 2$ the matrix $A$ has positive diagonal, non-positive off-diagonal entries and weakly diagonally dominant rows, with strict dominance in the boundary rows; it is an M-matrix, and its inverse satisfies $||A^{-1}||_oo <= C slash h^2$ with $C$ independent of $h$ (for $q = 0$ the constant is $(b - a)^2 slash 8$).
+  Therefore
+  $
+    max_i abs(e_i) <= ||A^{-1}||_oo h^2 max_i abs(tau_i) <= C slash h^2 times h^2 times O(h^2) = O(h^2).
+  $
+]
+
+#example(name: "Finite differences for $y'' = y$")[
+  The boundary value problem
+  $
+    y'' = y, quad y(0) = 0, quad y(1) = 1
+  $
+  has the exact solution $y(t) = sinh t slash sinh 1$.
+  Here $p = 0$, $q = 1$, $r = 0$, so the scheme is
+  $
+    -y_(i-1) + (2 + h^2) y_i - y_(i+1) = 0,
+  $
+  a tridiagonal system with diagonal $2 + h^2$ and off-diagonal entries $-1$.
+  #tex-table(
+    ([$h$], [Maximum error]),
+    ([$1 slash 10$], [$4.42 times 10^(-5)$]),
+    ([$1 slash 20$], [$1.11 times 10^(-5)$]),
+    ([$1 slash 40$], [$2.76 times 10^(-6)$]),
+  )
+  Halving $h$ divides the error by about $4$, confirming the second order of #link(<thm:fd-bvp-convergence>)[*Convergence of the Finite Difference Method*].
+] <ex:fd-bvp>
+
+#note(title: "Nonlinear difference equations")[
+  For a nonlinear boundary value problem $y'' = f(t, y, y')$, substituting @eq:central-differences-bvp into the equation gives a system of $n$ nonlinear equations
+  $
+    F_i(y_1, dots.c, y_n) = 0, quad i = 1, dots.c, n,
+  $
+  where $F_i$ involves $y_(i-1)$, $y_i$ and $y_(i+1)$.
+  Newton's method of *Systems of Nonlinear Equations* solves it, and the Jacobian is tridiagonal with rows proportional to $1 + h/2 f_(y')$, $-2 - h^2 f_y$, $1 - h/2 f_(y')$.
+  Each Newton iteration therefore costs $O(n)$ operations with the Thomas algorithm of *Tridiagonal Systems and Thomas Algorithm*, after $O(n)$ evaluations of $f$ and its derivatives.
+  The initial guess can be the solution of the linearized problem or a coarse-grid solution.
+]
+
+#note(title: "Neumann and Robin conditions")[
+  If a derivative condition such as $y'(a) = gamma$ is prescribed instead of $y(a) = alpha$, the ghost value $y_(-1)$ is introduced and the central difference $y'(a) approx (y_1 - y_(-1))/(2 h) = gamma$ expresses $y_(-1)$ in terms of $y_1$.
+  Substituting it into the difference equation at $t_0$ eliminates the ghost value and keeps the scheme second order.
+  A Robin condition $y'(a) = kappa (y(a) - alpha)$ is treated in the same way.
+  The matrix remains tridiagonal, with a modified first or last row; diagonal dominance and the $O(h^2)$ estimate persist under the same sign conditions.
+]
+
+Shooting produces the solution one initial value solve at a time and is natural when the problem is well conditioned and a good initial slope is available.
+Finite differences solve for all node values simultaneously and are more robust for unstable shooting problems, at the cost of a linear system of size $n$.
+
+== Spline Methods and Eigenvalue BVPs // 样条方法与边值特征值问题
+
+Cubic splines were introduced in *Cubic Splines* as interpolants with continuous second derivatives.
+The same construction gives a collocation method for boundary value problems, and the finite difference idea applied to an eigenvalue problem turns the differential operator into a symmetric tridiagonal matrix.
+
+#definition(name: "Cubic Spline Collocation")[
+  Let $S$ be the natural cubic spline with knots $t_i = a + i h$, values $y_i = S(t_i)$ with $y_0 = alpha$ and $y_(n+1) = beta$, and second derivatives $M_i = S''(t_i)$ with $M_0 = M_(n+1) = 0$.
+  *Cubic spline collocation* requires the moment equations
+  #eq[$
+    h^2/6 (M_(i-1) + 4 M_i + M_(i+1)) = y_(i+1) - 2 y_i + y_(i-1)
+  $] <eq:spline-moment>
+  and the collocation conditions
+  #eq[$
+    M_i = f(t_i, y_i, (y_(i+1) - y_(i-1))/(2 h) + h/12 (M_(i-1) - M_(i+1)))
+  $] <eq:spline-collocation>
+  for $i = 1, dots.c, n$.
+] <def:spline-collocation>
+
+#proposition(name: "Banded System of Spline Collocation")[
+  For a linear $f(t, y, y') = p(t) y' + q(t) y + r(t)$, the equations @eq:spline-moment and @eq:spline-collocation form a linear system of size $2 n$ whose matrix is banded with a bandwidth independent of $n$; eliminating the $M_i$ leaves a banded system of size $n$.
+  For a nonlinear $f$, Newton's method produces a banded Jacobian at each iteration, so each iteration costs $O(n)$ operations.
+] <prop:spline-collocation-system>
+
+#proof[
+  Both equations couple only index $i$ with $i - 1$ and $i + 1$.
+  Ordering the unknowns as $(y_1, M_1, dots.c, y_n, M_n)$ therefore gives a banded matrix with bandwidth at most $3$.
+  Substituting the $M_i$ from @eq:spline-collocation into @eq:spline-moment eliminates the $M_i$ and preserves the band structure.
+]
+
+#note(title: "Spline collocation versus finite differences")[
+  Spline collocation produces a continuous, twice differentiable approximation rather than values at the nodes only, and its equations have a larger bandwidth than the three-term difference scheme of *Finite Difference Methods for BVPs*.
+  The moment equations are the same ones used to construct the interpolating spline of *Cubic Splines*; the only new ingredient is the collocation condition $M_i = f(t_i, y_i, S'(t_i))$.
+  Natural end conditions are convenient but introduce the artificial condition $S''(a) = S''(b) = 0$; clamped or not-a-knot end conditions avoid it when derivative information is available.
+]
+
+The next boundary value problem is linear but contains an unknown parameter.
+
+#eq[$
+  -y''(x) + q(x) y(x) = lambda y(x), quad a <= x <= b, quad y(a) = y(b) = 0.
+$] <eq:sl-problem>
+
+The Sturm–Liouville theory of *Équation Différentielle Ordinaire* states that the eigenvalues are real and simple, form an increasing sequence $lambda_1 < lambda_2 < dots.c$ tending to infinity, and that the eigenfunctions are orthogonal in $L^2(a, b)$.
+Those results are quoted; the numerical problem is to approximate the first eigenvalues and eigenfunctions by a finite matrix problem.
+
+#definition(name: "Finite Difference Sturm–Liouville Problem")[
+  With $x_i = a + i h$, $h = (b - a)/(n + 1)$, and $q_i = q(x_i)$, the central difference discretization of @eq:sl-problem is
+  #eq[$
+    (1/h^2)(-v_(i-1) + (2 + h^2 q_i) v_i - v_(i+1)) = lambda v_i, quad i = 1, dots.c, n,
+  $] <eq:discrete-sl>
+  with $v_0 = v_(n+1) = 0$.
+  In matrix form this is the symmetric tridiagonal eigenvalue problem $A v = lambda v$, where $A$ has diagonal entries $(2 + h^2 q_i)/h^2$ and off-diagonal entries $-1/h^2$.
+] <def:discrete-sl-problem>
+
+Since $A$ is symmetric tridiagonal, its eigenvalues can be computed by the QR algorithm of *The QR Algorithm* or by the Jacobi method of *Jacobi Method for Symmetric Matrices*, and the eigenvectors approximate the eigenfunctions at the grid points.
+
+#proposition(name: "Eigenvalues of the Discrete Laplacian")[
+  For $q = 0$, the matrix $A$ of @eq:discrete-sl has the eigenvalues
+  $
+    lambda_j^((h)) = 4/h^2 sin^2((j pi)/(2(n + 1))), quad j = 1, dots.c, n,
+  $
+  with eigenvectors $v_j = (sin((j pi i)/(n + 1)))_(i=1)^n$.
+] <prop:discrete-laplacian-eigenvalues>
+
+#proof[
+  Set $theta = j pi/(n + 1)$ and $v_i = sin(i theta)$, so that $v_0 = 0$ and $v_(n+1) = sin(j pi) = 0$.
+  The identity $sin((i - 1)theta) + sin((i + 1)theta) = 2 sin(i theta) cos theta$ gives
+  $
+    -v_(i-1) + 2 v_i - v_(i+1) = 2(1 - cos theta) v_i = 4 sin^2(theta/2) v_i,
+  $
+  and dividing by $h^2$ gives the stated eigenvalue.
+  The vectors $v_j$ are nonzero and orthogonal, so they form an eigenbasis.
+]
+
+#theorem(name: "Convergence of the Difference Eigenvalues")[
+  Let $q in C[a, b]$ and let $lambda_j$ be a simple eigenvalue of @eq:sl-problem.
+  For fixed $j$ and $h -> 0$ the corresponding eigenvalue $lambda_j^((h))$ of @eq:discrete-sl satisfies
+  $
+    abs(lambda_j^((h)) - lambda_j) = O(h^2).
+  $
+] <thm:sl-fd-convergence>
+
+#proof[
+  For $q = 0$ and $[a, b] = [0, pi]$ the eigenvalues of @eq:sl-problem are $j^2$ and #link(<prop:discrete-laplacian-eigenvalues>)[*Eigenvalues of the Discrete Laplacian*] gives $lambda_j^((h)) = 4/h^2 sin^2(j pi h/2)$ with $h = pi/(n + 1)$; expanding $sin^2$ gives $j^2 + O(h^2)$ for fixed $j$.
+  For general $q$ and $[a, b]$, the matrix $A$ is the central difference discretization of the Sturm–Liouville operator, whose truncation error is $O(h^2)$; the perturbation of a simple eigenvalue is bounded by the norm of the perturbation, which yields the same $O(h^2)$ estimate.
+]
+
+#example(name: "Eigenvalues of $-y'' = lambda y$ on $[0, pi]$")[
+  For $q = 0$, $a = 0$ and $b = pi$, the exact eigenvalues are $lambda_k = k^2$ with eigenfunctions $sin(k x)$.
+  With $h = pi/(n + 1)$ the discrete eigenvalues of #link(<prop:discrete-laplacian-eigenvalues>)[*Eigenvalues of the Discrete Laplacian*] are:
+  #tex-table(
+    ([$h$], [$lambda_1^((h))$], [$lambda_2^((h))$], [$lambda_3^((h))$]),
+    ([$pi slash 10$], [$0.991802$], [$3.870125$], [$8.353217$]),
+    ([$pi slash 20$], [$0.997946$], [$3.967209$], [$8.834678$]),
+    ([$pi slash 40$], [$0.999486$], [$3.991782$], [$8.958440$]),
+  )
+  The errors for $lambda_1$ are $8.20 times 10^(-3)$, $2.05 times 10^(-3)$ and $5.14 times 10^(-4)$, falling by about $4$ when $h$ is halved; the same factor appears for $lambda_2$ and $lambda_3$, with larger constants for the higher modes.
+] <ex:sl-eigenvalues>
+
+#note(title: "Spectral pollution")[
+  The estimate $O(h^2)$ holds for fixed $j$ as $h -> 0$.
+  For a mode whose wavelength is comparable to $h$, that is $j = O(1 slash h)$, the error is of the same order as the eigenvalue itself: the discrete eigenvalue is bounded by $4 slash h^2$ while the continuous one grows like $j^2$.
+  The discrete spectrum therefore resolves only the first $o(1 slash h)$ modes; higher modes are polluted by the discretization, and a finer grid or a higher-order method is needed to resolve them.
+]
+
+The chapter closes the numerical study of differential equations.
+The first two sections explained when a method is usable at a fixed step size and why stiff problems require implicit formulas such as BDF; the last three solved boundary value problems by shooting, finite differences and spline collocation, with eigenvalue problems reduced to symmetric tridiagonal eigenvalue problems.
+
 #bibliography("references.bib", title: "References", full: true)
