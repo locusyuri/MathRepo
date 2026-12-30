@@ -5103,6 +5103,309 @@ A mixed spin state is represented by a point inside the sphere, with the pure st
 Spin is independent of the spatial degrees of freedom in the nonrelativistic description; a particle of spin $s$ has a wave function valued in a $(2s+1)$-component spinor space, and the full Hilbert space is the tensor product of the spatial and spin spaces.
 The spin magnetic moment and its coupling to external fields are the subject of *Spin Precession and Magnetic Resonance*.
 
+== Spin Precession and Magnetic Resonance // 自旋进动与磁共振
+
+A spin magnetic moment couples to an external magnetic field in exactly the same way as the orbital moment of *Orbital Magnetic Moment and the Normal Zeeman Effect*, but with a different gyromagnetic ratio.
+The resulting two-level Hamiltonian produces the precession of the spin and, when a transverse oscillating field matches the level splitting, the phenomenon of magnetic resonance.
+
+The spin magnetic moment operator is
+#eq[$
+  hat(bold(mu))_s = - g_s (e)/(2 m_e) hat(bold(S)),
+$] <eq:spin-magnetic-moment>
+where the dimensionless *spin g factor* is
+#eq[$
+  g_s approx 2.002319
+$] <eq:spin-g-factor>
+in close agreement with the value $g_s = 2$ predicted by the Dirac equation of *The Dirac Equation*; the tiny difference $g_s - 2 approx 2.3 times 10^(-3)$ is the anomalous magnetic moment explained by quantum electrodynamics and measured to high precision in *Dirac Matrices, Spinors and Spin*.
+The orbital relation of Chapter 9 has $g_L = 1$ by comparison; the factor of approximately two for the spin is the source of the anomalous Zeeman effect.
+For a spin-$1/2$ electron the possible magnetic moments along a given axis are
+#eq[$
+  mu_(s,z) = - g_s mu_B m_s = minus.plus (g_s)/(2) mu_B approx minus.plus mu_B, quad m_s = plus.minus (1)/(2).
+$] <eq:spin-magnetic-moment-z>
+
+Put the electron in a uniform magnetic field $bold(B) = B bold(z)$.
+The spin-dependent part of the Hamiltonian is
+#eq[$
+  hat(H)_s = - hat(bold(mu))_s dot bold(B) = (g_s mu_B B)/(planck) hat(S)_z = omega_s hat(S)_z,
+$] <eq:spin-zeeman-hamiltonian>
+with the *spin precession frequency*
+#eq[$
+  omega_s = (g_s mu_B B)/(planck) = (g_s e B)/(2 m_e).
+$] <eq:spin-precession-frequency>
+For $g_s = 2$ this is $omega_s = e B/m_e = 2 omega_L$, twice the orbital Larmor frequency @eq:larmor-frequency.
+The energy eigenstates are $|↑⟩$ and $|↓⟩$, with eigenvalues
+#eq[$
+  E_↑ = plus (1)/(2) planck omega_s, quad E_↓ = - (1)/(2) planck omega_s, quad E_↑ - E_↓ = planck omega_s = g_s mu_B B.
+$] <eq:spin-zeeman-levels>
+Note that the state $|↑⟩$ has the higher energy for the electron: its magnetic moment is antiparallel to the spin and therefore antiparallel to the field, giving a positive energy $-bold(mu)_s dot bold(B)$.
+
+Take an initial spinor described by the Bloch angles $(θ, φ)$ as in @eq:spinor-bloch.
+Since $|↑⟩$ and $|↓⟩$ are energy eigenstates, each component acquires its phase $e^(-"i" E t/planck)$:
+#eq[$
+  chi(t) = mat(delim: "(", cos(θ/2) e^(-"i" omega_s t/2); sin(θ/2) e^("i" φ) e^("i" omega_s t/2)) = e^(-"i" omega_s t/2) mat(delim: "(", cos(θ/2); sin(θ/2) e^("i"(φ + omega_s t))).
+$] <eq:spin-time-evolution>
+The global phase is unobservable, so the state at time $t$ has the same polar angle $θ$ and azimuthal angle $φ + omega_s t$: the Bloch vector rotates about the field direction with angular velocity $omega_s$.
+Accordingly,
+#eq[$
+  ⟨hat(bold(S))⟩(t) = (planck)/(2) (sin θ cos(φ + omega_s t), sin θ sin(φ + omega_s t), cos θ).
+$] <eq:spin-precession-bloch>
+The longitudinal component $⟨S_z⟩$ is constant, while the transverse components precess at $omega_s$; this is the quantum version of the classical Larmor precession of a magnetic moment, with the spin value $g_s approx 2$.
+
+#proposition(name: "Spin Precession in a Uniform Magnetic Field")[
+  For an electron spin coupled to a uniform magnetic field $bold(B) = B bold(z)$ by @eq:spin-zeeman-hamiltonian, the energy eigenstates are $|↑⟩$ and $|↓⟩$ with the splitting @eq:spin-zeeman-levels.
+  A general initial spinor with Bloch angles $(θ, φ)$ evolves according to @eq:spin-time-evolution; its Bloch vector preserves $θ$ and precesses about $bold(B)$ at the frequency @eq:spin-precession-frequency, as expressed by @eq:spin-precession-bloch.
+] <prop:spin-precession>
+
+#proof(name: "of spin precession")[
+  The Hamiltonian @eq:spin-zeeman-hamiltonian is $omega_s hat(S)_z$; the states $|↑⟩$ and $|↓⟩$ are its eigenstates with the eigenvalues @eq:spin-zeeman-levels because $hat(S)_z|↑⟩ = planck/2|↑⟩$ and $hat(S)_z|↓⟩ = -planck/2|↓⟩$.
+  Expanding the initial state in this basis and multiplying each component by the corresponding phase factor gives @eq:spin-time-evolution.
+  Comparing with the Bloch parametrisation @eq:spinor-bloch, the replaced azimuth $φ + omega_s t$ and unchanged $θ$ imply @eq:spin-precession-bloch, which is a rotation about the $z$-axis at constant angular frequency $omega_s$.
+]
+
+Magnetic resonance occurs when a small oscillating transverse field is added to the static field:
+#eq[$
+  bold(B)(t) = B bold(z) + B_1 cos(omega t) bold(x).
+$] <eq:resonance-field>
+The spin-dependent perturbation is
+#eq[$
+  hat(H)_1(t) = - hat(bold(mu))_s dot bold(B)_1(t) = (g_s mu_B B_1)/(planck) cos(omega t) hat(S)_x = (1)/(2) g_s mu_B B_1 cos(omega t) hat(sigma)_x.
+$] <eq:resonance-hamiltonian>
+The perturbation connects $|↑⟩$ and $|↓⟩$ because $hat(sigma)_x|↑⟩ = |↓⟩$ and $hat(sigma)_x|↓⟩ = |↑⟩$.
+The transition probability is largest when the driving frequency matches the level splitting,
+#eq[$
+  planck omega = E_↑ - E_↓ = planck omega_s = g_s mu_B B, quad "i.e." quad omega = omega_s.
+$] <eq:magnetic-resonance-condition>
+At resonance the spin undergoes *Rabi oscillations* between $|↑⟩$ and $|↓⟩$ with angular frequency
+#eq[$
+  Omega_R = (g_s mu_B B_1)/(2 planck)
+$] <eq:rabi-frequency>
+in the rotating-wave approximation; out of resonance the oscillations are faster and have smaller amplitude, and the time-dependent perturbation treatment is given in *Time-Dependent Perturbation Theory and Radiation*.
+The linearly polarised field $cos(omega t) bold(x)$ is the sum of two counter-rotating circular components; near resonance the component rotating in the same sense as the spin precession drives the transition, while the counter-rotating component averages out.
+
+This resonance principle is the basis of both electron spin resonance and nuclear magnetic resonance.
+In electron spin resonance the magnetic moment is the electron Bohr magneton and the resonance frequency is approximately $28 upright("GHz")$ per tesla; in nuclear magnetic resonance the relevant moment is the nuclear magnetic moment, smaller by the mass ratio $m_e/m_p$, so the resonance lies in the radiofrequency range.
+
+#example(name: "Electron spin resonance and proton NMR frequencies")[
+  For an electron spin with $g_s approx 2$,
+  $
+    nu_s = (omega_s)/(2 π) = (g_s mu_B B)/(2 π planck) approx 28.0 upright("GHz") dot (B)/(1 upright("T"));
+  $
+  at $B = 0.34 upright("T")$ the frequency is about $9.5 upright("GHz")$, the X-band of electron spin resonance.
+  For a proton the nuclear gyromagnetic ratio is $gamma_p/(2 π) approx 42.58 upright("MHz") dot upright("T")^(-1)$; thus at $B = 1.5 upright("T")$ the proton resonance frequency is about $63.9 upright("MHz")$, and at $3 upright("T")$ it is about $127.7 upright("MHz")$, in the radiofrequency range.
+  The ratio of the electron and proton resonance frequencies at the same field reflects the ratio of the magnetic moments, which is of order $10^3$ because of the much larger proton mass.
+] <ex:nmr-esr-frequencies>
+
+In nuclear magnetic resonance and magnetic resonance imaging the sample is placed in a strong static field, and a radiofrequency pulse at the resonance frequency tips the nuclear magnetisation away from the field.
+After the pulse the transverse magnetisation precesses and decays with characteristic relaxation times $T_1$ and $T_2$, inducing a detectable signal.
+In MRI additional magnetic field gradients make the resonance frequency depend on spatial position, so the detected NMR signal can be reconstructed into an image with contrast determined by the proton density and relaxation times.
+The nuclear spin and nuclear magnetic moment are treated in *Nuclear Spin and Magnetic Moments*; here the essential quantum mechanism is the two-level resonance @eq:magnetic-resonance-condition shared with the electron spin.
+
+== Addition of Angular Momenta // 角动量耦合
+
+When a system has two angular momenta — for example the orbital momentum and spin of an electron, or the spins of two electrons — the Hilbert space is the tensor product of the two angular-momentum spaces, and the total angular momentum is the sum of the two operators.
+The product basis and the coupled basis are related by Clebsch–Gordan coefficients; this section establishes the addition rule and applies it to spin-$1/2$ particles and to spin-orbit coupling.
+
+#definition(name: "Total Angular Momentum of a Composite System")[
+  Let $hat(bold(J))_1$ and $hat(bold(J))_2$ act on independent factors of a Hilbert space and satisfy two commuting copies of the angular-momentum algebra.
+  The total angular momentum is
+  #eq[$
+    hat(bold(J)) = hat(bold(J))_1 + hat(bold(J))_2.
+  $] <eq:total-angular-momentum>
+] <def:total-angular-momentum>
+
+Because the two factors commute, the total components satisfy the same algebra @eq:angular-commutators:
+#eq[$
+  [hat(J)_i, hat(J)_j] = "i" planck ε_(i j k) hat(J)_k, quad hat(J)^2 = sum_i hat(J)_i hat(J)_i.
+$] <eq:total-angular-commutation>
+The four operators $hat(J)_1^2$, $hat(J)_2^2$, $hat(J)^2$ and $hat(J)_z$ commute pairwise and form a complete set of commuting observables for the two angular momenta.
+There are two natural orthonormal bases.
+
+The *uncoupled basis* diagonalises $hat(J)_1^2$, $hat(J)_2^2$, $hat(J)_(1,z)$ and $hat(J)_(2,z)$:
+#eq[$
+  |j_1 j_2; m_1 m_2⟩ = |j_1 m_1⟩ |j_2 m_2⟩, quad m_1 = -j_1, dots, j_1, quad m_2 = -j_2, dots, j_2.
+$] <eq:uncoupled-basis>
+Its dimension is $(2 j_1 + 1)(2 j_2 + 1)$.
+The *coupled basis* diagonalises $hat(J)_1^2$, $hat(J)_2^2$, $hat(J)^2$ and $hat(J)_z$:
+#eq[$
+  hat(J)^2 |j_1 j_2; J M⟩ = planck^2 J(J + 1) |j_1 j_2; J M⟩, quad hat(J)_z |j_1 j_2; J M⟩ = planck M |j_1 j_2; J M⟩.
+$] <eq:coupled-basis>
+
+#proposition(name: "Addition Rule for Two Angular Momenta")[
+  For two angular momenta with quantum numbers $j_1$ and $j_2$, the total angular momentum quantum number takes the values
+  #eq[$
+    J = abs(j_1 - j_2), abs(j_1 - j_2) + 1, dots, j_1 + j_2,
+  $] <eq:angular-addition-rule>
+  and for each $J$ the magnetic quantum number takes the $2 J + 1$ values $M = -J, dots, J$.
+  The dimensions agree:
+  #eq[$
+    sum_(J = abs(j_1 - j_2))^(j_1 + j_2) (2 J + 1) = (2 j_1 + 1)(2 j_2 + 1).
+  $] <eq:angular-addition-dimension>
+] <prop:angular-addition>
+
+#proof(name: "of the angular-momentum addition rule")[
+  In the uncoupled basis the state $|j_1, j_1⟩|j_2, j_2⟩$ has the maximal magnetic quantum number $M = j_1 + j_2$ and is annihilated by $hat(J)_+ = hat(J)_(1,+) + hat(J)_(2,+)$, because each term annihilates the highest-weight state of its factor.
+  It is therefore the highest-weight state of a multiplet with $J = j_1 + j_2$, whose $2(j_1 + j_2) + 1$ states are generated by $hat(J)_-$.
+  Orthogonalising with respect to this multiplet at $M = j_1 + j_2 - 1$ produces a highest-weight state with $J = j_1 + j_2 - 1$; repeating the construction produces multiplets with $J = j_1 + j_2, j_1 + j_2 - 1, dots$ until the lowering stops at $J = abs(j_1 - j_2)$.
+  Below this value no highest-weight state is orthogonal to those already constructed; the dimension identity @eq:angular-addition-dimension confirms that all $(2 j_1 + 1)(2 j_2 + 1)$ product states have been accounted for.
+  The addition rule is therefore @eq:angular-addition-rule.
+]
+
+The change of basis between the uncoupled and coupled bases is given by the Clebsch–Gordan coefficients:
+#eq[$
+  |j_1 j_2; J M⟩ = sum_(m_1 + m_2 = M) ⟨j_1 m_1 j_2 m_2 | J M⟩ |j_1 m_1⟩ |j_2 m_2⟩.
+$] <eq:clebsch-gordan-expansion>
+By convention the coefficients are real and chosen with a standard Condon–Shortley phase; they vanish unless $m_1 + m_2 = M$ and $abs(m_1) <= j_1$, $abs(m_2) <= j_2$, and they obey the orthogonality relations
+#eq[$
+  sum_(m_1,m_2) ⟨j_1 m_1 j_2 m_2 | J M⟩ ⟨j_1 m_1 j_2 m_2 | J' M'⟩ = delta_(J J') delta_(M M').
+$] <eq:cg-orthogonality>
+In practice the coefficients are obtained by starting from the highest-weight state and applying $hat(J)_-$ repeatedly, or from the recursion relations of the ladder operators; the phase and magnitude are fixed by normalisation.
+
+#example(name: "Coupling two spin-1/2 particles")[
+  For $j_1 = j_2 = 1/2$ the addition rule gives $J = 0$ and $J = 1$.
+  The triplet $J = 1$ consists of
+  $
+    |1, 1⟩ = |↑↑⟩, quad |1, 0⟩ = (1)/(sqrt(2))(|↑↓⟩ + |↓↑⟩), quad |1, -1⟩ = |↓↓⟩,
+  $
+  and the singlet $J = 0$ is
+  $
+    |0, 0⟩ = (1)/(sqrt(2))(|↑↓⟩ - |↓↑⟩).
+  $
+  The triplet states are symmetric and the singlet state is antisymmetric under exchange of the two particles.
+  The total spin quantum number $S = 1$ or $S = 0$ labels the triplet and singlet respectively; in a magnetic field the triplet splits into three levels while the singlet remains unshifted.
+] <ex:two-spin-coupling>
+
+For the orbital angular momentum of hydrogen coupled to the electron spin, $j_1 = ℓ$ and $j_2 = 1/2$, so the total angular momentum is
+#eq[$
+  j = ℓ + 1/2 quad "or" quad j = ℓ - 1/2,
+$] <eq:hydrogen-total-j>
+with the second value absent when $ℓ = 0$.
+In the coupled basis the states are $|n, ℓ, j, m_j⟩$ with $m_j = -j, dots, j$; the magnetic quantum numbers satisfy $m_j = m_ℓ + m_s$, and the Clebsch–Gordan expansion reads
+#eq[$
+  |j = ℓ + 1/2, m_j⟩ = sqrt((ℓ + m_j + 1/2)/(2 ℓ + 1)) |m_ℓ = m_j - 1/2, ↑⟩ + sqrt((ℓ - m_j + 1/2)/(2 ℓ + 1)) |m_ℓ = m_j + 1/2, ↓⟩,
+$] <eq:cg-l-plus>
+#eq[$
+  |j = ℓ - 1/2, m_j⟩ = -sqrt((ℓ - m_j + 1/2)/(2 ℓ + 1)) |m_ℓ = m_j - 1/2, ↑⟩ + sqrt((ℓ + m_j + 1/2)/(2 ℓ + 1)) |m_ℓ = m_j + 1/2, ↓⟩.
+$] <eq:cg-l-minus>
+For $ℓ = 0$ only the $j = 1/2$ state exists, with $m_j = plus.minus 1/2$.
+
+The coupling of orbital and spin angular momenta also determines the spin-orbit interaction.
+Relativistic expansion of the Dirac equation, or a classical estimate of the magnetic field produced by the nucleus in the electron's rest frame, yields an interaction of the form
+#eq[$
+  hat(H)_"SO" = xi(r) hat(bold(L)) dot hat(bold(S)),
+$] <eq:spin-orbit-hamiltonian>
+where the radial coefficient $xi(r)$ is proportional to $(1/r)(dif V)/(dif r)$ and includes the Thomas factor $1/2$; the full derivation is given in *The Non-Relativistic Limit and the Pauli Equation* and *Dirac Matrices, Spinors and Spin*.
+The operators $hat(bold(L))^2$, $hat(bold(S))^2$, $hat(bold(J))^2$ and $hat(J)_z$ commute with $hat(H)_"SO"$, while $hat(L)_z$ and $hat(S)_z$ separately do not; hence $ℓ$, $s = 1/2$, $j$ and $m_j$ are good quantum numbers.
+Using $hat(bold(J))^2 = hat(bold(L))^2 + hat(bold(S))^2 + 2 hat(bold(L)) dot hat(bold(S))$, the eigenvalues of the scalar product are
+#eq[$
+  ⟨hat(bold(L)) dot hat(bold(S))⟩ = (planck^2)/(2)[j(j+1) - ℓ(ℓ+1) - s(s+1)] = cases(
+    (planck^2 ℓ)/(2) & "for" j = ℓ + 1/2,
+    - (planck^2(ℓ+1))/(2) & "for" j = ℓ - 1/2
+  ).
+$] <eq:ls-eigenvalues>
+The two $j$ values therefore split in energy, producing the fine-structure doublet of hydrogen and the alkali doublets such as the sodium $D_1$–$D_2$ pair; the quantitative fine-structure formula is derived in *Fine Structure of Hydrogen*.
+
+#note(title: "Coupling schemes in many-electron atoms")[
+  For several electrons the individual orbital momenta and spins can couple first to total $bold(L)$ and total $bold(S)$, which then couple to $bold(J)$ (Russell–Saunders or LS coupling), or each electron spin can couple to its own orbital momentum to form individual $j_i$ that then couple to $bold(J)$ (jj coupling).
+  LS coupling is appropriate for light atoms where electrostatic interactions dominate the spin-orbit coupling; jj coupling is appropriate for heavy atoms where spin-orbit coupling is strong.
+  Many-electron configurations, Hund's rules and the periodic table are developed in *Electronic Configuration and the Periodic Table*.
+]
+
+== The Anomalous Zeeman Effect // 反常塞曼效应
+
+The orbital magnetic moment of *Orbital Magnetic Moment and the Normal Zeeman Effect* predicted a symmetric Zeeman triplet with a gyromagnetic ratio $g_L = 1$.
+The electron spin has $g_s approx 2$, and an atom with both orbital and spin angular momentum has a total magnetic moment that is not parallel to its total angular momentum; the weak-field splitting is then governed by the Landé $g$ factor and produces the *anomalous Zeeman effect* observed in hydrogen and the alkali atoms.
+
+For an electron with orbital and spin angular momenta, the total magnetic moment operator is
+#eq[$
+  hat(bold(mu)) = - (e)/(2 m_e)(hat(bold(L)) + g_s hat(bold(S))) approx - (mu_B)/(planck)(hat(bold(L)) + 2 hat(bold(S))).
+$] <eq:anomalous-magnetic-moment>
+In a weak magnetic field the Zeeman Hamiltonian
+#eq[$
+  hat(H)_Z = - hat(bold(mu)) dot bold(B) = (mu_B B)/(planck)(hat(L)_z + g_s hat(S)_z) approx (mu_B B)/(planck)(hat(L)_z + 2 hat(S)_z)
+$] <eq:anomalous-zeeman-hamiltonian>
+must be treated inside the degenerate subspace of fixed total angular momentum $bold(J) = bold(L) + bold(S)$.
+The spin-orbit interaction of *Addition of Angular Momenta* couples $bold(L)$ and $bold(S)$ into $bold(J)$; when the fine-structure splitting is large compared with $mu_B B$, the good quantum numbers are $L$, $S$, $J$ and $M_J$, and the perturbation is diagonalised in the coupled basis $|L, S; J, M_J⟩$.
+
+Within a fixed $J$ multiplet the vector operator $bold(L)$ is proportional to $bold(J)$ in its matrix elements, and similarly for $bold(S)$:
+#eq[$
+  ⟨hat(bold(L))⟩ = (⟨hat(bold(L)) dot hat(bold(J))⟩)/(planck^2 J(J + 1)) ⟨hat(bold(J))⟩, quad ⟨hat(bold(S))⟩ = (⟨hat(bold(S)) dot hat(bold(J))⟩)/(planck^2 J(J + 1)) ⟨hat(bold(J))⟩.
+$] <eq:projection-theorem>
+Using $hat(bold(J)) = hat(bold(L)) + hat(bold(S))$ gives
+#eq[$
+  hat(bold(L)) dot hat(bold(J)) = (1)/(2)(hat(J)^2 + hat(L)^2 - hat(S)^2), quad hat(bold(S)) dot hat(bold(J)) = (1)/(2)(hat(J)^2 + hat(S)^2 - hat(L)^2),
+$] <eq:ls-j-identities>
+whose eigenvalues are $planck^2[J(J+1)+L(L+1)-S(S+1)]/2$ and $planck^2[J(J+1)+S(S+1)-L(L+1)]/2$.
+
+#proposition(name: "Landé g Factor and Weak-Field Zeeman Splitting")[
+  In the weak-field regime $mu_B B << Delta E_"fine"$, the first-order Zeeman shift of a level with quantum numbers $L$, $S$, $J$ (with $J != 0$) is
+  #eq[$
+    Delta E_(J, M_J) = g_J mu_B B M_J, quad M_J = -J, -J + 1, dots, J,
+  $] <eq:lande-zeeman-shift>
+  where the *Landé g factor* is
+  #eq[$
+    g_J = g_L (J(J+1) + L(L+1) - S(S+1))/(2 J(J+1)) + g_S (J(J+1) + S(S+1) - L(L+1))/(2 J(J+1)).
+  $] <eq:lande-g-factor>
+  With $g_L = 1$ and $g_S = 2$, this reduces to
+  #eq[$
+    g_J = 1 + (J(J+1) + S(S+1) - L(L+1))/(2 J(J+1)).
+  $] <eq:lande-g-factor-simple>
+] <prop:lande-g>
+
+#proof(name: "of the Landé g factor")[
+  In the weak-field limit the unperturbed Hamiltonian is $hat(H)_0 = hat(H)_"Coulomb" + hat(H)_"SO"$, whose eigenstates are labelled by $L$, $S$, $J$, $M_J$.
+  The Zeeman operator @eq:anomalous-zeeman-hamiltonian is proportional to $hat(L)_z + g_S hat(S)_z$; within the fixed $(L, S, J)$ subspace the projection theorem @eq:projection-theorem expresses the matrix elements of $hat(bold(L))$ and $hat(bold(S))$ as multiples of those of $hat(bold(J))$.
+  Taking the $z$-component and inserting the eigenvalues @eq:ls-j-identities gives
+  $
+    ⟨hat(L)_z + g_S hat(S)_z⟩ = [ (J(J+1)+L(L+1)-S(S+1))/(2 J(J+1)) + g_S (J(J+1)+S(S+1)-L(L+1))/(2 J(J+1)) ] ⟨hat(J)_z⟩,
+  $
+  and putting $⟨hat(J)_z⟩ = planck M_J$ produces @eq:lande-zeeman-shift and @eq:lande-g-factor.
+  For $J = 0$ the denominator vanishes and the first-order Zeeman shift is zero; the level does not split to first order.
+]
+
+Thus the magnetic sublevels are equally spaced with the *effective* spacing $g_J mu_B B$, which differs from one level to another.
+An electric-dipole transition between an upper level $(L', S, J')$ and a lower level $(L, S, J)$ with magnetic quantum numbers $M_J'$ and $M_J$ has frequency
+#eq[$
+  planck omega = planck omega_0 + mu_B B(g_(J') M_J' - g_J M_J), quad omega_0 = (E^0_(J') - E^0_J)/(planck),
+$] <eq:anomalous-zeeman-frequency>
+with the selection rules $Delta M_J = 0, plus.minus 1$, $Delta J = 0, plus.minus 1$ (not $J = 0 -> J' = 0$) and $Delta S = 0$, $Delta L = plus.minus 1$ in the LS-coupling approximation.
+Because $g_(J')$ and $g_J$ are generally different, the allowed transitions produce more than three lines, with spacings and relative intensities that depend on the pair of $J$ values; this is the anomalous Zeeman pattern.
+The normal Zeeman triplet is recovered when $S = 0$ (so $J = L$ and $g_J = 1$) or when the orbital angular momentum is absent; for transitions between singlet states the Landé factors are both one and the triplet @eq:normal-zeeman-triplet is regained.
+
+#example(name: "Landé g factors of the n = 2 hydrogen levels")[
+  For the $2s$ state $L = 0$, $S = 1/2$, so $J = 1/2$ and @eq:lande-g-factor-simple gives $g_J = 2$.
+  For the $2p$ state $L = 1$, $S = 1/2$: the two total angular momenta are $J = 1/2$ and $J = 3/2$.
+  Inserting the values into @eq:lande-g-factor-simple gives
+  $
+    g_(J)(p, 1/2) = 1 + ((3/4) + (3/4) - 2)/(2 dot (3/4)) = 1 - (1)/(3) = (2)/(3),
+  $
+  $
+    g_(J)(p, 3/2) = 1 + ((15/4) + (3/4) - 2)/(2 dot (15/4)) = 1 + (5/2)/(15/2) = (4)/(3).
+  $
+  The $2S_(1/2)$ and $2P_(1/2)$ levels both have $J = 1/2$ but different Landé factors $2$ and $2/3$, which is why transitions such as the Lyman-$alpha$ line split into a characteristic anomalous pattern rather than a simple triplet.
+] <ex:lande-g-n2>
+
+In the opposite limit, $mu_B B >> Delta E_"fine"$, the magnetic field dominates the spin-orbit coupling and $J$ ceases to be a good quantum number.
+The Zeeman term @eq:anomalous-zeeman-hamiltonian is then diagonal in the basis $|m_L, m_S⟩$, with the first-order energy shifts
+#eq[$
+  Delta E_(m_L, m_S) = mu_B B(m_L + g_S m_S) approx mu_B B(m_L + 2 m_S).
+$] <eq:paschen-back-shift>
+This is the *Paschen–Back effect*.
+Because the electric-dipole operator does not act on spin, the strong-field selection rules are $Delta m_S = 0$ and $Delta m_L = 0, plus.minus 1$; the spin-dependent part cancels in the transition energy, so the spectral lines regroup into a normal Zeeman triplet as the field is increased, although the intensities and the detailed level pattern differ from the weak-field limit.
+At intermediate fields neither $J$ nor $(m_L, m_S)$ are exact good quantum numbers, the levels mix and the spectrum shows the full anomalous structure; the perturbation treatment through the weak, intermediate and strong regimes is developed in *The Zeeman Effect*, and the fine-structure splittings that set the crossover field are derived in *Fine Structure of Hydrogen*.
+
+#note(title: "Normal, anomalous and Paschen–Back regimes")[
+  - *Normal Zeeman* ($S = 0$ or orbital-only model): a triplet with spacing $mu_B B$, Landé factor $g_J = 1$.
+  - *Anomalous Zeeman* (weak field, spin present): levels split by $g_J mu_B B M_J$ with Landé factors given by @eq:lande-g-factor; the spectral pattern has more than three components and depends on the $L$, $S$, $J$ values of the two levels.
+  - *Paschen–Back* (strong field): the magnetic field decouples $bold(L)$ and $bold(S)$; the shifts are $mu_B B(m_L + 2 m_S)$ and the pattern approaches the normal triplet.
+  The crossover occurs when $mu_B B$ is comparable with the fine-structure splitting between the $J$ levels, which is of order $alpha^2$ times the Coulomb energy; in hydrogen this corresponds to fields of a few tesla.
+]
+
+The anomalous Zeeman effect was the historical triumph of the spin hypothesis: the $g_s approx 2$ value inferred from the splitting patterns could not be explained by orbital angular momentum alone, and the systematic classification of Zeeman patterns in terms of $L$, $S$ and $J$ provided strong evidence for the vector addition rule of *Addition of Angular Momenta*.
+Together with the fine-structure doublets of the alkali spectra, it showed that the electron must possess the intrinsic spin-$1/2$ degree of freedom introduced in *The Stern-Gerlach Experiment*.
+
+Chapter 10 has introduced spin as an intrinsic two-state angular momentum, represented the spin-$1/2$ operators by the Pauli matrices on spinors and the Bloch sphere, followed the spin precession in a magnetic field together with the resonance principle of NMR and MRI, coupled orbital and spin angular momenta with Clebsch–Gordan coefficients and total $bold(J)$, and derived the Landé $g$ factor and the anomalous Zeeman pattern that distinguishes the weak-field and strong-field regimes.
+The next chapter develops time-independent perturbation theory, which is needed to treat the fine structure and the Zeeman effect quantitatively.
+
 // ==========================================================================
 // References (参考文献)
 // ==========================================================================
