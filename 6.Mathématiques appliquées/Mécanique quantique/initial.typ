@@ -4833,6 +4833,101 @@ The labels $s, p, d, f$ for $ℓ = 0, 1, 2, 3$ are the spectroscopic notation; t
   The complex harmonics $Y_(ℓ)^(m)$ carry a definite $z$-component of angular momentum and have azimuthally symmetric densities; real linear combinations such as $p_x, p_y, p_z$ are convenient for chemical bonding and carry no definite $m$, but span the same degenerate energy level.
 ] <note:hydrogen-electron-cloud>
 
+== Orbital Magnetic Moment and the Normal Zeeman Effect // 轨道磁矩与正常塞曼效应
+
+An electron moving in an atomic orbital is a circulating charge and therefore carries a magnetic dipole moment proportional to its orbital angular momentum.
+In a uniform external magnetic field this moment couples to the field, splits the magnetic sublevels and produces the *normal Zeeman effect*.
+
+For a charge $q$ in a circular orbit of radius $r$ and speed $v$, the current is $I = q v/(2 π r)$ and the enclosed area is $A = π r^2$, so the magnetic moment has magnitude $I A = q v r/2$.
+Since the orbital angular momentum has magnitude $L = m_e v r$, this gives
+#eq[$
+  bold(mu)_L = (q)/(2 m_e) bold(L).
+$] <eq:classical-gyromagnetic-ratio>
+For an electron $q = -e$, so the magnetic moment is antiparallel to the angular momentum:
+#eq[$
+  hat(bold(mu))_L = - (e)/(2 m_e) hat(bold(L)).
+$] <eq:orbital-magnetic-moment>
+The ratio of magnetic moment to angular momentum is the gyromagnetic ratio $-e/(2 m_e)$; the same relation holds for noncircular orbits and for the quantum operator.
+
+The natural unit of atomic magnetic moments is the *Bohr magneton*
+#eq[$
+  mu_B = (e planck)/(2 m_e) approx 9.274 times 10^(-24) "J" dot "T"^(-1) approx 5.788 times 10^(-5) "eV" dot "T"^(-1).
+$] <eq:bohr-magneton>
+For a state $|n, ℓ, m⟩$ the $z$-component of the orbital magnetic moment is
+#eq[$
+  ⟨hat(mu)_(L,z)⟩ = - (e)/(2 m_e) ⟨hat(L)_z⟩ = - mu_B m.
+$] <eq:orbital-magnetic-moment-z>
+The quantum number $m$ therefore measures the projection of the magnetic moment in units of $mu_B$, in addition to its interpretation as the projection of angular momentum in units of $planck$.
+
+Put the atom in a uniform magnetic field $bold(B) = B bold(z)$.
+The interaction Hamiltonian is the Zeeman term
+#eq[$
+  hat(H)_Z = - hat(bold(mu))_L dot bold(B) = (e B)/(2 m_e) hat(L)_z = (mu_B B)/(planck) hat(L)_z.
+$] <eq:zeeman-hamiltonian>
+Since $hat(H)_Z$ is proportional to $hat(L)_z$ and commutes with $hat(L)^2$ as well as with the Coulomb Hamiltonian @eq:coulomb-hamiltonian, the unperturbed eigenstates $|n, ℓ, m⟩$ are also eigenstates of $hat(H)_Z$.
+Within first-order perturbation theory, which is adequate when $mu_B B$ is small compared with the Coulomb energy scale, the energies become
+#eq[$
+  E_(n,ℓ,m)(B) approx E_n + mu_B B m, quad m = -ℓ, -ℓ + 1, dots, ℓ,
+$] <eq:zeeman-shift>
+where $E_n$ is @eq:hydrogen-energies.
+A level of given $ℓ$ is thus split into $2 ℓ + 1$ equally spaced magnetic sublevels separated by $mu_B B$; the $m = 0$ level is unaffected, while the $m > 0$ and $m < 0$ sublevels move up and down symmetrically.
+
+Classically the same coupling produces the *Larmor precession*: the torque $bold(mu)_L times bold(B)$ makes the angular momentum precess about the field direction with angular frequency
+#eq[$
+  omega_L = (e B)/(2 m_e) = (mu_B B)/(planck).
+$] <eq:larmor-frequency>
+In the quantum description the Heisenberg equation for the mean angular momentum is
+#eq[$
+  (dif ⟨hat(bold(L))⟩)/(dif t) = bold(omega)_L times ⟨hat(bold(L))⟩, quad bold(omega)_L = omega_L bold(z),
+$] <eq:larmor-precession>
+which is the operator version of the classical precession.
+The Larmor frequency equals the spacing of the Zeeman sublevels divided by $planck$: $omega_L = mu_B B/planck$.
+
+#proposition(name: "Orbital Magnetic Moment and Normal Zeeman Splitting")[
+  For hydrogen in a uniform magnetic field $bold(B) = B bold(z)$, the orbital magnetic moment operator is @eq:orbital-magnetic-moment and the Zeeman Hamiltonian is @eq:zeeman-hamiltonian.
+  The first-order energy shifts of the states $|n, ℓ, m⟩$ are @eq:zeeman-shift, and an electric-dipole transition between levels with magnetic quantum numbers $m'$ and $m$ has frequency
+  #eq[$
+    omega = omega_0 + omega_(L)(m' - m), quad omega_0 = (E_(n') - E_n)/(planck), quad omega_L = (mu_B B)/(planck),
+  $] <eq:zeeman-transition-frequency>
+  where $E_(n)$ and $E_(n')$ are the unperturbed Coulomb energies.
+  For the allowed magnetic differences $Delta m = m' - m = 0, plus.minus 1$, the line splits into the normal Zeeman triplet
+  #eq[$
+    omega = omega_0 - omega_L, quad omega_0, quad omega_0 + omega_L.
+  $] <eq:normal-zeeman-triplet>
+] <prop:orbital-zeeman>
+
+#proof(name: "of the Zeeman splitting")[
+  The gyromagnetic relation @eq:orbital-magnetic-moment follows from the classical current loop and is preserved by the quantum operator $hat(bold L)$; hence $hat(H)_Z = -(e/(2 m_e)) (hat(L)_z B) = mu_B B hat(L)_z/planck$.
+  Acting on $|n, ℓ, m⟩$, the operator $hat(L)_z$ gives $planck m$, so the first-order energy shift is $Delta E = mu_B B m$.
+  The unperturbed states are degenerate in $m$; because $hat(H)_Z$ is diagonal in the $|n, ℓ, m⟩$ basis, the diagonal elements give the correct first-order splitting without mixing, and the degeneracy is lifted linearly in $B$.
+  The transition frequency follows from the energy difference of the two perturbed levels: $planck(omega - omega_0) = mu_B B(m' - m) = planck omega_(L)(m' - m)$.
+  The electric-dipole selection rules $Delta ℓ = plus.minus 1$ and $Delta m = 0, plus.minus 1$ are derived from the transformation properties of the dipole operator in *Time-Dependent Perturbation Theory and Radiation*; the three values of $Delta m$ give the triplet @eq:normal-zeeman-triplet.
+]
+
+The three components have characteristic polarisations: the $Delta m = 0$ component is linearly polarised parallel to the magnetic field (the $pi$ component), while the $Delta m = plus.minus 1$ components are circularly polarised in the plane perpendicular to the field (the $sigma^+$ and $sigma^-$ components).
+Viewed along the field only the $sigma$ components appear, while viewed perpendicular to the field the $pi$ component is strongest.
+The name *normal* Zeeman effect refers to this simple triplet pattern obtained when the electron spin is neglected or when the relevant levels have zero total spin.
+In hydrogen the electron spin of *Spin* doubles the number of levels and produces the *anomalous Zeeman effect* of *The Anomalous Zeeman Effect*; the systematic weak-field and strong-field treatments are given in *The Zeeman Effect*, and the splitting of the $ℓ$ levels by relativistic corrections is discussed in *Fine Structure of Hydrogen*.
+
+#example(name: "Zeeman splitting in a one-tesla field")[
+  For $B = 1 upright("T")$, the Zeeman energy is
+  $
+    mu_B B approx 5.788 times 10^(-5) upright("eV"),
+  $
+  and the Larmor frequency is
+  $
+    nu_L = (omega_L)/(2 π) = (mu_B B)/(2 π planck) approx 13.996 upright("GHz").
+  $
+  The three components of a normal Zeeman triplet are therefore separated by about $14 upright("GHz")$, an energy interval corresponding to a microwave photon of wavelength about $2.1 upright("cm")$.
+  Compared with an optical transition such as the Balmer $alpha$ line at about $4.6 times 10^(14) upright("Hz")$, the relative splitting is of order $3 times 10^(-5)$, confirming that the Zeeman term is a small perturbation of the Coulomb spectrum at laboratory fields.
+] <ex:zeeman-splitting>
+
+The orbital magnetic moment also provides a direct interpretation of the magnetic quantum number $m$ in the vector model of *Eigenvalues and Spherical Harmonics*: the projection of $bold(L)$ is quantised in units of $planck$, and the magnetic moment is antiparallel to it with projection $-mu_B m$ for the electron.
+The same coupling between angular momentum and a magnetic field governs the precession of magnetisation, the normal Zeeman effect in atomic spectra and the classical Larmor theorem; the spin magnetic moment, which has a gyromagnetic ratio approximately twice as large, is the subject of the next chapter.
+
+Chapter 9 has solved the nonrelativistic Coulomb problem completely: the radial equation yields the principal quantum number and the Bohr energy formula, the Laguerre polynomials provide the radial wave functions, the quantum numbers $n, ℓ, m$ label $n^2$ degenerate bound states, the radial and angular distributions build the electron orbitals, and the orbital magnetic moment produces the Larmor precession and the normal Zeeman triplet.
+The next chapter introduces spin, the intrinsic angular momentum that doubles the degeneracy and resolves the anomalous Zeeman effect.
+
 // ==========================================================================
 // References (参考文献)
 // ==========================================================================
