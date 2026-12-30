@@ -848,6 +848,36 @@ Such a summary is what a norm provides, and the axioms below are exactly the pro
   - $||x + y|| <= ||x|| + ||y||$.
 ] <def:norm>
 
+The Euclidean norm is induced by an inner product, and the geometric language of orthogonal projection rests on the following notions.
+
+#definition(name: "Inner Product Space")[
+  Let $V$ be a real vector space.
+  An *inner product* on $V$ is a map $⟨dot, dot⟩ : V times V -> bb(R)$ such that for all $x, y, z in V$ and $alpha in bb(R)$,
+  - $⟨x, y⟩ = ⟨y, x⟩$;
+  - $⟨alpha x + y, z⟩ = alpha ⟨x, z⟩ + ⟨y, z⟩$;
+  - $⟨x, x⟩ >= 0$, with equality only for $x = 0$.
+  A vector space equipped with an inner product is an *inner product space*, and $||x|| = sqrt(⟨x, x⟩)$ is its induced norm.
+] <def:inner-product-space>
+
+#proposition(name: "Cauchy–Schwarz Inequality")[
+  In an inner product space, for all $x, y$,
+  #eq[$
+    abs(⟨x, y⟩) <= ||x|| ||y||,
+  $] <eq:cauchy-schwarz>
+  with equality if and only if $x$ and $y$ are linearly dependent.
+] <prop:cauchy-schwarz>
+
+#proof[
+  If $y = 0$ both sides vanish.
+  Otherwise, for every $t in bb(R)$,
+  $
+    0 <= ||x - t y||^2 = ||x||^2 - 2 t ⟨x, y⟩ + t^2 ||y||^2.
+  $
+  Taking $t = (⟨x, y⟩)/(||y||^2)$ gives $0 <= ||x||^2 - abs(⟨x, y⟩)^2 slash ||y||^2$, which is @eq:cauchy-schwarz.
+  Equality forces $x - t y = 0$, hence linear dependence.
+]
+
+The general theory of inner product and Hilbert spaces belongs to *Analyse Fonctionnelle*; the finite-dimensional theory is developed in *Algèbre Linéaire*.
 The three most used families on $bb(R)^n$ are the following.
 
 #definition(name: "$p$-Norms")[
@@ -1571,6 +1601,90 @@ Evaluating @eq:newton-horner costs $n$ multiplications and $n$ additions, the sa
   With closely spaced nodes and a smooth function the higher divided differences are small differences of small differences, and their computed values consist mostly of noise; this is one reason why interpolation with many clustered nodes is avoided even when the nodes are not equispaced.
 ]
 
+=== Finite Differences and Equidistant Nodes // 差分与等距节点牛顿插值
+
+When the nodes are equally spaced, the divided differences reduce to finite differences, and the Newton formula becomes a sum of binomial coefficients multiplied by successive differences.
+
+#definition(name: "Forward and Backward Differences")[
+  Let $x_i = x_0 + i h$ be equally spaced nodes and $f_i = f(x_i)$.
+  The *forward difference* is $Delta f_i = f_(i+1) - f_i$, and the *backward difference* is $nabla f_i = f_i - f_(i-1)$.
+  Higher differences are defined recursively by
+  #eq[$
+    Delta^k f_i = Delta^(k-1) f_(i+1) - Delta^(k-1) f_i, quad nabla^k f_i = nabla^(k-1) f_i - nabla^(k-1) f_(i-1),
+  $] <eq:finite-difference-recursion>
+  with $Delta^0 f_i = nabla^0 f_i = f_i$.
+] <def:finite-differences>
+
+#proposition(name: "Properties of Finite Differences")[
+  For equally spaced nodes $x_i = x_0 + i h$ with $h != 0$:
+  - the operators $Delta$ and $nabla$ are linear;
+  - the explicit form of the $k$-th forward difference is
+    $
+      Delta^k f_i = sum_(j=0)^k (-1)^(k-j) binom(k, j) f_(i+j),
+    $
+    and $nabla^k f_i = Delta^k f_(i-k)$;
+  - the divided difference and the forward difference are related by
+    #eq[$
+      f[x_i, dots.c, x_(i+k)] = (Delta^k f_i)/(k! h^k).
+    $] <eq:finite-difference-relation>
+] <prop:finite-difference-properties>
+
+#proof[
+  Linearity and the explicit binomial formula follow by induction on $k$ from @eq:finite-difference-recursion.
+  For @eq:finite-difference-relation, the case $k = 0$ is the definition.
+  For $k >= 1$, assume the claim for order $k - 1$ and apply the recursion @eq:divided-difference with the equally spaced nodes:
+  $
+    f[x_i, dots.c, x_(i+k)] = (f[x_(i+1), dots.c, x_(i+k)] - f[x_i, dots.c, x_(i+k-1)])/(k h)
+    = (Delta^k f_i)/(k! h^k),
+  $
+  because $Delta^k f_i = Delta^(k-1) f_(i+1) - Delta^(k-1) f_i$.
+]
+
+#proposition(name: "Newton Forward and Backward Formulas")[
+  Let $f_i = f(x_i)$ on equally spaced nodes $x_i = x_0 + i h$, and let $N_n$ be the interpolating polynomial of degree at most $n$ through $x_0, dots.c, x_n$.
+  With $x = x_0 + s h$,
+  #eq[$
+    N_(n)(x) = sum_(k=0)^n binom(s, k) Delta^k f_0, quad binom(s, k) = (s(s - 1) dots.c (s - k + 1))/(k!).
+  $] <eq:newton-forward>
+  With $x = x_n + s h$, the same polynomial read from the node $x_n$ backward is
+  #eq[$
+    N_(n)(x) = sum_(k=0)^n binom(s + k - 1, k) nabla^k f_n.
+  $] <eq:newton-backward>
+] <prop:newton-forward-backward>
+
+#proof[
+  In @eq:newton-form, replace each divided difference by @eq:finite-difference-relation and write $x - x_j = h(s - j)$.
+  Then
+  $
+    product_(j=0)^(k-1) (x - x_j) = h^k s(s - 1) dots.c (s - k + 1) = h^k k! binom(s, k),
+  $
+  so the term of order $k$ is $binom(s, k) Delta^k f_0$, which is @eq:newton-forward.
+
+  For @eq:newton-backward, order the nodes as $x_n, x_(n-1), dots.c, x_0$.
+  The divided difference $f[x_(n-k), dots.c, x_n] = Delta^k f_(n-k) slash (k! h^k) = nabla^k f_n slash (k! h^k)$, and
+  $
+    product_(j=0)^(k-1) (x - x_(n-j)) = h^k s(s + 1) dots.c (s + k - 1) = h^k k! binom(s + k - 1, k),
+  $
+  which gives @eq:newton-backward.
+]
+
+#example(name: "A forward difference table for $x^3$")[
+  For $f(x) = x^3$ on $x = 0, 1, 2, 3, 4$, the forward differences are
+  #tex-table(
+    ([$x_i$], [$f_i$], [$Delta f_i$], [$Delta^2 f_i$], [$Delta^3 f_i$]),
+    ([$0$], [$0$], [$1$], [$6$], [$6$]),
+    ([$1$], [$1$], [$7$], [$12$], [$6$]),
+    ([$2$], [$8$], [$19$], [$18$], [ ]),
+    ([$3$], [$27$], [$37$], [ ], [ ]),
+    ([$4$], [$64$], [ ], [ ], [ ]),
+  )
+  The third differences are constant and equal to $6 = 3! h^3$, in agreement with @eq:finite-difference-relation for $h = 1$.
+  With $x_0 = 0$, @eq:newton-forward gives
+  $
+    N_4(x) = 0 + binom(x, 1) dot 1 + binom(x, 2) dot 6 + binom(x, 3) dot 6 = x^3.
+  $
+] <ex:finite-difference-table>
+
 == Hermite Interpolation // Hermite 插值
 
 Data often carry more than values: a trajectory comes with velocities, a curve with slopes.
@@ -1778,11 +1892,48 @@ For plotting it is often enough; for anything that involves differentiating the 
   caption: [The same nine nodes and the same function as in the Runge example, interpolated in three ways. The piecewise linear interpolant is continuous and converges, but has corners at every node; the clamped cubic spline is twice continuously differentiable and reproduces the shape of the peak; the interpolating polynomial of degree eight oscillates with an amplitude comparable to the function itself, as the Lebesgue constant predicts. At this mesh the two piecewise methods have comparable maximum error, of order $10^(-2)$; the difference between them is the regularity of the result, and the order of convergence once the mesh is refined.],
 ) <fig:piecewise-vs-spline>
 
-#note(title: "Piecewise Hermite interpolation")[
-  A cheap way to raise the order without leaving the local setting is to use the derivative data as well, exactly as in *Hermite Interpolation*.
-  Piecewise cubic Hermite interpolation on each interval needs $f$ and $f'$ at both ends, is locally determined, and has order four, but it is only once continuously differentiable and it requires derivative data that a table does not usually provide.
-  The cubic spline avoids that requirement by determining the missing derivative values from the interpolation conditions themselves.
+=== Piecewise Cubic Hermite Interpolation // 分段三次埃尔米特插值
+
+Piecewise linear interpolation is continuous but its derivative jumps at every node; including derivative data removes the corners while keeping the interpolation local.
+
+#definition(name: "Piecewise Cubic Hermite Interpolant")[
+  Let $x_0 < dots.c < x_N$ be a grid and suppose that $y_i = f(x_i)$ and $y'_i = f'(x_i)$ are given.
+  The *piecewise cubic Hermite interpolant* $H$ agrees on each interval $[x_i, x_(i+1)]$ with the cubic Hermite interpolant of #link(<def:hermite-interpolation>)[*Hermite Interpolation*] matching $y_i, y'_i, y_(i+1), y'_(i+1)$ at the endpoints.
+  Equivalently, with $h_i = x_(i+1) - x_i$ and $t = (x - x_i)/h_i in [0, 1]$,
+  #eq[$
+    H(x) = y_i (1 - 3 t^2 + 2 t^3) + h_i y'_i (t - 2 t^2 + t^3) + y_(i+1) (3 t^2 - 2 t^3) + h_i y'_(i+1) (t^3 - t^2).
+  $] <eq:piecewise-hermite-formula>
+] <def:piecewise-cubic-hermite>
+
+#theorem(name: "Error of Piecewise Cubic Hermite Interpolation")[
+  Let $f in C^4[a, b]$ with $abs(f^((4))) <= M_4$.
+  Then for $x in [x_i, x_(i+1)]$,
+  #eq[$
+    abs(f(x) - H(x)) <= (M_4)/(4!) (h_i^2/4)^2 = (M_4)/(384) h_i^4 <= (M_4)/(384) h^4.
+  $] <eq:piecewise-hermite-error>
+] <thm:piecewise-hermite-error>
+
+#proof[
+  On $[x_i, x_(i+1)]$ the function $H$ is the Hermite interpolant at the two nodes $x_i, x_(i+1)$.
+  By #link(<thm:hermite-error>)[*Hermite Interpolation Error*],
+  $
+    f(x) - H(x) = (f^((4))(xi_x))/(4!) (x - x_i)^2 (x - x_(i+1))^2.
+  $
+  The product $(x - x_i)^2 (x - x_(i+1))^2$ is maximal at the midpoint $x = (x_i + x_(i+1))/2$, where it equals $(h_i^2 slash 4)^2 = h_i^4 slash 16$.
+  Bounding $abs(f^((4))) <= M_4$ gives @eq:piecewise-hermite-error.
 ]
+
+#example(name: "Piecewise cubic Hermite interpolation of the sine")[
+  For $f(x) = sin x$ on $[0, 1]$ with $N = 8$ subintervals and exact derivatives $cos x$, we have $M_4 = 1$ and @eq:piecewise-hermite-error gives
+  $
+    abs(f(x) - H(x)) <= (1)/(384) (1/8)^4 = 1/1572864 approx 6.4 times 10^(-7),
+  $
+  compared with the bound $1 slash 512 approx 1.95 times 10^(-3)$ of piecewise linear interpolation.
+] <ex:piecewise-hermite-sine>
+
+Because the endpoint values and derivatives match, $H$ is continuously differentiable across the nodes, but it is not necessarily twice differentiable.
+The construction is local, needs no linear system, and has order four; the price is that it requires derivative data that a table usually does not provide.
+The cubic spline of the next section avoids that requirement by determining the missing derivative values from the interpolation conditions themselves.
 
 == Cubic Splines // 三次样条
 
@@ -2597,6 +2748,16 @@ If $A$ itself has condition number $10^8$, the normal equations have condition n
   The two fits differ, and neither is universally correct: the choice must follow the error model of the experiment, not the convenience of the transformation.
 ]
 
+#note(title: "Common fitting models")[
+  The same normal equations apply to any linear family $p(x) = sum_(j=0)^n c_j phi_(j)(x)$.
+  Frequent choices are:
+  - polynomial fit: $phi_(j)(x) = x^j$;
+  - exponential model $y = a e^(b x)$ with $a > 0$: fit $ln y = ln a + b x$;
+  - power-law model $y = a x^b$ with $a > 0$ and $x > 0$: fit $ln y = ln a + b ln x$;
+  - logarithmic model $y = a + b ln x$: fit a straight line to $(ln x_i, y_i)$.
+  Models that are nonlinear in the parameters, such as $y = a + b e^(c x)$, require nonlinear least squares and cannot be reduced to a linear normal system by a change of variables alone.
+]
+
 #figure(
   image("img/least-squares-fit.svg", width: 66%),
   caption: [The least-squares line $y = 0.9 + 1.4x$ through the four data points of the example. The vertical segments are the residuals whose squares are summed; their signs cancel in the fit, but their squares do not.],
@@ -2927,6 +3088,58 @@ The two lowest-order closed formulas are the trapezoidal and Simpson rules.
   The practical remedy is not to raise $n$ but to repeat a low-order rule on small subintervals, which is the subject of the next section.
 ]
 
+=== Convergence and Stability of Quadrature Rules // 求积公式的收敛性与稳定性
+
+The examples above show that a high-order formula need not be reliable; the two properties that decide reliability are convergence and stability.
+
+#definition(name: "Convergence and Stability of Quadrature Rules")[
+  Let $Q_(n)(f) = sum_(i=0)^n A_i^((n)) f(x_i^((n)))$ be a sequence of quadrature rules on $[a, b]$.
+  The sequence *converges* if $Q_(n)(f) -> integral_a^b f$ for every $f in C[a, b]$.
+  It is *stable* if there is a constant $M$ with
+  #eq[$
+    sum_(i=0)^n abs(A_i^((n))) <= M quad "for all" n.
+  $] <eq:quadrature-stability>
+] <def:quadrature-stability>
+
+For a perturbation $delta_i$ of $f(x_i^((n)))$ with $abs(delta_i) <= epsilon$, the change of the computed value is at most $epsilon sum_i abs(A_i^((n)))$.
+Stability is therefore exactly the uniform boundedness of the *Lebesgue constant of the rule* $sum_i abs(A_i^((n)))$.
+
+#proposition(name: "Stability with Positive Weights")[
+  If a quadrature rule has positive weights and integrates constants exactly, then
+  $
+    sum_i abs(A_i) = sum_i A_i = b - a,
+  $
+  so the rule is stable.
+  Composite rules obtained by repeating a positive-weight panel rule are stable as well, since the panel estimates add to $b - a$.
+] <prop:positive-weights-stability>
+
+#proof[
+  The first equality holds because $A_i > 0$, and the second because $Q(1) = integral_a^b 1 = b - a$; a composite rule is a sum of panel rules each of whose weights adds to the panel length.
+]
+
+#theorem(name: "Convergence from Polynomial Exactness and Stability")[
+  Let $Q_n$ be a sequence of quadrature rules on $[a, b]$.
+  Suppose that $Q_(n)(p) -> integral_a^b p$ for every polynomial $p$ (in particular, this holds if the degree of exactness tends to infinity) and that the rules are stable, with $sum_i abs(A_i^((n))) <= M$ for all $n$.
+  Then $Q_(n)(f) -> integral_a^b f$ for every $f in C[a, b]$.
+] <thm:quadrature-convergence>
+
+#proof[
+  Let $epsilon > 0$.
+  By the Weierstrass approximation theorem quoted in *Best Uniform Approximation*, choose a polynomial $p$ with $||f - p||_oo < epsilon slash (3(M + b - a))$.
+  Then for every $n$,
+  $
+    abs(Q_(n)(f) - integral_a^b f) <= abs(Q_(n)(f - p)) + abs(Q_(n)(p) - integral_a^b p) + abs(integral_a^b (p - f))
+    <= M ||f - p||_oo + abs(Q_(n)(p) - integral_a^b p) + (b - a) ||p - f||_oo.
+  $
+  The first and third terms are at most $epsilon slash 3$ each, and the middle term is below $epsilon slash 3$ for all sufficiently large $n$ because $Q_(n)(p) -> integral_a^b p$.
+  Hence $Q_(n)(f) -> integral_a^b f$.
+]
+
+#note(title: "Stability of Newton–Cotes and Gauss rules")[
+  The weights of high-order closed Newton–Cotes rules alternate in sign and their absolute sum grows without bound, so these rules are unstable and, by #link(<thm:quadrature-convergence>)[*Convergence from Polynomial Exactness and Stability*], cannot converge for all continuous functions.
+  The composite low-order rules of the next section repeat positive-weight panel rules and are therefore stable; Gaussian rules are stable as well, because their weights are positive by #link(<prop:gauss-weight-positivity>)[*Positivity of Gaussian Weights*] in *Gaussian Quadrature*.
+]
+
 == Composite Quadrature and Multiple Integrals // 复化求积与多重积分
 
 High-order Newton–Cotes formulas are unstable on general functions, but a low-order rule repeated on small subintervals is both stable and accurate.
@@ -3102,6 +3315,21 @@ For the trapezoidal rule the expansion contains only even powers of $h$.
   where $B_(2r)$ are the Bernoulli numbers.
   The odd powers of $h$ cancel between the two endpoints, so only even powers appear; the constants $a_(2r)$ are the bracketed endpoint differences.
 ]
+
+#proposition(name: "Recursion of the Composite Trapezoidal Rule")[
+  Let $T_n$ be the composite trapezoidal rule @eq:composite-trapezoidal with step $h = (b - a)/n$, and let $T_(2n)$ use step $h/2$.
+  Then
+  #eq[$
+    T_(2n) = 1/2 T_n + h/2 sum_(k=0)^(n-1) f(a + (k + 1/2) h).
+  $] <eq:trapezoidal-recursion>
+] <prop:trapezoidal-recursion>
+
+#proof[
+  In $T_(2n)$ the old nodes $x_i = a + i h$ contribute $(h/2)[1/2 f(x_0) + sum_(i=1)^(n-1) f(x_i) + 1/2 f(x_n)] = 1/2 T_n$.
+  The new nodes are the midpoints $a + (k + 1/2)h$, each with weight $h/2$, which gives the sum.
+]
+
+The recursion computes each refinement from the previous value and the new midpoint values only, so a Romberg table costs one new set of evaluations per row rather than a full recomputation.
 
 #definition(name: "Romberg Integration")[
   Let $h_k = (b - a)/2^k$ and $R_(k,0) = T_(2^k)(f)$ be the composite trapezoidal approximations.
@@ -3379,6 +3607,13 @@ Here the same procedure is studied as an algorithm: how many operations it costs
 
 The procedure is exactly the elimination method of *Algèbre Linéaire*, restricted to the row operations that preserve the upper triangular form, and it is stopped halfway: the reduced row echelon form of Gauss–Jordan elimination is not needed, because back substitution finishes the job once the matrix is triangular.
 
+#note(title: "Gauss–Jordan elimination")[
+  *Gauss–Jordan elimination with partial pivoting* continues the elimination above the pivot as well as below it, so the coefficient block becomes the identity and the augmented block becomes the solution.
+  At step $k$, after partial pivoting, the update @eq:ge-update is applied to all rows $i != k$ rather than only $i > k$, and the pivot row is divided by the pivot.
+  The cost is about $n^3$ operations, compared with $2 n^3 slash 3$ for the elimination of #link(<prop:ge-operation-count>)[*Operation Count of Gaussian Elimination*]; no back substitution is needed, and adjoining the identity to $A$ transforms $(A | I)$ into $(I | A^(-1))$.
+  For a single right-hand side the LU factorization is preferred because it separates the cost of $A$ from that of $b$ and keeps the backward error smaller; Gauss–Jordan is useful when the inverse or the reduced row echelon form is wanted.
+]
+
 The cost is dominated by the elimination, and it is easy to count.
 
 #proposition(name: "Operation Count of Gaussian Elimination")[
@@ -3627,6 +3862,35 @@ No pivoting is needed: every radicand is positive for a positive definite matrix
     L = mat(2, 0, 0; 6, 1, 0; -8, 5, 3), quad L L^"T" = A.
   $
 ] <ex:cholesky-3x3>
+
+#definition(name: "$L D L^T$ Factorization")[
+  Let $A in bb(R)^(n times n)$ be symmetric.
+  A factorization
+  #eq[$
+    A = L D L^"T",
+  $] <eq:ldlt-factorization>
+  with $L$ unit lower triangular and $D = "diag"(d_1, dots.c, d_n)$ diagonal is an *$L D L^"T"$ factorization*, also called the *modified square-root method*.
+] <def:ldlt-factorization>
+
+#proposition(name: "Existence and Formulas for the $L D L^T$ Factorization")[
+  A symmetric matrix $A$ is positive definite if and only if it has an $L D L^"T"$ factorization with $d_j > 0$ for all $j$, and then the factorization is unique.
+  The entries are computed without square roots by
+  #eq[$
+    d_j = a_(j j) - sum_(k=1)^(j-1) l_(j k)^2 d_k, quad
+    l_(i j) = (a_(i j) - sum_(k=1)^(j-1) l_(i k) l_(j k) d_k)/(d_j) quad (i > j).
+  $] <eq:ldlt-formula>
+] <prop:ldlt-factorization>
+
+#proof[
+  If $A = L D L^"T"$ with $D$ positive diagonal, then $A = (L D^(1 slash 2))(L D^(1 slash 2))^"T"$ with $D^(1 slash 2) = "diag"(sqrt(d_1), dots.c, sqrt(d_n))$; this is a Cholesky factorization, so $A$ is positive definite and the factor is unique by #link(<thm:cholesky-existence>)[*Existence and Uniqueness of the Cholesky Factorization*].
+  Conversely, a Cholesky factor $tilde(L)$ gives $D = "diag"(tilde(l)_(11)^2, dots.c, tilde(l)_(n n)^2)$ and $L = tilde(L) D^(-1 slash 2)$, which is unit lower triangular and satisfies $A = L D L^"T"$; uniqueness of $D$ and $L$ follows from that of $tilde(L)$.
+
+  Comparing entries of $A = L D L^"T"$ gives $a_(i j) = sum_(k=1)^(min(i, j)) l_(i k) d_k l_(j k)$.
+  For $i = j$ this gives the formula for $d_j$, and for $i > j$ it gives the formula for $l_(i j)$.
+]
+
+The modified square-root method has the same operation count as the Cholesky factorization and avoids $n$ square roots; it is the preferred form when square roots are expensive or when a symmetric factorization is needed in an elimination algorithm.
+The diagonal entries $d_j$ are the pivots of the elimination without pivoting, and they are positive for a positive definite matrix by Sylvester's criterion of *Algèbre Linéaire*.
 
 #note(title: "Banded matrices and sparse storage")[
   When $A$ is banded, with entries only on the diagonal and $p$ subdiagonals and superdiagonals, the factorization without pivoting preserves the bandwidth: the lower factor has only $p$ subdiagonals and the upper factor only $p$ superdiagonals.
@@ -4866,6 +5130,17 @@ The convergence factor $r = abs(lambda_2 slash lambda_1)$ is small only when the
   and after six iterations $mu_6 approx 4.6177$, with convergence factor about $2.3820 slash 4.6180 approx 0.516$.
 ] <ex:power-method>
 
+#note(title: "Aitken acceleration of the power method")[
+  The Rayleigh quotients of @eq:rayleigh-estimate converge geometrically, with $mu_k - lambda_1 = O(r^k)$ in general and $O(r^(2k))$ when $A$ is symmetric.
+  Applying Aitken's $Delta^2$ extrapolation of #link(<prop:aitken-acceleration>)[*Aitken's Delta-Squared Acceleration*] to three consecutive quotients,
+  $
+    hat(mu)_k = mu_k - (mu_(k+1) - mu_k)^2/(mu_(k+2) - 2 mu_(k+1) + mu_k),
+  $
+  cancels the leading geometric error and leaves $O(r^(2k))$ in the general case and $O(r^(4k))$ in the symmetric case.
+  The same extrapolation can be applied to the component ratios $v_i^((k+1)) slash v_i^((k))$ used in the classical formulation of the power method.
+  The denominator can be small before the quotients enter the asymptotic regime, so the accelerated value is accepted only when it agrees with the unaccelerated one to the expected order.
+]
+
 #example(name: "Inverse power method with a shift")[
   For the same matrix $A = mat(4, 1; 1, 3)$, take the shift $sigma = 2.4$, which is close to the smaller eigenvalue $2.3820$.
   Starting from $v^((0)) = (1, 0)^"T"$, one step of @eq:inverse-iteration gives $v^((1)) approx (-0.5145, 0.8575)^"T"$ with Rayleigh quotient $mu_1 approx 2.38235$, and two steps give $mu_2 approx 2.38196604$, already accurate to eight digits.
@@ -4964,8 +5239,9 @@ which gives $abs(theta) <= pi slash 4$ and avoids cancellation in $c$ and $s$.
   which is diagonal: one rotation produces both eigenvalues.
 ] <ex:jacobi-2x2>
 
-#note(title: "Cyclic and parallel Jacobi")[
-  A *sweep* applies rotations to all $N = n(n-1) slash 2$ pairs in some fixed order; cyclic Jacobi converges as well, and its asymptotic convergence is quadratic.
+#note(title: "Cyclic, threshold and parallel Jacobi")[
+  A *sweep* applies rotations to all $N = n(n-1) slash 2$ pairs in some fixed order; this is the *cyclic Jacobi method*, which converges as well, and its asymptotic convergence is quadratic.
+  A *threshold Jacobi method* skips rotations whose off-diagonal entry $abs(a_(p q))$ is below a given threshold, which reduces the number of rotations with little loss of accuracy; this is the standard improved variant.
   Each rotation changes only rows and columns $p, q$, so it costs $O(n)$ operations; a sweep costs $O(n^3)$, and a few sweeps usually suffice.
   Because rotations with disjoint pairs act on disjoint rows and columns, several can be performed in parallel, which makes Jacobi attractive on parallel computers.
   Compared with the QR algorithm of the next sections, Jacobi is simpler and often more accurate for small matrices, but for large dense matrices the Hessenberg reduction followed by shifted QR is faster.
@@ -5974,10 +6250,50 @@ The order $p$ here is the second meaning of order in *Rates of Convergence*: the
   For systems the same equation is solved by the multivariate Newton method, as described in *Systems of ODEs and Higher-Order Equations*.
 ]
 
+=== Taylor Methods // 泰勒展开法
+
+The Euler family uses only the first derivative at $t_n$; including more terms of the Taylor expansion of $y(t_(n+1))$ about $t_n$ raises the order without evaluating $f$ at interior points.
+
+#definition(name: "Taylor Method of Order $p$")[
+  Let $y in C^(p+1)[t_0, T]$ be the solution of $y' = f(t, y)$.
+  The *Taylor method of order $p$* is the explicit one-step method
+  #eq[$
+    y_(n+1) = y_n + sum_(k=1)^p (h^k)/(k!) y^((k))(t_n),
+  $] <eq:taylor-method>
+  where the derivatives $y^((k))$ are computed along the solution from $y' = f(t, y)$ by the chain rule.
+] <def:taylor-method>
+
+The first derivatives are $y' = f$, $y'' = f_t + f f_y$ and $y''' = f_(t t) + 2 f f_(t y) + f^2 f_(y y) + f_y (f_t + f f_y)$.
+The number of terms grows rapidly with $p$, which is why high-order Taylor methods are seldom used directly.
+
+#proposition(name: "Order of the Taylor Method")[
+  Let $y in C^(p+1)[t_0, T]$ and let $tau_n$ be the local truncation error @eq:local-truncation-error of @eq:taylor-method.
+  Then
+  $
+    tau_n = (h^p)/((p+1)!) y^((p+1))(xi_n) = O(h^p),
+  $
+  so the method has order $p$.
+] <prop:taylor-order>
+
+#proof[
+  Taylor's formula at $t_n$ with remainder gives
+  $
+    y(t_(n+1)) = y(t_n) + sum_(k=1)^p (h^k)/(k!) y^((k))(t_n) + (h^(p+1))/((p+1)!) y^((p+1))(xi_n).
+  $
+  Subtracting $y(t_n)$ and dividing by $h$ gives the stated local truncation error.
+]
+
+#example(name: "Second-order Taylor method")[
+  For $y' = y - t^2 + 1$ we have $y'' = f_t + f f_y = -2 t + y - t^2 + 1$, so the second-order Taylor method is
+  $
+    y_(n+1) = y_n + h(y_n - t_n^2 + 1) + (h^2)/(2)(y_n - t_n^2 - 2 t_n + 1).
+  $
+  The method is explicit and of order $2$ by #link(<prop:taylor-order>)[*Order of the Taylor Method*]; it differs from the improved Euler method of @eq:improved-euler in how the second-order term is formed.
+]
+
 == Runge–Kutta Methods // Runge–Kutta 方法
 
-The Euler family reaches order two at best, and improving the order within one step requires information about the derivatives of $f$ along the solution.
-Taylor methods expand $y(t_(n+1))$ in powers of $h$ and compute $y', y'', dots.c$ from $f$ by the chain rule, which becomes impractical beyond low order.
+The Euler family reaches order two at best, while the Taylor methods of *Taylor Methods* reach order $p$ by evaluating derivatives of $f$ along the solution; computing those derivatives becomes impractical beyond low order.
 Runge–Kutta methods obtain the same effect without derivatives by evaluating $f$ at several auxiliary points inside the step and combining the values with suitable weights.
 
 #definition(name: "Runge–Kutta Method")[
