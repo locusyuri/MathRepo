@@ -4261,6 +4261,7 @@ The same spectrum follows algebraically from the commutation relations of *Angul
   The states with different $m$ at fixed $ℓ$ are degenerate in $hat(L)^2$ and, for any central potential, in the Hamiltonian.
 ] <prop:angular-spectrum>
 
+#block(breakable: false)[
 #proof(name: "of the orbital-angular-momentum spectrum")[
   Since $[hat(L)^2, hat(L)_z] = 0$ by @eq:l2-commutator, Hermitian operators admit a common orthonormal eigenbasis, as in #link(<thm:commuting-observables>)[*Commuting Operators and Common Eigenbasis*]; write the eigenvalues as $planck^2 λ$ and $planck m$.
   In spherical coordinates @eq:lz-spherical gives $hat(L)_z = -"i" planck (partial)/(partial φ)$, so the eigenfunction of $hat(L)_z$ is proportional to $e^("i" m φ)$; single-valuedness under $φ -> φ + 2 π$ forces $m in bb(Z)$.
@@ -4282,6 +4283,7 @@ The same spectrum follows algebraically from the commutation relations of *Angul
   The value $ℓ = m_"max" = abs(m_"min")$ is an eigenvalue of $m$ and is therefore an integer; the allowed $m$ run through $-ℓ, -ℓ + 1, dots, ℓ$, a total of $2 ℓ + 1$ states.
   Applying $hat(L)_+$ to $|ℓ, m⟩$ and $hat(L)_-$ to $|ℓ, m⟩$, the squared norms above give the coefficients in @eq:ladder-angular-plus and @eq:ladder-angular-minus, up to phases that are fixed by the Condon–Shortley convention of @eq:spherical-harmonics-definition.
   The differential equation @eq:polar-equation has regular solutions precisely for these values and realizes every $ℓ$; the explicit solutions are constructed next.
+]
 ]
 
 The algebraic spectrum allows integer $ℓ$ and half-integer $ℓ$; for the orbital angular momentum the single-valuedness of $e^("i" m φ)$ retains only integer $ℓ$.
@@ -4439,6 +4441,107 @@ For $ℓ = 0$ this is particularly simple.
 
 For attractive well potentials the centrifugal barrier produces a family of bound states whose energies increase with $ℓ$ and whose wave functions are suppressed near the origin as $ℓ$ grows.
 In a confined well with a hard wall at $r = a$, the boundary condition becomes $u(a) = 0$, exactly as in a one-dimensional infinite well; this is the content of *Three-Dimensional Wells and Degeneracy*.
+
+== Three-Dimensional Wells and Degeneracy // 三维势阱与简并
+
+A three-dimensional well confines a particle in all directions; the simplest spherical example is the infinite spherical well
+#eq[$
+  V(r) = cases(
+    0 & "for" r < a,
+    +oo & "for" r >= a
+  ).
+$] <eq:spherical-well-potential>
+Inside the well $V = 0$, so the radial equation @eq:radial-u-equation reduces to
+#eq[$
+  - (dif^2 u)/(dif r^2) + (ℓ(ℓ + 1))/(r^2) u = k^2 u, quad k = (sqrt(2 m E))/planck, quad 0 < r < a.
+$] <eq:spherical-well-radial-equation>
+The regular solutions are expressed through the spherical Bessel functions.
+
+#definition(name: "Spherical Bessel Functions")[
+  The *spherical Bessel function* $j_(ℓ)$ of integer order $ℓ >= 0$ is defined by
+  #eq[$
+    j_(ℓ)(x) = (-x)^ℓ (1/x (dif)/(dif x))^ℓ (sin x)/(x).
+  $] <eq:spherical-bessel>
+  In particular $j_(0)(x) = (sin x)/x$ and $j_(1)(x) = (sin x)/(x^2) - (cos x)/x$.
+  The regular solution of @eq:spherical-well-radial-equation is $u(r) = A r j_(ℓ)(k r)$, hence
+  #eq[$
+    R(r) = A j_(ℓ)(k r).
+  $] <eq:spherical-well-radial>
+] <def:spherical-bessel>
+
+The boundary condition at the hard wall is $R(a) = 0$, because the wave function must vanish where the potential becomes infinite.
+Thus $j_(ℓ)(k a) = 0$: the allowed wave numbers are determined by the positive zeros $x_(ℓ,n)$ of $j_(ℓ)$:
+#eq[$
+  j_(ℓ)(x_(ℓ,n)) = 0, quad k_(ℓ,n) = (x_(ℓ,n))/(a), quad n = 1, 2, 3, dots.c
+$] <eq:spherical-well-zeros>
+The energies are therefore
+#eq[$
+  E_(ℓ,n) = (planck^2 k_(ℓ,n)^2)/(2 m) = (planck^2 x_(ℓ,n)^2)/(2 m a^2), quad n = 1, 2, 3, dots.c
+$] <eq:spherical-well-energies>
+and the complete normalised eigenfunctions are
+#eq[$
+  ψ_(ℓ m n)(r, θ, φ) = N_(ℓ,n) j_(ℓ)((x_(ℓ,n) r)/a) Y_(ℓ)^(m)(θ, φ), quad m = -ℓ, -ℓ + 1, dots, ℓ,
+$] <eq:spherical-well-eigenfunctions>
+where $N_(ℓ,n)$ is fixed by the radial normalisation
+#eq[$
+  abs(N_(ℓ,n))^2 integral_0^a abs(j_(ℓ)((x_(ℓ,n) r)/a))^2 r^2 dif r = 1.
+$] <eq:spherical-well-normalization>
+The integer $n = 1, 2, dots.c$ is the *radial quantum number*; it labels the successive zeros of $j_(ℓ)$ for fixed $ℓ$.
+
+#proposition(name: "Spectrum of the Spherical Infinite Well")[
+  The bound states of the spherical infinite well @eq:spherical-well-potential have energies @eq:spherical-well-energies and eigenfunctions @eq:spherical-well-eigenfunctions, labelled by $n = 1, 2, dots.c$, $ℓ = 0, 1, 2, dots.c$ and $m = -ℓ, dots, ℓ$.
+  Each level with given $(ℓ, n)$ is $2 ℓ + 1$ times degenerate, independently of the value of $ℓ$ and $n$.
+] <prop:spherical-well-spectrum>
+
+#block(breakable: false)[
+#proof(name: "of the spherical-well spectrum")[
+  Inside the well $V = 0$ and the radial equation is @eq:spherical-well-radial-equation.
+  The substitution $u(r) = r j_(ℓ)(k r)$ transforms it into the spherical Bessel equation
+  $
+    x^2 j_(ℓ)''(x) + 2 x j_(ℓ)'(x) + [x^2 - ℓ(ℓ + 1)] j_(ℓ)(x) = 0, quad x = k r,
+  $
+  whose regular solution at $x = 0$ is $j_(ℓ)(x)$ defined by @eq:spherical-bessel; the second solution $y_(ℓ)$ diverges at the origin and is excluded by the boundary condition @eq:radial-u-boundary.
+  Imposing $R(a) = 0$ gives $j_(ℓ)(k a) = 0$, so $k a$ must be one of the positive zeros $x_(ℓ,n)$, which yields @eq:spherical-well-energies.
+  The angular factor is $Y_(ℓ)^(m)(θ, φ)$ because the separation constant must equal $ℓ(ℓ+1)$ for the regular spherical harmonics; the radial normalisation fixes $N_(ℓ,n)$ in @eq:spherical-well-normalization.
+  For fixed $ℓ$ and $n$, the energy @eq:spherical-well-energies does not depend on $m$, while $m$ runs over $2 ℓ + 1$ values; the corresponding eigenfunctions are orthogonal because the spherical harmonics are orthogonal and the radial functions are orthogonal for different zeros of $j_(ℓ)$.
+]
+]
+
+#example(name: "Lowest levels of the spherical infinite well")[
+  In units of $E_0 = planck^2/(2 m a^2)$, the first zeros give:
+  - $(ℓ, n) = (0, 1)$: $x_(0,1) = π$, $E = π^2 E_0 approx 9.87 E_0$, degeneracy $1$;
+  - $(ℓ, n) = (1, 1)$: $x_(1,1) approx 4.4934$, $E approx 20.19 E_0$, degeneracy $3$;
+  - $(ℓ, n) = (2, 1)$: $x_(2,1) approx 5.7635$, $E approx 33.22 E_0$, degeneracy $5$;
+  - $(ℓ, n) = (0, 2)$: $x_(0,2) = 2 π$, $E = 4 π^2 E_0 approx 39.48 E_0$, degeneracy $1$.
+  The ordering interleaves radial and angular excitations: the first excited level is the $ℓ = 1$ state with threefold degeneracy, and the second radial excitation of the $ℓ = 0$ family lies above the first $ℓ = 2$ state.
+] <ex:spherical-well-levels>
+
+The degeneracy in $m$ is not a peculiarity of the infinite well; it is a consequence of rotational symmetry and holds for every central potential.
+
+#proposition(name: "Rotational Degeneracy of Central Potentials")[
+  Let $V(r)$ be a central potential and let $hat(H) = hat(p)^2/(2 m) + V(r)$.
+  Then $hat(H)$ commutes with every component $hat(L)_i$, with $hat(L)^2$ and with $hat(L)_±$.
+  Consequently, if $|n, ℓ, m⟩$ is a bound eigenstate with energy $E_(n ℓ)$, the ladder operators generate the $2 ℓ + 1$ states $|n, ℓ, m'⟩$ with the same energy; each $(n, ℓ)$ level is therefore at least $(2 ℓ + 1)$-fold degenerate.
+] <prop:rotational-degeneracy>
+
+#proof(name: "of rotational degeneracy")[
+  A central potential is invariant under rotations, so the rotation generators $hat(L)_x$, $hat(L)_y$ and $hat(L)_z$ commute with $hat(H)$; equivalently, $hat(L)^2$ is a scalar operator and commutes with $hat(H)$ and with each component.
+  By @eq:angular-ladder-def, $hat(L)_±$ are linear combinations of $hat(L)_x$ and $hat(L)_y$, so they also commute with $hat(H)$.
+  If $hat(H)|n, ℓ, m⟩ = E|n, ℓ, m⟩$, then
+  $
+    hat(H) hat(L)_± |n, ℓ, m⟩ = hat(L)_± hat(H) |n, ℓ, m⟩ = E hat(L)_± |n, ℓ, m⟩,
+  $
+  so $hat(L)_± |n, ℓ, m⟩$ is either zero or an eigenstate with the same energy and magnetic quantum number $m plus.minus 1$.
+  Applying $hat(L)_±$ repeatedly connects all $m' = -ℓ, dots, ℓ$; since these $2 ℓ + 1$ states are linearly independent (they have different eigenvalues of the Hermitian operator $hat(L)_z$), the level is at least $(2 ℓ + 1)$-fold degenerate.
+  The general relation between continuous symmetries and degeneracies is developed in *Rotation Symmetry and Angular Momentum*.
+]
+
+This symmetry degeneracy is protected: any perturbation that preserves spherical symmetry commutes with $hat(L)^2$ and $hat(L)_z$, so it can shift the energy $E_(n ℓ)$ but cannot split the $2 ℓ + 1$ values of $m$.
+Degeneracies between states with different $ℓ$ (or different $n$) are called *accidental* when they occur in a special potential, because a generic central perturbation removes them; the Coulomb potential of *The Hydrogen Atom* has an extra hidden symmetry that produces its $n^2$-fold degeneracy, to be analysed in that chapter.
+Degeneracies can also arise from discrete symmetries, as in a cubic box whose three side lengths are equal; these are not continuous rotational degeneracies, but they are still symmetry-protected within the corresponding discrete symmetry group.
+
+Chapter 8 has developed the quantum theory of central potentials: spherical coordinates separate the three-dimensional Schrödinger equation into a universal angular problem and a radial half-line problem, the algebra of angular momentum quantises $L^2$ and $L_z$, the spherical harmonics provide a complete basis on the sphere, and the radial equation reduces to a one-dimensional problem with a centrifugal barrier whose spherical well exhibits the characteristic $(2ℓ+1)$ rotational degeneracy.
+The next chapter applies this framework to the Coulomb potential and obtains the hydrogen spectrum.
 
 // ==========================================================================
 // References (参考文献)
