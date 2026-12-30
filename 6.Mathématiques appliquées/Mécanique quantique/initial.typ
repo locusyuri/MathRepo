@@ -2942,7 +2942,7 @@ It is convenient to introduce the dimensionless quantities
 #eq[$
   z = k a, quad z_0 = (a sqrt(2 m V_0))/planck, quad κ a = sqrt(z_0^2 - z^2).
 $] <eq:finite-z>
-The parameter $z_0$ measures the depth and width of the well in units of $planck^2/(2 m a^2)$; all bound-state properties depend on $V_0$ and $a$ only through this combination.
+The dimensionless parameter $z_0$ satisfies $z_0^2 = (V_0)/(planck^2/(2 m a^2))$, and all bound-state properties depend on $V_0$ and $a$ only through this combination.
 
 Because the potential is even, every bound state can be chosen to have definite parity.
 The even and odd solutions are treated separately.
@@ -3005,7 +3005,7 @@ Since the right-hand side decreases from $z_0$ to $0$, there is exactly one inte
 ]
 
 Thus a shallow or narrow well ($z_0 < pi/2$) supports only an even bound state, whereas a deep or wide well supports alternating even and odd states.
-The same parameter $z_0$ controls both depth and width: doubling the depth has the same effect on the count as doubling the width, because only $a sqrt(V_0)$ enters @eq:finite-z.
+The same parameter $z_0$ controls both depth and width: the count depends on them only through the product $a sqrt(V_0)$, so quadrupling the depth has the same effect on the count as doubling the width.
 The odd states are absent in the shallow regime because an odd wave function must vanish at the centre and has a node there, which raises its kinetic energy above the shallow well's capacity.
 
 Outside the well the probability density decays as
@@ -3140,9 +3140,9 @@ For $0 < E < V_0$ the wave is evanescent inside the barrier; for $E > V_0$ it os
   Write the stationary wave in the three regions as
   $
     psi(x) = cases(
-      A e^("i" k x) + B e^(-"i" k x) & x < 0,
-      C e^(κ x) + D e^(-κ x) & 0 < x < L,
-      F e^("i" k x) & x > L
+      A e^("i" k x) + B e^(-"i" k x) & "for" x < 0,
+      C e^(κ x) + D e^(-κ x) & "for" 0 < x < L,
+      F e^("i" k x) & "for" x > L
     )
   $
   for $0 < E < V_0$, with no incoming wave from the right.
@@ -3239,7 +3239,7 @@ In the WKB approximation the probability per encounter of crossing the barrier i
   P approx exp(-2 integral_R^b κ(r) dif r), quad κ(r) = (sqrt(2 m_α (V_(C)(r) - E_α)))/planck,
 $] <eq:alpha-gamow>
 where $b = Z_d Z_α e^2/(4 pi epsilon_0 E_α)$ is the outer turning point at which $V_(C)(b) = E_α$.
-The integral is the *Gamow factor*, evaluated explicitly in *The WKB Approximation*.
+The integral is the *Gamow factor*, evaluated explicitly in *Tunneling and Alpha Decay*.
 The decay rate is $lambda = f P$, where $f approx v/(2 R)$ is the frequency with which the alpha particle hits the barrier ($f approx 10^(21) upright("s")^(-1)$), and the half-life is $tau = (ln 2)/lambda$.
 Because $κ(r)$ is proportional to $sqrt(V_C - E_α)$, a small change in $E_α$ or $Z_d$ changes the exponent by many units and hence changes the half-life by many orders of magnitude.
 This is the content of the Geiger–Nuttall law: alpha emitters with slightly higher alpha energies have vastly shorter half-lives.
@@ -3254,6 +3254,223 @@ The temperature in the solar core is about $1.5 times 10^7 upright("K")$, so the
 Only the tail of the Maxwell–Boltzmann distribution reaches the barrier, and even those particles must tunnel through it.
 The competition between the exponentially falling thermal tail $e^(-E/(k_B T))$ and the exponentially rising tunnel probability $e^(-"const"/sqrt(E))$ produces a narrow window of energies, the *Gamow peak*, around which most fusion reactions occur.
 Because the tunnel factor is so sensitive to $E$, small changes in temperature produce large changes in the reaction rate; the explicit saddle-point evaluation of the Gamow peak is given in *The WKB Approximation*.
+
+== The Delta-Function Potential // δ 函数势
+
+A very narrow and strong well or barrier can be idealised by a delta function, $V(x) = g delta(x)$, where the coupling $g$ has dimensions of energy times length.
+The delta potential is not an ordinary function but a distribution; its eigenfunctions are still ordinary functions that are continuous at the origin, while their derivatives jump according to #link(<prop:delta-jump>)[*Derivative Jump at a Delta Potential*].
+The jump condition @eq:delta-jump is
+#eq[$
+  φ'(0^+) - φ'(0^-) = (2 m g)/(planck^2) φ(0),
+$] <eq:delta-jump-recall>
+and it replaces the two matching conditions $φ(0^+) = φ(0^-)$, $φ'(0^+) = φ'(0^-)$ at a finite discontinuity.
+
+The attractive case $g = -α$ with $α > 0$ supports a bound state.
+
+#proposition(name: "Bound State of the Attractive Delta Potential")[
+  For $V(x) = -α delta(x)$ with $α > 0$ there is exactly one bound state, with energy
+  #eq[$
+    E_0 = - (m α^2)/(2 planck^2)
+  $] <eq:delta-bound-energy>
+  and normalised wave function
+  #eq[$
+    φ_0(x) = sqrt(κ) e^(-κ abs(x)), quad κ = (m α)/(planck^2).
+  $] <eq:delta-bound-wave>
+] <prop:delta-bound>
+
+#proof(name: "of the delta-potential bound state")[
+  A bound state has $E < 0$, so on each side of the origin @eq:time-independent-schrodinger reads $φ'' = κ^2 φ$ with $κ = sqrt(-2 m E)/planck > 0$.
+  The only solution decaying at both ends is $φ(x) = A e^(-κ abs(x))$, which is already continuous at $x = 0$ with the same amplitude $A$ on both sides.
+  Its derivative is $φ'(0^+) = -κ A$ and $φ'(0^-) = +κ A$, so the left-hand side of @eq:delta-jump-recall is $-2 κ A$.
+  With $g = -α$ the right-hand side is $-(2 m α)/planck^2 A$, and equating the two gives
+  $
+    κ = (m α)/planck^2.
+  $
+  The energy is then $E = -planck^2 κ^2/(2 m) = -m α^2/(2 planck^2)$, which is @eq:delta-bound-energy.
+  Normalisation gives $2 abs(A)^2 integral_0^oo e^(-2 κ x) dif x = abs(A)^2/κ = 1$, so $A = sqrt(κ)$ up to a phase, which yields @eq:delta-bound-wave.
+  No odd bound state exists: an odd function decaying on both sides would have opposite values at $0^+$ and $0^-$, violating continuity at the origin, and no second even solution exists because @eq:delta-jump-recall fixes $κ$ uniquely.
+]
+
+The bound state is even and has a cusp at the origin: the wave function is continuous but its slope changes sign according to @eq:delta-jump-recall.
+Its size is $1/κ = planck^2/(m α)$, so increasing the attraction $α$ makes the state both deeper, since $abs(E_0) prop α^2$, and more localised, since $1/κ prop 1/α$.
+For a repulsive delta potential ($g = +α > 0$) the matching condition would require a negative $κ$, so there is no bound state at all.
+This is the one-dimensional special feature that any short-range attractive potential, however weak, supports at least one bound state, which the delta potential realises in the simplest possible form.
+
+For $E > 0$ the delta potential produces scattering rather than a bound state.
+
+#proposition(name: "Scattering by a Delta Potential")[
+  For $V(x) = g delta(x)$ and $E > 0$, let $k = sqrt(2 m E)/planck$ and
+  #eq[$
+    β = (m g)/(planck^2 k).
+  $] <eq:delta-beta>
+  The stationary wave function with unit incident amplitude from the left is
+  #eq[$
+    ψ(x) = cases(
+      e^("i" k x) + B e^(-"i" k x) & "for" x < 0,
+      C e^("i" k x) & "for" x > 0
+    )
+  $] <eq:delta-scattering-wave>
+  with
+  #eq[$
+    B = (-"i" β)/(1 + "i" β), quad C = 1/(1 + "i" β).
+  $] <eq:delta-amplitudes>
+  The reflection and transmission coefficients are
+  #eq[$
+    R = (β^2)/(1 + β^2) = (m g^2)/(2 planck^2 E + m g^2), quad T = (1)/(1 + β^2) = (2 planck^2 E)/(2 planck^2 E + m g^2).
+  $] <eq:delta-rt>
+] <prop:delta-scattering>
+
+#proof(name: "of delta-potential scattering")[
+  For $E > 0$ the form @eq:delta-scattering-wave is the most general solution with incidence from the left and no incoming wave from the right.
+  Continuity at $x = 0$ gives
+  $
+    1 + B = C.
+  $
+  The derivative on the right is $"i" k C$, while on the left it is $"i" k(1 - B)$; the jump at the origin is therefore $"i" k[C - (1 - B)] = 2 "i" k B$ after using continuity.
+  The matching condition @eq:delta-jump-recall requires
+  $
+    2 "i" k B = (2 m g)/(planck^2) C, quad "i.e." quad B = (-"i" β) C,
+  $
+  where $β$ is @eq:delta-beta.
+  Combining this with $C = 1 + B$ gives $C(1 + "i" β) = 1$, hence @eq:delta-amplitudes.
+  Because the wave number $k$ is the same on both sides, the current ratio is simply the squared modulus of the amplitude ratio, so $R = abs(B)^2$ and $T = abs(C)^2$, which are @eq:delta-rt.
+]
+
+For weak coupling or high energy ($β -> 0$) the transmission tends to one and the delta potential becomes transparent; for strong coupling or low energy ($β -> oo$) the transmission tends to zero and the potential acts as a nearly perfect reflector.
+The coefficients depend on $g^2$, so a repulsive and an attractive delta potential of equal strength reflect and transmit identically; the sign of $g$ affects only the phases of $B$ and $C$, while the attractive case additionally supports the bound state of @eq:delta-bound-wave.
+The same matching technique applies to a periodic array of delta potentials, which models a one-dimensional crystal and is treated in the nearly-free-electron approximation of *The Origin of Energy Bands*.
+
+== Bound and Scattering States // 束缚态与散射态
+
+The potentials of this chapter exhibit the two spectral types classified in #link(<def:bound-scattering>)[*Bound and Scattering States*].
+The infinite well has only bound states; the free particle and the potential step with $E > 0$ have only scattering states; the finite well and the attractive delta potential have both, a discrete bound level below the threshold and a continuous scattering spectrum above it.
+This section collects the general statements and introduces the scattering matrix that organises the continuum.
+
+#proposition(name: "Discrete Bound Spectrum and Continuous Scattering Spectrum")[
+  Let $V$ be a real potential that tends to zero at both ends and is bounded except at finitely many points.
+  - A bound state has $E < 0$, decays at both ends, is square-integrable, and the bound-state energies form a discrete set; in one dimension each bound-state energy is nondegenerate.
+  - Every $E > 0$ is a scattering energy: the stationary solutions oscillate at both ends and cannot be normalised, and the scattering energies form the continuous interval $(0, oo)$.
+  - Bound and scattering solutions belonging to different energies are orthogonal in the sense of distributions; the bound states are normalised as in @eq:normalisation and the scattering states are delta-normalised as in @eq:free-k-normalization.
+] <prop:spectral-dichotomy>
+
+#proof(name: "of the spectral dichotomy")[
+  For $E < 0$ the equation has exponential solutions at infinity and square-integrability selects the decaying one on each side; matching at the finite singularities yields a homogeneous linear system whose determinant must vanish.
+  Vanishing of a determinant of an analytic function of $E$ gives isolated energies, hence a discrete set.
+  Nondegeneracy follows from the Wronskian: two solutions of @eq:time-independent-schrodinger at the same energy have $W = φ_1 φ_2' - φ_1' φ_2$ independent of $x$; if both decay at both ends, $W -> 0$ at infinity, so $W = 0$ everywhere and the two solutions are proportional.
+  For $E > 0$ the solutions oscillate; prescribing the amplitude of the incoming wave from the left and requiring no incoming wave from the right leaves a unique solution for every $E > 0$ (except possibly isolated values where the matching matrix is singular), so the energies fill a continuum.
+  Orthogonality between different energies follows from #link(<thm:hermitian-spectrum>)[*Spectrum of a Hermitian Operator*] for the discrete part and from the hermiticity of the Hamiltonian in the continuous case.
+  A real potential allows the bound-state solutions to be chosen real, since $overline(φ)$ solves the same real equation and has the same energy.
+]
+
+The practical difference between the two problems lies in the boundary conditions.
+For a bound state one demands decay at both infinities, which produces a homogeneous system whose solvability determines the allowed discrete energies.
+For a scattering state one prescribes the amplitudes of the incoming waves, and the solution exists at every energy; the physical information is carried by the ratios of outgoing to incoming amplitudes, which form the scattering matrix.
+Thus quantisation is replaced in the continuum by a scattering problem: instead of asking which energies are allowed, one asks how an incoming state is distributed among the outgoing channels.
+
+For a potential that vanishes as $abs(x) -> oo$, the scattering states at energy $E = planck^2 k^2/(2 m) > 0$ can be described by their asymptotic amplitudes.
+
+#definition(name: "One-Dimensional Scattering Matrix")[
+  Let $V$ be a real potential with $V(x) -> 0$ as $abs(x) -> oo$, and let $E = planck^2 k^2/(2 m) > 0$.
+  A general scattering solution of @eq:time-independent-schrodinger has the asymptotic form
+  #eq[$
+    ψ_(k)(x) = cases(
+      a_L e^("i" k x) + b_L e^(-"i" k x) & "as" x -> -oo,
+      b_R e^("i" k x) + a_R e^(-"i" k x) & "as" x -> +oo
+    )
+  $] <eq:scattering-asymptotics>
+  where $a_L$ and $a_R$ are incoming amplitudes and $b_L$ and $b_R$ are outgoing amplitudes.
+  The *scattering matrix* $S(k)$ is defined by
+  #eq[$
+    mat(delim: "[", b_L; b_R) = mat(delim: "[", r, t'; t, r') mat(delim: "[", a_L; a_R),
+  $] <eq:scattering-matrix>
+  so that $S_(11) = r$ is the reflection amplitude from the left, $S_(21) = t$ the transmission amplitude from the left, $S_(12) = t'$ the transmission amplitude from the right and $S_(22) = r'$ the reflection amplitude from the right, all at the same wave number $k$.
+] <def:scattering-matrix-1d>
+
+The signs in the exponents are fixed by the direction of propagation: on the left $e^("i" k x)$ moves to the right, so $a_L$ is incoming and $b_L$ is outgoing; on the right $e^(-"i" k x)$ moves to the left, so $a_R$ is incoming and $b_R$ is outgoing.
+The definition of the scattering matrix makes sense for any real potential that falls off fast enough at infinity; for a potential with different asymptotic values one has different wave numbers on the two sides and must use flux-normalised amplitudes to keep the matrix unitary.
+
+#proposition(name: "Unitarity and Reciprocity of the Scattering Matrix")[
+  Let $V$ be real and vanish as $abs(x) -> oo$.
+  Then the scattering matrix @eq:scattering-matrix is unitary,
+  #eq[$
+    S^† S = S S^† = hat(1),
+  $] <eq:s-unitarity-matrix>
+  which in components reads
+  #eq[$
+    abs(r)^2 + abs(t)^2 = 1, quad abs(t')^2 + abs(r')^2 = 1, quad overline(r) t' + overline(t) r' = 0.
+  $] <eq:s-unitarity-components>
+  Reciprocity gives $t = t'$ and $abs(r) = abs(r')$; if in addition $V$ is even, then $r = r'$.
+] <prop:s-matrix>
+
+#proof(name: "of unitarity and reciprocity")[
+  For a stationary state the density is time independent, so @eq:continuity implies that the current $j$ is independent of $x$.
+  Evaluating $j$ as $x -> -oo$ and as $x -> +oo$ gives
+  $
+    j = (planck k/m)(abs(a_L)^2 - abs(b_L)^2) = (planck k/m)(abs(b_R)^2 - abs(a_R)^2).
+  $
+  Rearranging,
+  $
+    abs(a_L)^2 + abs(a_R)^2 = abs(b_L)^2 + abs(b_R)^2
+  $
+  for arbitrary $a_L$, $a_R$; this is $⟨b|b⟩ = ⟨a|a⟩$ with $b = S a$, which holds for all vectors $a$ precisely when $S^† S = hat(1)$, i.e. when S is unitary.
+  The components of $S^† S = hat(1)$ are @eq:s-unitarity-components.
+  For $t = t'$, consider the solution with left incidence and the one with right incidence at the same energy; their Wronskian is constant in $x$, and evaluating it at $-oo$ and $+oo$ equates the two transmission amplitudes, $t = t'$ (the same argument as in the reciprocity theorem of *Scattering Theory*).
+  Unitarity with $t = t'$ then gives $abs(r)^2 = abs(r')^2$.
+  If $V$ is even, $ψ(-x)$ is a solution whenever $ψ(x)$ is, and $ψ(-x)$ has the same coefficient $r$ in the reflected wave from the right as $ψ(x)$ has from the left; hence $r = r'$.
+]
+
+For an even potential the scattering matrix is symmetric, $S = mat(delim: "[", r, t; t, r)$. It is therefore diagonal in the parity basis with basis vectors proportional to $(1, 1)$ and $(1, -1)$.
+The corresponding eigenvalues are the even and odd channel amplitudes.
+
+#proposition(name: "Phase Shifts for a Symmetric Potential")[
+  Let $V$ be real and even. The eigenvalues of $S$ on the even and odd parity vectors are unimodular and can be written as
+  #eq[$
+    S_e = r + t = e^(2 "i" δ_e), quad S_o = r - t = e^(2 "i" δ_o),
+  $] <eq:parity-eigenvalues>
+  where $δ_e$ and $δ_o$ are real *phase shifts*.
+  Then
+  #eq[$
+    r = (S_e + S_o)/2 = e^("i"(δ_e + δ_o)) cos(δ_e - δ_o), quad t = (S_e - S_o)/2 = "i" e^("i"(δ_e + δ_o)) sin(δ_e - δ_o),
+  $] <eq:phase-shift-rt>
+  and the transmission and reflection coefficients are
+  #eq[$
+    T = sin^2(δ_e - δ_o), quad R = cos^2(δ_e - δ_o).
+  $] <eq:phase-shift-tr>
+  For the free particle $S_e = 1$, $S_o = -1$, so $δ_e = 0$, $δ_o = pi/2$ and @eq:phase-shift-tr gives $T = 1$, $R = 0$.
+] <prop:phase-shifts>
+
+#proof(name: "of the phase-shift parametrisation")[
+  For an even potential #link(<prop:s-matrix>)[*Unitarity and Reciprocity of the Scattering Matrix*] yields $r = r'$ and $t = t'$, so in the asymptotic basis $S = mat(delim: "[", r, t; t, r)$.
+  A vector $(1, 1)$ is an eigenvector with eigenvalue $r + t$, and $(1, -1)$ with eigenvalue $r - t$.
+  Unitarity of $S$ makes each eigenvalue unimodular, so they can be parametrised as $e^(2 "i" δ_e)$ and $e^(2 "i" δ_o)$ with real $δ_e$, $δ_o$.
+  Adding and subtracting @eq:parity-eigenvalues gives @eq:phase-shift-rt, and taking squared moduli gives @eq:phase-shift-tr.
+  For $V = 0$ the free particle has $r = 0$ and $t = 1$, hence $S_e = 1$ and $S_o = -1$, which yields the stated free values.
+]
+
+The resonance condition $T = 1$ is therefore $sin^2(δ_e - δ_o) = 1$, that is, $δ_e - δ_o = pi/2 + n pi$ with an integer $n$.
+At such an energy the even and odd scattered waves differ in phase by an odd multiple of $pi/2$ and their transmission amplitudes add constructively, while the reflection amplitudes cancel.
+In the vicinity of an isolated resonance at energy $E_R$ the transmission has the Breit–Wigner shape
+#eq[$
+  T(E) approx (Gamma^2/4)/((E - E_R)^2 + Gamma^2/4),
+$] <eq:breit-wigner>
+where $Gamma > 0$ is the width of the resonance.
+The maximum is $T(E_R) = 1$, and $T$ falls to one half at $E = E_R plus.minus Gamma/2$.
+The resonant state is a quasi-bound state trapped for a long time between the walls or barriers of the potential and then leaking out; its lifetime is
+#eq[$
+  tau = planck/Gamma,
+$] <eq:resonance-lifetime>
+the lifetime–width relation anticipated in *The General Uncertainty Relation* and derived dynamically in *Time-Dependent Perturbation Theory and Radiation*.
+The resonances of the rectangular barrier above its top, @eq:barrier-resonance, are examples of this mechanism, and the general three-dimensional theory of resonances is developed in *Scattering Theory*.
+
+#note(title: "Bound states and resonances as poles of the scattering matrix")[
+  The scattering amplitude is a meromorphic function of $k$ after analytic continuation.
+  A bound state of energy $E_0 = -planck^2 κ^2/(2 m)$ corresponds to a pole of $S(k)$ on the positive imaginary axis at $k = "i" κ$; for the attractive delta potential the transmission amplitude $t = 1/(1 + "i" β)$ has its pole where $1 + "i" β = 0$, that is, $k = "i" m α/planck^2$, which reproduces @eq:delta-bound-energy.
+  A resonance corresponds to a pole at $k = k_R - "i" γ$ in the lower half-plane, with $E approx E_R - "i" Gamma/2$, where $E_R = planck^2 k_R^2/(2 m)$ and $Gamma = 2 planck^2 k_R γ/m$; near this pole the transmission takes the Breit–Wigner form @eq:breit-wigner.
+  The analytic structure of $S$ and the relation between poles, bound states and resonances are treated systematically in *Scattering Theory*.
+]
+
+Chapter 6 has solved the exactly tractable one-dimensional models and displayed the three central mechanisms of nonrelativistic quantum mechanics: confinement quantises energy, classically forbidden regions produce exponential tails and tunneling, and an unbounded region produces a continuous scattering spectrum organised by the unitary matrix $S$.
+The next chapter treats the harmonic oscillator, the other exactly solvable one-dimensional system and the prototype of a confining potential with equally spaced levels.
 
 // ==========================================================================
 // References (参考文献)
