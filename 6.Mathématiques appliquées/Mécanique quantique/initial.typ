@@ -3041,6 +3041,220 @@ which is @eq:isw-energies for a well of width $L = 2 a$.
 At the same time $κ -> oo$ and $δ -> 0$, so the exterior tail collapses onto the walls and the boundary condition $φ(plus.minus a) = 0$ is recovered.
 The finite square well therefore interpolates continuously between the shallow-well regime with a single weakly bound state and the infinite well with infinitely many levels.
 
+== Potential Step, Barrier and Tunneling // 势阶、方势垒与隧道效应
+
+A potential that tends to different constants at the two ends of the line, or a finite barrier on a constant background, turns the eigenvalue problem into a scattering problem.
+For a stationary state with energy above at least one asymptotic threshold the wave function oscillates on at least one side, and the relevant data are the amplitudes of the incoming and outgoing waves rather than a discrete spectrum.
+The probability currents of *Probability Current and Continuity* give the natural measures of reflection and transmission, because they count the flux of probability rather than the amplitude alone.
+
+Consider first the potential step
+$
+  V(x) = cases(
+    0 & "for" x < 0,
+    V_0 & "for" x > 0
+  )
+$
+with $V_0 > 0$, and a plane wave of energy $E > 0$ incident from the left.
+Define the wave numbers
+#eq[$
+  k = (sqrt(2 m E))/planck, quad q = (sqrt(2 m (E - V_0)))/planck, quad κ = (sqrt(2 m (V_0 - E)))/planck,
+$] <eq:step-wave-numbers>
+where $k$ is used on the left, $q$ when $E > V_0$ on the right, and $κ$ when $0 < E < V_0$ on the right.
+For a stationary scattering state the incident current is $j_"inc" = (planck k/m) abs(A)^2$ for an incident amplitude $A$, and the reflection and transmission coefficients are
+#eq[$
+  R = (abs(j_"ref"))/(j_"inc"), quad T = (j_"trans")/(j_"inc").
+$] <eq:scattering-coefficients>
+These definitions are the ratios of the outgoing probability fluxes to the incident flux, so $R + T = 1$ whenever probability is conserved.
+
+#proposition(name: "Reflection and Transmission at a Potential Step")[
+  Let a stationary wave of energy $E > 0$ be incident from the left on the step $V = 0$ for $x < 0$ and $V = V_0$ for $x > 0$.
+  If $E > V_0$, then with $k$ and $q$ from @eq:step-wave-numbers,
+  #eq[$
+    R = ((k - q)/(k + q))^2, quad T = (4 k q)/(k + q)^2, quad R + T = 1.
+  $] <eq:step-rt>
+  If $0 < E < V_0$, the transmitted wave is evanescent and
+  #eq[$
+    B/A = (k - "i" κ)/(k + "i" κ), quad C/A = (2 k)/(k + "i" κ), quad R = 1, quad T = 0,
+  $] <eq:step-evanescent>
+  where the wave function is $A e^("i" k x) + B e^(-"i" k x)$ for $x < 0$ and $C e^(-κ x)$ for $x > 0$.
+] <prop:potential-step>
+
+#proof(name: "of the potential-step coefficients")[
+  For $E > V_0$ write $psi(x) = A e^("i" k x) + B e^(-"i" k x)$ for $x < 0$ and $psi(x) = C e^("i" q x)$ for $x > 0$, with no wave incident from the right.
+  Continuity of $psi$ and $psi'$ at $x = 0$, as in #link(<prop:matching-finite>)[*Matching at a Finite Discontinuity*], gives
+  $
+    A + B = C, quad "i" k (A - B) = "i" q C.
+  $
+  Eliminating $C$ yields $B/A = (k - q)/(k + q)$ and $C/A = 2 k/(k + q)$.
+  The incident and reflected currents are both proportional to $k$, while the transmitted current is proportional to $q$:
+  $
+    j_"inc" = (planck k/m) abs(A)^2, quad j_"ref" = (planck k/m) abs(B)^2, quad j_"trans" = (planck q/m) abs(C)^2.
+  $
+  Substituting the amplitudes into @eq:scattering-coefficients gives @eq:step-rt, and the identity $(k - q)^2 + 4 k q = (k + q)^2$ verifies $R + T = 1$.
+  For $0 < E < V_0$ the solution on the right must decay, so $psi(x) = C e^(-κ x)$ for $x > 0$.
+  The same matching conditions read
+  $
+    A + B = C, quad "i" k (A - B) = -κ C,
+  $
+  whose solution is @eq:step-evanescent.
+  Since $abs(k - "i" κ) = abs(k + "i" κ)$, the reflection amplitude has modulus one and $R = 1$.
+  The transmitted wave is real up to the constant $C$, so its probability current vanishes by #link(<prop:stationary-current>)[*Current of a Stationary State*], hence $T = 0$.
+]
+
+For $E > V_0$ a classical particle always passes the step, merely changing speed; quantum mechanics instead gives $R > 0$ for every $V_0 != 0$.
+The reflection is a wave effect at the discontinuity of the potential and disappears only in the limit $E >> V_0$, where $q -> k$ and @eq:step-rt gives $R -> 0$, $T -> 1$.
+Near the threshold $E -> V_0^+$ one has $q -> 0$, so $T -> 0$ and $R -> 1$: a slow wave is almost completely reflected even though classically it has enough energy to pass.
+Notice that $T$ is not $abs(C/A)^2 = 4 k^2/(k + q)^2$; the extra factor $q/k$ in @eq:step-rt is required by the different group velocities on the two sides.
+
+For $0 < E < V_0$ the wave penetrates into the classically forbidden region as an evanescent tail $e^(-κ x)$ but carries no net probability current, so the reflection is total.
+The penetration depth is again $δ = 1/κ$, the length over which the amplitude falls by $e^(-1)$.
+When the region of elevated potential has finite width $L$, the tail can reach the far edge before vanishing, and a transmitted travelling wave appears: this is tunneling.
+
+Now let the barrier be
+$
+  V(x) = cases(
+    0 & "for" x < 0,
+    V_0 & "for" 0 < x < L,
+    0 & "for" x > L
+  )
+$
+with $V_0 > 0$, and send a wave of energy $E > 0$ from the left.
+For $0 < E < V_0$ the wave is evanescent inside the barrier; for $E > V_0$ it oscillates there with wave number $q$.
+
+#proposition(name: "Transmission through a Rectangular Barrier")[
+  For $0 < E < V_0$, the transmission coefficient is
+  #eq[$
+    T = (1 + (V_0^2 sinh^2(κ L))/(4 E (V_0 - E)))^(-1) = (1 + ((k^2 + κ^2)^2)/(4 k^2 κ^2) sinh^2(κ L))^(-1), quad R = 1 - T.
+  $] <eq:barrier-below>
+  For $E > V_0$, with $q$ from @eq:step-wave-numbers,
+  #eq[$
+    T = (1 + (V_0^2 sin^2(q L))/(4 E (E - V_0)))^(-1), quad R = 1 - T.
+  $] <eq:barrier-above>
+  The above-barrier transmission attains $T = 1$ at the resonance values
+  #eq[$
+    q L = n pi, quad n = 1, 2, 3, dots.c
+  $] <eq:barrier-resonance>
+] <prop:barrier-transmission>
+
+#proof(name: "of the rectangular-barrier transmission")[
+  Write the stationary wave in the three regions as
+  $
+    psi(x) = cases(
+      A e^("i" k x) + B e^(-"i" k x) & x < 0,
+      C e^(κ x) + D e^(-κ x) & 0 < x < L,
+      F e^("i" k x) & x > L
+    )
+  $
+  for $0 < E < V_0$, with no incoming wave from the right.
+  Matching $psi$ and $psi'$ at $x = 0$ and $x = L$ gives four equations:
+  $
+    A + B = C + D, quad "i" k (A - B) = κ (C - D),
+  $
+  $
+    C e^(κ L) + D e^(-κ L) = F e^("i" k L), quad κ (C e^(κ L) - D e^(-κ L)) = "i" k F e^("i" k L).
+  $
+  Solving for $C$ and $D$ in terms of $F$ and substituting into the first pair yields the transmission amplitude
+  #eq[$
+    t = F/A = (e^(-"i" k L))/(cosh(κ L) - "i" ((k^2 - κ^2))/(2 k κ) sinh(κ L)).
+  $] <eq:barrier-amplitude>
+  Since $abs(t)^2 = 1/(cosh^2(κ L) + ((k^2 - κ^2)^2/(4 k^2 κ^2)) sinh^2(κ L))$, using $cosh^2 - sinh^2 = 1$ and
+  $
+    (k^2 + κ^2)^2/(4 k^2 κ^2) = (V_0^2)/(4 E (V_0 - E))
+  $
+  gives @eq:barrier-below.
+  For $E > V_0$ the same matching applies with $κ -> -"i" q$, under which $cosh(κ L) -> cos(q L)$ and $sinh(κ L) -> -"i" sin(q L)$.
+  The amplitude becomes
+  $
+    t = (e^(-"i" k L))/(cos(q L) - "i" ((k^2 + q^2))/(2 k q) sin(q L)),
+  $
+  and $abs(t)^2$ gives @eq:barrier-above.
+  The transmission coefficient is again the flux ratio $T = abs(F/A)^2$, because the wave numbers on the two exterior sides are equal; at the values @eq:barrier-resonance the sine vanishes, so $T = 1$ and $R = 0$.
+]
+
+When the barrier is thick in the sense $κ L >> 1$, the hyperbolic functions are dominated by $e^(κ L)/2$.
+Then @eq:barrier-below reduces to
+#eq[$
+  T approx (16 E (V_0 - E))/(V_0^2) e^(-2 κ L), quad κ L >> 1.
+$] <eq:barrier-thin>
+The exponential factor is the essential result: the transmission is controlled by the dimensionless product $κ L$, and the algebraic prefactor varies slowly with $E$ and $V_0$.
+Adding to $L$ one penetration depth $δ = 1/κ$ multiplies $T$ by $e^(-2) approx 0.135$; a barrier a few penetration depths thicker becomes effectively impenetrable.
+The exponent $2 κ L$ is the special case of the WKB integral $(2/planck) integral sqrt(2 m (V - E)) dif x$ for a constant barrier of height $V_0$, which is the general tool of *The WKB Approximation*.
+
+For $E > V_0$ the transmission @eq:barrier-above oscillates between $1$ at the resonances @eq:barrier-resonance and smaller values in between.
+The resonances occur when the barrier width is an integer number of half-wavelengths inside the barrier, $L = n lambda/2$ with $lambda = 2 pi/q$.
+At such energies the waves reflected from the two edges interfere destructively and the barrier becomes transparent, a one-dimensional analogue of the transmission resonances of a thin film.
+The condition is a standing-wave condition for the region $0 < x < L$; the same mechanism produces the resonances of a double-barrier structure in *Scattering Theory*.
+
+#example(name: "Tunneling of an electron through a two-electron-volt barrier")[
+  Take an electron of energy $E = 1 upright("eV")$ incident on a barrier of height $V_0 = 2 upright("eV")$ and width $L = 0.5 upright("nm")$.
+  Using $planck^2/(2 m_e) approx 0.0381 upright("eV") dot upright("nm")^2$, the decay constant is
+  $
+    κ = sqrt((V_0 - E)/(0.0381 upright("eV") dot upright("nm")^2)) = sqrt((1)/(0.0381)) upright("nm")^(-1) approx 5.1 upright("nm")^(-1),
+  $
+  so $κ L approx 2.56$.
+  With $V_0^2/(4 E (V_0 - E)) = 1$ and $sinh(2.56) approx 6.4$, @eq:barrier-below gives
+  $
+    T approx (1 + 41)^(-1) approx 0.024,
+  $
+  while the thick-barrier form @eq:barrier-thin gives $4 e^(-5.12) approx 0.024$, in good agreement.
+  Doubling the width to $L = 1 upright("nm")$ raises $κ L$ to $5.12$ and lowers $T$ to about $1.4 times 10^(-4)$: the width enters the exponent, so a change by a factor of two alters the transmission by more than two orders of magnitude.
+] <ex:barrier-electron>
+
+== Tunneling Phenomena and Applications // 隧道效应的应用
+
+The exponential dependence of @eq:barrier-thin on the barrier width and height makes tunneling observable whenever a classically forbidden region is only a few penetration depths wide.
+The same formula, in the WKB form of *The WKB Approximation*, governs a wide range of phenomena from atomic imaging to nuclear decay.
+
+The scanning tunneling microscope brings a sharp metallic tip within a nanometre of a conducting surface and maintains a small bias voltage $V_"bias"$ between them.
+Electrons tunnel through the vacuum gap of width $d$; for a small bias the current is
+#eq[$
+  I prop V_"bias" exp(-2 κ d), quad κ = (sqrt(2 m_e Φ))/planck,
+$] <eq:stm-current>
+where $Φ$ is the effective barrier height, of order the work function of the tip and surface (a few electronvolts).
+The exponential factor is the thin-barrier result @eq:barrier-thin with $κ L$ replaced by $κ d$ and the barrier height measured from the relevant electronic level.
+Because the current is dominated by electrons from the closest atom of the tip, a lateral variation of the tip-sample distance of one atomic spacing changes the current by orders of magnitude; the tip therefore resolves individual atoms.
+In constant-current mode a feedback loop adjusts the height so as to keep $I$ fixed, and the recorded height reproduces the surface topography; in spectroscopy mode the variation of $I$ or of $(dif I)/(dif V)$ with bias is used to probe the local electronic structure.
+
+#example(name: "Exponential sensitivity of the tunneling current")[
+  For a work function $Φ approx 4 upright("eV")$ the decay constant is
+  $
+    κ = (sqrt(2 m_e Φ))/planck approx 10.2 upright("nm")^(-1), quad 2 κ approx 20.5 upright("nm")^(-1).
+  $
+  If the gap increases by $Delta d = 0.1 upright("nm")$, @eq:stm-current gives
+  $
+    (I(d + Delta d))/(I(d)) = e^(-2 κ Delta d) approx e^(-2.05) approx 0.13.
+  $
+  A displacement of one tenth of a nanometre therefore changes the current by almost an order of magnitude; this is why the STM can resolve steps of atomic height and why the vertical position must be controlled to picometres.
+] <ex:stm-sensitivity>
+
+Alpha decay provides the nuclear counterpart.
+Inside a heavy nucleus an alpha particle is bound by the strong force; outside the nuclear radius $R$ it faces the repulsive Coulomb barrier
+$
+  V_(C)(r) = (Z_d Z_α e^2)/(4 pi epsilon_0 r), quad Z_α = 2, quad Z_d = Z - 2,
+$
+where $Z$ is the charge number of the parent nucleus and $Z_d$ that of the daughter.
+The alpha energy $E_α$ of a few MeV is well below the barrier height $V_(C)(R)$ of order $25$ to $30 upright("MeV")$ for heavy nuclei, so classical mechanics forbids escape.
+In the WKB approximation the probability per encounter of crossing the barrier is
+#eq[$
+  P approx exp(-2 integral_R^b κ(r) dif r), quad κ(r) = (sqrt(2 m_α (V_(C)(r) - E_α)))/planck,
+$] <eq:alpha-gamow>
+where $b = Z_d Z_α e^2/(4 pi epsilon_0 E_α)$ is the outer turning point at which $V_(C)(b) = E_α$.
+The integral is the *Gamow factor*, evaluated explicitly in *The WKB Approximation*.
+The decay rate is $lambda = f P$, where $f approx v/(2 R)$ is the frequency with which the alpha particle hits the barrier ($f approx 10^(21) upright("s")^(-1)$), and the half-life is $tau = (ln 2)/lambda$.
+Because $κ(r)$ is proportional to $sqrt(V_C - E_α)$, a small change in $E_α$ or $Z_d$ changes the exponent by many units and hence changes the half-life by many orders of magnitude.
+This is the content of the Geiger–Nuttall law: alpha emitters with slightly higher alpha energies have vastly shorter half-lives.
+
+The tunnel diode is a semiconductor device that exploits the same exponential dependence at much lower energies.
+It is a heavily doped $p$–$n$ junction whose depletion layer is only about $10 upright("nm")$ wide, so that the forbidden gap is thin enough for electrons to tunnel directly between the valence band on the $p$ side and the conduction band on the $n$ side.
+Under a small forward bias the occupied states of the $n$ side line up with empty states of the $p$ side and a tunneling current flows; as the bias increases the bands move out of alignment and the tunneling current decreases, producing a region of negative differential resistance.
+This negative resistance permits high-frequency oscillators and amplifiers, and the device is the first practical application of quantum tunneling in electronics (Esaki, 1957).
+
+Nuclear fusion in stellar interiors relies on the same Coulomb barrier penetration.
+The temperature in the solar core is about $1.5 times 10^7 upright("K")$, so the mean thermal energy $k_B T$ is of order $1 upright("keV")$, whereas the Coulomb barrier between two light nuclei is of order $10^2 upright("keV")$ to $1 upright("MeV")$.
+Only the tail of the Maxwell–Boltzmann distribution reaches the barrier, and even those particles must tunnel through it.
+The competition between the exponentially falling thermal tail $e^(-E/(k_B T))$ and the exponentially rising tunnel probability $e^(-"const"/sqrt(E))$ produces a narrow window of energies, the *Gamow peak*, around which most fusion reactions occur.
+Because the tunnel factor is so sensitive to $E$, small changes in temperature produce large changes in the reaction rate; the explicit saddle-point evaluation of the Gamow peak is given in *The WKB Approximation*.
+
 // ==========================================================================
 // References (参考文献)
 // ==========================================================================
