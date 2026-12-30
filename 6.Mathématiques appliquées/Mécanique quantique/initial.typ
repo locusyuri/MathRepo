@@ -3485,7 +3485,7 @@ The route is six sections.
 *Coherent States* constructs the minimum-uncertainty wave packets that follow the classical orbit.
 *Applications: Molecules and Phonons* applies the oscillator to molecular vibrations and to the heat capacity of solids.
 
-The stationary equation is @eq:time-independent-schrodinger with the potential of *The Oscillator Potential*; the eigenfunctions are written $φ_(E)(x)$ and the corresponding kets $|E⟩$, as in *Separation of Variables*.
+The stationary equation is @eq:time-independent-schrodinger with the potential of *The Oscillator Potential*; the eigenfunctions are written $φ_(E)(x)$ and the corresponding kets $|E⟩$, as in *The Time-Independent Schrödinger Equation*.
 
 == The Oscillator Potential // 谐振子的势函数
 
@@ -3556,7 +3556,7 @@ $
   φ'' + (λ - ξ^2) φ = 0.
 $
 The length $l$ is called the *oscillator length*; it is the length scale of the ground-state wave packet.
-The kinetic scale $(planck/l)^2/(2 m) = planck omega/4$ and the potential scale $(1/2) m omega^2 l^2 = planck omega/4$ are both of order $planck omega$, so the energy levels are expected to be of order $planck omega$; the exact spectrum turns out to be equally spaced with spacing $planck omega$.
+The kinetic scale $(planck/l)^2/(2 m) = planck omega/2$ and the potential scale $(1/2) m omega^2 l^2 = planck omega/2$ are both of order $planck omega$, so the energy levels are expected to be of order $planck omega$; the exact spectrum turns out to be equally spaced with spacing $planck omega$.
 
 The dimensionless equation @eq:ho-scaled-schrodinger contains no physical parameter: every harmonic oscillator is the same problem in units of $l$ and $planck omega$.
 Changing $m$ or $omega$ only rescales the horizontal axis by $l$ and the vertical energy axis by $planck omega$, which is why the oscillator is a standard testing ground for approximation methods.
@@ -3663,7 +3663,7 @@ Its position and momentum uncertainties are
 #eq[$
   Delta x = l/sqrt(2), quad Delta p = planck/(sqrt(2) l), quad Delta x Delta p = planck/2.
 $] <eq:ho-ground-uncertainty>
-The ground state therefore saturates the Robertson inequality @eq:robertson and is the minimum-uncertainty Gaussian packet of *Minimum-uncertainty Gaussian packets* with $lambda = m omega$ and centre $x_0 = 0$, $p_0 = 0$.
+The ground state therefore saturates the Robertson inequality @eq:robertson and is the minimum-uncertainty Gaussian packet satisfying @eq:minimal-uncertainty-condition with $lambda = m omega$ and centre $x_0 = 0$, $p_0 = 0$.
 The zero-point energy $E_0 = planck omega/2$ is split equally between kinetic and potential energy, $⟨hat(T)⟩ = ⟨hat(V)⟩ = planck omega/4$, as follows from the Gaussian integrals or from the virial theorem for the quadratic potential.
 
 The first excited state is odd and has one node at the origin, the second excited state is even with two nodes, and in general the parity alternates and the node count increases with $n$.
@@ -3838,6 +3838,207 @@ Averaging $abs(φ_(n)(x))^2$ over an interval that contains many oscillations, o
 The quantum peaks become dense and their envelope approaches the classical $(A^2 - x^2)^(-1/2)$ profile; near the turning points the finite quantum peaks replace the integrable classical singularity over a layer of width comparable with the local oscillation wavelength.
 The energy spacing $E_(n+1) - E_n = planck omega$ is constant, so the relative spacing $planck omega/E_n$ tends to zero as $n -> oo$; moreover the adjacent transition frequency $(E_(n+1) - E_n)/planck = omega$ equals the classical oscillation frequency, which is the spectral content of the correspondence principle of *The Quantum Hypothesis* and *The Classical Limit: Ehrenfest Theorem*.
 The matrix elements @eq:ho-x-matrix select precisely $n -> n plus.minus 1$, so the dipole transitions of the oscillator occur at the classical frequency $omega$.
+
+== Coherent States // 相干态
+
+The number states $|n⟩$ are stationary states with definite energy but indefinite phase, whereas a classical oscillator has a well-defined amplitude and phase and oscillates without changing its shape.
+The *coherent states* are the normalised eigenstates of the annihilation operator; they saturate the uncertainty relation, keep their Gaussian shape under harmonic evolution, and their centres follow the classical orbit.
+
+#definition(name: "Coherent State")[
+  A *coherent state* $|alpha⟩$ with $alpha in bb(C)$ is a normalised eigenstate of the annihilation operator:
+  #eq[$
+    hat(a)|alpha⟩ = alpha|alpha⟩.
+  $] <eq:ho-coherent-definition>
+  Equivalently, it is obtained from the vacuum by the unitary displacement operator
+  #eq[$
+    |alpha⟩ = hat(cal(D))(alpha)|0⟩, quad hat(cal(D))(alpha) = exp(alpha hat(a)^† - overline(alpha) hat(a)).
+  $] <eq:ho-coherent-displacement>
+] <def:ho-coherent-state>
+
+#proposition(name: "Properties of Harmonic-Oscillator Coherent States")[
+  Let $alpha = abs(alpha) e^("i" phi)$ with $abs(alpha) >= 0$ and real $phi$.
+  Then:
+  - the expansion in number states is
+  #eq[$
+    |alpha⟩ = e^(-abs(alpha)^2/2) sum_(n=0)^oo (alpha^n)/(sqrt(n!)) |n⟩, quad ⟨alpha|alpha⟩ = 1;
+  $] <eq:ho-coherent-expansion>
+  - the mean position and momentum are
+  #eq[$
+    ⟨hat(x)⟩ = l sqrt(2) Re(alpha), quad ⟨hat(p)⟩ = sqrt(2 m planck omega) Im(alpha),
+  $] <eq:ho-coherent-means>
+  and the variances are those of the ground state,
+  #eq[$
+    (Delta x)^2 = (l^2)/(2), quad (Delta p)^2 = (m planck omega)/(2), quad (Delta x)(Delta p) = planck/2;
+  $] <eq:ho-coherent-variances>
+  - the time-evolved state is
+  #eq[$
+    |alpha(t)⟩ = e^(-"i" omega t/2) |alpha e^(-"i" omega t)⟩,
+  $] <eq:ho-coherent-evolution>
+  so that
+  #eq[$
+    ⟨hat(x)⟩(t) = l sqrt(2) abs(alpha) cos(omega t - phi), quad ⟨hat(p)⟩(t) = -sqrt(2 m planck omega) abs(alpha) sin(omega t - phi);
+  $] <eq:ho-coherent-means-time>
+  - the mean energy and number are
+  #eq[$
+    ⟨hat(H)⟩ = planck omega(abs(alpha)^2 + 1/2), quad ⟨hat(N)⟩ = abs(alpha)^2,
+  $] <eq:ho-coherent-energy>
+  and the number distribution is Poissonian,
+  #eq[$
+    P(n) = abs(⟨n|alpha⟩)^2 = e^(-abs(alpha)^2) (abs(alpha)^(2 n))/(n!).
+  $] <eq:ho-coherent-poisson>
+] <prop:ho-coherent-properties>
+
+#proof(name: "of the coherent-state properties")[
+  *Expansion.*
+  Write $|alpha⟩ = sum_n c_n |n⟩$ and apply $hat(a)$ using @eq:ladder-actions: the eigenvalue equation gives $sqrt(n) c_n = alpha c_(n-1)$, hence $c_n = c_0 alpha^n/sqrt(n!)$.
+  Normalisation $sum_n abs(c_n)^2 = 1$ gives $abs(c_0)^2 e^(abs(alpha)^2) = 1$; choosing the phase of $c_0$ real and positive yields @eq:ho-coherent-expansion.
+
+  *Means and variances.*
+  Using @eq:ladder-operators-xp and the eigenvalue equation together with $⟨alpha|hat(a)^† = overline(alpha)⟨alpha|$, the means are @eq:ho-coherent-means.
+  For the second moments, the relation $[hat(a), hat(a)^†] = 1$ gives
+  $
+    ⟨hat(x)^2⟩ = (l^2)/(2) ⟨hat(a)^2 + (hat(a)^†)^2 + 2 hat(N) + 1⟩ = (l^2)/(2)(alpha^2 + overline(alpha)^2 + 2 abs(alpha)^2 + 1),
+  $
+  which equals $(l^2/2)(2 Re alpha)^2 + l^2/2$; subtracting the square of @eq:ho-coherent-means gives $(Delta x)^2 = l^2/2$, and the analogous calculation gives $(Delta p)^2 = m planck omega/2$.
+  The product $planck/2$ saturates the Robertson inequality @eq:robertson, and the variances coincide with those of the ground state.
+
+  *Time evolution.*
+  Expanding $|alpha⟩$ in stationary states, the phase of the $n$-th term is $e^(-"i" (n + 1/2) omega t)$, so the sum is $e^(-"i" omega t/2)$ times @eq:ho-coherent-expansion with $alpha$ replaced by $alpha e^(-"i" omega t)$; this is @eq:ho-coherent-evolution.
+  Inserting the replacement into @eq:ho-coherent-means gives @eq:ho-coherent-means-time.
+
+  *Energy and number statistics.*
+  From @eq:ho-coherent-expansion, $P(n) = abs(⟨n|alpha⟩)^2$ is the Poisson distribution @eq:ho-coherent-poisson, whose mean is $sum_n n P(n) = abs(alpha)^2$.
+  Since $hat(H) = planck omega(hat(N) + 1/2)$ by @eq:ho-factorization, $⟨hat(H)⟩ = planck omega(abs(alpha)^2 + 1/2)$.
+]
+
+The coherent states are minimum-uncertainty wave packets with the same width $l/sqrt(2)$ as the ground state; only their centres are displaced.
+In the coordinate representation the state $|alpha⟩$ is a displaced Gaussian,
+#eq[$
+  ψ_(alpha)(x) = (pi l^2)^(-1/4) exp(-((x - x_0)^2)/(2 l^2) + ("i" p_0 x)/(planck)),
+$] <eq:ho-coherent-wavefunction>
+where $x_0 = l sqrt(2) Re(alpha)$ and $p_0 = sqrt(2 m planck omega) Im(alpha)$; substituting this form in $hat(a)ψ = alpha ψ$ reproduces @eq:ho-coherent-definition.
+Under the harmonic Hamiltonian the centre ($x_0(t), p_0(t)$) moves on the classical ellipse with frequency $omega$, while the width stays fixed.
+For large $abs(alpha)$ the amplitude of the centre is $A = l sqrt(2) abs(alpha)$ and the classical energy is
+$
+  (1/2) m omega^2 A^2 = planck omega abs(alpha)^2 = ⟨hat(H)⟩ - planck omega/2,
+$
+so the relative quantum fluctuations of position and momentum are of order $1/abs(alpha)$ and the state becomes an increasingly faithful copy of the classical oscillator.
+Unlike the free Gaussian packet of *The Free Particle and Wave Packets*, the coherent packet does not spread: the harmonic evolution rotates it in phase space without changing its width.
+
+#note(title: "Coherent states are overcomplete")[
+  Two coherent states are not orthogonal:
+  $
+    ⟨beta|alpha⟩ = exp(-(abs(alpha)^2 + abs(beta)^2)/2 + overline(beta) alpha), quad abs(⟨beta|alpha⟩)^2 = e^(-abs(alpha - beta)^2).
+  $
+  Despite this overlap they resolve the identity on the oscillator Hilbert space,
+  $
+    (1/pi) integral_(bb(C)) |alpha⟩⟨alpha| dif^2 alpha = hat(1),
+  $
+  where $dif^2 alpha$ denotes integration over the complex plane.
+  This overcompleteness is why coherent states can represent a smooth classical phase-space distribution; the field-theoretic version and its application to optical coherence are developed in *Glauber Coherent States* of *Coherent and Squeezed States*.
+]
+
+The states of minimum uncertainty for the oscillator form a wider family than the coherent states.
+Applying the squeeze operator $hat(S)(zeta) = exp(1/2(zeta^"*" hat(a)^2 - zeta (hat(a)^†)^2))$ to the vacuum or to a coherent state produces a *squeezed state*, which keeps the minimum uncertainty product $planck/2$ but reduces one quadrature variance below $l^2/2$ at the expense of the conjugate one.
+The coherent states are the special case of equal quadrature variances; the general squeezed states, their generation and their role in quantum optics are treated in *Squeezed States* and *Coherent and Squeezed States* of the optics notebook.
+
+== Applications: Molecules and Phonons // 应用：双原子分子与声子
+
+The harmonic oscillator is not only a solvable model; it is the effective theory of small oscillations around any stable equilibrium.
+Two standard realisations are the vibrational motion of diatomic molecules and the collective vibrations of crystal lattices.
+
+For a diatomic molecule with atomic masses $m_1$, $m_2$ and positions $x_1$, $x_2$, the centre-of-mass and relative coordinates separate.
+The relative motion is governed by the reduced mass
+#eq[$
+  mu = (m_1 m_2)/(m_1 + m_2)
+$] <eq:molecular-reduced-mass>
+and by an effective potential $U(r)$ that depends on the internuclear separation $r = abs(x_2 - x_1)$.
+The function $U$ has a minimum at the equilibrium separation $r_0$, with $U'(r_0) = 0$.
+Expanding about $r_0$ according to @eq:ho-taylor gives, with $y = r - r_0$ and $k = U''(r_0)$,
+#eq[$
+  U(r_0 + y) = U(r_0) + (1/2) mu omega^2 y^2 + O(y^3), quad omega = sqrt(k/mu),
+$] <eq:molecular-potential>
+so the vibrational Hamiltonian is approximately that of an oscillator of mass $mu$ and frequency $omega$.
+Its levels are
+#eq[$
+  E_v = (v + 1/2) planck omega, quad v = 0, 1, 2, dots.c
+$] <eq:molecular-levels>
+where $v$ is the vibrational quantum number; the total vibrational energy $U(r_0) + E_v$ is negative when the dissociation limit $U(oo)$ is taken as zero.
+
+The electric dipole moment of the molecule depends on the separation, $d(r)$.
+Expanding $d(r_0 + y) = d(r_0) + d'(r_0) y + dots.c$, the transition matrix element between vibrational levels is proportional to $d'(r_0)⟨v'|y|v⟩$ plus higher-order terms.
+By the selection rule @eq:ho-x-matrix, the matrix element $⟨v'|y|v⟩$ is nonzero only for $v' = v plus.minus 1$; in the harmonic approximation the molecule therefore absorbs or emits radiation only at the fundamental frequency
+#eq[$
+  omega = 2 pi nu, quad planck omega = h nu.
+$] <eq:molecular-fundamental>
+Anharmonic terms in $U$ and the nonlinearity of $d(r)$ produce weaker overtones with $v' = v plus.minus 2, 3, dots.c$, which are observed as small corrections to the harmonic spectrum.
+For a homonuclear diatomic molecule such as $N_2$, symmetry makes $d'(r_0) = 0$, so the vibrational fundamental is infrared inactive; in a heteronuclear molecule such as HCl, $d'(r_0) != 0$ and the fundamental is strongly infrared active.
+The transition probabilities and the detailed derivation of the dipole selection rule belong to *Time-Dependent Perturbation Theory and Radiation*; here the ladder-operator rule @eq:ho-x-matrix already explains the harmonic selection rule.
+
+The lowest vibrational level has energy $planck omega/2$ above the minimum of $U$.
+This *zero-point energy* means that the nuclei never rest at the equilibrium separation and that the dissociation energy measured from the ground state is
+#eq[$
+  D_0 = D_e - (1/2) planck omega + dots.c,
+$] <eq:molecular-dissociation>
+where $D_e = U(oo) - U(r_0)$ is the depth of the potential well and the dots include anharmonic corrections.
+Replacing an atom by a heavier isotope changes $mu$ and hence $omega prop mu^(-1/2)$, which shifts both the vibrational frequency and the zero-point energy; this isotope effect is a direct spectroscopic signature of the quantum oscillator.
+
+#example(name: "Vibrational frequency of hydrogen chloride")[
+  For a hydrogen chloride molecule, the fundamental vibrational wavenumber is $tilde(nu) approx 2886 upright("cm")^(-1)$.
+  The oscillator quantum is
+  $
+    planck omega = h c tilde(nu) approx 0.36 upright("eV").
+  $
+  With $mu approx 0.98 upright("u") approx 1.63 times 10^(-27) upright("kg")$, the angular frequency is $omega = 2 pi c tilde(nu) approx 5.4 times 10^(14) upright("s")^(-1)$ and the force constant is
+  $
+    k = mu omega^2 approx 4.8 times 10^2 upright("N") dot upright("m")^(-1).
+  $
+  The zero-point energy is $planck omega/2 approx 0.18 upright("eV")$, which is several percent of the bond dissociation energy; replacing hydrogen by deuterium changes $mu$ and shifts the absorption band to lower wavenumber.
+] <ex:hcl-vibration>
+
+In a crystal the atoms oscillate about their equilibrium lattice sites, and the harmonic approximation around the crystal equilibrium leads to a set of decoupled normal modes.
+Each normal mode labelled by a branch $s$ and a wave vector $bold(q)$ behaves as an independent harmonic oscillator of frequency $omega_(s)(bold(q))$, so the vibrational energy levels of the crystal are
+#eq[$
+  E = sum_(s, bold(q)) planck omega_(s)(bold(q))(n_(s,bold(q)) + 1/2), quad n_(s,bold(q)) = 0, 1, 2, dots.c
+$] <eq:phonon-spectrum>
+A quantum of excitation of mode $(s, bold(q))$ is called a *phonon*; it carries energy $planck omega_(s)(bold(q))$ and crystal momentum $planck bold(q)$.
+The zero-point term $sum planck omega/2$ is the energy of the lattice vibrations at absolute zero and cannot be removed by cooling; it contributes to the stability of the crystal and to the zero-point motion of the atoms.
+
+The thermal average of an oscillator follows from the canonical distribution over its equally spaced levels.
+For a single oscillator of frequency $omega$ the partition function is
+$
+  Z = sum_(n=0)^oo e^(-β planck omega(n + 1/2)) = (e^(-β planck omega/2))/(1 - e^(-β planck omega)), quad β = 1/(k_B T),
+$
+where $k_B$ is the Boltzmann constant, and the mean energy is $⟨E⟩ = - (partial ln Z)/(partial β)$.
+The derivative gives
+#eq[$
+  ⟨E⟩ = planck omega(1/2 + 1/(e^(planck omega/(k_B T)) - 1)),
+$] <eq:oscillator-thermal-energy>
+in agreement with the Bose–Einstein occupation of a harmonic mode with zero chemical potential.
+For a solid containing one mole of atoms, the classical equipartition value is $3 R$; the Einstein model approximates all $3 N_A$ modes by a single frequency $omega_E$ and gives the molar heat capacity
+#eq[$
+  C_V = 3 R (x_E)^2 (e^(x_E))/(e^(x_E) - 1)^2, quad x_E = (planck omega_E)/(k_B T).
+$] <eq:einstein-heat-capacity>
+
+#proposition(name: "Einstein Heat Capacity of a Harmonic Solid")[
+  Under the harmonic approximation with a single frequency $omega_E$, the molar isochoric heat capacity of a monatomic solid is given by @eq:einstein-heat-capacity.
+  It tends to the Dulong–Petit value $3 R$ for $k_B T >> planck omega_E$ and decreases exponentially for $k_B T << planck omega_E$.
+] <prop:einstein-heat-capacity>
+
+#proof(name: "of the Einstein heat capacity")[
+  Differentiating @eq:oscillator-thermal-energy with respect to $T$ at constant volume gives the heat capacity of one oscillator (the constant zero-point term drops out of the derivative),
+  $
+    c_V = (dif⟨E⟩)/(dif T) = k_B (x)^2 (e^x)/(e^x - 1)^2, quad x = (planck omega)/(k_B T).
+  $
+  Multiplying by the number $3 N_A$ of oscillators in one mole of a monatomic solid, using $N_A k_B = R$, gives @eq:einstein-heat-capacity.
+  For $x -> 0$ one has $e^x - 1 approx x$, so $x^2 e^x/(e^x - 1)^2 -> 1$ and $C_V -> 3 R$; for $x -> oo$ the factor behaves as $x^2 e^(-x)$ and tends to zero exponentially.
+]
+
+The Einstein model reproduces the Dulong–Petit law at high temperature but predicts an exponential freeze-out at low temperature.
+The Debye model replaces the single frequency by the acoustic dispersion $omega = c_s q$ of the normal modes up to a cutoff and yields the observed $T^3$ law; the quantisation of lattice modes as phonons and the statistical derivation of the Debye heat capacity are given in *Phonons and Quantum Theory of Heat* of the thermodynamics notebook.
+
+Chapter 7 has solved the harmonic oscillator by power series and by ladder operators, displayed its equally spaced spectrum and Gaussian ground state, constructed the coherent states that follow the classical orbit and applied the oscillator to molecular vibrations and lattice heat capacity.
+The next chapter develops the angular momentum algebra, which uses the same ladder-operator method for the rotation group, and the following chapter uses the oscillator and angular momentum together to construct the hydrogen atom.
 
 // ==========================================================================
 // References (参考文献)
