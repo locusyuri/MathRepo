@@ -3472,6 +3472,203 @@ The resonances of the rectangular barrier above its top, @eq:barrier-resonance, 
 Chapter 6 has solved the exactly tractable one-dimensional models and displayed the three central mechanisms of nonrelativistic quantum mechanics: confinement quantises energy, classically forbidden regions produce exponential tails and tunneling, and an unbounded region produces a continuous scattering spectrum organised by the unitary matrix $S$.
 The next chapter treats the harmonic oscillator, the other exactly solvable one-dimensional system and the prototype of a confining potential with equally spaced levels.
 
+= The Harmonic Oscillator <ch:harmonic-oscillator> // 一维线性谐振子
+
+Chapter 6 solved piecewise-constant potentials; the harmonic oscillator is the other exactly solvable one-dimensional system and the one that approximates every stable equilibrium.
+Its equally spaced spectrum and Gaussian ground state make it the model for molecular vibrations, lattice modes and the quantized electromagnetic field, while its algebraic solution introduces the ladder operators that organise angular momentum and many-body theory.
+
+The route is six sections.
+*The Oscillator Potential* reviews the classical oscillator, derives the parabolic approximation to a stable minimum and introduces the natural length and energy scales.
+*Analytic Solution and Hermite Polynomials* solves the differential equation by a power series, extracts the quantisation condition and constructs the Hermite eigenfunctions.
+*Ladder Operators* factors the Hamiltonian, derives the spectrum algebraically and computes the matrix elements of position and momentum.
+*Wave Functions and Probability Densities* compares the stationary densities with the classical distribution and states the correspondence principle.
+*Coherent States* constructs the minimum-uncertainty wave packets that follow the classical orbit.
+*Applications: Molecules and Phonons* applies the oscillator to molecular vibrations and to the heat capacity of solids.
+
+The stationary equation is @eq:time-independent-schrodinger with the potential of *The Oscillator Potential*; the eigenfunctions are written $φ_(E)(x)$ and the corresponding kets $|E⟩$, as in *Separation of Variables*.
+
+== The Oscillator Potential // 谐振子的势函数
+
+A classical particle of mass $m$ in the quadratic potential
+#eq[$
+  V(x) = (1/2) m omega^2 x^2
+$] <eq:ho-potential>
+has the Hamiltonian $H = p^2/(2 m) + (1/2) m omega^2 x^2$.
+Hamilton's equation $m (dif^2 x)/(dif t^2) = -m omega^2 x$ has the general solution
+#eq[$
+  x(t) = A cos(omega t + phi),
+$] <eq:ho-classical-solution>
+with amplitude $A > 0$ and phase $phi$.
+The energy is constant,
+#eq[$
+  E = (1/2) m omega^2 A^2,
+$] <eq:ho-classical-energy>
+and the period $T = 2 pi/omega$ is independent of the amplitude.
+In phase space the orbit is an ellipse with semi-axes $A$ and $m omega A$, traversed clockwise at the constant angular rate $omega$.
+
+The quadratic potential is the universal small-oscillation limit of a stable equilibrium.
+
+#proposition(name: "Quadratic Approximation near a Stable Minimum")[
+  Let $V$ be real and four times continuously differentiable near $x_0$, with $V'(x_0) = 0$ and $V''(x_0) > 0$.
+  Set $m omega^2 = V''(x_0)$ and $y = x - x_0$.
+  Then
+  #eq[$
+    V(x_0 + y) = V(x_0) + (1/2) m omega^2 y^2 + (1/6) V'''(x_0) y^3 + O(y^4).
+  $] <eq:ho-taylor>
+  If the motion has amplitude $y_0$ satisfying $abs(V'''(x_0)) y_0 << 3 m omega^2$, the cubic and higher terms are negligible compared with the quadratic term throughout the motion, and the system is approximated by a harmonic oscillator of mass $m$ and frequency $omega$ about $x_0$.
+] <prop:quadratic-approximation>
+
+#proof(name: "of the quadratic approximation")[
+  Since $V'(x_0) = 0$, the linear Taylor term vanishes and the quadratic term is $(1/2)V''(x_0)y^2 = (1/2)m omega^2 y^2$.
+  Dividing the cubic term by the quadratic term at displacement $y_0$ gives the dimensionless ratio $abs(V'''(x_0)) y_0/(3 m omega^2)$; when this is small, the cubic and higher terms change the force and the energy by a small fraction of the harmonic values.
+  The constant $V(x_0)$ merely shifts the zero of energy and drops out of the equation of motion.
+]
+
+#example(name: "Small oscillations near a quartic minimum")[
+  A particle in the potential $V(x) = (1/2) m omega^2 x^2 + (lambda/4) x^4$ with $lambda > 0$ has a stable minimum at $x = 0$ with curvature $V''(0) = m omega^2$.
+  The quartic term is negligible compared with the quadratic term when $(lambda/4) y_0^4 << (1/2) m omega^2 y_0^2$, that is, $y_0^2 << 2 m omega^2/lambda$.
+  The harmonic approximation therefore holds at small displacement and fails when the quartic term becomes comparable, which is the generic situation for molecular potentials of *Applications: Molecules and Phonons*.
+] <ex:quartic-minimum>
+
+The harmonic oscillator is therefore not merely one potential among many: every smooth potential with a nondegenerate minimum reduces to @eq:ho-potential near that minimum, and the accuracy of the reduction is controlled by the size of the anharmonic terms relative to the harmonic curvature.
+The Ehrenfest example of *The Classical Limit: Ehrenfest Theorem* already showed that the mean position in a quadratic potential follows the classical orbit exactly; this chapter determines the full quantum spectrum and the stationary states that make that mean motion possible.
+
+The quantum Hamiltonian is
+#eq[$
+  hat(H) = (hat(p)^2)/(2 m) + (1/2) m omega^2 hat(x)^2.
+$] <eq:ho-hamiltonian>
+The parameters $m$ and $omega$ determine a natural length and a natural energy,
+#eq[$
+  l = sqrt(planck/(m omega)), quad E_"sc" = planck omega,
+$] <eq:ho-scales>
+which reduce the eigenvalue problem to a parameter-free form.
+Introduce the dimensionless coordinate $ξ = x/l$ and the dimensionless derivative $hat(D) = (dif)/(dif ξ)$.
+Since $hat(p) = -"i" planck (dif)/(dif x) = -"i" planck/l hat(D) = -"i" sqrt(m planck omega) hat(D)$, the Hamiltonian becomes
+#eq[$
+  hat(H) = (planck omega)/2 (ξ^2 - hat(D)^2).
+$] <eq:ho-scaled-hamiltonian>
+The time-independent Schrödinger equation @eq:time-independent-schrodinger for an eigenfunction $φ(x)$ is therefore
+#eq[$
+  - (dif^2 φ)/(dif ξ^2) + ξ^2 φ = (2 E)/(planck omega) φ,
+$] <eq:ho-scaled-schrodinger>
+or, with $λ = 2 E/(planck omega)$,
+$
+  φ'' + (λ - ξ^2) φ = 0.
+$
+The length $l$ is called the *oscillator length*; it is the length scale of the ground-state wave packet.
+The kinetic scale $(planck/l)^2/(2 m) = planck omega/4$ and the potential scale $(1/2) m omega^2 l^2 = planck omega/4$ are both of order $planck omega$, so the energy levels are expected to be of order $planck omega$; the exact spectrum turns out to be equally spaced with spacing $planck omega$.
+
+The dimensionless equation @eq:ho-scaled-schrodinger contains no physical parameter: every harmonic oscillator is the same problem in units of $l$ and $planck omega$.
+Changing $m$ or $omega$ only rescales the horizontal axis by $l$ and the vertical energy axis by $planck omega$, which is why the oscillator is a standard testing ground for approximation methods.
+
+== Analytic Solution and Hermite Polynomials // 解析解与厄米多项式
+
+The differential equation @eq:ho-scaled-schrodinger has no finite singularity; the quantisation of energy arises from the requirement that the solution at infinity be normalisable.
+
+For large $abs(ξ)$ the term $ξ^2$ dominates the constant $λ$, so @eq:ho-scaled-schrodinger reduces to $φ'' approx ξ^2 φ$.
+The two independent solutions behave as $e^(ξ^2/2)$ and $e^(-ξ^2/2)$ up to power prefactors; only the decaying one is normalisable.
+Write
+#eq[$
+  φ(ξ) = e^(-ξ^2/2) H(ξ).
+$] <eq:ho-hermite-ansatz>
+Substituting @eq:ho-hermite-ansatz into @eq:ho-scaled-schrodinger gives the Hermite equation
+#eq[$
+  H'' - 2 ξ H' + (λ - 1) H = 0.
+$] <eq:hermite-equation>
+A power series
+$
+  H(ξ) = sum_(k=0)^oo a_k ξ^k
+$
+inserted into @eq:hermite-equation yields the recurrence
+#eq[$
+  a_(k+2) = (2 k - (λ - 1))/((k+2)(k+1)) a_k.
+$] <eq:hermite-recurrence>
+The recurrence couples only coefficients of the same parity, so the even and odd powers form two independent series.
+For large $k$ the ratio $a_(k+2)/a_k$ tends to $2/k$, the same behaviour as the coefficients of $e^(ξ^2)$; a series that does not terminate therefore grows like $e^(ξ^2)$, and multiplying by $e^(-ξ^2/2)$ produces the non-normalisable solution $e^(ξ^2/2)$.
+To obtain a normalisable wave function the series must terminate.
+Termination occurs when the numerator in @eq:hermite-recurrence vanishes at some nonnegative integer $k = n$, that is,
+$
+  λ - 1 = 2 n.
+$
+The energy levels are therefore
+#eq[$
+  E_n = (λ_n)/(2) planck omega = (n + 1/2) planck omega, quad n = 0, 1, 2, dots.c
+$] <eq:ho-energies>
+The series of parity opposite to $n$ does not terminate for this value of $λ$, so its initial coefficient must be set to zero.
+Each energy level is therefore associated with a polynomial of degree $n$ and definite parity, the *Hermite polynomial* $H_n$.
+
+#definition(name: "Hermite Polynomials")[
+  The *Hermite polynomial* $H_n$ of degree $n$ is defined by the Rodrigues formula
+  #eq[$
+    H_(n)(ξ) = (-1)^n e^(ξ^2) (dif^n)/(dif ξ^n) e^(-ξ^2),
+  $] <eq:hermite-definition>
+  and equivalently by the generating function
+  #eq[$
+    e^(2 ξ t - t^2) = sum_(n=0)^oo H_(n)(ξ) (t^n)/(n!).
+  $] <eq:hermite-generating-function>
+  The first few are $H_0 = 1$, $H_1 = 2 ξ$, $H_2 = 4 ξ^2 - 2$, $H_3 = 8 ξ^3 - 12 ξ$, and they satisfy
+  #eq[$
+    H_(n+1)(ξ) = 2 ξ H_(n)(ξ) - 2 n H_(n-1)(ξ), quad H_(n)'(ξ) = 2 n H_(n-1)(ξ).
+  $] <eq:hermite-relations>
+] <def:hermite-polynomials>
+
+The generating function @eq:hermite-generating-function encodes the parity $H_(n)(-ξ) = (-1)^n H_(n)(ξ)$ and shows that $H_n$ is a polynomial of degree $n$ with leading coefficient $2^n$.
+The recurrence @eq:hermite-relations follows by differentiating the generating function with respect to $t$ or $ξ$ and comparing powers of $t$.
+
+#proposition(name: "Energy Levels and Eigenfunctions of the Harmonic Oscillator")[
+  The normalisable solutions of @eq:time-independent-schrodinger for the oscillator @eq:ho-hamiltonian have the energies @eq:ho-energies and the normalised eigenfunctions
+  #eq[$
+    φ_(n)(x) = (1)/(sqrt(2^n n! sqrt(pi) l)) H_(n)(x/l) e^(-x^2/(2 l^2)).
+  $] <eq:ho-eigenfunctions>
+  Each level is nondegenerate; $φ_(n)$ has parity $(-1)^n$ and $n$ nodes in $(-oo, oo)$.
+] <prop:ho-spectrum>
+
+#proof(name: "of the harmonic-oscillator spectrum")[
+  The asymptotic analysis leading to @eq:ho-hermite-ansatz and the recurrence @eq:hermite-recurrence shows that a normalisable solution exists precisely for $λ = 2 n + 1$, which gives @eq:ho-energies.
+  The terminating polynomial is the Hermite polynomial of @eq:hermite-definition, so the solution is proportional to $H_(n)(x/l)e^(-x^2/(2 l^2))$.
+  Writing $φ(x) = A_n H_(n)(x/l)e^(-x^2/(2 l^2))$ and changing the integration variable to $ξ = x/l$, the normalisation condition is
+  $
+    abs(A_n)^2 l integral_(-oo)^(oo) H_(n)(ξ)^2 e^(-ξ^2) dif ξ = 1.
+  $
+  The orthogonality relation @eq:hermite-orthogonality gives the integral as $sqrt(pi) 2^n n!$, hence $A_n = (l sqrt(pi) 2^n n!)^(-1/2)$, which is the prefactor in @eq:ho-eigenfunctions.
+  The Hermite equation @eq:hermite-equation has a unique polynomial solution of degree $n$ up to a scalar, so each level is nondegenerate; the parity and the existence of $n$ simple real zeros are standard properties of the Hermite polynomial of degree $n$.
+]
+
+#proposition(name: "Orthogonality and Completeness of Hermite Functions")[
+  The Hermite polynomials satisfy
+  #eq[$
+    integral_(-oo)^(oo) H_(m)(ξ) H_(n)(ξ) e^(-ξ^2) dif ξ = sqrt(pi) 2^n n! delta_(m n),
+  $] <eq:hermite-orthogonality>
+  and the functions @eq:ho-eigenfunctions form a complete orthonormal basis of $L^2(bb(R))$.
+] <prop:hermite-orthogonality>
+
+#proof(name: "of Hermite orthogonality and completeness")[
+  Insert the generating function @eq:hermite-generating-function with parameters $t$ and $s$:
+  $
+    integral_(-oo)^(oo) e^(-ξ^2) e^(2 ξ t - t^2) e^(2 ξ s - s^2) dif ξ = e^(-t^2 - s^2) integral_(-oo)^(oo) e^(-ξ^2 + 2 ξ (t+s)) dif ξ = sqrt(pi) e^(2 t s).
+  $
+  Expanding both sides in powers of $t$ and $s$ gives
+  $
+    sum_(m,n) (t^m s^n)/(m! n!) integral_(-oo)^(oo) H_(m)(ξ) H_(n)(ξ) e^(-ξ^2) dif ξ = sqrt(pi) sum_(k=0)^oo (2 t s)^k/(k!).
+  $
+  Comparing coefficients of $t^m s^n$ yields @eq:hermite-orthogonality.
+  Completeness follows from the fact that the functions @eq:ho-eigenfunctions are the eigenfunctions of the self-adjoint Hamiltonian @eq:ho-hamiltonian with discrete spectrum; the spectral theorem of *Eigenvalue Problems and Spectral Decomposition* gives a complete orthonormal family, so the normalised Hermite functions span $L^2(bb(R))$.
+]
+
+For $n = 0$ the formula @eq:ho-eigenfunctions gives the Gaussian ground state
+#eq[$
+  φ_0(x) = (pi l^2)^(-1/4) e^(-x^2/(2 l^2)).
+$] <eq:ho-ground-state>
+Its position and momentum uncertainties are
+#eq[$
+  Delta x = l/sqrt(2), quad Delta p = planck/(sqrt(2) l), quad Delta x Delta p = planck/2.
+$] <eq:ho-ground-uncertainty>
+The ground state therefore saturates the Robertson inequality @eq:robertson and is the minimum-uncertainty Gaussian packet of *Minimum-uncertainty Gaussian packets* with $lambda = m omega$ and centre $x_0 = 0$, $p_0 = 0$.
+The zero-point energy $E_0 = planck omega/2$ is split equally between kinetic and potential energy, $⟨hat(T)⟩ = ⟨hat(V)⟩ = planck omega/4$, as follows from the Gaussian integrals or from the virial theorem for the quadratic potential.
+
+The first excited state is odd and has one node at the origin, the second excited state is even with two nodes, and in general the parity alternates and the node count increases with $n$.
+These features are the oscillator counterpart of the alternating parity and node count of the infinite square well, and they illustrate the general oscillation theorem for one-dimensional bound states.
+
 // ==========================================================================
 // References (参考文献)
 // ==========================================================================
