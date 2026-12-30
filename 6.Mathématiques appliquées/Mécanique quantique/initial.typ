@@ -1441,6 +1441,622 @@ What replaces the orbit is a complex wave function whose superpositions interfer
 That language is the subject of *The Mathematical Language of Quantum Mechanics* and *Postulates of Quantum Mechanics*, and the equation that propagates it is the subject of *The Schrödinger Equation and Stationary States*.
 The rest of the notebook is the working out of this replacement.
 
+= The Mathematical Language of Quantum Mechanics <ch:quantum-language> // 量子力学的数学语言
+
+Chapter 2 left the description of a particle suspended between two pictures.
+A wave packet localises a particle and superposes plane waves, and its joint width in position and momentum is bounded below by $planck / 2$; but a rule for the amplitude, an object that carries momentum and energy, and a way to combine statements about different observables had not yet been supplied.
+The missing language is that of complex vector spaces with an inner product, of linear operators acting on them, and of bases in which those operators become matrices.
+This chapter builds that language; it states no physical postulate and makes no claim that a vector of the space is a state of nature.
+
+The separation is deliberate.
+Dirac notation, spectral decomposition and the Fourier correspondence are mathematics and would be true in any Hilbert space; which vectors describe which physical situations, what the eigenvalues of which operators mean, and how a measurement selects one of them are postulates of *Postulates of Quantum Mechanics*.
+The object of this chapter is therefore a dictionary: each mathematical item is introduced together with the physical item it will later carry, and each later reference to a state, an observable or a basis change points back to a definition here.
+
+The route is five steps.
+States are vectors, bras and kets in *State Vectors and Dirac Notation*; linear operators, their adjoints and the three distinguished classes — Hermitian, unitary and projection — in *Linear Operators and Their Algebra*.
+Eigenvalue problems and the decomposition of an operator on its eigenbasis follow in *Eigenvalue Problems and Spectral Decomposition*; functions of operators, the exponential and the commutator in *Functions of Operators and Commutators*.
+Finally *Representations and Basis Transformations* turns abstract vectors into wave functions and matrices, with the Fourier transform as the canonical change between position and momentum.
+
+Conventions.
+The scalar field is $bb(C)$; inner products are written $⟨phi|psi⟩$ and are linear in the second argument and conjugate-linear in the first.
+The norm is $||psi|| = sqrt(⟨psi|psi⟩)$, an operator carries a hat when its role as an operator is stressed, and the identity on the space is $hat(1)$.
+The Hilbert space is denoted $cal(H)$; for a spinless particle moving in one dimension its concrete realization is $L^2(bb(R))$, studied in the functional analysis notebook.
+
+== State Vectors and Dirac Notation // 态矢量与狄拉克符号
+
+Dirac notation packages two different objects — vectors and the linear functionals that pair with them — into a uniform symbol, and the inner product is the pairing between the two.
+The notation is not new mathematics: it is the vector space language of the functional analysis notebook, written so that component sums and basis changes can be handled without indices.
+
+#definition(name: "State Vector (Ket)")[
+  A *ket* $|psi⟩$ is an element of a complex vector space $cal(H)$.
+  Linear combinations of kets are formed with complex scalars,
+  $
+    |chi⟩ = alpha |phi⟩ + beta |psi⟩, quad alpha, beta in bb(C).
+  $
+  The zero vector is excluded from the set of state vectors.
+] <def:ket>
+
+A vector space by itself has no notion of length or angle; both come from an inner product.
+
+#definition(name: "Inner Product")[
+  The *inner product* is a map $cal(H) times cal(H) -> bb(C)$, written $⟨phi|psi⟩$, with the following properties for all kets and complex scalars:
+  - conjugate symmetry: $⟨phi|psi⟩ = overline(⟨psi|phi⟩)$;
+  - linearity in the second argument: $⟨phi|alpha psi + beta chi⟩ = alpha ⟨phi|psi⟩ + beta ⟨phi|chi⟩$;
+  - positive definiteness: $⟨psi|psi⟩ >= 0$, with equality only for $|psi⟩ = 0$.
+] <def:inner-product>
+
+The positivity of the inner product makes $||psi|| = sqrt(⟨psi|psi⟩)$ a norm, so $cal(H)$ is a normed space.
+The inner product also obeys the Cauchy–Schwarz inequality $abs(⟨phi|psi⟩) <= ||phi|| ||psi||$, with equality exactly when the two kets are proportional; the proof is the one of *Cauchy-Schwarz and Triangle Inequalities* in the functional analysis notebook.
+
+#definition(name: "Bra")[
+  For a fixed ket $|psi⟩$ the map $|phi⟩ |-> ⟨psi|phi⟩$ is linear, and its abstract name in Dirac notation is the *bra* $⟨psi|$.
+  The correspondence $|psi⟩ |-> ⟨psi|$ is conjugate-linear: $alpha|psi⟩ + beta|phi⟩$ corresponds to $overline(alpha)⟨psi| + overline(beta)⟨phi|$.
+] <def:bra>
+
+Two kets are *orthogonal* if $⟨phi|psi⟩ = 0$, and a ket is *normalised* if $||psi|| = 1$.
+A family of kets is orthonormal when every member is normalised and every distinct pair is orthogonal.
+
+#definition(name: "Orthonormal Family")[
+  A family ${|e_n⟩}$ is *orthonormal* if
+  $
+    ⟨e_m|e_n⟩ = delta_(m n),
+  $ <eq:orthonormality>
+  where $delta_(m n)$ is the Kronecker delta.
+  It is *complete* if the only ket orthogonal to every $|e_n⟩$ is the zero ket; a complete orthonormal family is called an orthonormal basis.
+] <def:orthonormal-set>
+
+The adjective complete is what turns a family of oscillating functions into a basis; without it the expansion below would produce a residual that nothing controls.
+
+#definition(name: "Hilbert Space of States")[
+  The space $cal(H)$ of state vectors is a complex *Hilbert space*, that is, a complex vector space with an inner product whose induced norm is complete.
+  For a spinless particle in one dimension the concrete realization is
+  #eq[$
+    cal(H) = L^2(bb(R)), quad ⟨phi|psi⟩ = integral_(-oo)^(oo) overline(phi(x)) psi(x) dif x,
+  $] <eq:l2-inner-product>
+  the space of square-integrable functions with $||psi||^2 = integral abs(psi(x))^2 dif x < oo$.
+] <def:state-space>
+
+Completeness of $L^2(bb(R))$ is proved in *Hilbert Spaces and Completion* of the functional analysis notebook and is not repeated here.
+The wave packets of *Wave Packets and Dispersion* are elements of this space; a plane wave is not, since its norm diverges, as noted there.
+The distinction between the Hilbert space and the larger space of distributions that contains the delta function is taken up again in *Representations and Basis Transformations*.
+
+#theorem(name: "Expansion in an Orthonormal Basis")[
+  Let ${|e_n⟩}$ be a complete orthonormal family in $cal(H)$ and let $|psi⟩ in cal(H)$.
+  Then
+  #eq[$
+    |psi⟩ = sum_(n=1)^oo c_n |e_n⟩, quad c_n = ⟨e_n|psi⟩,
+  $] <eq:discrete-expansion>
+  and
+  #eq[$
+    ||psi||^2 = sum_(n=1)^oo abs(c_n)^2.
+  $] <eq:parseval-discrete>
+] <thm:orthonormal-expansion>
+
+#proof(name: "of the expansion theorem")[
+  Fix $N$ and set $S_N = sum_(n=1)^N ⟨e_n|psi⟩ |e_n⟩$.
+  Orthonormality gives $⟨e_m|S_N⟩ = ⟨e_m|psi⟩$ for $m <= N$ and $⟨e_m|S_N⟩ = 0$ for $m > N$; expanding $||psi - S_N||^2$ with conjugate symmetry and linearity in the second slot yields
+  $
+    ||psi - S_N||^2 = ||psi||^2 - sum_(n=1)^N abs(⟨e_n|psi⟩)^2.
+  $
+  For $M > N$ the same calculation gives $||S_M - S_N||^2 = sum_(n=N+1)^M abs(⟨e_n|psi⟩)^2$, so the partial sums form a Cauchy sequence and converge to some $S in cal(H)$ by completeness of the space.
+  For every $m$ we have $⟨e_m|psi - S⟩ = ⟨e_m|psi⟩ - ⟨e_m|psi⟩ = 0$, hence $S = psi$ by completeness of the family, and letting $N -> oo$ in the displayed identity gives Parseval's relation @eq:parseval-discrete.
+]
+
+The coefficients of an expansion carry the same information as the ket; this is the statement that expansion in a complete basis is an isometry of $cal(H)$ onto the space of square-summable sequences $(c_n)$.
+
+#note(title: "Vectors and rays")[
+  In this chapter proportional nonzero kets are distinct vectors, and only the zero vector is excluded.
+  Whether $alpha|psi⟩$ and $|psi⟩$ describe the same physical state, and how the norm is fixed, belongs to *The State Postulate*; the mathematics of superposition needs the full vector space, not the set of rays.
+]
+
+#example(name: "The Fourier sine basis")[
+  On $L^2(0, L)$ the functions
+  $
+    e_(n)(x) = sqrt(2/L) sin((n pi x)/L), quad n = 1, 2, dots,
+  $
+  form a complete orthonormal family with respect to $integral_0^L f(x) g(x) dif x$.
+  Orthogonality follows from the product-to-sum identity for sines, which gives $integral_0^L sin((n pi x)/L) sin((m pi x)/L) dif x = (L/2) delta_(m n)$.
+  Completeness is the Fourier sine series theorem of *Fourier Coefficients* in the harmonic analysis notebook, and Parseval's identity @eq:parseval-discrete reduces there to *Square Approximation and Parseval's Identity*.
+  The expansion coefficients $c_n = integral_0^L e_(n)(x) psi(x) dif x$ are the sine coefficients of $psi$.
+] <ex:fourier-sine-basis>
+
+A discrete basis covers spaces with a countable expansion; the position and momentum states of a particle require a continuous label.
+
+#definition(name: "Continuous Basis and Delta Normalisation")[
+  A family ${|u⟩}$ indexed by a continuous parameter $u$ is a *continuous basis* with delta normalisation if
+  #eq[$
+    ⟨u|u'⟩ = delta(u - u'), quad integral |u⟩⟨u| dif u = hat(1),
+  $] <eq:delta-normalization>
+  where $delta$ is the Dirac delta distribution and the second relation holds on a dense domain of kets.
+] <def:continuous-basis>
+
+The position basis is the continuous basis defined by $⟨x|psi⟩ = psi(x)$ for every normalisable state.
+The delta normalisation $⟨x|x'⟩ = delta(x - x')$ then gives the expansion
+$
+  |psi⟩ = integral psi(x) |x⟩ dif x, quad integral |x⟩⟨x| dif x = hat(1),
+$
+which is the continuous counterpart of @eq:discrete-expansion; the coefficient function is the wave function of *Wave Packets and Dispersion*.
+
+#caution(title: "Continuous kets are not normalisable")[
+  No vector of $cal(H)$ satisfies $⟨x|x'⟩ = delta(x - x')$: the delta is a distribution, not an $L^2$ function, and $|| |x⟩ ||$ is infinite.
+  The continuous basis is a formal device; it is made rigorous by pairing with test functions, as in the theory of distributions of *Schwartz Space and Tempered Distributions* in the harmonic analysis notebook, or by smearing $|x⟩$ against a normalisable wave packet.
+  Calculations with continuous kets are therefore always statements about matrix elements between normalisable states, in which the delta functions disappear after integration.
+]
+
+== Linear Operators and Their Algebra // 线性算符及其代数
+
+A state vector by itself is static; a physical question about it is posed by an operator, which maps a ket to another ket or multiplies it by a number.
+This section collects the algebra of linear operators and singles out the three classes that will carry physical meaning: Hermitian operators for observables, unitary operators for symmetries and basis changes, and projection operators for selective questions.
+
+#definition(name: "Linear Operator")[
+  A *linear operator* $hat(T)$ on $cal(H)$ is a map from a domain $"Dom"(hat(T)) subset.eq cal(H)$ into $cal(H)$ satisfying
+  $
+    hat(T)(alpha |phi⟩ + beta |psi⟩) = alpha hat(T)|phi⟩ + beta hat(T)|psi⟩
+  $
+  for all kets in its domain and all $alpha, beta in bb(C)$.
+] <def:linear-operator>
+
+Examples on $L^2(bb(R))$ are multiplication by $x$ and the differential expression $- "i" planck (dif)/(dif x)$.
+Both are unbounded, so their domains have to be chosen with care; the general theory of unbounded operators and their adjoints is developed in *Unbounded Operators* of the functional analysis notebook.
+Antilinear maps such as complex conjugation do not belong to this class; the bra-ket correspondence is the main antilinear operation used here.
+
+Operators are added, multiplied by scalars and composed by the usual rules,
+$
+  (hat(A) + hat(B))|psi⟩ = hat(A)|psi⟩ + hat(B)|psi⟩, quad (hat(A) hat(B))|psi⟩ = hat(A)(hat(B)|psi⟩).
+$
+Composition is not commutative in general, and the failure of commutation carries the quantum content of the algebra.
+
+#definition(name: "Commutator and Anticommutator")[
+  The *commutator* of two operators is
+  #eq[$
+    [hat(A), hat(B)] = hat(A) hat(B) - hat(B) hat(A),
+  $] <eq:commutator>
+  and their *anticommutator* is
+  #eq[$
+    {hat(A), hat(B)} = hat(A) hat(B) + hat(B) hat(A).
+  $] <eq:anticommutator>
+] <def:commutator>
+
+#proposition(name: "Identities of the Commutator")[
+  For linear operators on a common domain and complex scalars, the commutator satisfies
+  $
+    [hat(A), hat(B)] = -[hat(B), hat(A)], quad [hat(A), hat(B) hat(C)] = [hat(A), hat(B)] hat(C) + hat(B) [hat(A), hat(C)],
+  $
+  and the Jacobi identity
+  $
+    [hat(A), [hat(B), hat(C)]] + [hat(B), [hat(C), hat(A)]] + [hat(C), [hat(A), hat(B)]] = 0.
+  $
+] <prop:commutator-identities>
+
+#proof(name: "of the commutator identities")[
+  Antisymmetry is immediate from @eq:commutator.
+  For the Leibniz rule,
+  $
+    [hat(A), hat(B) hat(C)] = hat(A) hat(B) hat(C) - hat(B) hat(C) hat(A) = (hat(A) hat(B) - hat(B) hat(A)) hat(C) + hat(B)(hat(A) hat(C) - hat(C) hat(A)).
+  $
+  The Jacobi identity is obtained by adding its three cyclic permutations; each product of three operators appears once with a plus sign and once with a minus sign and cancels.
+]
+
+The adjoint of an operator is the operator defined through the inner product.
+
+#definition(name: "Adjoint Operator")[
+  The *adjoint* $hat(T)^†$ of an operator $hat(T)$ with dense domain is the operator defined by
+  $
+    ⟨phi|hat(T) psi⟩ = ⟨hat(T)^† phi|psi⟩
+  $
+  for all kets $phi, psi$ in the relevant domains.
+] <def:adjoint-operator>
+
+#proposition(name: "Properties of the Adjoint")[
+  For operators with common dense domain and $alpha in bb(C)$,
+  $
+    (hat(T)^†)^† = hat(T), quad (alpha hat(T))^† = overline(alpha) hat(T)^†, quad (hat(S) hat(T))^† = hat(T)^† hat(S)^†.
+  $
+] <prop:adjoint-properties>
+
+#proof(name: "of the adjoint properties")[
+  Each identity is verified by moving the operator to the other side of the inner product: $⟨phi|hat(T) psi⟩ = ⟨hat(T)^† phi|psi⟩$ is the definition, and applying it twice returns $hat(T)$.
+  The scalar $alpha$ leaves the bra-conjugate slot and therefore acquires a complex conjugate.
+  For the product, $⟨phi|hat(S) hat(T) psi⟩ = ⟨hat(S)^† phi|hat(T) psi⟩ = ⟨hat(T)^† hat(S)^† phi|psi⟩$, which identifies $(hat(S) hat(T))^† = hat(T)^† hat(S)^†$.
+]
+
+#definition(name: "Hermitian (Self-Adjoint) Operator")[
+  An operator $hat(A)$ is *Hermitian* or *self-adjoint* if $hat(A) = hat(A)^†$ on its domain.
+] <def:hermitian-operator>
+
+In a finite-dimensional space the domain condition is automatic and Hermitian and self-adjoint mean the same thing.
+For differential operators on an infinite-dimensional space the distinction between symmetric and self-adjoint operators is the subject of *Symmetric and Self-Adjoint Operators* of the functional analysis notebook; on the dense domains used in this notebook the two coincide unless stated otherwise.
+A nonzero ket satisfying $hat(A)|psi⟩ = a|psi⟩$ is an eigenvector with eigenvalue $a$; the systematic theory of this equation is the subject of *Eigenvalue Problems and Spectral Decomposition*, and the spectral properties of Hermitian operators are recorded here because they follow directly from the adjoint.
+
+#theorem(name: "Spectrum of a Hermitian Operator")[
+  Let $hat(A)$ be a Hermitian operator with eigenvector $|a⟩ != 0$ and eigenvalue $a$.
+  Then $a$ is real, and eigenvectors belonging to distinct eigenvalues are orthogonal.
+] <thm:hermitian-spectrum>
+
+#proof(name: "of the Hermitian spectral properties")[
+  Rescale so that $⟨a|a⟩ = 1$.
+  From $hat(A)|a⟩ = a|a⟩$, taking the inner product with $⟨a|$ gives $⟨a|hat(A)|a⟩ = a$; taking the complex conjugate and using $hat(A)^† = hat(A)$ gives $overline(a) = ⟨hat(A) a|a⟩ = ⟨a|hat(A)|a⟩ = a$, so $a$ is real.
+
+  For two eigenvectors with distinct real eigenvalues $a != b$, the same manipulation gives
+  $
+    a⟨b|a⟩ = ⟨b|hat(A)|a⟩ = ⟨hat(A) b|a⟩ = b⟨b|a⟩,
+  $
+  hence $(a - b)⟨b|a⟩ = 0$ and $⟨b|a⟩ = 0$.
+]
+
+#definition(name: "Unitary Operator")[
+  An operator $hat(U)$ is *unitary* if
+  $
+    hat(U)^† hat(U) = hat(U) hat(U)^† = hat(1),
+  $
+  that is, if $hat(U)^† = hat(U)^(-1)$.
+] <def:unitary-operator>
+
+#proposition(name: "Unitary Operators Preserve Inner Products")[
+  For a unitary operator $hat(U)$ and all kets $phi, psi$,
+  $
+    ⟨hat(U) phi|hat(U) psi⟩ = ⟨phi|psi⟩, quad ||hat(U) psi|| = ||psi||.
+  $
+] <prop:unitary-inner-product>
+
+#proof(name: "of the unitary inner-product property")[
+  Using the definition of the adjoint,
+  $
+    ⟨hat(U) phi|hat(U) psi⟩ = ⟨phi|hat(U)^† hat(U)|psi⟩ = ⟨phi|hat(1)|psi⟩ = ⟨phi|psi⟩,
+  $
+  and the norm identity follows by setting $phi = psi$.
+]
+
+A unitary operator is the linear map that preserves the geometry of $cal(H)$; in finite dimension it is represented by a unitary matrix, and its eigenvalues lie on the unit circle of the complex plane.
+It is the natural mathematical form of a symmetry and of a change of orthonormal basis, both taken up in *Representations and Basis Transformations*.
+
+#definition(name: "Projection Operator")[
+  An operator $hat(P)$ is a *projection operator* if it is Hermitian and idempotent,
+  $
+    hat(P)^† = hat(P), quad hat(P)^2 = hat(P).
+  $
+] <def:projection-operator>
+
+#proposition(name: "Projection and Orthogonal Decomposition")[
+  Let $hat(P)$ be a projection operator and $|psi⟩$ a ket.
+  Then $hat(P)|psi⟩$ and $(hat(1) - hat(P))|psi⟩$ are orthogonal and their sum is $|psi⟩$; the complementary operator $hat(1) - hat(P)$ is also a projection operator, and every eigenvalue of $hat(P)$ is $0$ or $1$.
+] <prop:projection-properties>
+
+#proof(name: "of the projection properties")[
+  Using $hat(P)^2 = hat(P)$ and $hat(P)^† = hat(P)$,
+  $
+    ⟨psi|hat(P)(hat(1) - hat(P))|psi⟩ = ⟨psi|(hat(P) - hat(P)^2)|psi⟩ = 0,
+  $
+  and $hat(P)|psi⟩ + (hat(1) - hat(P))|psi⟩ = |psi⟩$.
+  The complement satisfies $(hat(1) - hat(P))^2 = hat(1) - 2 hat(P) + hat(P)^2 = hat(1) - hat(P)$ and is Hermitian.
+  If $hat(P)|psi⟩ = lambda |psi⟩$ with $|psi⟩ != 0$, then $hat(P)^2|psi⟩ = lambda^2 |psi⟩ = lambda |psi⟩$, so $lambda^2 = lambda$ and $lambda in {0, 1}$.
+]
+
+A rank-one projection is built from a single normalised ket: $|e⟩⟨e|$ maps any vector to its component along $|e⟩$.
+Such projectors are the building blocks of the resolution of the identity in *Eigenvalue Problems and Spectral Decomposition* and of the measurement rule in *Measurement and Probability*.
+
+#example(name: "A projection in two dimensions")[
+  In $bb(C)^2$ with the standard orthonormal basis $|e_1⟩ = mat(delim: "(", 1; 0)$ and $|e_2⟩ = mat(delim: "(", 0; 1)$, the projector onto the first axis is
+  $
+    hat(P)_1 = |e_1⟩⟨e_1| = mat(delim: "(", 1, 0; 0, 0).
+  $
+  For the normalised vector $|psi⟩ = 1/sqrt(2) mat(delim: "(", 1; 1)$, one finds $hat(P)_1 |psi⟩ = 1/sqrt(2) |e_1⟩$ and $(hat(1) - hat(P)_1)|psi⟩ = 1/sqrt(2) |e_2⟩$, which are orthogonal as the proposition requires.
+] <ex:projection-two-dim>
+
+== Eigenvalue Problems and Spectral Decomposition // 本征值问题与谱分解
+
+Operators of quantum theory are used through their eigenvalue equations: a measured number is an eigenvalue, and a state is expanded in the corresponding eigenvectors.
+This section formalises the eigenvalue problem, distinguishes discrete from continuous spectra, and records the spectral theorem that stands behind every expansion of this form.
+
+#definition(name: "Eigenvalue Problem")[
+  A nonzero ket $|psi⟩$ is an *eigenvector* (or eigenket) of $hat(T)$ with *eigenvalue* $lambda$ if
+  #eq[$
+    hat(T)|psi⟩ = lambda |psi⟩.
+  $] <eq:eigenvalue-equation>
+  The set of all eigenvalues of $hat(T)$ is its *spectrum*, and the collection of all eigenvectors with eigenvalue $lambda$ together with the zero ket is the eigenspace of $lambda$.
+] <def:eigenvalue-problem>
+
+Because the eigenvalues of a Hermitian operator are real, the spectrum of a Hermitian operator lies on the real axis.
+The distinction between a discrete spectrum and a continuous spectrum is the distinction between bound and scattering states that becomes physical in *Bound and Scattering States*.
+
+#definition(name: "Eigenspace and Degeneracy")[
+  For an eigenvalue $lambda$ of $hat(T)$ the *eigenspace* is
+  $
+    cal(E)_lambda = { |psi⟩ in cal(H) : hat(T)|psi⟩ = lambda |psi⟩ }.
+  $
+  The eigenvalue is *nondegenerate* if $dim cal(E)_lambda = 1$, and *degenerate* with degeneracy $g_lambda = dim cal(E)_lambda$ if $g_lambda > 1$.
+] <def:degeneracy>
+
+Every nonzero vector in $cal(E)_lambda$ is an eigenvector with the same eigenvalue, so the choice of basis inside a degenerate eigenspace is a matter of convenience.
+An orthonormal basis of each eigenspace can be chosen by the Gram–Schmidt process of *Gram-Schmidt Process* in the functional analysis notebook.
+
+#theorem(name: "Spectral Theorem for a Discrete Spectrum")[
+  Let $hat(T)$ be a self-adjoint operator with a purely discrete spectrum (for instance a self-adjoint matrix, or a compact self-adjoint operator).
+  Then there is a complete orthonormal family ${|e_n⟩}$ of eigenvectors with real eigenvalues $lambda_n$ such that
+  #eq[$
+    hat(T) = sum_(n=1)^oo lambda_n |e_n⟩⟨e_n|,
+  $] <eq:spectral-decomposition>
+  with each eigenvalue repeated as many times as the dimension of its eigenspace.
+] <thm:spectral-theorem-discrete>
+
+The theorem is proved in *Spectral Theorem for Compact Self-Adjoint Operators* and *Spectral Theorem and Functional Calculus* of the functional analysis notebook; it is stated here without proof because the discrete case is the only one used in the first half of this notebook.
+Applied to a ket $|psi⟩$, @eq:spectral-decomposition produces the expansion @eq:discrete-expansion with coefficients $⟨e_n|psi⟩$, and the basis independence of the operator is exactly the equality of the two sides as maps on $cal(H)$.
+
+#definition(name: "Completeness Relation")[
+  For a complete orthonormal basis ${|e_n⟩}$ the *completeness relation*, also called the resolution of the identity, is
+  #eq[$
+    sum_(n=1)^oo |e_n⟩⟨e_n| = hat(1).
+  $] <eq:closure-discrete>
+  Its continuous counterpart is the integral relation of @eq:delta-normalization.
+] <def:completeness-relation>
+
+To see the content of the completeness relation, apply @eq:closure-discrete to a ket $|psi⟩$ and take the inner product with $⟨e_m|$: the left-hand side gives $⟨e_m|psi⟩$, and the right-hand side reproduces the coefficient formula of @eq:discrete-expansion.
+The operators $|e_n⟩⟨e_n|$ are rank-one projectors, and *inserting a complete set of states* means replacing $hat(1)$ by one of the two completeness relations at a chosen point of a calculation.
+
+With a basis fixed, an operator is represented by its matrix elements
+#eq[$
+  T_(m n) = ⟨e_m|hat(T)|e_n⟩.
+$] <eq:matrix-elements>
+Inserting the completeness relation on both sides of $hat(T)$ gives the action on an arbitrary ket as a double sum,
+$
+  hat(T)|psi⟩ = sum_(m, n) |e_m⟩ T_(m n) ⟨e_n|psi⟩,
+$
+which is the finite-dimensional matrix product written in Dirac notation.
+
+#example(name: "Spectral decomposition of a Hermitian matrix")[
+  Let
+  $
+    hat(A) = mat(delim: "(", 0, -"i"; "i", 0).
+  $
+  Its eigenvalues are $plus.minus 1$, with normalised eigenvectors
+  $
+    |e_+⟩ = 1/sqrt(2) mat(delim: "(", 1; "i"), quad |e_-⟩ = 1/sqrt(2) mat(delim: "(", 1; -"i").
+  $
+  They are orthogonal, since $⟨e_+|e_-⟩ = 1/2(1 + overline("i")(-"i")) = 1/2(1 - 1) = 0$, and the spectral decomposition @eq:spectral-decomposition reads
+  $
+    hat(A) = |e_+⟩⟨e_+| - |e_-⟩⟨e_-|.
+  $
+  This is the same matrix that will serve as a two-level Hamiltonian in *Functions of Operators and Commutators* and, after the postulates, as a two-state observable.
+] <ex:hermitian-spectral-2x2>
+
+Not every self-adjoint operator has a discrete spectrum.
+The position operator on $L^2(bb(R))$ has every real number as a generalized eigenvalue, with the delta-normalised kets $|x⟩$ of @eq:delta-normalization; the momentum operator has the plane waves as generalized eigenvectors.
+In a continuous spectrum the sum in @eq:spectral-decomposition is replaced by an integral over the spectral parameter, and the result is the spectral theorem for unbounded self-adjoint operators, whose measure-theoretic form is given in *Spectral Theorem and Functional Calculus* of the functional analysis notebook.
+
+#caution(title: "Discrete and continuous spectra")[
+  A single self-adjoint operator can have both kinds of spectrum: the hydrogen atom has a discrete set of bound-state energies below zero and a continuum of positive energies above it, as shown in *The Hydrogen Atom*.
+  In a discrete spectrum the eigenvectors are normalisable and the completeness relation is a sum; in a continuous spectrum the generalized eigenvectors are delta-normalised and the completeness relation is an integral.
+  The two normalisations must not be mixed in one sum: a normalisable state expands in the discrete basis with coefficients $⟨e_n|psi⟩$, while a scattering state is treated with the continuum conventions of *Scattering Theory*.
+]
+
+== Functions of Operators and Commutators // 算符函数与对易关系
+
+Addition and multiplication of operators generate new operators, and the applications of the theory need more: powers, exponentials, inverses and operators that can be assigned simultaneous values.
+This section defines functions of operators on the spectral representation, introduces the exponential and the time evolution operator, and collects the commutator identities that control compatibility.
+
+#definition(name: "Function of an Operator")[
+  For a self-adjoint operator with discrete spectrum, a function $f$ on the spectrum defines the *operator function*
+  #eq[$
+    f(hat(T)) = sum_(n=1)^oo f(lambda_n) |e_n⟩⟨e_n|,
+  $] <eq:operator-function>
+  where $hat(T) = sum_n lambda_n |e_n⟩⟨e_n|$ is the spectral decomposition of @eq:spectral-decomposition.
+  For a bounded operator the same definition is given by the power series $f(hat(T)) = sum_(n=0)^oo a_n hat(T)^n$ whenever the series converges.
+] <def:function-of-operator>
+
+The spectral form shows why functions of a self-adjoint operator are easy to handle: they do not mix eigenvectors, they only multiply each eigenvalue by $f(lambda_n)$.
+The general functional calculus, including continuous spectra and unbounded operators, is the one of *Spectral Theorem and Functional Calculus* in the functional analysis notebook.
+
+#definition(name: "Exponential of an Operator")[
+  For an operator $hat(T)$ the *exponential* is
+  #eq[$
+    e^(hat(T)) = sum_(n=0)^oo (hat(T)^n)/(n!) = hat(1) + hat(T) + (hat(T)^2)/(2!) + dots.c.
+  $] <eq:exponential-series>
+] <def:exponential-operator>
+
+For a matrix the series converges and reduces to a polynomial in the matrix by the Cayley–Hamilton theorem; for an unbounded self-adjoint operator it is defined through @eq:operator-function with $f(lambda) = e^(lambda)$ on the domain of analytic vectors.
+When two operators do not commute the naive product rule fails, and the failure is measured by the commutator through the Baker–Campbell–Hausdorff formula, which is not needed here.
+
+#definition(name: "Time Evolution Operator")[
+  For a self-adjoint operator $hat(H)$ and a real parameter $t$, the *time evolution operator* is
+  #eq[$
+    hat(U)(t) = e^(-"i" hat(H) t / planck).
+  $] <eq:time-evolution-operator>
+] <def:time-evolution-operator>
+
+#proposition(name: "Properties of the Time Evolution Operator")[
+  The operator $hat(U)(t) = e^(-"i" hat(H) t / planck)$ satisfies
+  $
+    hat(U)(t)^† = hat(U)(-t), quad hat(U)(t + s) = hat(U)(t) hat(U)(s), quad hat(U)(t)^† hat(U)(t) = hat(1).
+  $
+] <prop:time-evolution-properties>
+
+#proof(name: "of the time evolution properties")[
+  Let $hat(A) = -"i" hat(H) t / planck$.
+  The adjoint of the series @eq:exponential-series is the series of $hat(A)^† = "i" hat(H) t / planck = -hat(A)$, hence $hat(U)(t)^† = e^(-hat(A)) = hat(U)(-t)$.
+
+  Since the two series are powers of the same operator $hat(H)$, the binomial theorem rearranges the product term by term into the exponential of the sum, which gives $hat(U)(t) hat(U)(s) = hat(U)(t + s)$.
+
+  Finally $hat(U)(t)^† hat(U)(t) = hat(U)(-t) hat(U)(t) = hat(U)(0) = hat(1)$, so $hat(U)(t)$ is unitary.
+]
+
+A unitary time evolution operator preserves the inner product and hence the norm of every ket, as required by the probabilistic interpretation in *The State Postulate*.
+Its infinitesimal form, $hat(U)(t) = hat(1) - "i" hat(H) t / planck + dots.c$ for small $t$, is the mathematical content of the Schrödinger equation of *Time Evolution and the Schrödinger Equation*.
+The physical identification of $hat(H)$ with energy is part of *Observables as Hermitian Operators*; here it is an arbitrary self-adjoint operator.
+
+#example(name: "Exponential of a two-level matrix")[
+  The matrix $hat(A)$ of *Spectral decomposition of a Hermitian matrix* satisfies $hat(A)^2 = hat(1)$, so its exponential is
+  $
+    e^("i" theta hat(A)) = cos theta hat(1) + "i" sin theta hat(A), quad theta in bb(R),
+  $
+  and its spectral form @eq:operator-function reads
+  $
+    e^("i" theta hat(A)) = e^("i" theta) |e_+⟩⟨e_+| + e^(-"i" theta) |e_-⟩⟨e_-|.
+  $
+  The operator is unitary, and it becomes the time evolution operator $hat(U)(t) = e^(-"i" hat(H) t / planck)$ with $hat(H) = hat(A)$ and $theta = -t / planck$.
+] <ex:exponential-two-level>
+
+Operators that commute can be diagonalised together, and this is the algebraic content of compatibility.
+
+#theorem(name: "Commuting Operators and Common Eigenbasis")[
+  Let $hat(A)$ and $hat(B)$ be self-adjoint operators with discrete spectrum and finite-dimensional eigenspaces (for instance Hermitian matrices, or compact self-adjoint operators).
+  Then they possess a common complete orthonormal basis of eigenvectors if and only if
+  $
+    [hat(A), hat(B)] = 0.
+  $
+] <thm:commuting-observables>
+
+#proof(name: "of the simultaneous eigenbasis theorem")[
+  If a common complete orthonormal basis ${|n⟩}$ exists, then $hat(A)hat(B)|n⟩ = a_n b_n |n⟩ = hat(B)hat(A)|n⟩$ for every basis ket, and completeness extends the equality to all kets, so the commutator vanishes.
+
+  Conversely, suppose that $[hat(A), hat(B)] = 0$ and let $|psi⟩$ be an eigenvector of $hat(A)$ with eigenvalue $a$.
+  Then
+  $
+    hat(A)(hat(B)|psi⟩) = hat(B) hat(A)|psi⟩ = a(hat(B)|psi⟩),
+  $
+  so $hat(B)$ maps the eigenspace $cal(E)_a$ into itself.
+  Restricted to the finite-dimensional space $cal(E)_a$ the operator $hat(B)$ is Hermitian and can be diagonalised there; choosing an orthonormal eigenbasis of $hat(B)$ in each $cal(E)_a$ and taking the union over all $a$ gives a complete orthonormal family of common eigenvectors.
+]
+
+When $[hat(A), hat(B)] = 0$ the two operators are called *compatible*; in *Measurement and Probability* they are the pairs of observables that can be measured to definite values simultaneously and whose order of measurement does not matter.
+When the degeneracy of $hat(A)$ is non-trivial, $hat(B)$ need not be a function of $hat(A)$; it is diagonalised inside each eigenspace, and an extra observable may be needed to label the resulting basis — a situation met with angular momentum and spin in *Addition of Angular Momenta*.
+
+#proposition(name: "Canonical Commutator")[
+  The position and momentum operators of *Representations and Basis Transformations* satisfy
+  #eq[$
+    [hat(x), hat(p)] = "i" planck.
+  $] <eq:canonical-commutator>
+] <prop:canonical-commutator>
+
+#proof(name: "of the canonical commutator")[
+  Acting on a smooth square-integrable function $psi$, with $hat(x) psi(x) = x psi(x)$ and $hat(p) psi(x) = -"i" planck psi'(x)$,
+  $
+    [hat(x), hat(p)] psi = -"i" planck x psi'(x) - (-"i" planck)(x psi(x))' = -"i" planck x psi'(x) + "i" planck(psi(x) + x psi'(x)) = "i" planck psi(x),
+  $
+  so the two operators agree on a dense domain.
+]
+
+The noncommutativity of position and momentum is a mathematical fact about the derivative of a product; its physical consequence is the uncertainty relation.
+For any normalized ket $|psi⟩$ and Hermitian operators $hat(A)$, $hat(B)$ define the mean value and the uncertainty
+$
+  ⟨hat(A)⟩ = ⟨psi|hat(A)|psi⟩, quad Delta A = ||(hat(A) - ⟨hat(A)⟩) psi||,
+$
+with $Delta B$ defined in the same way.
+
+#proposition(name: "Robertson Inequality (General Uncertainty Relation)")[
+  For all normalized kets $|psi⟩$ and Hermitian operators $hat(A)$, $hat(B)$ whose mean values exist,
+  #eq[$
+    Delta A dot Delta B >= 1/2 abs(⟨psi|[hat(A), hat(B)]|psi⟩).
+  $] <eq:robertson-preview>
+] <prop:robertson-preview>
+
+The inequality is proved by applying the Cauchy–Schwarz inequality to the two vectors $(hat(A) - ⟨hat(A)⟩)|psi⟩$ and $(hat(B) - ⟨hat(B)⟩)|psi⟩$ and separating the real and imaginary parts of their inner product; the complete proof, the equality conditions and the special status of time are all treated in *The General Uncertainty Relation*.
+For $hat(A) = hat(x)$ and $hat(B) = hat(p)$ the canonical commutator @eq:canonical-commutator turns @eq:robertson-preview into the uncertainty relation @eq:uncertainty of *The Heisenberg Uncertainty Relation*.
+Compatible operators have $[hat(A), hat(B)] = 0$, and the inequality then allows $Delta A$ and $Delta B$ to vanish together, in agreement with #link(<thm:commuting-observables>)[*Commuting Operators and Common Eigenbasis*].
+
+== Representations and Basis Transformations // 表象与基变换
+
+Abstract kets and operators become concrete numbers once a basis is chosen.
+This section defines the representation of kets and operators in an orthonormal basis, treats the position and momentum representations as the two most important examples, and shows that the Fourier transform is precisely the unitary change between them.
+
+#definition(name: "Representation in a Basis")[
+  Let ${|e_n⟩}$ be a complete orthonormal basis of $cal(H)$.
+  The *representation* of a ket $|psi⟩$ is the column of components $c_n = ⟨e_n|psi⟩$, and the *matrix* of an operator $hat(T)$ is the array $T_(m n) = ⟨e_m|hat(T)|e_n⟩$ of @eq:matrix-elements.
+  Expansion @eq:discrete-expansion and the double sum after @eq:matrix-elements express the ket and the operator through these arrays.
+] <def:representation>
+
+The array depends on the chosen basis, while the physical predictions of the theory will not; a change of basis is therefore a change of coordinates on the same vector space and must preserve every inner product and every eigenvalue.
+
+#definition(name: "Unitary Change of Basis")[
+  Let ${|e_n⟩}$ and ${|f_n⟩}$ be two complete orthonormal bases of $cal(H)$.
+  Their *change-of-basis matrix* has entries
+  #eq[$
+    U_(m n) = ⟨e_m|f_n⟩,
+  $] <eq:basis-matrix>
+  and the *transformation operator* carrying each old basis ket to the corresponding new one is
+  $
+    hat(S) = sum_(n=1)^oo |f_n⟩⟨e_n|, quad hat(S)|e_n⟩ = |f_n⟩.
+  $
+] <def:basis-transformation>
+
+#proposition(name: "Unitary Transformation of Components and Matrices")[
+  With the notation above, the transformation operator $hat(S)$ is unitary, the matrix $U = (U_(m n))$ satisfies $U^† U = U U^† = I$, and the components and matrix elements transform as
+  $
+    c'_n = ⟨f_n|psi⟩ = sum_m overline(U_(m n)) c_m, quad T'_(m n) = ⟨f_m|hat(T)|f_n⟩ = sum_(k, l) overline(U_(k m)) T_(k l) U_(l n).
+  $
+  In matrix notation, $c' = U^† c$ and $T' = U^† T U$.
+] <prop:basis-transformation-unitary>
+
+#proof(name: "of the unitary basis transformation")[
+  The matrix element of $hat(S)^† hat(S)$ in the old basis is
+  $
+    ⟨e_m|hat(S)^† hat(S)|e_n⟩ = ⟨hat(S)e_m|hat(S)e_n⟩ = ⟨f_m|f_n⟩ = delta_(m n),
+  $
+  so $hat(S)^† hat(S) = hat(1)$, and the same calculation gives $hat(S) hat(S)^† = hat(1)$; hence $hat(S)$ is unitary and $U$ is a unitary matrix.
+  In the old basis the entries of $hat(S)$ are $⟨e_m|hat(S)|e_n⟩ = ⟨e_m|f_n⟩ = U_(m n)$.
+
+  Inserting the completeness relation of the old basis in $⟨f_n|psi⟩$ gives $c'_n = sum_m ⟨f_n|e_m⟩⟨e_m|psi⟩ = sum_m overline(U_(m n)) c_m$.
+  Inserting it twice in $⟨f_m|hat(T)|f_n⟩$ gives $T'_(m n) = sum_(k, l) ⟨f_m|e_k⟩ T_(k l) ⟨e_l|f_n⟩ = sum_(k, l) overline(U_(k m)) T_(k l) U_(l n)$.
+]
+
+Thus a change of basis is an active unitary transformation of the space: the kets and operators keep their geometry, while the components and matrices transform by $U^†$ and $U$ on the two sides.
+The trace and the spectrum of an operator, being independent of the basis, are invariant under such a transformation.
+
+The position basis of @eq:delta-normalization gives the *coordinate representation*.
+The coordinate wave function is the component of the ket along $⟨x|$,
+#eq[$
+  psi(x) = ⟨x|psi⟩, quad ⟨phi|psi⟩ = integral_(-oo)^(oo) overline(phi(x)) psi(x) dif x,
+$] <eq:coordinate-representation>
+and the position and momentum operators act as multiplication and differentiation,
+#eq[$
+  hat(x) psi(x) = x psi(x), quad hat(p) psi(x) = -"i" planck (dif psi)/(dif x).
+$] <eq:coordinate-operators>
+The domain of $hat(p)$ consists of the square-integrable functions whose distributional derivative is square-integrable; on this domain the boundary terms that would spoil the Hermiticity of $hat(p)$ vanish, in agreement with the canonical commutator @eq:canonical-commutator.
+
+The momentum basis consists of the generalized eigenvectors $|p⟩$ of $hat(p)$,
+$
+  hat(p)|p⟩ = p|p⟩, quad ⟨p|p'⟩ = delta(p - p').
+$
+Solving the differential equation of @eq:coordinate-operators for the eigenvalue $p$ gives the plane waves, and the delta normalisation fixes the constant:
+
+#eq[$
+  ⟨x|p⟩ = 1/sqrt(2 pi planck) e^("i" p x / planck).
+$] <eq:position-momentum-overlap>
+
+The *momentum-space wave function* is the component along $⟨p|$, obtained by inserting the position completeness relation,
+#eq[$
+  tilde(psi)(p) = ⟨p|psi⟩ = 1/sqrt(2 pi planck) integral_(-oo)^(oo) e^(-"i" p x / planck) psi(x) dif x.
+$] <eq:momentum-wavefunction>
+In the momentum representation the two canonical operators exchange their roles:
+
+#eq[$
+  hat(p) tilde(psi)(p) = p tilde(psi)(p), quad hat(x) tilde(psi)(p) = "i" planck (dif tilde(psi))/(dif p).
+$] <eq:momentum-representation-operators>
+
+The map $cal(F)$ taking $psi(x)$ to $tilde(psi)(p)$ is the unitary operator that rotates the coordinate basis into the momentum basis.
+
+#proposition(name: "The Fourier Transform is Unitary")[
+  The map $cal(F): L^2(bb(R)) -> L^2(bb(R))$ defined by
+  #eq[$
+    (cal(F) psi)(p) = 1/sqrt(2 pi planck) integral_(-oo)^(oo) e^(-"i" p x / planck) psi(x) dif x
+  $] <eq:fourier-unitary>
+  is unitary from the coordinate representation to the momentum representation, with the momentum-space inner product $integral overline(tilde(phi)(p)) tilde(psi)(p) dif p$.
+] <prop:fourier-unitary>
+
+#proof(name: "of the unitarity of the Fourier transform")[
+  Set $k = p / planck$ and write $hat(psi)(k) = integral e^(-"i" k x) psi(x) dif x$ for the Fourier transform of the harmonic analysis notebook.
+  In terms of $g(k) = hat(psi)(k) / sqrt(2 pi)$ the definition @eq:fourier-unitary becomes $tilde(psi)(p) = g(p / planck) / sqrt(planck)$, and the Plancherel theorem of *Plancherel Theorem* in the harmonic analysis notebook gives
+  $
+    integral abs(tilde(psi)(p))^2 dif p = integral abs(g(k))^2 dif k = integral abs(psi(x))^2 dif x.
+  $
+  The same change of variables shows that $cal(F)$ is onto and preserves inner products, hence unitary.
+]
+
+The coordinate and momentum representations are therefore two bases of one Hilbert space, related by the unitary operator $cal(F)$, and the wave function and its Fourier transform carry the same information.
+The uncertainty relation of *The Heisenberg Uncertainty Relation* is the statement that the two reciprocal Gaussians of *The minimum-uncertainty Gaussian packet* cannot both be sharp.
+The same commutator @eq:canonical-commutator appears in the momentum representation with multiplication and differentiation exchanged, which is another way of saying that the two representations are unitarily equivalent.
+
+With this dictionary of kets, bras, operators, spectra and representations in place, the next chapter can assign them physical meaning: which vectors are states, which Hermitian operators are observables, and how a measurement returns an eigenvalue and a probability.
+
 // ==========================================================================
 // References (参考文献)
 // ==========================================================================
