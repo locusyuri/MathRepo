@@ -4226,6 +4226,220 @@ The commutation relations of this section are the quantum version of the classic
 Because $hat(L)^2$ commutes with each component, it commutes with $hat(L)_z$ and with the ladder operators, so the ladder operators change the $z$-component without changing the total angular momentum.
 This structure is exploited in *Eigenvalues and Spherical Harmonics* to obtain the spectrum of angular momentum algebraically, before solving the differential equation for the spherical harmonics.
 
+== Eigenvalues and Spherical Harmonics // 本征值与球谐函数
+
+The angular equation @eq:angular-equation-general contains no parameter of the potential; its spectrum is therefore a universal property of rotations.
+Separating $Y(θ, φ) = Θ(θ) Φ(φ)$ and multiplying @eq:angular-equation-general by $sin^2 θ/(Θ Φ)$ gives
+#eq[$
+  (dif^2 Φ)/(dif φ^2) = -m^2 Φ,
+$] <eq:azimuthal-equation>
+#eq[$
+  (1)/(sin θ) (dif)/(dif θ)(sin θ (dif Θ)/(dif θ)) + [ λ - (m^2)/(sin^2 θ) ] Θ = 0,
+$] <eq:polar-equation>
+where $m^2$ is the separation constant.
+Single-valuedness on the circle requires $Φ(φ + 2 π) = Φ(φ)$, so $m$ must be an integer and
+#eq[$
+  Φ_(m)(φ) = (1)/(sqrt(2 π)) e^("i" m φ), quad m = 0, plus.minus 1, plus.minus 2, dots.c
+$] <eq:azimuthal-solutions>
+The polar equation @eq:polar-equation is regular only for $λ = ℓ(ℓ+1)$ with integer $ℓ >= abs(m)$; its solutions are the associated Legendre functions below.
+
+The same spectrum follows algebraically from the commutation relations of *Angular Momentum Operators*, and the algebraic derivation also produces the ladder matrix elements.
+
+#proposition(name: "Spectrum of Orbital Angular Momentum")[
+  The Hermitian operators $hat(L)^2$ and $hat(L)_z$ possess simultaneous orthonormal eigenstates $|ℓ, m⟩$ with
+  #eq[$
+    hat(L)^2 |ℓ, m⟩ = planck^2 ℓ(ℓ + 1) |ℓ, m⟩, quad hat(L)_z |ℓ, m⟩ = planck m |ℓ, m⟩,
+  $] <eq:angular-eigenvalues>
+  where $ℓ = 0, 1, 2, dots.c$ and $m = -ℓ, -ℓ + 1, dots, ℓ$.
+  For each $|ℓ, m⟩$ the ladder operators act as
+  #eq[$
+    hat(L)_+ |ℓ, m⟩ = planck sqrt((ℓ - m)(ℓ + m + 1)) |ℓ, m + 1⟩,
+  $] <eq:ladder-angular-plus>
+  #eq[$
+    hat(L)_- |ℓ, m⟩ = planck sqrt((ℓ + m)(ℓ - m + 1)) |ℓ, m - 1⟩.
+  $] <eq:ladder-angular-minus>
+  The states with different $m$ at fixed $ℓ$ are degenerate in $hat(L)^2$ and, for any central potential, in the Hamiltonian.
+] <prop:angular-spectrum>
+
+#proof(name: "of the orbital-angular-momentum spectrum")[
+  Since $[hat(L)^2, hat(L)_z] = 0$ by @eq:l2-commutator, Hermitian operators admit a common orthonormal eigenbasis, as in #link(<thm:commuting-observables>)[*Commuting Operators and Common Eigenbasis*]; write the eigenvalues as $planck^2 λ$ and $planck m$.
+  In spherical coordinates @eq:lz-spherical gives $hat(L)_z = -"i" planck (partial)/(partial φ)$, so the eigenfunction of $hat(L)_z$ is proportional to $e^("i" m φ)$; single-valuedness under $φ -> φ + 2 π$ forces $m in bb(Z)$.
+
+  From @eq:angular-ladder-commutators,
+  $
+    hat(L)_z hat(L)_+ |ℓ, m⟩ = (hat(L)_+ hat(L)_z + planck hat(L)_+) |ℓ, m⟩ = planck(m + 1) hat(L)_+ |ℓ, m⟩,
+  $
+  and similarly $hat(L)_z hat(L)_- |ℓ, m⟩ = planck(m - 1) hat(L)_- |ℓ, m⟩$; the ladder operators shift $m$ by one unit while preserving $λ$ because $[hat(L)^2, hat(L)_±] = 0$.
+  The norms of the ladder states are obtained from @eq:angular-l2-identity:
+  $
+    ||hat(L)_+ |ℓ, m⟩||^2 = ⟨ℓ, m|hat(L)_- hat(L)_+ |ℓ, m⟩ = planck^2 [λ - m(m + 1)],
+  $
+  $
+    ||hat(L)_- |ℓ, m⟩||^2 = ⟨ℓ, m|hat(L)_+ hat(L)_- |ℓ, m⟩ = planck^2 [λ - m(m - 1)].
+  $
+  Both must be nonnegative, so $λ >= m(m + 1)$ for all accessible $m$ in the ladder.
+  Since $λ$ is fixed while $m$ changes by integers, the ladder must terminate: there is a highest state $|ℓ, ℓ⟩$ with $hat(L)_+ |ℓ, ℓ⟩ = 0$, giving $λ = ℓ(ℓ + 1)$, and a lowest state $|ℓ, -ℓ⟩$ with $hat(L)_- |ℓ, -ℓ⟩ = 0$, giving the same value with $m = -ℓ$.
+  The value $ℓ = m_"max" = abs(m_"min")$ is an eigenvalue of $m$ and is therefore an integer; the allowed $m$ run through $-ℓ, -ℓ + 1, dots, ℓ$, a total of $2 ℓ + 1$ states.
+  Applying $hat(L)_+$ to $|ℓ, m⟩$ and $hat(L)_-$ to $|ℓ, m⟩$, the squared norms above give the coefficients in @eq:ladder-angular-plus and @eq:ladder-angular-minus, up to phases that are fixed by the Condon–Shortley convention of @eq:spherical-harmonics-definition.
+  The differential equation @eq:polar-equation has regular solutions precisely for these values and realizes every $ℓ$; the explicit solutions are constructed next.
+]
+
+The algebraic spectrum allows integer $ℓ$ and half-integer $ℓ$; for the orbital angular momentum the single-valuedness of $e^("i" m φ)$ retains only integer $ℓ$.
+Half-integer values will reappear as the spin in *Spin*, where the internal state is not described by a single-valued function of $φ$.
+
+For fixed $m$, the substitution $x = cos θ$ turns @eq:polar-equation into the associated Legendre equation.
+Its regular solutions on $[-1, 1]$ exist only when $λ = ℓ(ℓ+1)$ with $ℓ >= abs(m)$, and are the associated Legendre functions $P_(ℓ)^(m)(x)$.
+
+#definition(name: "Legendre Polynomials and Spherical Harmonics")[
+  The *Legendre polynomial* $P_(ℓ)$ of degree $ℓ$ and the associated Legendre function $P_(ℓ)^(m)$ are defined for $m >= 0$ by
+  #eq[$
+    P_(ℓ)(x) = (1)/(2^ℓ ℓ!) (dif^ℓ)/(dif x^ℓ)(x^2 - 1)^ℓ, quad P_(ℓ)^(m)(x) = (-1)^m (1 - x^2)^(m/2) (dif^m)/(dif x^m) P_(ℓ)(x).
+  $] <eq:associated-legendre>
+  The *spherical harmonics* are
+  #eq[$
+    Y_(ℓ)^(m)(θ, φ) = sqrt((2 ℓ + 1)/(4 π) ((ℓ - m)!)/((ℓ + m)!)) P_(ℓ)^(m)(cos θ) e^("i" m φ), quad 0 <= m <= ℓ,
+  $] <eq:spherical-harmonics-definition>
+  and for negative $m$ they are defined by
+  #eq[$
+    Y_(ℓ)^(-m)(θ, φ) = (-1)^m overline(Y_(ℓ)^(m)(θ, φ)).
+  $] <eq:spherical-harmonics-negative>
+] <def:spherical-harmonics>
+
+#proposition(name: "Orthonormality and Completeness of Spherical Harmonics")[
+  The spherical harmonics satisfy the orthonormality relation
+  #eq[$
+    integral overline(Y_(ℓ')^(m')(Ω)) Y_(ℓ)^(m)(Ω) dif Ω = delta_(ℓ' ℓ) delta_(m' m),
+  $] <eq:spherical-orthonormality>
+  and are the simultaneous eigenfunctions
+  #eq[$
+    hat(L)^2 Y_(ℓ)^(m) = planck^2 ℓ(ℓ + 1) Y_(ℓ)^(m), quad hat(L)_z Y_(ℓ)^(m) = planck m Y_(ℓ)^(m),
+  $] <eq:spherical-eigen>
+  #eq[$
+    hat(L)_+ Y_(ℓ)^(m) = planck sqrt((ℓ - m)(ℓ + m + 1)) Y_(ℓ)^(m + 1),
+  $] <eq:spherical-ladder-plus>
+  #eq[$
+    hat(L)_- Y_(ℓ)^(m) = planck sqrt((ℓ + m)(ℓ - m + 1)) Y_(ℓ)^(m - 1).
+  $] <eq:spherical-ladder-minus>
+  They form a complete orthonormal basis of $L^2(S^2)$: every square-integrable function $f$ on the sphere has the expansion
+  #eq[$
+    f(θ, φ) = sum_(ℓ=0)^oo sum_(m=-ℓ)^ℓ c_(ℓ m) Y_(ℓ)^(m)(θ, φ), quad c_(ℓ m) = integral overline(Y_(ℓ)^(m)(Ω)) f(Ω) dif Ω,
+  $] <eq:spherical-expansion>
+  convergent in the $L^2(S^2)$ norm.
+] <prop:spherical-harmonics>
+
+#proof(name: "of spherical-harmonic orthonormality and completeness")[
+  Integrating $overline(Y_(ℓ')^(m')) Y_(ℓ)^(m)$ over the sphere first in $φ$ gives $2 π delta_(m' m)$ from the orthogonality of $e^("i" m φ)$ on $[0, 2 π]$.
+  The remaining θ integral is the Sturm–Liouville orthogonality of $P_(ℓ)^(m)(cos θ)$ with weight $sin θ$:
+  $
+    integral_(-1)^1 P_(ℓ')^(m)(x) P_(ℓ)^(m)(x) dif x = (2)/(2 ℓ + 1) ((ℓ + m)!)/((ℓ - m)!) delta_(ℓ' ℓ),
+  $
+  which follows from the associated Legendre equation and the boundary conditions at $x = plus.minus 1$.
+  Combining this with the normalization factor in @eq:spherical-harmonics-definition yields @eq:spherical-orthonormality.
+
+  The eigenvalue equations @eq:spherical-eigen follow by inserting @eq:spherical-harmonics-definition into @eq:angular-equation-general, which is equivalent to $hat(L)^2 Y = planck^2 ℓ(ℓ + 1) Y$ by @eq:l2-spherical, and by applying $hat(L)_z = -"i" planck (partial)/(partial φ)$; the ladder relations follow from the algebraic coefficients @eq:ladder-angular-plus and @eq:ladder-angular-minus, with phases fixed by the Condon–Shortley choice.
+  Finally, @eq:spherical-eigen is the eigenvalue problem of the self-adjoint operator $hat(L)^2$ on the compact sphere; the spectral theorem gives a complete orthonormal set, which is precisely the set @eq:spherical-expansion.
+]
+
+For $ℓ = 0$ the only function is the constant $Y_(0)^(0) = 1/sqrt(4 π)$.
+For $ℓ = 1$ the three functions are $Y_(1)^(0) = sqrt(3/(4 π)) cos θ$ and $Y_(1)^(plus.minus 1) = minus.plus sqrt(3/(8 π)) sin θ e^(plus.minus "i" φ)$; their real combinations are proportional to $x/r$, $y/r$ and $z/r$.
+For $ℓ = 2$ the five functions include $Y_(2)^(0) = sqrt(5/(16 π))(3 cos^2 θ - 1)$; the complete list of five is obtained from @eq:spherical-harmonics-definition and @eq:spherical-harmonics-negative.
+
+#example(name: "Lowest spherical harmonics")[
+  Using $P_(0) = 1$, $P_(1)(x) = x$ and $P_(2)(x) = (1/2)(3 x^2 - 1)$ in @eq:associated-legendre gives
+  $
+    Y_(0)^(0)(θ, φ) = (1)/(sqrt(4 π)), quad Y_(1)^(0)(θ, φ) = sqrt((3)/(4 π)) cos θ,
+  $
+  $
+    Y_(1)^(plus.minus 1)(θ, φ) = minus.plus sqrt((3)/(8 π)) sin θ e^(plus.minus "i" φ), quad Y_(2)^(0)(θ, φ) = sqrt((5)/(16 π))(3 cos^2 θ - 1).
+  $
+  The functions with $m != 0$ are complex; the real combinations
+  $
+    (Y_(1)^(-1) - Y_(1)^(1))/sqrt(2) prop sin θ cos φ, quad "i"(Y_(1)^(-1) + Y_(1)^(1))/sqrt(2) prop sin θ sin φ
+  $
+  are proportional to the Cartesian directions $x/r$ and $y/r$, while $Y_(1)^(0)$ is proportional to $z/r$.
+] <ex:lowest-spherical-harmonics>
+
+The reflection $θ -> π - θ$, $φ -> φ + π$ maps the direction $bold(r)$ to $-bold(r)$ and multiplies the spherical harmonics by $(-1)^ℓ$:
+#eq[$
+  Y_(ℓ)^(m)(π - θ, φ + π) = (-1)^ℓ Y_(ℓ)^(m)(θ, φ).
+$] <eq:spherical-parity>
+This parity will be used in *Parity and Time Reversal* to classify atomic states and to derive electric-dipole selection rules; it depends only on $ℓ$, not on $m$.
+
+#note(title: "The vector model of angular momentum")[
+  A simultaneous eigenstate $|ℓ, m⟩$ has sharp total angular momentum and sharp $z$-component:
+  $
+    abs(bold(L)) = planck sqrt(ℓ(ℓ + 1)), quad L_z = planck m, quad cos θ = (m)/(sqrt(ℓ(ℓ + 1))).
+  $
+  For $ℓ >= 1$, since $abs(m) <= ℓ < sqrt(ℓ(ℓ + 1))$, the vector can never point along the $z$-axis; its projection is quantised while the transverse components $L_x$, $L_y$ are uncertain because they do not commute with $L_z$.
+  For $ℓ = 1$ the vector has length $sqrt(2) planck$ and projections $-planck$, $0$, $planck$, forming the three cone angles with cosines $-1/sqrt(2)$, $0$, $1/sqrt(2)$.
+  The picture of a vector precessing on a cone about the $z$-axis is a semi-classical representation of @eq:angular-eigenvalues, not a literal orbit; the quantum uncertainty of the transverse components is essential.
+] <note:vector-model>
+
+== The Radial Equation and Effective Potential // 径向方程与有效势
+
+The radial equation @eq:radial-equation-general still contains the first derivative of $R$.
+The substitution
+#eq[$
+  u(r) = r R(r)
+$] <eq:radial-substitution>
+removes this term and turns the radial problem into a one-dimensional Schrödinger equation on the half-line $r > 0$.
+
+#proposition(name: "Radial Reduction and Boundary Conditions")[
+  With $u(r) = r R(r)$, the radial equation @eq:radial-equation-general becomes
+  #eq[$
+    - (planck^2)/(2 m) (dif^2 u)/(dif r^2) + V_"eff"(r) u = E u, quad V_"eff"(r) = V(r) + (planck^2 ℓ(ℓ + 1))/(2 m r^2), quad r > 0.
+  $] <eq:radial-u-equation>
+  The normalisation is $integral_0^oo abs(u(r))^2 dif r = 1$ and the regular boundary condition at the origin is
+  #eq[$
+    u(0) = 0.
+  $] <eq:radial-u-boundary>
+  Near the origin a regular solution behaves as
+  #eq[$
+    u(r) prop r^(ℓ + 1), quad R(r) prop r^ℓ, quad r -> 0.
+  $] <eq:radial-origin>
+  For a bound state of energy $E < 0$ with $V(r) -> 0$ at infinity, the outer behaviour is
+  #eq[$
+    u(r) prop e^(-κ r), quad κ = (sqrt(-2 m E))/planck, quad r -> oo.
+  $] <eq:radial-infinity>
+] <prop:radial-reduction>
+
+#proof(name: "of the radial reduction")[
+  With $R = u/r$, one has $R' = u'/r - u/r^2$ and
+  $
+    (1)/(r^2) (dif)/(dif r)(r^2 (dif R)/(dif r)) = (1)/(r^2) (dif)/(dif r)(r u' - u) = (1)/(r^2)(u' + r u'' - u') = (u'')/(r).
+  $
+  Substituting into @eq:radial-equation-general and multiplying by $r$ gives @eq:radial-u-equation.
+  The second term of $V_"eff"$ is the *centrifugal barrier*, which is absent for $ℓ = 0$ and repulsive for $ℓ >= 1$.
+
+  For the behaviour near $r = 0$, consider the corresponding potential to be less singular than $r^(-2)$; then the $ℓ(ℓ + 1)/r^2$ term dominates the radial equation.
+  Trying $u prop r^s$ gives $s(s - 1) = ℓ(ℓ + 1)$, whose solutions are $s = ℓ + 1$ and $s = -ℓ$.
+  The second solution gives $R = u/r prop r^(-ℓ - 1)$, which diverges at the origin for every $ℓ >= 0$ and is not square-integrable for $ℓ >= 1$; it is excluded by the regularity condition, and for $ℓ = 0$ it also violates $u(0) = 0$.
+  The regular solution is therefore $u prop r^(ℓ + 1)$, which yields $R prop r^ℓ$ and @eq:radial-origin.
+
+  At infinity, if $E < 0$ and $V(r) -> 0$, the equation reduces to $u'' = κ^2 u$ with $κ = sqrt(-2 m E)/planck$; the growing exponential is excluded by normalisability, leaving @eq:radial-infinity.
+  For $E > 0$ the large-$r$ equation is instead $u'' + k^2 u = 0$ with $k = sqrt(2 m E)/planck$, and the solutions are oscillatory spherical waves rather than bound states.
+]
+
+The boundary condition @eq:radial-u-boundary is not a symmetry condition like the parity condition of a one-dimensional well: it is the requirement that $R = u/r$ remain finite at the origin and that the probability density $abs(R)^2 r^2$ be integrable there.
+For $ℓ >= 1$ the centrifugal barrier pushes the wave function away from the origin: the probability density behaves as $r^(2 ℓ)$ near $r = 0$, so only states with $ℓ = 0$ can have a nonzero wave function at the origin.
+As $ℓ$ increases, the barrier raises the energy of a state localized at radius $R_0$ approximately by $planck^2 ℓ(ℓ + 1)/(2 m R_0^2)$, which is the quantum analogue of the classical centrifugal kinetic energy.
+
+For a free particle $V = 0$ the regular radial solutions are the spherical Bessel functions $j_(ℓ)(k r)$; the irregular spherical Bessel functions $y_(ℓ)(k r)$ are excluded at the origin.
+For $ℓ = 0$ this is particularly simple.
+
+#example(name: "Free particle with ℓ = 0")[
+  For $V = 0$ and $ℓ = 0$, @eq:radial-u-equation is $u'' + k^2 u = 0$ with $k = sqrt(2 m E)/planck$.
+  The condition $u(0) = 0$ selects $u(r) = A sin(k r)$, so
+  $
+    R(r) = A (sin(k r))/(r) = A k j_(0)(k r), quad j_(0)(x) = (sin x)/(x).
+  $
+  The function $R$ is finite at $r = 0$, where it tends to $A k$, and the radial probability density near the origin behaves as $r^2$, as required by @eq:radial-origin for $ℓ = 0$.
+  The other independent solution $cos(k r)/r$ diverges at the origin and is not admissible.
+] <ex:free-radial-l0>
+
+For attractive well potentials the centrifugal barrier produces a family of bound states whose energies increase with $ℓ$ and whose wave functions are suppressed near the origin as $ℓ$ grows.
+In a confined well with a hard wall at $r = a$, the boundary condition becomes $u(a) = 0$, exactly as in a one-dimensional infinite well; this is the content of *Three-Dimensional Wells and Degeneracy*.
+
 // ==========================================================================
 // References (参考文献)
 // ==========================================================================
