@@ -4040,6 +4040,192 @@ The Debye model replaces the single frequency by the acoustic dispersion $omega 
 Chapter 7 has solved the harmonic oscillator by power series and by ladder operators, displayed its equally spaced spectrum and Gaussian ground state, constructed the coherent states that follow the classical orbit and applied the oscillator to molecular vibrations and lattice heat capacity.
 The next chapter develops the angular momentum algebra, which uses the same ladder-operator method for the rotation group, and the following chapter uses the oscillator and angular momentum together to construct the hydrogen atom.
 
+= Angular Momentum and Central Potentials <ch:angular-momentum-and-central-potentials> // 角动量与中心势
+
+Chapters 6 and 7 solved one-dimensional potentials; atoms, nuclei and molecules are three-dimensional, and their dominant interactions depend only on the distance from a common centre.
+A potential $V(r)$ that depends only on $r = abs(bold(r))$ is called a *central potential*; its rotation symmetry separates the stationary Schrödinger equation into a radial part and an angular part.
+
+The route is five sections.
+*Separation of Variables in Spherical Coordinates* writes the Laplacian in spherical coordinates and separates the radial and angular variables.
+*Angular Momentum Operators* introduces the orbital angular momentum operators, their commutation algebra and the ladder operators $hat(L)_+$, $hat(L)_-$.
+*Eigenvalues and Spherical Harmonics* derives the eigenvalues $planck^2 ℓ(ℓ+1)$ and $planck m$, constructs the spherical harmonics and explains the vector model.
+*The Radial Equation and Effective Potential* reduces the radial problem to a one-dimensional half-line equation with a centrifugal barrier.
+*Three-Dimensional Wells and Degeneracy* solves the spherical infinite well and connects degeneracy to rotational symmetry.
+
+The framework developed here is used by *The Hydrogen Atom* in the next chapter, by the partial-wave analysis of *Scattering Theory* and by the general symmetry discussion of *Rotation Symmetry and Angular Momentum*.
+
+== Separation of Variables in Spherical Coordinates // 球坐标下的分离变量
+
+A central potential depends only on the radial coordinate:
+#eq[$
+  V(bold(r)) = V(r), quad r = abs(bold(r)).
+$] <eq:central-potential>
+The Hamiltonian is therefore
+#eq[$
+  hat(H) = (hat(bold(p))^2)/(2 m) + V(r) = - (planck^2)/(2 m) Δ + V(r),
+$] <eq:central-hamiltonian>
+where $Δ$ is the three-dimensional Laplacian in the coordinate representation @eq:coordinate-operators.
+
+Introduce spherical coordinates
+#eq[$
+  x = r sin θ cos φ, quad y = r sin θ sin φ, quad z = r cos θ,
+$] <eq:spherical-coordinates>
+with $r in [0, oo)$, $θ in [0, π]$ and $φ in [0, 2 π)$.
+The volume element is
+#eq[$
+  dif^3 r = r^2 sin θ dif r dif θ dif φ = r^2 dif r dif Ω, quad dif Ω = sin θ dif θ dif φ.
+$] <eq:spherical-volume>
+In these coordinates the Laplacian is
+#eq[$
+  Δ = (1)/(r^2) (partial)/(partial r)(r^2 (partial)/(partial r))
+    + (1)/(r^2 sin θ) (partial)/(partial θ)(sin θ (partial)/(partial θ))
+    + (1)/(r^2 sin^2 θ) (partial^2)/(partial φ^2).
+$] <eq:spherical-laplacian>
+The last two terms form the angular Laplacian, while the first is the radial part.
+
+Substitute the separated ansatz
+#eq[$
+  ψ(r, θ, φ) = R(r) Y(θ, φ)
+$] <eq:central-ansatz>
+into the stationary equation @eq:time-independent-schrodinger with the Hamiltonian @eq:central-hamiltonian.
+Dividing by $R Y$ and multiplying by $r^2$ gives
+#eq[$
+  (1)/(R) (dif)/(dif r)(r^2 (dif R)/(dif r)) + (2 m r^2)/(planck^2)(E - V(r)) = - (1)/(Y) [ (1)/(sin θ) (partial)/(partial θ)(sin θ (partial Y)/(partial θ)) + (1)/(sin^2 θ) (partial^2 Y)/(partial φ^2) ] = λ.
+$] <eq:central-separation>
+The left-hand side depends only on $r$ and the right-hand side only on the angles, so both equal a constant $λ$.
+The radial and angular equations are therefore
+#eq[$
+  (1)/(r^2) (dif)/(dif r)(r^2 (dif R)/(dif r)) + [ (2 m)/(planck^2)(E - V(r)) - (λ)/(r^2) ] R = 0,
+$] <eq:radial-equation-general>
+#eq[$
+  (1)/(sin θ) (partial)/(partial θ)(sin θ (partial Y)/(partial θ)) + (1)/(sin^2 θ) (partial^2 Y)/(partial φ^2) + λ Y = 0.
+$] <eq:angular-equation-general>
+
+The separation constant is fixed by the boundary conditions on the sphere.
+The angular function must be single-valued, $Y(θ, φ + 2 π) = Y(θ, φ)$, and regular at the poles $θ = 0$ and $θ = π$; these conditions quantise $λ$ to
+$
+  λ = ℓ(ℓ+1), quad ℓ = 0, 1, 2, dots.c
+$
+where $ℓ$ is the *orbital angular momentum quantum number*.
+For each $ℓ$ the equation in $φ$ produces the *magnetic quantum number* $m = -ℓ, -ℓ+1, dots, ℓ$, and the angular solutions are the spherical harmonics $Y_(ℓ)^(m)(θ, φ)$ constructed in *Eigenvalues and Spherical Harmonics*.
+The radial function must be regular at $r = 0$ and normalisable at infinity; these conditions determine the allowed energies for a given $V(r)$ and $ℓ$.
+
+#proposition(name: "Separation of Variables for a Central Potential")[
+  For any central potential $V(r)$, the stationary states of @eq:time-independent-schrodinger can be chosen in the factorised form @eq:central-ansatz, where $R$ and $Y$ solve @eq:radial-equation-general and @eq:angular-equation-general with a common separation constant $λ$.
+  The angular problem is independent of $V(r)$; its regular single-valued solutions exist only for $λ = ℓ(ℓ+1)$ with $ℓ = 0, 1, 2, dots.c$, and are labelled by $m = -ℓ, dots, ℓ$.
+  The full normalisation is the product of radial and angular normalisations:
+  #eq[$
+    integral_0^oo abs(R(r))^2 r^2 dif r = 1, quad integral abs(Y(θ, φ))^2 dif Ω = 1,
+  $] <eq:central-normalisation>
+  for bound states.
+] <prop:central-separation>
+
+#proof(name: "of the separation for central potentials")[
+  Substituting @eq:central-ansatz into @eq:time-independent-schrodinger with @eq:spherical-laplacian and dividing by $R Y$ yields @eq:central-separation.
+  Since the two sides depend on independent variables, both are equal to a constant $λ$, which produces @eq:radial-equation-general and @eq:angular-equation-general.
+  The angular operator is the negative of the angular part of the Laplacian on the sphere, a self-adjoint Sturm–Liouville operator on $L^2(S^2)$; its eigenfunctions are required to be single-valued and regular at the poles, which gives the discrete spectrum $λ = ℓ(ℓ+1)$ derived in *Eigenvalues and Spherical Harmonics*.
+  The volume element @eq:spherical-volume factorises, so the three-dimensional normalisation splits into the product @eq:central-normalisation.
+]
+
+A crucial consequence is that the angular equation contains no trace of $V(r)$.
+For a fixed $ℓ$, all $2 ℓ + 1$ values of $m$ therefore share the same radial equation and the same energy; every bound level of every central potential has at least a $2 ℓ + 1$ degeneracy.
+This degeneracy is the first example of the relation between symmetry and degeneracy: the rotation invariance of $V(r)$ forces it, and the systematic theory is given in *Rotation Symmetry and Angular Momentum*.
+Additional degeneracy between different $ℓ$ values is not generic for central potentials; the Coulomb potential of *The Hydrogen Atom* is the notable exception.
+
+== Angular Momentum Operators // 角动量算符
+
+Classically the orbital angular momentum is $bold(L) = bold(r) times bold(p)$.
+In quantum mechanics the position and momentum vectors become Hermitian operators satisfying @eq:canonical-commutator, and the orbital angular momentum operator is their cross product:
+#eq[$
+  hat(bold(L)) = hat(bold(r)) times hat(bold(p)) = -"i" planck bold(r) times nabla.
+$] <eq:angular-momentum-operator>
+Its Cartesian components are
+#eq[$
+  hat(L)_x = hat(y) hat(p)_z - hat(z) hat(p)_y, quad hat(L)_y = hat(z) hat(p)_x - hat(x) hat(p)_z, quad hat(L)_z = hat(x) hat(p)_y - hat(y) hat(p)_x,
+$] <eq:angular-momentum-components>
+or, in the coordinate representation,
+#eq[$
+  hat(L)_x = -"i" planck (y (partial)/(partial z) - z (partial)/(partial y)), quad hat(L)_y = -"i" planck (z (partial)/(partial x) - x (partial)/(partial z)), quad hat(L)_z = -"i" planck (x (partial)/(partial y) - y (partial)/(partial x)).
+$] <eq:angular-momentum-cartesian>
+Each component is Hermitian, as follows from the Hermiticity of $hat(bold(r))$ and $hat(bold(p))$ and the antisymmetry of the cross product.
+
+In spherical coordinates the components take the compact forms
+#eq[$
+  hat(L)_z = -"i" planck (partial)/(partial φ),
+$] <eq:lz-spherical>
+#eq[$
+  hat(L)^2 = -planck^2 [ (1)/(sin θ) (partial)/(partial θ)(sin θ (partial)/(partial θ)) + (1)/(sin^2 θ) (partial^2)/(partial φ^2) ],
+$] <eq:l2-spherical>
+and
+#eq[$
+  hat(L)_+ = planck e^("i" φ)((partial)/(partial θ) + "i" cot θ (partial)/(partial φ)), quad hat(L)_- = -planck e^(-"i" φ)((partial)/(partial θ) - "i" cot θ (partial)/(partial φ)),
+$] <eq:lpm-spherical>
+where $hat(L)_+$ and $hat(L)_-$ are the ladder operators defined below.
+The expression @eq:l2-spherical is exactly $-planck^2$ times the angular part of @eq:spherical-laplacian, so the angular equation @eq:angular-equation-general is the eigenvalue equation of $hat(L)^2$ with eigenvalue $planck^2 λ$.
+
+#proposition(name: "Angular Momentum Commutation Relations")[
+  The Cartesian components of the orbital angular momentum satisfy
+  #eq[$
+    [hat(L)_x, hat(L)_y] = "i" planck hat(L)_z, quad [hat(L)_y, hat(L)_z] = "i" planck hat(L)_x, quad [hat(L)_z, hat(L)_x] = "i" planck hat(L)_y,
+  $] <eq:angular-commutators>
+  and the Casimir operator $hat(L)^2 = hat(L)_x^2 + hat(L)_y^2 + hat(L)_z^2$ commutes with every component:
+  #eq[$
+    [hat(L)^2, hat(L)_i] = 0, quad i = x, y, z.
+  $] <eq:l2-commutator>
+  No two distinct components commute with each other, so $L_x$, $L_y$ and $L_z$ cannot be measured simultaneously; $hat(L)^2$ and one component, conventionally $hat(L)_z$, can.
+] <prop:angular-commutators>
+
+#proof(name: "of the angular momentum commutators")[
+  Start from @eq:angular-momentum-components and the canonical relations $[hat(x)_i, hat(p)_j] = "i" planck delta_(i j)$ together with $[hat(x)_i, hat(x)_j] = [hat(p)_i, hat(p)_j] = 0$.
+  A direct expansion gives, for example,
+  $
+    [hat(L)_x, hat(L)_y] = [hat(y) hat(p)_z - hat(z) hat(p)_y, hat(z) hat(p)_x - hat(x) hat(p)_z] = "i" planck(hat(x) hat(p)_y - hat(y) hat(p)_x) = "i" planck hat(L)_z,
+  $
+  and the other two relations follow by cyclic permutation of $x, y, z$.
+  Finally,
+  $
+    [hat(L)^2, hat(L)_x] = [hat(L)_y^2, hat(L)_x] + [hat(L)_z^2, hat(L)_x] = hat(L)_y [hat(L)_y, hat(L)_x] + [hat(L)_y, hat(L)_x] hat(L)_y + hat(L)_z [hat(L)_z, hat(L)_x] + [hat(L)_z, hat(L)_x] hat(L)_z,
+  $
+  and substituting $[hat(L)_y, hat(L)_x] = -"i" planck hat(L)_z$ and $[hat(L)_z, hat(L)_x] = "i" planck hat(L)_y$ shows that the two terms cancel; the same applies to $hat(L)_y$ and $hat(L)_z$.
+]
+
+#definition(name: "Angular Momentum Ladder Operators")[
+  The *raising* and *lowering* operators are
+  #eq[$
+    hat(L)_+ = hat(L)_x + "i" hat(L)_y, quad hat(L)_- = hat(L)_x - "i" hat(L)_y,
+  $] <eq:angular-ladder-def>
+  so that $hat(L)_+^† = hat(L)_-$ and
+  #eq[$
+    hat(L)_x = (hat(L)_+ + hat(L)_-)/(2), quad hat(L)_y = (hat(L)_+ - hat(L)_-)/(2 "i").
+  $] <eq:angular-cartesian-ladder>
+  They satisfy
+  #eq[$
+    [hat(L)_z, hat(L)_+] = planck hat(L)_+, quad [hat(L)_z, hat(L)_-] = -planck hat(L)_-, quad [hat(L)_+, hat(L)_-] = 2 planck hat(L)_z,
+  $] <eq:angular-ladder-commutators>
+  and, together with $hat(L)_z$, obey the identity
+  #eq[$
+    hat(L)^2 = hat(L)_z^2 + (1/2)(hat(L)_+ hat(L)_- + hat(L)_- hat(L)_+) = hat(L)_z^2 + hat(L)_+ hat(L)_- - planck hat(L)_z = hat(L)_z^2 + hat(L)_- hat(L)_+ + planck hat(L)_z.
+  $] <eq:angular-l2-identity>
+] <def:angular-ladder>
+
+#proof(name: "of the ladder commutation relations")[
+  Using the definition @eq:angular-ladder-def and the commutators @eq:angular-commutators,
+  $
+    [hat(L)_z, hat(L)_+] = [hat(L)_z, hat(L)_x] + "i" [hat(L)_z, hat(L)_y] = "i" planck hat(L)_y + "i" (-"i" planck hat(L)_x) = planck(hat(L)_x + "i" hat(L)_y) = planck hat(L)_+,
+  $
+  and the commutator with $hat(L)_-$ is obtained by changing the sign of $"i"$.
+  The commutator $[hat(L)_+, hat(L)_-]$ follows from the same algebra.
+  Expanding the product $hat(L)_+ hat(L)_- = (hat(L)_x + "i" hat(L)_y)(hat(L)_x - "i" hat(L)_y)$ gives
+  $
+    hat(L)_+ hat(L)_- = hat(L)_x^2 + hat(L)_y^2 - "i" [hat(L)_x, hat(L)_y] = hat(L)^2 - hat(L)_z^2 + planck hat(L)_z,
+  $
+  which is the first identity in @eq:angular-l2-identity; the corresponding expansion of $hat(L)_- hat(L)_+$ gives the third, and averaging them gives the second.
+]
+
+The commutation relations of this section are the quantum version of the classical Poisson-bracket algebra of angular momentum.
+Because $hat(L)^2$ commutes with each component, it commutes with $hat(L)_z$ and with the ladder operators, so the ladder operators change the $z$-component without changing the total angular momentum.
+This structure is exploited in *Eigenvalues and Spherical Harmonics* to obtain the spectrum of angular momentum algebraically, before solving the differential equation for the spherical harmonics.
+
 // ==========================================================================
 // References (参考文献)
 // ==========================================================================
