@@ -4706,6 +4706,133 @@ The polynomial has degree $q = n - ℓ - 1$, so it has $q$ positive zeros; these
 
 The ground-state radial function decays on the scale $a$, so $a$ is the characteristic size of the hydrogen atom in the sense of the exponential tail; the full probability distribution is analysed in *Probability Distributions and the Electron Cloud*.
 
+== Energy Levels, Quantum Numbers and Degeneracy // 能级、量子数与简并度
+
+The quantum numbers of @eq:hydrogen-quantum-numbers have distinct physical meanings.
+The *principal quantum number* $n = n_r + ℓ + 1$ determines the energy @eq:hydrogen-energies and the shell (in spectroscopic notation $n = 1, 2, 3, dots.c$ corresponds to the $K, L, M, dots.c$ shells).
+The *orbital quantum number* $ℓ = 0, 1, dots, n - 1$ determines the magnitude of the orbital angular momentum,
+#eq[$
+  abs(bold(L)) = planck sqrt(ℓ(ℓ + 1)),
+$] <eq:hydrogen-orbital-magnitude>
+and receives the spectroscopic letters $s, p, d, f, dots.c$ for $ℓ = 0, 1, 2, 3, dots.c$.
+The *magnetic quantum number* $m = -ℓ, dots, ℓ$ determines its projection,
+#eq[$
+  L_z = planck m,
+$] <eq:hydrogen-magnetic-projection>
+with $2 ℓ + 1$ values; the fourth integer $n_r = n - ℓ - 1$ counts the radial nodes and is not independent.
+
+For hydrogen $Z = 1$ and neglecting the small reduced-mass correction $μ -> m_e$, the energy levels are
+#eq[$
+  E_n = - (m_e e^4)/(8 epsilon_0^2 h^2 n^2) = - (13.6 upright("eV"))/(n^2),
+$] <eq:hydrogen-ev-levels>
+which are exactly the Bohr levels of #link(<thm:bohr-energy>)[*Bohr Energy Levels*].
+The derivation here differs in principle from the Bohr model: the quantisation is not imposed by an angular momentum postulate, but follows from the requirement that the radial wave function be normalisable at infinity and regular at the origin.
+The Bohr model also produced only circular orbits with $ℓ = n - 1$, whereas the Schrödinger equation allows every $ℓ = 0, dots, n - 1$ at the same energy.
+Restoring the reduced mass replaces $m_e$ by $μ = m_e m_N/(m_e + m_N)$; for hydrogen this lowers all binding energies by about $0.05%$, and for deuterium the different reduced mass produces a small isotope shift of the spectral lines.
+
+#proposition(name: "Degeneracy of the Hydrogen Energy Levels")[
+  Let $E_n$ be the energy @eq:hydrogen-energies.
+  For a fixed principal quantum number $n$, the allowed values $ℓ = 0, 1, dots, n - 1$ and $m = -ℓ, dots, ℓ$ give
+  #eq[$
+    g_n = sum_(ℓ=0)^(n-1) (2 ℓ + 1) = n^2
+  $] <eq:hydrogen-degeneracy>
+  linearly independent bound states with the same energy $E_n$.
+  Thus the $n$-th hydrogen level is $n^2$-fold degenerate in the nonrelativistic theory without spin.
+] <prop:hydrogen-degeneracy>
+
+#proof(name: "of the hydrogen degeneracy")[
+  The energy @eq:hydrogen-energies depends on $n$ and on no other quantum number.
+  For fixed $n$ the orbital quantum number can take the $n$ values $ℓ = 0, 1, dots, n - 1$; for each $ℓ$ the magnetic quantum number takes $2 ℓ + 1$ values.
+  The functions @eq:hydrogen-wavefunctions with different $(n, ℓ, m)$ are orthonormal because the spherical harmonics are orthonormal in $m$ and $ℓ$ and the radial functions are orthonormal in $n$ for fixed $ℓ$; hence the states are linearly independent.
+  Counting them gives
+  $
+    sum_(ℓ=0)^(n-1) (2 ℓ + 1) = 2 (n-1) n/2 + n = n^2,
+  $
+  which is @eq:hydrogen-degeneracy.
+]
+
+The degeneracy in $m$ is the rotational degeneracy of every central potential, protected by invariance under rotations, as explained in *Three-Dimensional Wells and Degeneracy* and *Rotation Symmetry and Angular Momentum*.
+The extra degeneracy between different values of $ℓ$ at the same $n$ is special to the $1/r$ Coulomb potential.
+Classically, the Coulomb problem has the extra conserved Runge–Lenz vector, which makes bound orbits closed ellipses and enlarges the rotation symmetry to a hidden $"SO"(4)$ symmetry; quantum mechanically this hidden symmetry is responsible for the equality of the energies of the $n s$, $n p$, $n d$, $dots.c$ states with the same $n$.
+For a generic central potential the energy depends separately on $n_r$ and $ℓ$, and only the $2 ℓ + 1$ degeneracy in $m$ remains, as the spherical well of *Three-Dimensional Wells and Degeneracy* illustrates.
+Relativistic corrections, spin and the Lamb shift lift the $ℓ$ degeneracy and split the $n^2$-fold level; these effects are the subject of *Fine Structure of Hydrogen*.
+With electron spin included, each orbital state has two spin orientations, so the total degeneracy becomes $2 n^2$ before fine structure is taken into account; spin is introduced in *Spin*.
+
+#example(name: "The first three hydrogen shells")[
+  The energies and spinless degeneracies of the first shells are:
+  - $n = 1$: $E_1 = -13.6 upright("eV")$, $g_1 = 1$, the $1s$ state;
+  - $n = 2$: $E_2 = -3.40 upright("eV")$, $g_2 = 4$, consisting of one $2s$ state and three $2p$ states;
+  - $n = 3$: $E_3 = -1.51 upright("eV")$, $g_3 = 9$, consisting of one $3s$, three $3p$ and five $3d$ states.
+  The gap between successive shells shrinks as $|E_n| prop 1/n^2$, so the highly excited states approach the ionisation threshold $E = 0$ and become nearly continuous; the Rydberg series of *The Quantum Hypothesis* is encoded in the same formula.
+] <ex:hydrogen-first-shells>
+
+== Probability Distributions and the Electron Cloud // 概率分布与电子云
+
+The wave function @eq:hydrogen-wavefunctions factorises into a radial function and a spherical harmonic, and the volume element @eq:spherical-volume factorises simultaneously.
+The probability of finding the electron in the shell between radii $r$ and $r + dif r$ is
+#eq[$
+  P_(n,ℓ)(r) dif r = abs(R_(n,ℓ)(r))^2 r^2 dif r, quad integral_0^oo P_(n,ℓ)(r) dif r = 1,
+$] <eq:radial-probability>
+independently of $m$; the probability of finding it in the solid angle $dif Ω$ is
+#eq[$
+  dif P = abs(Y_(ℓ)^(m)(θ, φ))^2 dif Ω, quad integral abs(Y_(ℓ)^(m)(θ, φ))^2 dif Ω = 1.
+$] <eq:angular-probability>
+The factor $r^2$ in @eq:radial-probability is the volume of a thin spherical shell; it vanishes at the origin and makes the radial distribution differ from the density $abs(R)^2$ at small $r$.
+
+For the ground state $n = 1$, $ℓ = 0$, @eq:hydrogen-radial gives $R_(10)(r) = 2 a^(-3/2)e^(-r/a)$, hence
+#eq[$
+  P_(10)(r) = (4 r^2)/(a^3) e^(-2 r/a).
+$] <eq:ground-radial-probability>
+The *most probable radius* is the position of the maximum of $P_(10)$:
+#eq[$
+  (dif P_(10))/(dif r) = 0 quad => quad r = a.
+$] <eq:hydrogen-most-probable>
+Thus the electron is most likely to be found at the Bohr radius $a$ (for hydrogen $a approx a_0$), but the distribution has a long tail and the mean radius is larger.
+
+#proposition(name: "Mean Radius and Mean Inverse Radius")[
+  For the hydrogen state $(n, ℓ, m)$,
+  #eq[$
+    ⟨r⟩_(n,ℓ) = (a)/(2)[3 n^2 - ℓ(ℓ + 1)],
+  $] <eq:hydrogen-mean-radius>
+  #eq[$
+    ⟨1/r⟩_(n,ℓ) = (1)/(a n^2).
+  $] <eq:hydrogen-mean-inverse-radius>
+  In particular the ground-state mean radius is $⟨r⟩_(1,0) = 3 a/2$, while $⟨1/r⟩_(1,0) = 1/a$.
+] <prop:hydrogen-mean-radii>
+
+#proof(name: "of the mean radii")[
+  The first expectation value is $⟨r⟩ = integral_0^oo r abs(R_(n,ℓ)(r))^2 r^2 dif r$; inserting @eq:hydrogen-radial and changing variable to $x = 2 r/(n a)$ expresses it as a Laguerre integral, which evaluates with the orthogonality and recurrence relations of @eq:laguerre-orthogonality to @eq:hydrogen-mean-radius.
+  For the second, $⟨1/r⟩ = integral_0^oo abs(R_(n,ℓ)(r))^2 r dif r$; the Laguerre integrals give @eq:hydrogen-mean-inverse-radius, in agreement with the virial theorem for the Coulomb potential, which relates $⟨1/r⟩$ to the energy.
+  For the ground state $n = 1, ℓ = 0$, direct integration of @eq:ground-radial-probability gives
+  $
+    ⟨r⟩ = (4)/(a^3) integral_0^oo r^3 e^(-2 r/a) dif r = (4)/(a^3) (3!)/(2/a)^4 = (3)/(2) a,
+  $
+  and $⟨1/r⟩ = (4/a^3) integral_0^oo r e^(-2r/a) dif r = 1/a$.
+]
+
+#example(name: "Most probable and mean radius of the ground state")[
+  The radial distribution @eq:ground-radial-probability vanishes at $r = 0$ because of the volume factor $r^2$, rises to a maximum at $r = a$, and decays Gaussian-like for $r >> a$.
+  The mean radius $⟨r⟩ = 3 a/2$ exceeds the most probable radius by $50%$, showing that the average is pulled outward by the exponential tail.
+  The density $abs(ψ_(100))^2 = (π a^3)^(-1) e^(-2 r/a)$ is maximal at the origin, whereas the probability per unit radius $P_(10)$ vanishes there; the two functions answer different questions and should not be identified.
+  For large $n$, @eq:hydrogen-mean-radius gives $⟨r⟩ approx (3/2) n^2 a$, of the same order as the Bohr radius $n^2 a_0$ of *The Quantum Hypothesis*.
+] <ex:hydrogen-radial-ground>
+
+The radial node count $n - ℓ - 1$ and the angular node count $ℓ$ add to $n - 1$ nodes of the full wave function in three dimensions.
+The radial distribution of an $(n, ℓ)$ state has $n - ℓ - 1$ zeros and extends to larger radii as $n$ grows.
+The centrifugal barrier of *The Radial Equation and Effective Potential* makes the wave function vanish as $r^ℓ$ at the origin and raises the energy for a fixed radial node number; at fixed $n$ the effect on the mean radius is more subtle, and @eq:hydrogen-mean-radius shows that $⟨r⟩$ actually decreases with $ℓ$, so the $2s$ state is farther out on average than the $2p$ state even though the $2p$ density vanishes at the origin.
+
+The angular distribution is governed by $abs(Y_(ℓ)^(m)(θ, φ))^2$.
+For $ℓ = 0$ it is the constant $1/(4 π)$: every $s$ orbital is spherically symmetric.
+For $ℓ = 1$ the three $p$ orbitals have directional shapes: $Y_(1)^(0) prop cos θ$ gives the $p_z$ density proportional to $cos^2 θ$ with two lobes along the $z$-axis, while the real combinations of $Y_(1)^(plus.minus 1) prop sin θ e^(plus.minus "i" φ)$ give $p_x$ and $p_y$ with densities proportional to $sin^2 θ cos^2 φ$ and $sin^2 θ sin^2 φ$.
+For $ℓ = 2$ the five $d$ orbitals include the $d_(z^2)$ density proportional to $(3 cos^2 θ - 1)^2$, the $d_(x z)$ and $d_(y z)$ wave functions proportional to $sin θ cos θ cos φ$ and $sin θ cos θ sin φ$, and the $d_(x y)$ and $d_(x^2 - y^2)$ wave functions proportional to $sin^2 θ sin 2 φ$ and $sin^2 θ cos 2 φ$.
+The labels $s, p, d, f$ for $ℓ = 0, 1, 2, 3$ are the spectroscopic notation; the parity of an orbital is $(-1)^ℓ$ by @eq:spherical-parity, so $s$ and $d$ orbitals are even and $p$ and $f$ orbitals are odd.
+
+#note(title: "The electron cloud")[
+  For a stationary state the probability density $abs(ψ_(n,ℓ,m))^2$ is time independent, in agreement with #link(<prop:stationary-properties>)[*Time Dependence of an Energy Eigenstate*]; it describes the distribution of electron positions obtained from many measurements on identical atoms, not a trajectory of a point electron.
+  A common picture represents an orbital by a surface of constant probability density: the $1s$ cloud is a spherically symmetric blur centred at the nucleus with density maximum at the origin, the $2p$ cloud has two lobes separated by a nodal plane through the nucleus, and higher orbitals have additional radial and angular nodal surfaces.
+  The complex harmonics $Y_(ℓ)^(m)$ carry a definite $z$-component of angular momentum and have azimuthally symmetric densities; real linear combinations such as $p_x, p_y, p_z$ are convenient for chemical bonding and carry no definite $m$, but span the same degenerate energy level.
+] <note:hydrogen-electron-cloud>
+
 // ==========================================================================
 // References (参考文献)
 // ==========================================================================
