@@ -2794,6 +2794,253 @@ For a quadratic potential $V(x) = (1/2) m omega^2 x^2$ one has $V'''(x) = 0$, so
 
 The correspondence principle of *The Quantum Hypothesis* is the same statement in the language of spectra: for large quantum numbers the spacing of levels becomes small compared with the energies, and the Bohr frequency of a transition approaches the classical frequency of the corresponding motion.
 
+= One-Dimensional Potentials <ch:one-dimensional-potentials> // 一维势场
+
+Chapter 5 reduced the dynamics of a particle in a time-independent potential to the eigenvalue problem @eq:time-independent-schrodinger and supplied the matching conditions at discontinuities.
+This chapter solves the standard one-dimensional potentials for which that procedure can be carried through exactly.
+Each example isolates one feature of quantum mechanics: confinement produces a discrete spectrum, a finite well adds evanescent tails and a finite number of bound states, a step or barrier converts the problem into reflection and transmission, and an attractive delta potential shows how a point interaction supports a single bound state.
+
+The route is six sections.
+*The Infinite Square Well* solves the infinitely deep well and exhibits quantisation, nodes, parity and completeness.
+*The Finite Square Well* replaces the infinite walls by a finite depth and derives the transcendental equations for bound states and their disappearance above a threshold.
+*Potential Step, Barrier and Tunneling* introduces the scattering coefficients and the exponential suppression of transmission through a classically forbidden barrier.
+*Tunneling Phenomena and Applications* connects that exponential to the scanning tunneling microscope, alpha decay, the tunnel diode and nuclear fusion.
+*The Delta-Function Potential* treats a point interaction by the derivative jump of *Boundary and Normalization Conditions*; *Bound and Scattering States* compares the two spectral types and introduces the one-dimensional scattering matrix.
+
+All potentials are real and time-independent, so the stationary states obey @eq:stationary-state-evolution and the energy eigenfunctions are denoted by $φ_(E)(x)$, with the superscripts $"in"$ and $"out"$ reserved for asymptotic amplitudes in the scattering sections.
+
+== The Infinite Square Well // 一维无限深方势阱
+
+The infinite square well is the simplest confining potential: a particle is free inside an interval of length $L$ and forbidden to leave it.
+The potential is
+$
+  V(x) = cases(
+    0 & "for" 0 < x < L,
+    +oo & "otherwise"
+  )
+$
+At the infinite walls the matching condition of #link(<prop:matching-finite>)[*Matching at a Finite Discontinuity*] degenerates into the Dirichlet condition of *Boundary and Normalization Conditions*: the wave function must vanish at the walls, $φ(0) = φ(L) = 0$, while its derivative need not be continuous there.
+
+#proposition(name: "Spectrum of the Infinite Square Well")[
+  Inside $(0, L)$ the energy $E > 0$ defines the wave number $k = sqrt(2 m E)/planck$.
+  The allowed energies and normalised energy eigenfunctions are
+  #eq[$
+    E_n = (n^2 pi^2 planck^2)/(2 m L^2), quad n = 1, 2, 3, dots.c,
+  $] <eq:isw-energies>
+  #eq[$
+    φ_(n)(x) = sqrt(2/L) sin((n pi x)/L), quad 0 < x < L,
+  $] <eq:isw-eigenfunctions>
+  extended by zero outside the well.
+  Each level is nondegenerate and $φ_n$ has $n - 1$ nodes in $(0, L)$.
+] <prop:isw-spectrum>
+
+#proof(name: "of the infinite-square-well spectrum")[
+  With $V = 0$ inside the well, @eq:time-independent-schrodinger reads $φ'' + k^2 φ = 0$, with general solution $A sin(k x) + B cos(k x)$.
+  The condition $φ(0) = 0$ forces $B = 0$, and $φ(L) = 0$ then requires $A sin(k L) = 0$.
+  A nontrivial solution needs $A != 0$, hence $k L = n pi$ with an integer $n$.
+  The value $n = 0$ gives the zero function, and negative $n$ reproduces the same function up to sign, so $n = 1, 2, 3, dots.c$.
+  Substituting $k_n = n pi/L$ into $E = planck^2 k^2/(2 m)$ gives @eq:isw-energies.
+  For a fixed $n$ the solution is unique up to a constant, which fixes the nondegeneracy.
+  Normalisation gives
+  $
+    abs(A)^2 integral_0^L sin^2((n pi x)/L) dif x = abs(A)^2 (L/2) = 1,
+  $
+  and choosing the phase of $A$ real and positive yields @eq:isw-eigenfunctions.
+  The zeros of $sin(n pi x/L)$ inside $(0,L)$ occur at $x = m L/n$ with $m = 1, dots, n - 1$, which are the $n - 1$ nodes.
+]
+
+The energy spectrum grows quadratically with $n$, and the spacing between neighbouring levels,
+$
+  E_(n+1) - E_n = (2 n + 1) (pi^2 planck^2)/(2 m L^2) = (2 n + 1) E_1,
+$
+grows linearly with $n$, while the relative spacing $(E_(n+1) - E_n)/E_n approx 2/n$ tends to zero as $n -> oo$.
+This decreasing relative spacing is the spectral form of the correspondence principle of *The Quantum Hypothesis*.
+
+The lowest energy is nonzero:
+#eq[$
+  E_1 = (pi^2 planck^2)/(2 m L^2) > 0.
+$] <eq:isw-zero-point>
+This is the *zero-point energy* of the well.
+It cannot vanish because $E = 0$ would force $k = 0$, hence $φ = 0$ inside the well, which is not normalisable.
+Physically, confinement in an interval of width $L$ limits the position spread and, through the uncertainty relation @eq:uncertainty, requires a momentum spread of order $planck/L$; the kinetic energy $p^2/(2m)$ is therefore bounded away from zero, and @eq:isw-zero-point is its exact minimum.
+For an electron in a well of width $L = 1 upright("nm")$, $E_1 approx 0.38 upright("eV")$, while for a macroscopic well the spacing is far too small to be observed.
+
+The parity of the eigenfunctions is a consequence of the symmetry of the well about its midpoint.
+With the shifted coordinate $y = x - L/2$, the potential is even, and
+$
+  φ_(n)(L/2 + y) = (-1)^(n+1) φ_(n)(L/2 - y).
+$
+Thus the ground state $n = 1$ is even about the centre and has no node, the first excited state $n = 2$ is odd with one node at the centre, and parity alternates with $n$.
+This is the one-dimensional instance of the general rule that every nondegenerate bound state of an even potential has definite parity and that the ground state is nodeless and even.
+
+#proposition(name: "Orthonormality and Completeness of the Square-Well Basis")[
+  The eigenfunctions @eq:isw-eigenfunctions satisfy
+  #eq[$
+    integral_0^L φ_(m)(x) φ_(n)(x) dif x = delta_(m n),
+  $] <eq:isw-orthonormality>
+  and every square-integrable function $f$ on $(0,L)$ has the expansion
+  #eq[$
+    f(x) = sum_(n=1)^oo c_n φ_(n)(x), quad c_n = integral_0^L φ_(n)(x) f(x) dif x,
+  $] <eq:isw-expansion>
+  convergent in the $L^2$ norm.
+] <prop:isw-orthonormal>
+
+#proof(name: "of orthonormality and completeness")[
+  For orthonormality use the product-to-sum identity $sin A sin B = (1/2)[cos(A - B) - cos(A + B)]$ with $A = m pi x/L$ and $B = n pi x/L$.
+  For $m != n$, both cosine terms integrate to zero over an integer number of half-periods, so the integral vanishes.
+  For $m = n$, the first term integrates to $L/2$ and the second to zero, so the integral is $L/2$; the normalisation factor in @eq:isw-eigenfunctions then gives $delta_(m n)$.
+  Completeness follows from the spectral theorem of *Eigenvalue Problems and Spectral Decomposition*: the Hamiltonian of the well is a self-adjoint operator whose spectrum is the discrete set @eq:isw-energies, so its normalised eigenfunctions form a complete orthonormal basis, and @eq:isw-expansion is the expansion @eq:discrete-expansion with the closure relation @eq:discrete-expansion replaced by @eq:closure-discrete.
+  Equivalently, the functions $sqrt(2/L) sin(n pi x/L)$ are the orthonormal basis of the classical Fourier sine series on $(0, L)$.
+]
+
+A classical particle of energy $E$ moves between the walls with constant speed $v = sqrt(2 E/m)$, reversing direction at each elastic impact.
+The period of the motion is $T = 2 L/v$, and the time spent in an interval of width $dif x$ is $2 dif x/v$ (once in each direction), so the probability density of a classical uniform ensemble is
+#eq[$
+  rho_"cl"(x) = (2 dif x)/(v T dif x) = 1/L.
+$] <eq:isw-classical-density>
+The quantum density is instead
+#eq[$
+  abs(φ_(n)(x))^2 = (1/L)(1 - cos((2 n pi x)/L)),
+$] <eq:isw-quantum-density>
+which oscillates between $0$ and $2/L$.
+
+#example(name: "Classical limit of the square-well density")[
+  Fix an interval $(x_1, x_2)$ of width $Delta x = x_2 - x_1$ and let $n$ be large.
+  Integrating @eq:isw-quantum-density gives
+  $
+    integral_(x_1)^(x_2) abs(φ_(n)(x))^2 dif x = (Delta x)/L - (1/(2 n pi))[sin((2 n pi x_2)/L) - sin((2 n pi x_1)/L)].
+  $
+  The oscillatory term is bounded by $1/(n pi)$ and tends to zero as $n -> oo$, so the probability reduces to $Delta x/L$, the classical result @eq:isw-classical-density.
+  The agreement holds for any measurement whose spatial resolution is coarser than the oscillation length $L/n$, while the fine fringes of @eq:isw-quantum-density remain a quantum interference effect with no classical counterpart.
+] <ex:isw-classical-limit>
+
+#caution(title: "Infinite walls are an idealisation")[
+  The condition $φ = 0$ at a rigid wall implies a jump in $φ'$, which is permitted only because the potential is infinite there; a physical wall of finite height and thickness produces the evanescent tails and level shifts of *The Finite Square Well*.
+  The model is therefore useful when the penetration depth is small compared with the width of the well, and its eigenvalues are upper bounds for the corresponding finite-well levels of the same width.
+]
+
+== The Finite Square Well // 有限深方势阱
+
+A finite well removes the infinite walls and makes the classically forbidden region accessible, so the wave function is no longer forced to vanish at the edges but decays exponentially outside.
+Consider the symmetric well
+$
+  V(x) = cases(
+    0 & "for" abs(x) < a,
+    V_0 & "for" abs(x) >= a
+  )
+$
+with depth $V_0 > 0$ and width $2 a$.
+The potential is even, and the spectrum separates into bound states with $0 < E < V_0$ and scattering states with $E > V_0$.
+There is no bound state with $E <= 0$: for $E < 0$ the equation outside the well has real exponential solutions with no decaying choice on both sides, and $E = 0$ would require a nonconstant linear piece inside matched to a constant tail, which is impossible.
+
+For a bound state set
+#eq[$
+  k = (sqrt(2 m E))/planck, quad κ = (sqrt(2 m (V_0 - E)))/planck, quad 0 < E < V_0.
+$] <eq:finite-k-kappa>
+Inside the well the solutions oscillate with wave number $k$; outside they decay with rate $κ$, so the only normalisable choices are $e^(-κ x)$ for $x > a$ and $e^(κ x)$ for $x < -a$.
+It is convenient to introduce the dimensionless quantities
+#eq[$
+  z = k a, quad z_0 = (a sqrt(2 m V_0))/planck, quad κ a = sqrt(z_0^2 - z^2).
+$] <eq:finite-z>
+The parameter $z_0$ measures the depth and width of the well in units of $planck^2/(2 m a^2)$; all bound-state properties depend on $V_0$ and $a$ only through this combination.
+
+Because the potential is even, every bound state can be chosen to have definite parity.
+The even and odd solutions are treated separately.
+
+#proposition(name: "Bound States of the Finite Square Well")[
+  The bound-state energies $0 < E < V_0$ are determined by the solutions $z in (0, z_0)$ of the transcendental equations
+  #eq[$
+    z tan z = sqrt(z_0^2 - z^2) quad "for even parity",
+  $] <eq:finite-even>
+  #eq[$
+    -z cot z = sqrt(z_0^2 - z^2) quad "for odd parity",
+  $] <eq:finite-odd>
+  with $k = z/a$ and $E = planck^2 z^2/(2 m a^2)$.
+  The corresponding wave functions are
+  #eq[$
+    φ_(e)(x) = cases(
+      A cos(k x) & "for" abs(x) < a,
+      C e^(-κ abs(x)) & "for" abs(x) >= a
+    ),
+  $] <eq:finite-even-wave>
+  #eq[$
+    φ_(o)(x) = cases(
+      B sin(k x) & "for" abs(x) < a,
+      C "sgn"(x) e^(-κ abs(x)) & "for" abs(x) >= a
+    ),
+  $] <eq:finite-odd-wave>
+  with the constants fixed at $x = a$ by $A cos(k a) = C e^(-κ a)$ and $B sin(k a) = C e^(-κ a)$.
+] <prop:finite-well>
+
+#proof(name: "of the finite-square-well equations")[
+  Inside the well @eq:time-independent-schrodinger becomes $φ'' + k^2 φ = 0$, whose even and odd solutions are $cos(k x)$ and $sin(k x)$.
+  Outside, $φ'' - κ^2 φ = 0$ with the decaying choices displayed in @eq:finite-even-wave and @eq:finite-odd-wave.
+  Continuity of $φ$ and $φ'$ at $x = a$, as required by #link(<prop:matching-finite>)[*Matching at a Finite Discontinuity*], is equivalent to continuity of the logarithmic derivative $φ'/φ$ there.
+  For the even solution $φ_e'/φ_e = -k tan(k x)$ inside and $-κ$ outside, hence $-k tan(k a) = -κ$, which is @eq:finite-even after multiplying by $a$ and using @eq:finite-z.
+  For the odd solution $φ_o'/φ_o = k cot(k x)$ inside and $-κ$ outside, hence $k cot(k a) = -κ$, which is @eq:finite-odd.
+]
+
+The transcendental equations @eq:finite-even and @eq:finite-odd cannot be solved in closed form; their roots are found graphically or numerically.
+The left-hand sides oscillate and have poles, while the right-hand side is the quarter circle of radius $z_0$ in the $(z, y)$ plane with $y = sqrt(z_0^2 - z^2)$.
+Each intersection inside $0 < z < z_0$ gives one bound state, and the two parity classes alternate along the $z$ axis.
+
+The number of solutions can be read off from the intervals of positivity.
+The function $z tan z$ is positive and increasing from $0$ to $+oo$ on each interval $(n pi, n pi + pi/2)$ with $n = 0, 1, 2, dots.c$, and the function $-z cot z$ is positive and increasing from $0$ to $+oo$ on each interval $(n pi + pi/2, (n+1) pi)$.
+Since the right-hand side decreases from $z_0$ to $0$, there is exactly one intersection in every such interval that meets $(0, z_0)$.
+
+#proposition(name: "Number of Bound States of the Finite Square Well")[
+  For a value of $z_0$ that is not an integer multiple of $pi/2$, the number of bound states of @eq:finite-even and @eq:finite-odd is
+  #eq[$
+    N = floor((2 z_0)/pi) + 1.
+  $] <eq:finite-count>
+  In particular there is always at least one bound state, an odd bound state appears only when $z_0 > pi/2$, and one new bound state appears each time $z_0$ crosses a multiple of $pi/2$.
+  At the threshold value $z_0 = n pi/2$ the new state has $κ = 0$ and is not normalisable, so it is not a bound state.
+] <prop:finite-count>
+
+#proof(name: "of the bound-state count")[
+  The roots of @eq:finite-even lie one in each interval $(n pi, min(z_0, n pi + pi/2))$ that is nonempty, and the roots of @eq:finite-odd lie one in each interval $(n pi + pi/2, min(z_0, (n+1) pi))$ that is nonempty.
+  Counting these intervals for $z_0$ between two consecutive multiples of $pi/2$ gives $N = floor(2 z_0/pi) + 1$.
+  The first interval $(0, pi/2)$ is always present, which is the even ground state; the odd intervals begin at $z_0 = pi/2$.
+  As $z_0$ reaches a multiple of $pi/2$, the corresponding root reaches $z = z_0$ where $sqrt(z_0^2 - z^2) = 0$, hence $κ = 0$ and the tail $e^(-κ abs(x))$ does not decay; this threshold solution is not square-integrable and marks the appearance of the next bound state just above the threshold.
+]
+
+Thus a shallow or narrow well ($z_0 < pi/2$) supports only an even bound state, whereas a deep or wide well supports alternating even and odd states.
+The same parameter $z_0$ controls both depth and width: doubling the depth has the same effect on the count as doubling the width, because only $a sqrt(V_0)$ enters @eq:finite-z.
+The odd states are absent in the shallow regime because an odd wave function must vanish at the centre and has a node there, which raises its kinetic energy above the shallow well's capacity.
+
+Outside the well the probability density decays as
+$
+  abs(φ(x))^2 prop e^(-2 κ abs(x)),
+$
+so the amplitude penetrates a distance
+#eq[$
+  δ = 1/κ = planck/sqrt(2 m (V_0 - E)).
+$] <eq:finite-penetration>
+The length $δ$ is the *penetration depth* into the classically forbidden region.
+It is large for states close to the top of the well ($κ -> 0$) and small for deep states ($κ$ large); it also grows as the well becomes shallow, which is why shallow wells have very extended tails.
+The tail makes the effective width of the well larger than $2 a$, so the bound-state energies lie below the corresponding infinite-well levels of width $2 a$.
+
+#example(name: "Penetration depth of an electron in a one-electron-volt well")[
+  For an electron in a well of depth $V_0 = 1 upright("eV")$ and for a state well below the top, $V_0 - E approx 1 upright("eV")$.
+  Using $planck^2/(2 m_e) approx 0.0381 upright("eV") dot upright("nm")^2$, @eq:finite-penetration gives
+  $
+    κ approx sqrt((1 upright("eV"))/(0.0381 upright("eV") dot upright("nm")^2)) approx 5.1 upright("nm")^(-1), quad δ approx 0.20 upright("nm").
+  $
+  A well of width $2 a = 1 upright("nm")$ therefore has a tail of about $20%$ of its width on each side, so the infinite-well approximation of *The Infinite Square Well* is only qualitatively accurate; a width of $10 upright("nm")$ would make the relative penetration small.
+] <ex:finite-penetration>
+
+In the limit $V_0 -> oo$ with $a$ fixed, $z_0 -> oo$ and the roots of @eq:finite-even and @eq:finite-odd approach the poles of $tan z$ and $cot z$: the even roots approach $pi/2, 3 pi/2, 5 pi/2, dots.c$ and the odd roots approach $pi, 2 pi, 3 pi, dots.c$, so altogether
+$
+  z_n -> (n pi)/2, quad k_n -> (n pi)/(2 a), quad n = 1, 2, 3, dots.c
+$
+The energies become
+#eq[$
+  E_n -> (n^2 pi^2 planck^2)/(8 m a^2) = (n^2 pi^2 planck^2)/(2 m (2 a)^2),
+$] <eq:finite-infinite-limit>
+which is @eq:isw-energies for a well of width $L = 2 a$.
+At the same time $κ -> oo$ and $δ -> 0$, so the exterior tail collapses onto the walls and the boundary condition $φ(plus.minus a) = 0$ is recovered.
+The finite square well therefore interpolates continuously between the shallow-well regime with a single weakly bound state and the infinite well with infinitely many levels.
+
 // ==========================================================================
 // References (参考文献)
 // ==========================================================================
