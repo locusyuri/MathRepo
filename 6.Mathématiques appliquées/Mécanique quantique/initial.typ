@@ -2484,6 +2484,316 @@ Minimum-uncertainty states for other pairs solve @eq:minimal-uncertainty-conditi
 The Mandelstam–Tamm time is not a property of the state alone: it is the time scale on which a chosen observable changes by one standard deviation, so different observables in the same state give different $Delta t_B$.
 The exact lifetime–width relation for an unstable state follows from the survival amplitude and is derived in *Time-Dependent Perturbation Theory and Radiation*; resonances are discussed in *Scattering Theory*.
 
+= The Schrödinger Equation and Stationary States <ch:schrodinger-stationary> // 薛定谔方程与定态
+
+Chapter 4 derived the time-dependent Schrödinger equation from the postulate of unitary evolution; the equation is general, while most calculable problems are stationary.
+When the Hamiltonian is independent of time, separation of variables reduces the dynamics to an eigenvalue problem in space alone, and the quantisation of energy becomes a consequence of boundary conditions rather than an extra assumption.
+This chapter develops that reduction, together with the tools needed to use it: the probability current, the matching conditions at a discontinuity of the potential, the free-particle spectrum, and the classical limit of expectation values.
+
+The route is five sections.
+*The Time-Independent Schrödinger Equation* motivates the equation from plane waves, separates the time variable and states the one-dimensional solving procedure.
+*Probability Current and Continuity* records local probability conservation and the vanishing current of a stationary state; *Boundary and Normalization Conditions* states how solutions are matched and how bound states are distinguished from scattering states.
+*The Free Particle and Wave Packets* solves the simplest potential and follows the exact spreading of a Gaussian packet; *The Classical Limit: Ehrenfest Theorem* connects expectation values to Newton's equations.
+
+Throughout, the potential is real and the state is a function of one coordinate unless a three-dimensional expression is displayed; the general operator form of the Hamiltonian is that of @eq:hamiltonian-operator.
+
+== The Time-Independent Schrödinger Equation // 定态薛定谔方程
+
+The plane wave of *De Broglie Matter Waves* already contains the time dependence of a free particle; using it as a guide shows where the spatial eigenvalue equation comes from.
+
+For a free particle the plane wave $psi(x,t) = A e^("i"(k x - omega t))$ with the dispersion relation @eq:matter-dispersion satisfies
+#eq[$
+  "i" planck (dif)/(dif t) e^("i"(k x - omega t)) = planck omega e^("i"(k x - omega t)) = (planck^2 k^2)/(2 m) e^("i"(k x - omega t)) = - (planck^2)/(2 m) (dif^2)/(dif x^2) e^("i"(k x - omega t)).
+$] <eq:plane-wave-equation>
+Adding a potential and replacing the energy and momentum of the classical relation $E = p^2/(2 m) + V(x)$ by the operators $E -> "i" planck (dif)/(dif t)$ and $p -> -"i" planck (dif)/(dif x)$ produces the coordinate form of the Schrödinger equation,
+#eq[$
+  "i" planck (dif psi)/(dif t) = - (planck^2)/(2 m) (dif^2 psi)/(dif x^2) + V(x) psi.
+$] <eq:tdse-1d>
+The construction is heuristic and shows why the Hamiltonian of @eq:hamiltonian-operator plays the role of the generator; the equation itself is the postulate @eq:time-dependent-schrodinger of Chapter 4, here written in the coordinate representation of @eq:coordinate-operators.
+
+Assume now that $V$ depends on $x$ alone.
+A separated solution $psi(x,t) = φ(x) f(t)$ substituted into @eq:tdse-1d and divided by $φ f$ gives
+$
+  "i" planck (1/f) (dif f)/(dif t) = (- (planck^2)/(2 m) (dif^2 φ)/(dif x^2) + V(x) φ)/(φ).
+$
+The left-hand side depends only on $t$ and the right-hand side only on $x$, so both must equal a constant $E$ with the dimensions of energy.
+The time equation integrates to $f(t) = e^(-"i" E t \/ planck)$, and the spatial equation is the time-independent Schrödinger equation,
+#eq[$
+  - (planck^2)/(2 m) (dif^2 φ)/(dif x^2) + V(x) φ = E φ.
+$] <eq:time-independent-schrodinger>
+In operator form this is $hat(H) φ = E φ$, the eigenvalue equation of the Hamiltonian on the spatial part of the state.
+
+#proposition(name: "Separation of Variables")[
+  For a time-independent potential $V(x)$, every separated solution of @eq:tdse-1d has the form $psi_(E)(x,t) = φ_(E)(x) e^(-"i" E t \/ planck)$, where $φ_E$ and $E$ solve @eq:time-independent-schrodinger.
+  Conversely, every normalisable solution of @eq:tdse-1d is a superposition of such stationary solutions with coefficients given by @eq:energy-superposition.
+] <prop:separation>
+
+#proof(name: "of the separation statement")[
+  The direct implication is the calculation above.
+  For the converse, the self-adjoint Hamiltonian admits a complete orthonormal family of eigenfunctions (or a continuous analogue) by the spectral theorem of *Eigenvalue Problems and Spectral Decomposition*; expanding the initial state in that basis and applying @eq:unitary-evolution term by term gives @eq:energy-superposition.
+]
+
+#definition(name: "Energy Eigenvalue Problem")[
+  For a time-independent Hamiltonian, the *energy eigenvalue problem* is to find the numbers $E$ and nonzero functions $φ_E$ satisfying @eq:time-independent-schrodinger subject to the boundary conditions imposed by the potential.
+  The number $E$ is an *energy eigenvalue*, the function $φ_E$ is an *energy eigenfunction*, and the set of all energy eigenvalues is the *energy spectrum*.
+] <def:energy-eigenproblem>
+
+Because the Hamiltonian is Hermitian, the energy eigenvalues are real; the orthogonality of eigenfunctions belonging to distinct energies follows from #link(<thm:hermitian-spectrum>)[*Spectrum of a Hermitian Operator*].
+The eigenvalue problem is a boundary-value problem: a general solution of the second-order equation contains two free constants per region, and the conditions at boundaries and at infinity restrict the acceptable values of $E$.
+In a finite region with confining walls this restriction leaves a discrete set of energies; on an unbounded region it leaves a continuous range, as the contrast between *Bound and Scattering States* makes precise.
+
+#note(title: "A one-dimensional solving procedure")[
+  + *Divide into regions.* Split the line at discontinuities of $V$ and at the turning points where $E = V(x)$; in each piece the sign of $E - V$ decides whether the general solution oscillates or is exponential.
+  + *General solution in each region.* For constant $V$ the solutions are $e^(plus.minus "i" k x)$ with $k = sqrt(2 m (E - V))/planck$ when $E > V$, and $e^(plus.minus kappa x)$ with $kappa = sqrt(2 m (V - E))/planck$ when $E < V$.
+  + *Boundary conditions.* Require finiteness and square-integrability at infinity for bound states, or the incoming/outgoing wave structure of scattering states.
+  + *Matching.* Impose the continuity lines of *Boundary and Normalization Conditions* at each finite discontinuity; the resulting homogeneous linear system has a nonzero solution only for special values of $E$.
+  + *Quantisation and normalisation.* Solve the determinantal condition for the allowed $E$, then fix the overall constant of each eigenfunction by @eq:normalisation.
+]
+
+The procedure is carried out for the square well, the step, the barrier and the delta potential in *One-Dimensional Potentials*, and for the oscillator and the Coulomb problem in *The Harmonic Oscillator* and *The Hydrogen Atom*.
+
+== Probability Current and Continuity // 概率流与连续性方程
+
+The Born rule gives $rho = abs(psi)^2$ as a probability density at one instant; the Schrödinger equation determines how this density moves.
+
+#definition(name: "Probability Density and Current")[
+  For a normalised wave function $psi(x,t)$ the *probability density* is
+  #eq[$ rho(x,t) = abs(psi(x,t))^2, $] <eq:probability-density>
+  and the *probability current density* is
+  #eq[$
+    j(x,t) = (planck)/(2 m "i")(overline(psi) (dif psi)/(dif x) - psi (dif overline(psi))/(dif x)) = (planck)/(m) Im(overline(psi) (dif psi)/(dif x)).
+  $] <eq:probability-current>
+  In three dimensions the current is the vector $bold(j) = (planck)/(2 m "i")(overline(psi) nabla psi - psi nabla overline(psi))$.
+] <def:probability-current>
+
+#proposition(name: "Continuity Equation")[
+  If $psi(x,t)$ solves @eq:tdse-1d with a real potential $V(x)$, then the density and current of @eq:probability-current satisfy
+  #eq[$
+    (dif rho)/(dif t) + (dif j)/(dif x) = 0.
+  $] <eq:continuity>
+] <prop:continuity>
+
+#proof(name: "of the continuity equation")[
+  From @eq:tdse-1d and its complex conjugate, with real $V$,
+  $
+    (dif rho)/(dif t) = overline(psi) (dif psi)/(dif t) + psi (dif overline(psi))/(dif t) = ("i" planck)/(2 m)(overline(psi) (dif^2 psi)/(dif x^2) - psi (dif^2 overline(psi))/(dif x^2)).
+  $
+  The right-hand side is the negative $x$-derivative of the current @eq:probability-current, which is @eq:continuity.
+]
+
+Integrated over an interval, @eq:continuity reads $(dif)/(dif t) integral_a^b rho dif x = j(a,t) - j(b,t)$: probability leaves a region only through its boundaries.
+For a normalisable state $j$ vanishes at infinity, so the total probability is conserved, in agreement with #link(<prop:norm-conservation>)[*Conservation of the Norm*].
+
+In three dimensions the same argument with the divergence theorem gives the local conservation law $(dif rho)/(dif t) + nabla dot bold(j) = 0$.
+
+#proposition(name: "Current of a Stationary State")[
+  For a stationary state $psi_(E)(x,t) = φ_(E)(x) e^(-"i" E t \/ planck)$ the density $rho = abs(φ_E)^2$ and the current $j$ are independent of time.
+  If $φ_E$ is real up to a constant phase, then $j = 0$.
+] <prop:stationary-current>
+
+#proof(name: "of the stationary-state current")[
+  The time-dependent phase cancels between $psi$ and $overline(psi)$ in both @eq:probability-density and @eq:probability-current, leaving $rho = abs(φ_E)^2$ and $j = (planck/m) Im(overline(φ_E) φ_E')$, neither of which depends on $t$.
+  If $φ_E = e^("i" alpha) abs(φ_E)$ with constant real $alpha$, then $overline(φ_E) φ_E' = abs(φ_E)(abs(φ_E))'$ is real, so its imaginary part and hence $j$ vanish.
+]
+
+In one dimension a nondegenerate bound state can always be chosen real, so it carries no probability current; it is a standing wave, a superposition of equal-amplitude waves travelling in opposite directions with cancelling currents.
+A degenerate combination of stationary states can carry a nonzero current, as the free particle plane wave below shows.
+
+#example(name: "Current of a plane wave")[
+  For $psi(x,t) = A e^("i"(k x - omega t))$ the density is $rho = abs(A)^2$ and @eq:probability-current gives
+  $
+    j = (planck)/(m) abs(A)^2 k = (p)/(m) abs(A)^2 = v abs(A)^2,
+  $
+  the current of a uniform stream of particles with density $abs(A)^2$ moving at velocity $v = planck k/m$.
+  A real standing wave $A cos(k x) e^(-"i" omega t)$ is a superposition of the plane waves $plus.minus k$ with equal amplitudes; their currents cancel and $j = 0$.
+] <ex:plane-wave-current>
+
+== Boundary and Normalization Conditions // 边界条件与归一化
+
+A solution of the second-order equation @eq:time-independent-schrodinger is determined in each region by two constants; the standard conditions of *The State Postulate* and the continuity of the physical state reduce them to an eigenvalue problem.
+
+#proposition(name: "Matching at a Finite Discontinuity")[
+  Let $V(x)$ be bounded and have only a finite jump at $x_0$.
+  An energy eigenfunction of @eq:time-independent-schrodinger and its first derivative are continuous at $x_0$,
+  #eq[$
+    φ(x_0^+) = φ(x_0^-), quad φ'(x_0^+) = φ'(x_0^-).
+  $] <eq:matching-finite>
+] <prop:matching-finite>
+
+#proof(name: "of the matching conditions")[
+  Integrate @eq:time-independent-schrodinger over the interval $[x_0 - epsilon, x_0 + epsilon]$:
+  $
+    - (planck^2)/(2 m) (φ'(x_0 + epsilon) - φ'(x_0 - epsilon)) + integral_(x_0 - epsilon)^(x_0 + epsilon) (V(x) - E) φ(x) dif x = 0.
+  $
+  Since $V$ is bounded near $x_0$ and $φ$ is continuous, the integral is of order $epsilon$ and tends to zero; hence $φ'$ has no jump at $x_0$.
+  Continuity of $φ$ itself is one of the standard conditions of *The State Postulate*: a jump would produce a delta function in $φ''$ that a bounded potential cannot balance.
+]
+
+At an infinite wall the potential no longer satisfies the boundedness hypothesis: if $V = +oo$ for $x > 0$, normalisability forces $φ(0) = 0$, while $φ'$ may jump.
+This Dirichlet condition is the boundary condition used for the infinite square well of *The Infinite Square Well*.
+
+A potential that is itself a delta function requires integrating the singularity explicitly.
+
+#proposition(name: "Derivative Jump at a Delta Potential")[
+  For $V(x) = g delta(x - x_0)$ and a wave function bounded and continuous at $x_0$, the derivative has the jump
+  #eq[$
+    φ'(x_0^+) - φ'(x_0^-) = (2 m g)/(planck^2) φ(x_0).
+  $] <eq:delta-jump>
+] <prop:delta-jump>
+
+#proof(name: "of the delta-potential jump condition")[
+  Integrating @eq:time-independent-schrodinger from $x_0 - epsilon$ to $x_0 + epsilon$, the bounded parts of $V$ and the energy term contribute $O(epsilon)$ and vanish, while the delta contributes $g φ(x_0)$.
+  The result is
+  $
+    - (planck^2)/(2 m)(φ'(x_0^+) - φ'(x_0^-)) + g φ(x_0) = 0,
+  $
+  which is @eq:delta-jump.
+]
+
+The wave function remains continuous at $x_0$; only its slope jumps, and the sign of the jump follows the sign of $g$: a repulsive delta raises the slope, an attractive delta lowers it.
+The bound state and the scattering amplitudes of this potential are computed in *The Delta-Function Potential*.
+
+#definition(name: "Bound and Scattering States")[
+  Let $V_+ = lim_(x -> oo) V(x)$ and $V_- = lim_(x -> -oo) V(x)$ be the asymptotic values of the potential.
+  - A *bound state* has energy below both asymptotic thresholds, $E < V_+$ and $E < V_-$; its wave function decays in the classically forbidden regions at both ends and is normalisable, and bound-state energies form a discrete set.
+  - A *scattering state* has energy above at least one asymptotic threshold; its wave function oscillates at one or both ends and cannot be normalised, and scattering energies form a continuous range with the delta normalisation of *The Free Particle and Wave Packets*.
+] <def:bound-scattering>
+
+#note(title: "Recognising bound and scattering states")[
+  - *Normalisability.* A bound state has finite norm and decays at both ends; a scattering state fails @eq:normalisation and is delta-normalised.
+  - *Classical regions.* A bound state has a finite classically allowed interval where $E > V$ and classically forbidden tails where $E < V$; a scattering state has an unbounded classically allowed region on at least one side.
+  - *Spectrum.* Bound-state energies are discrete; scattering energies form a continuum; a potential may support both kinds, as the finite square well of *The Finite Square Well* does.
+  - *Conditions at infinity.* For a bound state require $φ -> 0$ as $abs(x) -> oo$; for a scattering state prescribe incoming and outgoing wave amplitudes, whose ratios are the reflection and transmission data of *Potential Step, Barrier and Tunneling*.
+]
+
+== The Free Particle and Wave Packets // 自由粒子与波包
+
+The free particle is the simplest potential and the one whose spectrum is entirely continuous; it also displays the exact spreading that was estimated in Chapter 2.
+
+For $V = 0$ the time-independent equation @eq:time-independent-schrodinger reads
+$
+  - (planck^2)/(2 m) (dif^2 φ)/(dif x^2) = E φ.
+$
+For $E > 0$ the solutions are $e^(plus.minus "i" k x)$ with $E = (planck^2 k^2)/(2 m)$; for $E < 0$ the solutions are real exponentials that grow at one end, so no normalisable solution exists.
+Each $E > 0$ is doubly degenerate, the two independent solutions carrying momentum $plus.minus planck k$.
+
+The momentum eigenfunctions are delta-normalised rather than normalised; with the convention of *Representations and Basis Transformations*,
+#eq[$
+  ⟨k|k'⟩ = delta(k - k'), quad ⟨x|k⟩ = 1/sqrt(2 pi) e^("i" k x),
+$] <eq:free-k-normalization>
+so the k-ket and the momentum ket $|p⟩$ of @eq:position-momentum-overlap are related by $|k⟩ = sqrt(planck) |p⟩$ when $p = planck k$.
+The time-dependent plane wave of momentum $planck k$ is therefore
+#eq[$
+  psi_(k)(x,t) = 1/sqrt(2 pi) e^("i"(k x - omega_k t)), quad omega_k = (planck k^2)/(2 m).
+$] <eq:free-plane-wave>
+
+A general normalisable free state is a superposition of plane waves with a continuous spectrum,
+#eq[$
+  psi(x,t) = 1/sqrt(2 pi) integral_(-oo)^(oo) tilde(psi)(k) e^("i"(k x - omega_k t)) dif k, quad tilde(psi)(k) = ⟨k|psi⟩.
+$] <eq:free-wave-packet>
+Comparing with @eq:wave-packet of Chapter 2, the spectral amplitude $A(k)$ of that section is $sqrt(2 pi)$ times $tilde(psi)(k)$; the physics is the same, only the normalisation convention differs.
+
+The time dependence of a packet is fixed by the quadratic dispersion relation $omega_k = planck k^2/(2m)$: the phase of each component advances at a different rate, so the packet translates and deforms.
+
+#proposition(name: "Free Evolution of a Gaussian Wave Packet")[
+  Take the normalised Gaussian packet with initial width $sigma_0$ and mean momentum $planck k_0$,
+  $
+    psi(x,0) = (pi sigma_0^2)^(-1/4) e^(-x^2/(2 sigma_0^2)) e^("i" k_0 x), quad tilde(psi)(k,0) = ((sigma_0^2)/pi)^(1/4) e^(-(sigma_0^2 (k - k_0)^2)/2).
+  $
+  Under the free Schrödinger equation it evolves as
+  #eq[$
+    psi(x,t) = (pi sigma_0^2)^(-1/4) (1 + "i" t/tau)^(-1/2) exp(i k_0 x - "i" (planck k_0^2)/(2 m) t - ((x - v_g t)^2)/(2 sigma_0^2 (1 + "i" t/tau))),
+  $] <eq:gaussian-evolution>
+  where $tau = m sigma_0^2/planck$ and $v_g = planck k_0/m$.
+  The probability density is
+  #eq[$
+    abs(psi(x,t))^2 = (1)/(sqrt(pi) sigma_0 sqrt(1 + (t/tau)^2)) exp(- ((x - v_g t)^2)/(sigma_0^2 (1 + (t/tau)^2))).
+  $] <eq:gaussian-density>
+] <prop:gaussian-evolution>
+
+#proof(name: "of the Gaussian packet evolution")[
+  Substitute $tilde(psi)(k,0)$ into @eq:free-wave-packet, change variable to $q = k - k_0$, and complete the square in the exponent; the Gaussian integral of *The Fourier Transform on $L^1$* leaves a prefactor and a remaining quadratic with complex coefficient.
+  The result is @eq:gaussian-evolution, whose modulus squared gives @eq:gaussian-density.
+  Expanding the second moment of @eq:gaussian-density about its mean gives
+  $
+    (Delta x)^2(t) = (sigma_0^2)/(2)(1 + (t/tau)^2),
+  $
+  while the momentum spread $Delta p = planck/(sqrt(2) sigma_0)$ is constant in time.
+]
+
+The centre of the packet moves with the group velocity $v_g = planck k_0/m$, the value found in *Wave Packets and Dispersion*, and the density keeps the Gaussian shape with the time-dependent width
+#eq[$
+  sigma(t) = sigma_0 sqrt(1 + (t/tau)^2), quad Delta x(t) = (sigma_0)/(sqrt(2)) sqrt(1 + (t/tau)^2).
+$] <eq:gaussian-width>
+The numerical spreading estimates of *The Heisenberg Uncertainty Relation* are the same $tau = m sigma_0^2/planck$; the exact formula replaces the order-of-magnitude argument and shows that the width grows linearly at late times, $Delta x approx (planck t)/(m sigma_0)$.
+The envelope broadening at three times is drawn in @fig:wave-packet-dispersion.
+
+#note(title: "Coherence length")[
+  The wavenumber spread $Delta k = 1/(sqrt(2) sigma_0)$ is preserved by free evolution, because the weight $abs(tilde(psi)(k))^2$ of each momentum component does not change.
+  The associated *coherence length* is the reciprocal scale $l_"coh" approx 1/(Delta k) = sqrt(2) sigma_0$, of order the initial envelope width; it is the distance over which the phase of the packet remains correlated and interference with a delayed copy is still visible.
+  Optical coherence obeys the same reciprocal relation in *Coherence of Real Sources* of the optics notebook; a packet narrow in space has a short coherence length and a broad momentum spectrum, while a sharply peaked momentum distribution gives a long coherence length.
+]
+
+== The Classical Limit: Ehrenfest Theorem // 经典极限：埃伦费斯特定理
+
+The free Gaussian packet already shows that a quantum wave packet moves like a classical particle at the level of its centre while spreading at the level of its width; Ehrenfest's theorem makes the first statement precise for a general potential.
+
+#theorem(name: "Ehrenfest Theorem")[
+  Let $hat(H) = hat(p)^2/(2 m) + V(hat(x))$ be the Hamiltonian of a particle in a smooth real potential $V$, and let $|psi(t)⟩$ solve @eq:time-dependent-schrodinger with the expectation values finite.
+  Then
+  #eq[$
+    (dif)/(dif t)⟨hat(x)⟩ = (⟨hat(p)⟩)/(m), quad (dif)/(dif t)⟨hat(p)⟩ = -⟨V'(hat(x))⟩.
+  $] <eq:ehrenfest>
+] <thm:ehrenfest>
+
+#proof(name: "of the Ehrenfest theorem")[
+  For any time-independent observable $hat(A)$, the derivative formula derived in *Conserved Quantities* gives
+  $
+    (dif)/(dif t)⟨hat(A)⟩ = (1)/(i planck)⟨[hat(A), hat(H)]⟩.
+  $
+  For $hat(A) = hat(x)$ the canonical commutator @eq:canonical-commutator gives $[hat(x), hat(H)] = [hat(x), hat(p)^2/(2 m)] = "i" planck hat(p)/m$.
+  For $hat(A) = hat(p)$ the commutator with the potential is $[hat(p), V(hat(x))] = -"i" planck V'(hat(x))$, as follows by letting $hat(p)$ act on the product $V(x) psi(x)$.
+  Substituting the two commutators gives @eq:ehrenfest.
+]
+
+The first equation says that the mean position moves with the mean momentum divided by the mass; the second says that the mean momentum changes at the rate of the mean force.
+If the potential varies slowly over the width of the packet, then $⟨V'(hat(x))⟩$ is well approximated by $V'(⟨hat(x)⟩)$, and the two equations become Newton's equations for the centre of the packet.
+
+#proposition(name: "Quantitative Correspondence Principle")[
+  Let $x_0 = ⟨hat(x)⟩$ and let $sigma_x^2 = ⟨(hat(x) - x_0)^2⟩$ be the position variance in a state with finite moments.
+  For a potential with continuous third derivative,
+  #eq[$
+    ⟨V'(hat(x))⟩ = V'(x_0) + (1/2) V'''(x_0) sigma_x^2 + O(sigma_x^3).
+  $] <eq:correspondence-expansion>
+  Hence the mean equations @eq:ehrenfest reduce to the Newton equations for $x_0$ up to a correction of order $sigma_x^2 V'''(x_0)$, which is negligible when the packet is narrow compared with the scale over which the force varies.
+] <prop:correspondence-quantitative>
+
+#proof(name: "of the correspondence expansion")[
+  Expand $V'(x)$ in a Taylor series about $x_0$:
+  $
+    V'(x) = V'(x_0) + V''(x_0)(x - x_0) + (1/2) V'''(x_0)(x - x_0)^2 + dots.c.
+  $
+  Taking expectations, the linear term vanishes because $⟨x - x_0⟩ = 0$, and the quadratic term gives $(1/2)V'''(x_0) sigma_x^2$, which is @eq:correspondence-expansion.
+]
+
+For a quadratic potential $V(x) = (1/2) m omega^2 x^2$ one has $V'''(x) = 0$, so the expansion is exact and the mean values obey @eq:ehrenfest with $V'(x) = m omega^2 x$ and no correction: the centre oscillates at the classical frequency $omega$.
+#example(name: "Mean motion in a harmonic potential")[
+  For $V(x) = (1/2) m omega^2 x^2$ the Ehrenfest equations are
+  $
+    (dif^2)/(dif t^2)⟨hat(x)⟩ = - omega^2 ⟨hat(x)⟩,
+  $
+  whose general solution is $⟨hat(x)⟩(t) = x_0 cos(omega t) + (⟨hat(p)⟩_0/(m omega)) sin(omega t)$.
+  The centre follows the classical oscillation exactly for every state, while the width of the packet still spreads and contracts; the full stationary solutions are constructed in *The Harmonic Oscillator*.
+] <ex:ehrenfest-oscillator>
+
+#caution(title: "What the Ehrenfest theorem does not say")[
+  The theorem concerns expectation values, not individual trajectories; an individual particle is not at $⟨hat(x)⟩$ and the wave packet need not remain narrow.
+  The spreading of the free Gaussian packet in *The Free Particle and Wave Packets* shows that a state initially narrow in position becomes wide, after which $⟨V'(hat(x))⟩$ no longer samples the force at a single point.
+  The classical limit therefore requires both a narrow packet and a smooth potential, or equivalently $planck -> 0$ with the action of the motion large compared with $planck$; the small parameter is the ratio of the de Broglie wavelength to the scale of variation of the potential, which is the regime of *The WKB Approximation*.
+]
+
+The correspondence principle of *The Quantum Hypothesis* is the same statement in the language of spectra: for large quantum numbers the spacing of levels becomes small compared with the energies, and the Bohr frequency of a transition approaches the classical frequency of the corresponding motion.
+
 // ==========================================================================
 // References (参考文献)
 // ==========================================================================
