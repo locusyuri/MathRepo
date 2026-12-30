@@ -12,10 +12,10 @@
     wd = wn*sqrt(1-xi^2),  y(t) = 1 - e^{-xi*wn*t}(cos wd t + xi*wn/wd sin wd t)
     X1 = y/wn^2,  X2 = e^{-xi*wn*t} sin(wd t)/wd
 
-本实验真正的考点是**稳定性**：特征值实部为负，|lambda| = wn = 10，
+本实验真正的考点是**稳定性**：lambda = -xi*wn ± i*wn*sqrt(1-xi^2)，|lambda| = wn = 10，
 故 h|lambda| = 10 / 5 / 2.5（h = 1 / 0.5 / 0.25）：
-    显式 Euler 稳定域 h|lambda|<2      → 三档全部发散；
-    RK4 稳定域 h|lambda| <~ 2.785      → 只有 h=0.25 勉强稳定；
+    显式 Euler 稳定域 |1+h lambda|<1，本题等价于 h<0.04 → 三档全部发散；
+    RK4 稳定域 |R(h lambda)|<1，沿本题 lambda 方向边界约 h≈0.294（h|lambda|≈2.94）→ 只有 h=0.25 稳定；
     隐式 Euler 无条件稳定（A-稳定）    → 三档都收敛，误差是纯截断误差。
 
 产物（output/exp4/）：
@@ -154,17 +154,18 @@ def main() -> None:
             "> 误差一列只在稳定时才有意义：发散档的"
             "误差等于爆炸值本身（$10^{2}$–$10^{7}$ 量级）。\n"
             "> 值得写进分析的一点：$h=0.25$ 时 RK4 的误差 $1.53\\times10^{-3}$ 与一阶的隐式 "
-            "Euler $1.54\\times10^{-3}$ 几乎相同。原因是 RK4 此刻 $h|\\lambda|=2.5$ 已贴近稳定边界 "
-            "$2.785$，误差常数被放大，四阶优势还没兑现——不能因为它是四阶就默认更准。"
+            "Euler $1.54\\times10^{-3}$ 几乎相同。原因是 $h|\\lambda|=2.5$ 时 RK4 对振荡模态的放大因子 "
+            "$|R(h\\lambda)|\\approx0.345$ 远小于精确放大因子 $e^{-0.5}\\approx0.607$，数值阻尼过强，"
+            "把 $t=3$ 处约 $1.5\\times10^{-3}$ 的衰减振荡尾项压掉了，四阶优势还没兑现。"
         ),
         float_fmt=None,
     )
 
     # ---- 稳定性表 ----
     stab = []
-    for method, domain in (("explicit", "$h|\\lambda|<2$"),
+    for method, domain in (("explicit", "$|1+h\\lambda|<1$（本题 $h<0.04$）"),
                            ("implicit", "无条件稳定（A-稳定）"),
-                           ("rk4", "$h|\\lambda|\\lesssim2.785$")):
+                           ("rk4", "$|R(h\\lambda)|<1$（本题 $h\\lesssim0.294$）")):
         row = [names[method], domain]
         for h in HS:
             v = table[(MAIN_XI, method, h)]
