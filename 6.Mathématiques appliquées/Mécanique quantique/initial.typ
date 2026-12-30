@@ -4543,6 +4543,169 @@ Degeneracies can also arise from discrete symmetries, as in a cubic box whose th
 Chapter 8 has developed the quantum theory of central potentials: spherical coordinates separate the three-dimensional Schrödinger equation into a universal angular problem and a radial half-line problem, the algebra of angular momentum quantises $L^2$ and $L_z$, the spherical harmonics provide a complete basis on the sphere, and the radial equation reduces to a one-dimensional problem with a centrifugal barrier whose spherical well exhibits the characteristic $(2ℓ+1)$ rotational degeneracy.
 The next chapter applies this framework to the Coulomb potential and obtains the hydrogen spectrum.
 
+= The Hydrogen Atom <ch:hydrogen-atom> // 氢原子
+
+Chapter 8 reduced every central potential to a radial half-line equation and solved the angular part universally; the Coulomb potential is the most important central potential because it describes the hydrogen atom and hydrogen-like ions.
+The nonrelativistic hydrogen problem is one of the few realistic three-dimensional systems solved exactly; its solution yields the principal quantum number, the $n^2$ degeneracy, the electron orbitals, and the Bohr radius and energy levels that *The Quantum Hypothesis* introduced as postulates.
+
+The route is five sections.
+*The Coulomb Potential and Radial Equation* sets up the reduced-mass Coulomb problem, scales it to a parameter-free radial equation and extracts the quantisation condition.
+*Laguerre Polynomials and Radial Functions* identifies the truncated series with modified Laguerre polynomials and normalises the radial wave functions.
+*Energy Levels, Quantum Numbers and Degeneracy* summarises the quantum numbers, reproduces the Bohr energies and explains the $n^2$ degeneracy.
+*Probability Distributions and the Electron Cloud* describes radial probability densities, the most probable and mean radii, and the shapes of the $s$, $p$ and $d$ orbitals.
+*Orbital Magnetic Moment and the Normal Zeeman Effect* derives the orbital magnetic moment, the Bohr magneton and the splitting of spectral lines in a uniform magnetic field.
+
+The atom is treated first as a fixed point nucleus with charge $+Z e$, with the electron of mass $m_e$ and charge $-e$ moving in the Coulomb field.
+The finite nuclear mass is restored through the reduced mass $mu$ of *The Coulomb Potential and Radial Equation*; spin, relativistic corrections and fine structure are absent here and are treated in *The Anomalous Zeeman Effect* and *Fine Structure of Hydrogen*.
+
+== The Coulomb Potential and Radial Equation // 库仑势与径向方程
+
+A hydrogen-like atom consists of a nucleus of charge $+Z e$ and an electron of charge $-e$; hydrogen is $Z = 1$, while $"He"^+$ corresponds to $Z = 2$ and $"Li"^(2+)$ to $Z = 3$.
+For a nucleus of mass $m_N$ the two-body problem separates into the centre-of-mass motion and the relative motion of a particle of reduced mass
+#eq[$
+  mu = (m_e m_N)/(m_e + m_N)
+$] <eq:hydrogen-reduced-mass>
+in the central Coulomb potential
+#eq[$
+  V(r) = - (Z e^2)/(4 pi epsilon_0 r).
+$] <eq:coulomb-potential>
+The centre of mass moves freely and carries the total momentum; in the centre-of-mass frame the relative Hamiltonian is
+#eq[$
+  hat(H) = (hat(bold(p))^2)/(2 mu) + V(r).
+$] <eq:coulomb-hamiltonian>
+For hydrogen $mu approx 0.99946 m_e$, since $m_e/m_p approx 1.45 times 10^(-3)$; the difference from $m_e$ produces the small reduced-mass correction to the Bohr radius and to every energy level.
+
+With the substitution $u(r) = r R(r)$ of *The Radial Equation and Effective Potential*, the radial equation @eq:radial-u-equation becomes
+#eq[$
+  - (planck^2)/(2 mu) (dif^2 u)/(dif r^2) + [ - (Z e^2)/(4 pi epsilon_0 r) + (planck^2 ℓ(ℓ + 1))/(2 mu r^2) ] u = E u.
+$] <eq:coulomb-radial-equation>
+Bound states have $E < 0$; introduce the decay constant, the dimensionless radius and the Coulomb length
+#eq[$
+  κ = (sqrt(-2 mu E))/planck, quad ρ = κ r, quad a = (4 pi epsilon_0 planck^2)/(mu Z e^2) = (m_e)/(mu) (a_0)/(Z),
+$] <eq:coulomb-scales>
+where $a_0 = 4 pi epsilon_0 planck^2/(m_e e^2)$ is the Bohr radius @eq:bohr-radius.
+For hydrogen with $mu = m_e$ and $Z = 1$, $a = a_0$; for a hydrogen-like ion of charge $Z$, the length scale is $a_0/Z$.
+The dimensionless parameter
+#eq[$
+  λ = (2 mu Z e^2)/(4 pi epsilon_0 planck^2 κ) = (2)/(a κ)
+$] <eq:coulomb-lambda>
+reduces @eq:coulomb-radial-equation to the parameter-free form
+#eq[$
+  u''(ρ) + [ -1 + (λ)/(ρ) - (ℓ(ℓ + 1))/(ρ^2) ] u(ρ) = 0, quad 0 < ρ < oo.
+$] <eq:coulomb-dimensionless>
+The boundary conditions are $u(0) = 0$ from regularity at the origin and $u(ρ) -> 0$ as $ρ -> oo$ from normalisability.
+
+The asymptotic behaviour is again that of *The Radial Equation and Effective Potential*: near $ρ = 0$ the centrifugal term dominates and $u prop ρ^(ℓ + 1)$; for large $ρ$ the $-u$ term dominates and $u prop e^(plus.minus ρ)$, with only the decaying solution admissible.
+Factor out both behaviours by setting
+#eq[$
+  u(ρ) = ρ^(ℓ + 1) e^(-ρ) w(ρ).
+$] <eq:coulomb-ansatz>
+Substitution into @eq:coulomb-dimensionless gives the equation for $w$:
+#eq[$
+  ρ w'' + 2(ℓ + 1 - ρ) w' + (λ - 2 ℓ - 2) w = 0.
+$] <eq:coulomb-w-equation>
+
+Expand $w$ in a power series,
+$
+  w(ρ) = sum_(k=0)^oo c_k ρ^k,
+$
+and insert it into @eq:coulomb-w-equation.
+Collecting the coefficient of $ρ^k$ gives the recurrence
+#eq[$
+  c_(k+1) = (2(k + ℓ + 1) - λ)/((k+1)(k + 2 ℓ + 2)) c_k.
+$] <eq:coulomb-recurrence>
+For large $k$ the ratio $c_(k+1)/c_k$ tends to $2/k$, the same growth as the coefficients of $e^(2 ρ)$.
+A nonterminating series would therefore make $w$ grow like $e^(2 ρ)$, so that $u = ρ^(ℓ+1) e^(-ρ) w$ grows like $e^ρ$ and is not normalisable.
+Normalisability therefore requires the series to terminate: the numerator in @eq:coulomb-recurrence must vanish for some nonnegative integer $k = n_r$, giving
+#eq[$
+  λ = 2(n_r + ℓ + 1) equiv 2 n, quad n = n_r + ℓ + 1, quad n_r = 0, 1, 2, dots.c
+$] <eq:coulomb-quantization>
+The integer $n_r$ is the number of radial nodes and $n$ is the *principal quantum number*.
+Since $n_r >= 0$, the allowed orbital quantum numbers are $ℓ = 0, 1, dots, n - 1$; for each $ℓ$ the magnetic quantum number runs over $m = -ℓ, dots, ℓ$.
+From @eq:coulomb-scales and @eq:coulomb-lambda, $λ = 2 n$ gives $κ = 1/(n a)$, and therefore
+#eq[$
+  E_n = - (planck^2 κ^2)/(2 mu) = - (planck^2)/(2 mu a^2 n^2) = - (mu Z^2 e^4)/(2 (4 pi epsilon_0)^2 planck^2 n^2), quad n = 1, 2, 3, dots.c
+$] <eq:hydrogen-energies>
+The energy is negative and tends to zero from below as $n -> oo$; the ground state is $n = 1$ and has $ℓ = 0$, $m = 0$, $n_r = 0$.
+
+The result @eq:hydrogen-energies coincides with the Bohr formula of #link(<thm:bohr-energy>)[*Bohr Energy Levels*] when the reduced mass is replaced by $m_e$; thus the old quantum theory guessed the correct spectrum of hydrogen, while the Schrödinger equation derives it from the radial boundary conditions and supplies the angular quantum numbers and wave functions that the Bohr model lacked.
+Using @eq:coulomb-scales, the energy can also be written in terms of the Coulomb length $a$ as $E_n = - Z e^2/(8 pi epsilon_0 a n^2)$, which for $Z = 1$ and $mu = m_e$ gives the familiar $-13.6 upright("eV")/n^2$.
+
+== Laguerre Polynomials and Radial Functions // 拉盖尔多项式与径向波函数
+
+The terminating series of @eq:coulomb-recurrence defines a polynomial of degree $q = n - ℓ - 1$.
+Changing variable to $x = 2 ρ$ turns the $w$ equation into the associated Laguerre equation, and the polynomial is the associated Laguerre polynomial $L_q^(2 ℓ + 1)$.
+
+#definition(name: "Associated Laguerre Polynomials")[
+  For integers $q >= 0$ and $α > -1$, the *associated Laguerre polynomial* is
+  #eq[$
+    L_(q)^(α)(x) = sum_(j=0)^q (-1)^j binom(q + α, q - j) (x^j)/(j!).
+  $] <eq:laguerre-definition>
+  It satisfies the differential equation
+  #eq[$
+    x y'' + (α + 1 - x) y' + q y = 0
+  $] <eq:laguerre-differential-equation>
+  and the orthogonality relation
+  #eq[$
+    integral_0^oo x^α e^(-x) L_(q)^(α)(x) L_(q')^(α)(x) dif x = ((q + α)!)/(q!) delta_(q q').
+  $] <eq:laguerre-orthogonality>
+] <def:laguerre-polynomials>
+
+With $x = 2 ρ$ and $w(ρ) = y(x)$, equation @eq:coulomb-w-equation becomes
+$
+  x y'' + (2 ℓ + 2 - x) y' + (n - ℓ - 1) y = 0.
+$
+Comparing with @eq:laguerre-differential-equation identifies $α = 2 ℓ + 1$ and $q = n - ℓ - 1$, so
+#eq[$
+  w(ρ) prop L_(n - ℓ - 1)^(2 ℓ + 1)(2 ρ).
+$] <eq:coulomb-laguerre-solution>
+The polynomial has degree $q = n - ℓ - 1$, so it has $q$ positive zeros; these are the radial nodes of the wave function, in agreement with the node count of *The Radial Equation and Effective Potential*.
+
+#proposition(name: "Bound States of the Hydrogen Atom")[
+  The bound states of the Coulomb Hamiltonian @eq:coulomb-hamiltonian are labelled by three integers:
+  #eq[$
+    n = 1, 2, 3, dots.c, quad ℓ = 0, 1, dots, n - 1, quad m = -ℓ, -ℓ + 1, dots, ℓ,
+  $] <eq:hydrogen-quantum-numbers>
+  with energies @eq:hydrogen-energies.
+  The normalised radial wave functions are
+  #eq[$
+    R_(n,ℓ)(r) = (2)/(n^2 a^(3/2)) sqrt(((n - ℓ - 1)!)/((n + ℓ)!)) e^(-r/(n a)) ((2 r)/(n a))^ℓ L_(n - ℓ - 1)^(2 ℓ + 1)((2 r)/(n a)),
+  $] <eq:hydrogen-radial>
+  and the full stationary wave functions are
+  #eq[$
+    ψ_(n,ℓ,m)(r, θ, φ) = R_(n,ℓ)(r) Y_(ℓ)^(m)(θ, φ).
+  $] <eq:hydrogen-wavefunctions>
+  The radial function has $n - ℓ - 1$ nodes in $0 < r < oo$, and its normalisation is $integral_0^oo abs(R_(n,ℓ)(r))^2 r^2 dif r = 1$.
+] <prop:hydrogen-bound-states>
+
+#proof(name: "of the hydrogen radial functions")[
+  The recurrence @eq:coulomb-recurrence with $λ = 2 n$ terminates after $k = n - ℓ - 1$; setting $x = 2 ρ$ turns @eq:coulomb-w-equation into @eq:laguerre-differential-equation with $α = 2 ℓ + 1$ and $q = n - ℓ - 1$, which gives the polynomial dependence @eq:coulomb-laguerre-solution.
+  The angular factor is $Y_(ℓ)^(m)(θ, φ)$ by the separation result of *Separation of Variables in Spherical Coordinates* and the angular spectrum of *Eigenvalues and Spherical Harmonics*.
+  For the normalisation write $x = 2 r/(n a)$ and $R = A x^ℓ e^(-x/2) L_q^α(x)$; then $r^2 dif r = (n^3 a^3 x^2 dif x)/8$, so
+  $
+    integral_0^oo abs(R)^2 r^2 dif r = abs(A)^2 (n^3 a^3)/(8) integral_0^oo x^(α + 1) e^(-x) [L_q^α(x)]^2 dif x.
+  $
+  Using the Laguerre recurrence $x L_q^α = (2 q + α + 1) L_q^α - (q+1) L_(q+1)^α - (q+α) L_(q-1)^α$ and the orthogonality @eq:laguerre-orthogonality, the integral evaluates to
+  $
+    (2 q + α + 1) ((q + α)!)/(q!) = 2 n ((n + ℓ)!)/((n - ℓ - 1)!).
+  $
+  Setting the result equal to one gives $abs(A) = 2/(n^2 a^(3/2)) sqrt((n - ℓ - 1)!/(n + ℓ)!)$, which is the prefactor in @eq:hydrogen-radial.
+]
+
+#example(name: "Lowest hydrogen radial functions")[
+  From @eq:hydrogen-radial with $L_(0)^(1) = 1$, $L_(1)^(1)(x) = 2 - x$ and $L_(0)^(3) = 1$, one obtains
+  $
+    R_(10)(r) = 2 a^(-3/2) e^(-r/a),
+  $
+  $
+    R_(20)(r) = (1)/(2 sqrt(2) a^(3/2)) (2 - r/a) e^(-r/(2 a)), quad R_(21)(r) = (1)/(2 sqrt(6) a^(3/2)) (r/a) e^(-r/(2 a)).
+  $
+  The ground-state wave function is $ψ_(100)(r, θ, φ) = (π a^3)^(-1/2) e^(-r/a)$.
+  The radial function $R_(20)$ has one radial node at $r = 2 a$, whereas $R_(21)$ has no radial node and vanishes at the origin as $r^1$.
+] <ex:hydrogen-lowest-radial>
+
+The ground-state radial function decays on the scale $a$, so $a$ is the characteristic size of the hydrogen atom in the sense of the exponential tail; the full probability distribution is analysed in *Probability Distributions and the Electron Cloud*.
+
 // ==========================================================================
 // References (参考文献)
 // ==========================================================================
