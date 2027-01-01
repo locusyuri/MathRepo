@@ -102,7 +102,7 @@
 //           Shankar 把数学基础单列 Part，本笔记取折中：四章同属一个基础 Part。
 // 对应教材：21.1 量子论的出现；21.2 物质波与不确定关系；21.3.1–21.3.2 薛定谔方程与波函数条件
 
-// --- Chapter 1: The Quantum Hypothesis (能量子假说与玻尔模型) ---
+// --- Chapter 1: The Old Quantum Theory (旧量子论) ---
 
 //   Section 1.1: Blackbody Radiation and Planck's Quantum Hypothesis (黑体辐射与普朗克能量子假说)
 //     - 热辐射、黑体模型与基尔霍夫定律
@@ -680,7 +680,7 @@
 
 #part("Foundations: Waves, States and Postulates") // 量子论基础与公设
 
-= The Quantum Hypothesis <ch:quantum-hypothesis> // 能量子假说与玻尔模型
+= The Old Quantum Theory <ch:quantum-hypothesis> // 旧量子论
 
 Classical physics in 1900 could account for neither the spectrum of a hot body nor the stability of an atom.
 This chapter records the three failures that forced the quantum hypothesis, in the order in which they were resolved: the blackbody spectrum, the photoelectric effect, and the spectrum of hydrogen.
@@ -700,6 +700,7 @@ The one case in which the material drops out is the ideal absorber.
 ]
 
 A blackbody is realised in practice by a cavity with a small hole: radiation entering the hole is absorbed after repeated reflection inside, and radiation leaving the hole is the emission of the cavity walls.
+
 The relevant quantity is the *spectral exitance* $M_lambda$, the power emitted per unit area per unit wavelength interval.
 For a blackbody it is a universal function of $lambda$ and $T$ alone.
 Summing it over all wavelengths gives the *total exitance* $M$, the power emitted per unit area at all wavelengths,
@@ -739,13 +740,27 @@ Two integrals of that function were measured long before it was known.
 
 These two laws fix the total power and the position of the peak, and say nothing about the shape of the curve between them.
 The shape is what classical physics failed to produce.
+Two formulas were proposed before Planck's, an empirical fit that describes the short-wavelength side of the curve and a classical calculation that describes the long-wavelength side.
+
+Wien's formula was the first quantitative fit to the measured curves.
+It multiplies a power law by an exponential cutoff,
+
+#eq[$
+  M_lambda = (alpha)/(lambda^5) e^(-beta / (lambda T)), quad alpha, beta > 0.
+$] <eq:wien-law>
+
+where $alpha$ and $beta$ are empirical constants chosen to fit a given curve.
+The formula reproduces the data on the rising side of the peak, at wavelengths short compared with $lambda_"max"$.
+It falls off too fast on the long-wavelength side, where experiment follows a power law in $lambda$ rather than an exponential.
+
+Classical statistical mechanics supplied the complementary formula.
 Treating the cavity field as a collection of standing waves, each mode carrying the equipartition energy $k_"B" T$, gives the Rayleigh-Jeans formula.
 
 #eq[$
   M_lambda = (2 pi c k_"B" T) / (lambda^4).
 $] <eq:rayleigh-jeans>
 
-The formula agrees with experiment in the far infrared and fails at short wavelengths, and the failure is not a small correction.
+The formula agrees with experiment in the far infrared, at wavelengths much longer than $lambda_"max"$, and fails at short wavelengths, where the failure is not a small correction.
 @fig:blackbody-classical puts the three candidates next to the data at $T = 1646 "K"$: the measurements follow Planck's curve along its whole length, follow Wien's curve on the rising side of the peak, and follow the Rayleigh-Jeans curve only on the far tail.
 
 #figure(
@@ -783,13 +798,10 @@ $] <eq:planck-law>
   This chapter records only the result and its limits, because the subject of this notebook begins where the classical mode counting stops.
 ]
 
-The two limits of @eq:planck-law recover both classical formulas, which is why the older results survive as approximations.
-
-#example(name: "The two classical limits")[
-  In the short-wavelength limit $h c / lambda >> k_"B" T$ the exponential dominates the denominator, and @eq:planck-law reduces to Wien's empirical distribution $M_lambda prop lambda^(-5) e^(-h c / (lambda k_"B" T))$, which fits the data on the rising side of the peak.
-  In the long-wavelength limit $h c / lambda << k_"B" T$ the expansion $e^x - 1 approx x$ turns @eq:planck-law into the Rayleigh-Jeans formula of @eq:rayleigh-jeans.
-  The classical theory is thus the low-frequency limit of the quantum one, exactly as classical mechanics is the slow-speed limit of relativity.
-]
+The two limits of @eq:planck-law recover both earlier formulas, which is why the older results survive as approximations.
+In the short-wavelength limit $h c / lambda >> k_"B" T$ the exponential dominates the denominator, and @eq:planck-law reduces to Wien's distribution of @eq:wien-law with $alpha = 2 pi h c^2$ and $beta = (h c) / k_"B"$.
+In the long-wavelength limit $h c / lambda << k_"B" T$ the expansion $e^x - 1 approx x$ turns @eq:planck-law into the Rayleigh-Jeans formula of @eq:rayleigh-jeans.
+The classical theory is thus the low-frequency limit of the quantum one, exactly as classical mechanics is the slow-speed limit of relativity.
 
 The size of $h$ explains why the quantum structure of radiation went unnoticed for so long.
 
@@ -1176,7 +1188,7 @@ The fringe visibility falls continuously as the amount of which-way information 
   Complementarity is therefore a statement about what measurements can jointly reveal, not a licence to switch between two classical models.
 ]
 
-One consequence of the de Broglie relation can be checked at once, because it removes an assumption that *The Quantum Hypothesis* had to impose without justification.
+One consequence of the de Broglie relation can be checked at once, because it removes an assumption that *The Old Quantum Theory* had to impose without justification.
 Bohr's third postulate required the angular momentum of a circular orbit to be $m_e v r = n planck$.
 If the electron is a wave on a circle, the circumference must contain an integer number of de Broglie wavelengths for the wave to close on itself.
 
@@ -1197,7 +1209,7 @@ If the electron is a wave on a circle, the circumference must contain an integer
 ]
 
 The derivation is a consistency check rather than a proof of Bohr's model: it takes the circular orbit for granted and borrows the wave picture only to fix the quantum number.
-It nevertheless shows why the condition $m_e v r_n = n planck$ has the form it has — angular momentum is quantised because the circumference accommodates an integer number of wavelengths — and it is the exact sense in which a quantum condition becomes a boundary condition, as anticipated at the end of *The Quantum Hypothesis*.
+It nevertheless shows why the condition $m_e v r_n = n planck$ has the form it has — angular momentum is quantised because the circumference accommodates an integer number of wavelengths — and it is the exact sense in which a quantum condition becomes a boundary condition, as anticipated at the end of *The Old Quantum Theory*.
 
 The picture fails where Bohr's model fails: a three-dimensional atom has spherical standing waves rather than a wave on a circle, the angular momentum eigenvalues are $l(l+1)planck^2$ with $l = 0, 1, 2, dots$, and Bohr's condition selects only the circular states of maximum projection.
 The square well and the harmonic oscillator will show the same mechanism in full: the energy levels of *One-Dimensional Potentials* and *The Harmonic Oscillator* come from requiring a wave to vanish at a wall or to decay at infinity, not from an extra postulate.
@@ -2298,7 +2310,7 @@ A general solution of @eq:time-dependent-schrodinger with time-independent $hat(
 #eq[$
   |psi(t)⟩ = sum_n c_n e^(-"i" E_n (t - t_0) / planck) |E_n⟩, quad c_n = ⟨E_n|psi(t_0)⟩.
 $] <eq:energy-superposition>
-The relative phases of different energy components advance at the Bohr frequencies $(E_m - E_n)/planck$; the frequency condition of *The Quantum Hypothesis* reappears here as the oscillation frequency of interference between two energy eigenstates.
+The relative phases of different energy components advance at the Bohr frequencies $(E_m - E_n)/planck$; the frequency condition of *The Old Quantum Theory* reappears here as the oscillation frequency of interference between two energy eigenstates.
 A single energy eigenstate has no such internal phase evolution, while a superposition generally has time-dependent probability distributions and expectation values.
 
 #proposition(name: "Conservation of the Norm")[
@@ -2484,6 +2496,8 @@ Minimum-uncertainty states for other pairs solve @eq:minimal-uncertainty-conditi
 The Mandelstam–Tamm time is not a property of the state alone: it is the time scale on which a chosen observable changes by one standard deviation, so different observables in the same state give different $Delta t_B$.
 The exact lifetime–width relation for an unstable state follows from the survival amplitude and is derived in *Time-Dependent Perturbation Theory and Radiation*; resonances are discussed in *Scattering Theory*.
 
+#part("Exactly Solvable Systems") // 精确可解系统
+
 = The Schrödinger Equation and Stationary States <ch:schrodinger-stationary> // 薛定谔方程与定态
 
 Chapter 4 derived the time-dependent Schrödinger equation from the postulate of unitary evolution; the equation is general, while most calculable problems are stationary.
@@ -2501,7 +2515,7 @@ Throughout, the potential is real and the state is a function of one coordinate 
 
 The plane wave of *De Broglie Matter Waves* already contains the time dependence of a free particle; using it as a guide shows where the spatial eigenvalue equation comes from.
 
-For a free particle the plane wave $psi(x,t) = A e^("i"(k x - omega t))$ with the dispersion relation @eq:matter-dispersion satisfies
+For a free particle the plane wave $psi(x, t) = A e^("i"(k x - omega t))$ with the dispersion relation @eq:matter-dispersion satisfies
 #eq[$
   "i" planck (dif)/(dif t) e^("i"(k x - omega t)) = planck omega e^("i"(k x - omega t)) = (planck^2 k^2)/(2 m) e^("i"(k x - omega t)) = - (planck^2)/(2 m) (dif^2)/(dif x^2) e^("i"(k x - omega t)).
 $] <eq:plane-wave-equation>
@@ -2512,7 +2526,7 @@ $] <eq:tdse-1d>
 The construction is heuristic and shows why the Hamiltonian of @eq:hamiltonian-operator plays the role of the generator; the equation itself is the postulate @eq:time-dependent-schrodinger of Chapter 4, here written in the coordinate representation of @eq:coordinate-operators.
 
 Assume now that $V$ depends on $x$ alone.
-A separated solution $psi(x,t) = φ(x) f(t)$ substituted into @eq:tdse-1d and divided by $φ f$ gives
+A separated solution $psi(x, t) = φ(x) f(t)$ substituted into @eq:tdse-1d and divided by $φ f$ gives
 $
   "i" planck (1/f) (dif f)/(dif t) = (- (planck^2)/(2 m) (dif^2 φ)/(dif x^2) + V(x) φ)/(φ).
 $
@@ -2557,8 +2571,8 @@ The procedure is carried out for the square well, the step, the barrier and the 
 The Born rule gives $rho = abs(psi)^2$ as a probability density at one instant; the Schrödinger equation determines how this density moves.
 
 #definition(name: "Probability Density and Current")[
-  For a normalised wave function $psi(x,t)$ the *probability density* is
-  #eq[$ rho(x,t) = abs(psi(x,t))^2, $] <eq:probability-density>
+  For a normalised wave function $psi(x, t)$ the *probability density* is
+  #eq[$ rho(x, t) = abs(psi(x, t))^2, $] <eq:probability-density>
   and the *probability current density* is
   #eq[$
     j(x,t) = (planck)/(2 m "i")(overline(psi) (dif psi)/(dif x) - psi (dif overline(psi))/(dif x)) = (planck)/(m) Im(overline(psi) (dif psi)/(dif x)).
@@ -2567,7 +2581,7 @@ The Born rule gives $rho = abs(psi)^2$ as a probability density at one instant; 
 ] <def:probability-current>
 
 #proposition(name: "Continuity Equation")[
-  If $psi(x,t)$ solves @eq:tdse-1d with a real potential $V(x)$, then the density and current of @eq:probability-current satisfy
+  If $psi(x, t)$ solves @eq:tdse-1d with a real potential $V(x)$, then the density and current of @eq:probability-current satisfy
   #eq[$
     (dif rho)/(dif t) + (dif j)/(dif x) = 0.
   $] <eq:continuity>
@@ -2600,7 +2614,7 @@ In one dimension a nondegenerate bound state can always be chosen real, so it ca
 A degenerate combination of stationary states can carry a nonzero current, as the free particle plane wave below shows.
 
 #example(name: "Current of a plane wave")[
-  For $psi(x,t) = A e^("i"(k x - omega t))$ the density is $rho = abs(A)^2$ and @eq:probability-current gives
+  For $psi(x, t) = A e^("i"(k x - omega t))$ the density is $rho = abs(A)^2$ and @eq:probability-current gives
   $
     j = (planck)/(m) abs(A)^2 k = (p)/(m) abs(A)^2 = v abs(A)^2,
   $
@@ -2689,7 +2703,7 @@ $] <eq:free-plane-wave>
 
 A general normalisable free state is a superposition of plane waves with a continuous spectrum,
 #eq[$
-  psi(x,t) = 1/sqrt(2 pi) integral_(-oo)^(oo) tilde(psi)(k) e^("i"(k x - omega_k t)) dif k, quad tilde(psi)(k) = ⟨k|psi⟩.
+  psi(x, t) = 1/sqrt(2 pi) integral_(-oo)^(oo) tilde(psi)(k) e^("i"(k x - omega_k t)) dif k, quad tilde(psi)(k) = ⟨k|psi⟩.
 $] <eq:free-wave-packet>
 Comparing with @eq:wave-packet of Chapter 2, the spectral amplitude $A(k)$ of that section is $sqrt(2 pi)$ times $tilde(psi)(k)$; the physics is the same, only the normalisation convention differs.
 
@@ -2698,16 +2712,16 @@ The time dependence of a packet is fixed by the quadratic dispersion relation $o
 #proposition(name: "Free Evolution of a Gaussian Wave Packet")[
   Take the normalised Gaussian packet with initial width $sigma_0$ and mean momentum $planck k_0$,
   $
-    psi(x,0) = (pi sigma_0^2)^(-1/4) e^(-x^2/(2 sigma_0^2)) e^("i" k_0 x), quad tilde(psi)(k,0) = ((sigma_0^2)/pi)^(1/4) e^(-(sigma_0^2 (k - k_0)^2)/2).
+    psi(x, 0) = (pi sigma_0^2)^(-1/4) e^(-x^2/(2 sigma_0^2)) e^("i" k_0 x), quad tilde(psi)(k,0) = ((sigma_0^2)/pi)^(1/4) e^(-(sigma_0^2 (k - k_0)^2)/2).
   $
   Under the free Schrödinger equation it evolves as
   #eq[$
-    psi(x,t) = (pi sigma_0^2)^(-1/4) (1 + "i" t/tau)^(-1/2) exp(i k_0 x - "i" (planck k_0^2)/(2 m) t - ((x - v_g t)^2)/(2 sigma_0^2 (1 + "i" t/tau))),
+    psi(x, t) = (pi sigma_0^2)^(-1/4) (1 + "i" t/tau)^(-1/2) exp(i k_0 x - "i" (planck k_0^2)/(2 m) t - ((x - v_g t)^2)/(2 sigma_0^2 (1 + "i" t/tau))),
   $] <eq:gaussian-evolution>
   where $tau = m sigma_0^2/planck$ and $v_g = planck k_0/m$.
   The probability density is
   #eq[$
-    abs(psi(x,t))^2 = (1)/(sqrt(pi) sigma_0 sqrt(1 + (t/tau)^2)) exp(- ((x - v_g t)^2)/(sigma_0^2 (1 + (t/tau)^2))).
+    abs(psi(x, t))^2 = (1)/(sqrt(pi) sigma_0 sqrt(1 + (t/tau)^2)) exp(- ((x - v_g t)^2)/(sigma_0^2 (1 + (t/tau)^2))).
   $] <eq:gaussian-density>
 ] <prop:gaussian-evolution>
 
@@ -2792,7 +2806,7 @@ For a quadratic potential $V(x) = (1/2) m omega^2 x^2$ one has $V'''(x) = 0$, so
   The classical limit therefore requires both a narrow packet and a smooth potential, or equivalently $planck -> 0$ with the action of the motion large compared with $planck$; the small parameter is the ratio of the de Broglie wavelength to the scale of variation of the potential, which is the regime of *The WKB Approximation*.
 ]
 
-The correspondence principle of *The Quantum Hypothesis* is the same statement in the language of spectra: for large quantum numbers the spacing of levels becomes small compared with the energies, and the Bohr frequency of a transition approaches the classical frequency of the corresponding motion.
+The correspondence principle of *The Old Quantum Theory* is the same statement in the language of spectra: for large quantum numbers the spacing of levels becomes small compared with the energies, and the Bohr frequency of a transition approaches the classical frequency of the corresponding motion.
 
 = One-Dimensional Potentials <ch:one-dimensional-potentials> // 一维势场
 
@@ -2854,7 +2868,7 @@ $
   E_(n+1) - E_n = (2 n + 1) (pi^2 planck^2)/(2 m L^2) = (2 n + 1) E_1,
 $
 grows linearly with $n$, while the relative spacing $(E_(n+1) - E_n)/E_n approx 2/n$ tends to zero as $n -> oo$.
-This decreasing relative spacing is the spectral form of the correspondence principle of *The Quantum Hypothesis*.
+This decreasing relative spacing is the spectral form of the correspondence principle of *The Old Quantum Theory*.
 
 The lowest energy is nonzero:
 #eq[$
@@ -3836,7 +3850,7 @@ The density diverges at the turning points as $(A - abs(x))^(-1/2)$, but the div
 For large $n$ the quantum density oscillates rapidly between the turning points, while the classical density @eq:ho-classical-density varies smoothly except near the turning points.
 Averaging $abs(φ_(n)(x))^2$ over an interval that contains many oscillations, or measuring with a resolution coarser than the local wavelength, yields the classical envelope $rho_"cl"(x)$ in the sense of distributions.
 The quantum peaks become dense and their envelope approaches the classical $(A^2 - x^2)^(-1/2)$ profile; near the turning points the finite quantum peaks replace the integrable classical singularity over a layer of width comparable with the local oscillation wavelength.
-The energy spacing $E_(n+1) - E_n = planck omega$ is constant, so the relative spacing $planck omega/E_n$ tends to zero as $n -> oo$; moreover the adjacent transition frequency $(E_(n+1) - E_n)/planck = omega$ equals the classical oscillation frequency, which is the spectral content of the correspondence principle of *The Quantum Hypothesis* and *The Classical Limit: Ehrenfest Theorem*.
+The energy spacing $E_(n+1) - E_n = planck omega$ is constant, so the relative spacing $planck omega/E_n$ tends to zero as $n -> oo$; moreover the adjacent transition frequency $(E_(n+1) - E_n)/planck = omega$ equals the classical oscillation frequency, which is the spectral content of the correspondence principle of *The Old Quantum Theory* and *The Classical Limit: Ehrenfest Theorem*.
 The matrix elements @eq:ho-x-matrix select precisely $n -> n plus.minus 1$, so the dipole transitions of the oscillator occur at the classical frequency $omega$.
 
 == Coherent States // 相干态
@@ -4078,8 +4092,8 @@ $] <eq:spherical-volume>
 In these coordinates the Laplacian is
 #eq[$
   Δ = (1)/(r^2) (partial)/(partial r)(r^2 (partial)/(partial r))
-    + (1)/(r^2 sin θ) (partial)/(partial θ)(sin θ (partial)/(partial θ))
-    + (1)/(r^2 sin^2 θ) (partial^2)/(partial φ^2).
+  + (1)/(r^2 sin θ) (partial)/(partial θ)(sin θ (partial)/(partial θ))
+  + (1)/(r^2 sin^2 θ) (partial^2)/(partial φ^2).
 $] <eq:spherical-laplacian>
 The last two terms form the angular Laplacian, while the first is the radial part.
 
@@ -4262,28 +4276,28 @@ The same spectrum follows algebraically from the commutation relations of *Angul
 ] <prop:angular-spectrum>
 
 #block(breakable: false)[
-#proof(name: "of the orbital-angular-momentum spectrum")[
-  Since $[hat(L)^2, hat(L)_z] = 0$ by @eq:l2-commutator, Hermitian operators admit a common orthonormal eigenbasis, as in #link(<thm:commuting-observables>)[*Commuting Operators and Common Eigenbasis*]; write the eigenvalues as $planck^2 λ$ and $planck m$.
-  In spherical coordinates @eq:lz-spherical gives $hat(L)_z = -"i" planck (partial)/(partial φ)$, so the eigenfunction of $hat(L)_z$ is proportional to $e^("i" m φ)$; single-valuedness under $φ -> φ + 2 π$ forces $m in bb(Z)$.
+  #proof(name: "of the orbital-angular-momentum spectrum")[
+    Since $[hat(L)^2, hat(L)_z] = 0$ by @eq:l2-commutator, Hermitian operators admit a common orthonormal eigenbasis, as in #link(<thm:commuting-observables>)[*Commuting Operators and Common Eigenbasis*]; write the eigenvalues as $planck^2 λ$ and $planck m$.
+    In spherical coordinates @eq:lz-spherical gives $hat(L)_z = -"i" planck (partial)/(partial φ)$, so the eigenfunction of $hat(L)_z$ is proportional to $e^("i" m φ)$; single-valuedness under $φ -> φ + 2 π$ forces $m in bb(Z)$.
 
-  From @eq:angular-ladder-commutators,
-  $
-    hat(L)_z hat(L)_+ |ℓ, m⟩ = (hat(L)_+ hat(L)_z + planck hat(L)_+) |ℓ, m⟩ = planck(m + 1) hat(L)_+ |ℓ, m⟩,
-  $
-  and similarly $hat(L)_z hat(L)_- |ℓ, m⟩ = planck(m - 1) hat(L)_- |ℓ, m⟩$; the ladder operators shift $m$ by one unit while preserving $λ$ because $[hat(L)^2, hat(L)_±] = 0$.
-  The norms of the ladder states are obtained from @eq:angular-l2-identity:
-  $
-    ||hat(L)_+ |ℓ, m⟩||^2 = ⟨ℓ, m|hat(L)_- hat(L)_+ |ℓ, m⟩ = planck^2 [λ - m(m + 1)],
-  $
-  $
-    ||hat(L)_- |ℓ, m⟩||^2 = ⟨ℓ, m|hat(L)_+ hat(L)_- |ℓ, m⟩ = planck^2 [λ - m(m - 1)].
-  $
-  Both must be nonnegative, so $λ >= m(m + 1)$ for all accessible $m$ in the ladder.
-  Since $λ$ is fixed while $m$ changes by integers, the ladder must terminate: there is a highest state $|ℓ, ℓ⟩$ with $hat(L)_+ |ℓ, ℓ⟩ = 0$, giving $λ = ℓ(ℓ + 1)$, and a lowest state $|ℓ, -ℓ⟩$ with $hat(L)_- |ℓ, -ℓ⟩ = 0$, giving the same value with $m = -ℓ$.
-  The value $ℓ = m_"max" = abs(m_"min")$ is an eigenvalue of $m$ and is therefore an integer; the allowed $m$ run through $-ℓ, -ℓ + 1, dots, ℓ$, a total of $2 ℓ + 1$ states.
-  Applying $hat(L)_+$ to $|ℓ, m⟩$ and $hat(L)_-$ to $|ℓ, m⟩$, the squared norms above give the coefficients in @eq:ladder-angular-plus and @eq:ladder-angular-minus, up to phases that are fixed by the Condon–Shortley convention of @eq:spherical-harmonics-definition.
-  The differential equation @eq:polar-equation has regular solutions precisely for these values and realizes every $ℓ$; the explicit solutions are constructed next.
-]
+    From @eq:angular-ladder-commutators,
+    $
+      hat(L)_z hat(L)_+ |ℓ, m⟩ = (hat(L)_+ hat(L)_z + planck hat(L)_+) |ℓ, m⟩ = planck(m + 1) hat(L)_+ |ℓ, m⟩,
+    $
+    and similarly $hat(L)_z hat(L)_- |ℓ, m⟩ = planck(m - 1) hat(L)_- |ℓ, m⟩$; the ladder operators shift $m$ by one unit while preserving $λ$ because $[hat(L)^2, hat(L)_±] = 0$.
+    The norms of the ladder states are obtained from @eq:angular-l2-identity:
+    $
+      ||hat(L)_+ |ℓ, m⟩||^2 = ⟨ℓ, m|hat(L)_- hat(L)_+ |ℓ, m⟩ = planck^2 [λ - m(m + 1)],
+    $
+    $
+      ||hat(L)_- |ℓ, m⟩||^2 = ⟨ℓ, m|hat(L)_+ hat(L)_- |ℓ, m⟩ = planck^2 [λ - m(m - 1)].
+    $
+    Both must be nonnegative, so $λ >= m(m + 1)$ for all accessible $m$ in the ladder.
+    Since $λ$ is fixed while $m$ changes by integers, the ladder must terminate: there is a highest state $|ℓ, ℓ⟩$ with $hat(L)_+ |ℓ, ℓ⟩ = 0$, giving $λ = ℓ(ℓ + 1)$, and a lowest state $|ℓ, -ℓ⟩$ with $hat(L)_- |ℓ, -ℓ⟩ = 0$, giving the same value with $m = -ℓ$.
+    The value $ℓ = m_"max" = abs(m_"min")$ is an eigenvalue of $m$ and is therefore an integer; the allowed $m$ run through $-ℓ, -ℓ + 1, dots, ℓ$, a total of $2 ℓ + 1$ states.
+    Applying $hat(L)_+$ to $|ℓ, m⟩$ and $hat(L)_-$ to $|ℓ, m⟩$, the squared norms above give the coefficients in @eq:ladder-angular-plus and @eq:ladder-angular-minus, up to phases that are fixed by the Condon–Shortley convention of @eq:spherical-harmonics-definition.
+    The differential equation @eq:polar-equation has regular solutions precisely for these values and realizes every $ℓ$; the explicit solutions are constructed next.
+  ]
 ]
 
 The algebraic spectrum allows integer $ℓ$ and half-integer $ℓ$; for the orbital angular momentum the single-valuedness of $e^("i" m φ)$ retains only integer $ℓ$.
@@ -4494,17 +4508,17 @@ The integer $n = 1, 2, dots.c$ is the *radial quantum number*; it labels the suc
 ] <prop:spherical-well-spectrum>
 
 #block(breakable: false)[
-#proof(name: "of the spherical-well spectrum")[
-  Inside the well $V = 0$ and the radial equation is @eq:spherical-well-radial-equation.
-  The substitution $u(r) = r j_(ℓ)(k r)$ transforms it into the spherical Bessel equation
-  $
-    x^2 j_(ℓ)''(x) + 2 x j_(ℓ)'(x) + [x^2 - ℓ(ℓ + 1)] j_(ℓ)(x) = 0, quad x = k r,
-  $
-  whose regular solution at $x = 0$ is $j_(ℓ)(x)$ defined by @eq:spherical-bessel; the second solution $y_(ℓ)$ diverges at the origin and is excluded by the boundary condition @eq:radial-u-boundary.
-  Imposing $R(a) = 0$ gives $j_(ℓ)(k a) = 0$, so $k a$ must be one of the positive zeros $x_(ℓ,n)$, which yields @eq:spherical-well-energies.
-  The angular factor is $Y_(ℓ)^(m)(θ, φ)$ because the separation constant must equal $ℓ(ℓ+1)$ for the regular spherical harmonics; the radial normalisation fixes $N_(ℓ,n)$ in @eq:spherical-well-normalization.
-  For fixed $ℓ$ and $n$, the energy @eq:spherical-well-energies does not depend on $m$, while $m$ runs over $2 ℓ + 1$ values; the corresponding eigenfunctions are orthogonal because the spherical harmonics are orthogonal and the radial functions are orthogonal for different zeros of $j_(ℓ)$.
-]
+  #proof(name: "of the spherical-well spectrum")[
+    Inside the well $V = 0$ and the radial equation is @eq:spherical-well-radial-equation.
+    The substitution $u(r) = r j_(ℓ)(k r)$ transforms it into the spherical Bessel equation
+    $
+      x^2 j_(ℓ)''(x) + 2 x j_(ℓ)'(x) + [x^2 - ℓ(ℓ + 1)] j_(ℓ)(x) = 0, quad x = k r,
+    $
+    whose regular solution at $x = 0$ is $j_(ℓ)(x)$ defined by @eq:spherical-bessel; the second solution $y_(ℓ)$ diverges at the origin and is excluded by the boundary condition @eq:radial-u-boundary.
+    Imposing $R(a) = 0$ gives $j_(ℓ)(k a) = 0$, so $k a$ must be one of the positive zeros $x_(ℓ,n)$, which yields @eq:spherical-well-energies.
+    The angular factor is $Y_(ℓ)^(m)(θ, φ)$ because the separation constant must equal $ℓ(ℓ+1)$ for the regular spherical harmonics; the radial normalisation fixes $N_(ℓ,n)$ in @eq:spherical-well-normalization.
+    For fixed $ℓ$ and $n$, the energy @eq:spherical-well-energies does not depend on $m$, while $m$ runs over $2 ℓ + 1$ values; the corresponding eigenfunctions are orthogonal because the spherical harmonics are orthogonal and the radial functions are orthogonal for different zeros of $j_(ℓ)$.
+  ]
 ]
 
 #example(name: "Lowest levels of the spherical infinite well")[
@@ -4546,7 +4560,7 @@ The next chapter applies this framework to the Coulomb potential and obtains the
 = The Hydrogen Atom <ch:hydrogen-atom> // 氢原子
 
 Chapter 8 reduced every central potential to a radial half-line equation and solved the angular part universally; the Coulomb potential is the most important central potential because it describes the hydrogen atom and hydrogen-like ions.
-The nonrelativistic hydrogen problem is one of the few realistic three-dimensional systems solved exactly; its solution yields the principal quantum number, the $n^2$ degeneracy, the electron orbitals, and the Bohr radius and energy levels that *The Quantum Hypothesis* introduced as postulates.
+The nonrelativistic hydrogen problem is one of the few realistic three-dimensional systems solved exactly; its solution yields the principal quantum number, the $n^2$ degeneracy, the electron orbitals, and the Bohr radius and energy levels that *The Old Quantum Theory* introduced as postulates.
 
 The route is five sections.
 *The Coulomb Potential and Radial Equation* sets up the reduced-mass Coulomb problem, scales it to a parameter-free radial equation and extracts the quantisation condition.
@@ -4763,7 +4777,7 @@ With electron spin included, each orbital state has two spin orientations, so th
   - $n = 1$: $E_1 = -13.6 upright("eV")$, $g_1 = 1$, the $1s$ state;
   - $n = 2$: $E_2 = -3.40 upright("eV")$, $g_2 = 4$, consisting of one $2s$ state and three $2p$ states;
   - $n = 3$: $E_3 = -1.51 upright("eV")$, $g_3 = 9$, consisting of one $3s$, three $3p$ and five $3d$ states.
-  The gap between successive shells shrinks as $|E_n| prop 1/n^2$, so the highly excited states approach the ionisation threshold $E = 0$ and become nearly continuous; the Rydberg series of *The Quantum Hypothesis* is encoded in the same formula.
+  The gap between successive shells shrinks as $|E_n| prop 1/n^2$, so the highly excited states approach the ionisation threshold $E = 0$ and become nearly continuous; the Rydberg series of *The Old Quantum Theory* is encoded in the same formula.
 ] <ex:hydrogen-first-shells>
 
 == Probability Distributions and the Electron Cloud // 概率分布与电子云
@@ -4814,7 +4828,7 @@ Thus the electron is most likely to be found at the Bohr radius $a$ (for hydroge
   The radial distribution @eq:ground-radial-probability vanishes at $r = 0$ because of the volume factor $r^2$, rises to a maximum at $r = a$, and decays Gaussian-like for $r >> a$.
   The mean radius $⟨r⟩ = 3 a/2$ exceeds the most probable radius by $50%$, showing that the average is pulled outward by the exponential tail.
   The density $abs(ψ_(100))^2 = (π a^3)^(-1) e^(-2 r/a)$ is maximal at the origin, whereas the probability per unit radius $P_(10)$ vanishes there; the two functions answer different questions and should not be identified.
-  For large $n$, @eq:hydrogen-mean-radius gives $⟨r⟩ approx (3/2) n^2 a$, of the same order as the Bohr radius $n^2 a_0$ of *The Quantum Hypothesis*.
+  For large $n$, @eq:hydrogen-mean-radius gives $⟨r⟩ approx (3/2) n^2 a$, of the same order as the Bohr radius $n^2 a_0$ of *The Old Quantum Theory*.
 ] <ex:hydrogen-radial-ground>
 
 The radial node count $n - ℓ - 1$ and the angular node count $ℓ$ add to $n - 1$ nodes of the full wave function in three dimensions.
