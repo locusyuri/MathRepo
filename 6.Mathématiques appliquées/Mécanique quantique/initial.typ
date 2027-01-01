@@ -822,12 +822,12 @@ The next experiment showed that the quantum was not a bookkeeping trick.
 
 When light falls on a clean metal surface, electrons are emitted from it; the emitted electrons are called *photoelectrons*.
 The effect was discovered by Hertz in 1887 and studied systematically by Lenard, and its regularities are simple enough to state in four lines.
-A photocell is operated with a variable retarding voltage $U$: the current saturates at large positive $U$, and vanishes at a stopping voltage $U_0$ that measures the maximum kinetic energy of the emitted electrons.
+A photocell is operated with a variable retarding voltage $U$: the current saturates at large positive $U$, and vanishes at a stopping voltage $U_c$ that measures the maximum kinetic energy of the emitted electrons.
 
 #law(name: "The Photoelectric Effect: Empirical Laws")[
   - *Saturation current.* At fixed frequency the photocurrent rises with the accelerating voltage and saturates at a value $I_"m"$ proportional to the light intensity, that is, to the number of photons arriving per unit time.
-  - *Stopping voltage.* The current vanishes at a stopping voltage $U_0$ that depends on the frequency, and $U_0$ is the same for all intensities.
-  - *Linear law.* $U_0$ grows linearly with $nu$ with a slope independent of the metal, and vanishes below a threshold frequency $nu_0$ characteristic of the metal.
+  - *Stopping voltage.* The current vanishes at a stopping voltage $U_c$ independent of the intensity; it measures the maximum kinetic energy of the photoelectrons, $(1/2) m v^2 = e U_c$.
+  - *Linear law.* $U_c = k nu - U_0$, where $k$ is a universal constant independent of the metal and $U_0$ depends on the metal; no current flows below the threshold frequency $nu_0 = U_0 / k$.
   - *Instantaneity.* Emission begins within $10^(-9) "s"$ of illumination, with no measurable delay even at very low intensity.
 ]
 
@@ -845,7 +845,7 @@ Einstein's proposal was to take Planck's quantum literally and apply it to the r
 
 #figure(
   image("img/photoelectric.svg", width: 100%),
-  caption: [Photoelectric effect. (a) Photocurrent against voltage for yellow light at two intensities and for blue light: the two yellow curves share the stopping voltage $U_(c 2)$ and differ only in saturation current, while the higher-frequency blue light starts at the more negative stopping voltage $U_(c 1)$ and saturates between the two yellow curves. (b) $U_0$ grows linearly with $nu$, the slope $h/e$ is the same for every metal, and the threshold is $nu_0 = W/h$.],
+  caption: [Photoelectric effect. (a) Photocurrent against voltage for yellow light at two intensities and for blue light: the two yellow curves share the stopping voltage $U_(c 2)$ and differ only in saturation current, while the higher-frequency blue light starts at the more negative stopping voltage $U_(c 1)$ and saturates between the two yellow curves. (b) $U_c$ grows linearly with $nu$, the slope $h/e$ is the same for every metal, and the threshold is $nu_0 = W/h$.],
   supplement: [Fig.],
 ) <fig:photoelectric>
 
@@ -856,31 +856,25 @@ Einstein's proposal was to take Planck's quantum literally and apply it to the r
 Energy conservation for a single absorption event gives the photoelectric equation.
 
 #eq[$
-  h nu = W + E_k.
+  (1)/(2) m v^2 = h nu - W, quad W = e U_0,
 $] <eq:photoelectric>
 
-Combining @eq:photoelectric with the retarding-voltage definition $e U_0 = E_k$ gives the measured straight line.
+where $v$ is the maximum speed of the emitted photoelectrons and $W$ is the work function of the metal.
+Combining @eq:photoelectric with $e U_c = (1/2) m v^2$ gives $U_c = (h/e) nu - W/e$, which is the empirical linear law with the universal slope $k = h/e$ and the metal-dependent offset $U_0 = W/e$.
+
+Setting $U_c = 0$ gives the threshold frequency of the metal.
 
 #eq[$
-  e U_0 = h nu - W.
-$] <eq:stopping-potential>
-
-@eq:stopping-potential makes a sharp prediction: for every metal the data lie on a straight line whose slope is $h / e$ and whose intercept is $-W / e$.
-The slope is independent of the material, which is what makes the effect a measurement of $h$ rather than a property of metals.
-
-Setting $U_0 = 0$ in @eq:stopping-potential defines the threshold frequency of the metal.
-
-#eq[$
-  nu_0 = W / h.
+  nu_0 = W / h = U_0 / k.
 $] <eq:threshold-frequency>
 
 Below $nu_0$ a single photon carries less energy than the work function, so no electron can escape however intense the beam; above it the stopping voltage grows with the universal slope $h / e$.
 
 #example(name: "Measuring Planck's constant")[
   For a potassium surface the work function is $W = 2.2 "eV"$.
-  Illumination at $lambda_1 = 400 "nm"$ gives $h nu_1 = 3.10 "eV"$ and $U_0 = 0.90 "V"$, while $lambda_2 = 500 "nm"$ gives $h nu_2 = 2.48 "eV"$ and $U_0 = 0.28 "V"$.
-  The frequency difference is $Delta nu = c (1/lambda_1 - 1/lambda_2) approx 1.50 times 10^(14) "Hz"$, and the voltage difference is $Delta U_0 = 0.62 "V"$.
-  Hence $h = e Delta U_0 / Delta nu approx 1.602 times 10^(-19) times 0.62 / (1.50 times 10^(14)) approx 6.6 times 10^(-34) "J" dot "s"$, in agreement with Planck's value.
+  Illumination at $lambda_1 = 400 "nm"$ gives $h nu_1 = 3.10 "eV"$ and $U_c = 0.90 "V"$, while $lambda_2 = 500 "nm"$ gives $h nu_2 = 2.48 "eV"$ and $U_c = 0.28 "V"$.
+  The frequency difference is $Delta nu = c (1/lambda_1 - 1/lambda_2) approx 1.50 times 10^(14) "Hz"$, and the voltage difference is $Delta U_c = 0.62 "V"$.
+  Hence $h = e Delta U_c / Delta nu approx 1.602 times 10^(-19) times 0.62 / (1.50 times 10^(14)) approx 6.6 times 10^(-34) "J" dot "s"$, in agreement with Planck's value.
 ]
 
 === Wave-Particle Duality of Light // 光的波粒二象性
@@ -916,42 +910,51 @@ The two pairs of quantities are the same two relations read from opposite sides:
 
 === Compton Scattering // 康普顿散射
 
-Compton's experiment sends X-rays of wavelength $lambda$ on graphite and records the radiation scattered at angle $theta$.
-The spectrum of the scattered radiation contains two components: an unshifted line at the incident wavelength $lambda$, and a shifted line at a longer wavelength $lambda' > lambda$.
-The increase $Delta lambda = lambda' - lambda$ is the *Compton shift*, and the effect itself is the *Compton effect*.
+Compton's experiment sends X-rays (or gamma rays) of wavelength $lambda_0$ on graphite and records the radiation scattered at angle $phi$.
+The spectrum of the scattered radiation has two components: an unshifted line at the incident wavelength $lambda_0$, and a shifted line at a longer wavelength $lambda > lambda_0$.
+The increase $Delta lambda = lambda - lambda_0$ is the *Compton shift*, and the effect itself is the *Compton effect*.
 
-The photon picture reads the process as a perfectly elastic collision between the photon and an electron that is free and at rest: one photon strikes one electron, transfers part of its energy and momentum, and the electron recoils.
+The regularities of the data are simple enough to state before any model.
+
+#law(name: "Compton Scattering: Empirical Laws")[
+  - The scattered spectrum contains both the unshifted line at $lambda_0$ and the shifted line at $lambda > lambda_0$.
+  - As the scattering angle $phi$ grows, the shift $Delta lambda$ grows and the unshifted line weakens; at $phi = 0$ there is no shift.
+  - The shift $Delta lambda$ does not depend on the scattering material, while the intensities of the two lines do: light atoms such as carbon, whose electrons are loosely bound, scatter preferentially into the shifted line, and heavy atoms with tightly bound electrons enhance the unshifted line.
+]
+
+The photon picture explains all three facts at once by reading the process as a perfectly elastic collision between the photon and an electron that is free and at rest: one photon strikes one electron, transfers part of its energy and momentum, and the electron recoils.
 Energy and momentum conservation then fix the outgoing wavelength, whereas the wave picture predicts no shift at all, because a classical scatterer re-radiates at the frequency it is driven at.
 
 #theorem(name: "Compton Shift")[
-  A photon of wavelength $lambda$ scattered through angle $theta$ by a free electron at rest emerges with a longer wavelength $lambda'$, and the shift is
+  A photon of wavelength $lambda_0$ scattered through angle $phi$ by a free electron at rest emerges with a longer wavelength $lambda$, and the shift is
   #eq[$
-    Delta lambda = lambda' - lambda = (h)/(m_e c)(1 - cos theta) = 2 lambda_"C" sin^2(theta/2).
+    Delta lambda = lambda - lambda_0 = (h)/(m_e c)(1 - cos phi) = 2 lambda_"C" sin^2(phi/2).
   $] <eq:compton-shift>
 ] <thm:compton-shift>
 
 #proof(name: "of the Compton shift")[
   *Step 1 — energy conservation.* With $gamma = 1/sqrt(1 - v^2/c^2)$ for the recoiling electron,
   $
-    h nu + m_e c^2 = h nu' + gamma m_e c^2.
+    h nu_0 + m_e c^2 = h nu + gamma m_e c^2,
+  $
+  where $nu_0 = c/lambda_0$ and $nu = c/lambda$ are the incident and scattered frequencies.
+
+  *Step 2 — momentum conservation.* Resolving the photon and electron momenta along and perpendicular to the incident direction, with $alpha$ the recoil angle of the electron,
+  $
+    (h nu_0)/c = (h nu)/c cos phi + gamma m_e v cos alpha,
+  $
+  $
+    0 = (h nu)/c sin phi - gamma m_e v sin alpha.
   $
 
-  *Step 2 — momentum conservation.* Resolving the photon and electron momenta along and perpendicular to the incident direction, with $phi$ the recoil angle of the electron,
-  $
-    (h nu)/c = ((h nu')/c) cos theta + gamma m_e v cos phi,
-  $
-  $
-    0 = ((h nu')/c) sin theta - gamma m_e v sin phi.
-  $
-
-  *Step 3 — eliminate the electron.* Squaring and adding the two momentum equations removes $phi$ and gives $gamma^2 m_e^2 v^2 c^2 = h^2 (nu^2 + (nu')^2 - 2 nu nu' cos theta)$, while Step 1 gives $gamma m_e c^2 = h (nu - nu') + m_e c^2$.
+  *Step 3 — eliminate the electron.* Squaring and adding the two momentum equations removes $alpha$ and gives $gamma^2 m_e^2 v^2 c^2 = h^2 (nu_0^2 + nu^2 - 2 nu_0 nu cos phi)$, while Step 1 gives $gamma m_e c^2 = h (nu_0 - nu) + m_e c^2$.
   Eliminating $gamma$ and $v$ between these two relations leaves
   $
-    h nu nu' (1 - cos theta) = m_e c^2 (nu - nu').
+    h nu_0 nu (1 - cos phi) = m_e c^2 (nu_0 - nu).
   $
 
-  *Step 4 — convert to wavelengths.* Dividing by $nu nu'$ turns the right-hand side into $m_e c^2 (1/nu' - 1/nu) = m_e c (lambda' - lambda)$, hence $Delta lambda = (h(1 - cos theta))/(m_e c)$.
-  Using $1 - cos theta = 2 sin^2(theta/2)$ gives the half-angle form of @eq:compton-shift.
+  *Step 4 — convert to wavelengths.* Dividing by $nu_0 nu$ turns the right-hand side into $m_e c^2 (1/nu - 1/nu_0) = m_e c (lambda - lambda_0)$, hence $Delta lambda = (h(1 - cos phi))/(m_e c)$.
+  Using $1 - cos phi = 2 sin^2(phi/2)$ gives the half-angle form of @eq:compton-shift.
 ]
 
 The scale of the shift is the Compton wavelength of the electron,
@@ -960,16 +963,12 @@ The scale of the shift is the Compton wavelength of the electron,
   lambda_"C" = (h)/(m_e c) = 2.43 times 10^(-12) "m" = 2.43 "pm".
 $] <eq:compton-wavelength>
 
-Four features of the result are what made the experiment decisive, and each of them is a prediction that the wave picture cannot make.
-
-- The shift depends on the scattering angle alone, not on the incident wavelength or the intensity.
-- It rises monotonically from zero at $theta = 0$ to twice the Compton wavelength at $theta = 180 degree$, where the photon is backscattered and the electron recoils forward with the largest energy.
-- It does not depend on the scattering material, while the intensities of the two lines do: light atoms such as carbon, whose electrons are loosely bound, scatter preferentially into the shifted line, and heavy atoms with tightly bound electrons enhance the unshifted line.
-- The size of the shift is set by the Compton wavelength @eq:compton-wavelength, which is a few percent of the wavelength for X-rays and unobservable in the visible, so the effect had to wait for X-ray sources.
+The predicted angular dependence is monotonic: the shift vanishes at $phi = 0$ and reaches twice the Compton wavelength at $phi = 180 degree$, where the photon is backscattered and the electron recoils forward with the largest energy.
+Its size is a few percent of the wavelength for X-rays and unobservable in the visible, so the effect had to wait for X-ray sources.
 
 #example(name: "Compton scattering of molybdenum $K alpha$ radiation")[
-  The $K alpha$ line of molybdenum has $lambda = 71.1 "pm"$, corresponding to a photon energy of $17.4 "keV"$.
-  At $theta = 90 degree$ the shift is exactly one Compton wavelength, so $lambda' = 73.5 "pm"$ and the photon energy falls to $16.9 "keV"$.
+  The $K alpha$ line of molybdenum has $lambda_0 = 71.1 "pm"$, corresponding to a photon energy of $17.4 "keV"$.
+  At $phi = 90 degree$ the shift is exactly one Compton wavelength, so $lambda = 73.5 "pm"$ and the photon energy falls to $16.9 "keV"$.
   The recoiling electron carries away the difference, $0.5 "keV"$ of kinetic energy, which is the quantity the detector measures.
 ]
 

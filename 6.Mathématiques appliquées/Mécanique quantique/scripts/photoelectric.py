@@ -82,7 +82,7 @@ def main() -> None:
     ax2.set_ylim(0.0, 3.4)
     zero_axes(ax2)
     ax2.set_xlabel(r"frequency $\nu$ ($10^{14}$ Hz)", fontsize=11.5)
-    ax2.set_ylabel(r"stopping voltage $U_0$ (V)", fontsize=11.5)
+    ax2.set_ylabel(r"stopping voltage $U_c$ (V)", fontsize=11.5)
     ax2.legend(title="metal", loc="upper left", fontsize=9.5, frameon=False)
     ax2.grid(alpha=0.22)
     ax2.tick_params(labelsize=10)
