@@ -7,7 +7,7 @@
 
 ## 零、章节定位与核心洞察
 
-**章节定位**：Part III 的收官章。Ch7 提供了 QR 分解、Householder 与 Givens 变换，Ch8 提供了谱半径判据、幂迭代式迭代与 Krylov 子空间；本章把二者结合起来计算特征值与特征向量，并给出 SVD、伪逆与低秩逼近。同时兑现 §2.3（特征值条件数）、§7.5（QR/Householder 供 Ch9 使用）与 §8.1（谱半径语言）三处前文伏笔。
+**章节定位**：Part III 的收官章。Ch7 提供了 QR 分解、Householder 与 Givens 变换，Ch8 提供了谱半径判据、幂迭代式迭代与 Krylov 子空间；本章把二者结合起来计算特征值与特征向量，并给出 SVD、伪逆与低秩逼近。同时兑现 §2.3（特征值条件数）、§7.5（QR/Householder 供 Ch9 使用）与 §8.3（谱半径语言）三处前文伏笔。
 
 **核心洞察**：**特征值问题的数值解法 = 用正交相似（对称）或相似变换（一般）把矩阵化到最简结构，再用迭代把特征值逐个分离出来**。对称矩阵有谱定理保证：特征值为实数、正交特征基、条件数为 1，因此 Jacobi 旋转、Householder 三对角化与位移 QR 都稳定且高效；一般矩阵先 Householder 化到 Hessenberg，再用位移 QR 迭代到 Schur 形；SVD 通过 $A^T A$ 与对称特征问题相连，但计算上采用双对角化避免条件数平方。
 
@@ -22,8 +22,8 @@
 | 特征值条件数 $1/abs(y^T x)$ | 本笔记 §2.3 `#note(title: "Conditioning of eigenvalues")`（L1139–L1143） | §9.1 正式定义并证明扰动界；兑现 L1142 承诺 |
 | QR 分解、Householder、Givens、MGS | 本笔记 §7.5（`def:qr-factorization`、`def:householder-reflector`、`def:givens-rotation`、`eq:mgs`、`thm:qr-existence`） | §9.3 用 Givens 旋转；§9.4 用 Householder；§9.5 用 QR；不重定义变换 |
 | 三对角矩阵与 Thomas | 本笔记 §7.3.2（`def:tridiagonal-system`、`def:thomas-algorithm`） | §9.4/§9.5 三对角存储与位移 QR 的成本 |
-| 定常迭代、谱半径判据、收敛率 | 本笔记 §8.1（`def:stationary-iteration`、`thm:stationary-iteration-convergence`、`prop:convergence-rate`） | §9.2 幂法视作定常迭代；收敛率用谱隙 |
-| Krylov 子空间、Arnoldi | 本笔记 §8.5（`def:krylov-subspace`、`def:arnoldi-process`） | §9.2 注记幂法生成 Krylov 子空间；Arnoldi 的 Ritz 值改进幂法 |
+| 定常迭代、谱半径判据、收敛率 | 本笔记 §8.2–8.3（`def:stationary-iteration`、`thm:stationary-iteration-convergence`、`prop:convergence-rate`） | §9.2 幂法视作定常迭代；收敛率用谱隙 |
+| Krylov 子空间、Arnoldi | 本笔记 §8.4（`def:krylov-subspace`、`def:arnoldi-process`） | §9.2 注记幂法生成 Krylov 子空间；Arnoldi 的 Ritz 值改进幂法 |
 | 正规方程条件数平方、QR 最小二乘 | 本笔记 §5.5 `prop:normal-equation-conditioning`、§7.5 `prop:qr-least-squares`、`cor:qr-condition-number` | §9.6 说明 SVD 计算避免形成 $A^T A$ |
 | 条件数几何（单位圆→椭圆） | 本笔记 §2.3 `fig:conditioning-geometry` | §9.6 引用，不重复画椭圆图 |
 
@@ -78,14 +78,14 @@
 
 | 内容 | 组件/标签 | 备注 |
 |---|---|---|
-| 幂法：$w^((k+1))=A v^((k))$，$v^((k+1))=w^((k+1))/||w^((k+1))||$；Rayleigh 商估计 $mu_k=(v^((k)))^T A v^((k))$ | `#definition` `<def:power-method>` + `eq:power-iteration`、`eq:rayleigh-estimate` | 回链 §8.1 定常迭代、§8.5 Krylov 子空间；每步一次矩阵-向量乘 |
+| 幂法：$w^((k+1))=A v^((k))$，$v^((k+1))=w^((k+1))/||w^((k+1))||$；Rayleigh 商估计 $mu_k=(v^((k)))^T A v^((k))$ | `#definition` `<def:power-method>` + `eq:power-iteration`、`eq:rayleigh-estimate` | 回链 §8.2 定常迭代、§8.4 Krylov 子空间；每步一次矩阵-向量乘 |
 | 幂法收敛定理：$abs(lambda_1) > abs(lambda_2) >= dots.c$ 且初值在 $x_1$ 方向分量非零，则 $v^((k)) -> plus.minus x_1/||x_1||$、$mu_k -> lambda_1$，收敛率 $abs(lambda_2 slash lambda_1)^k$ | `#theorem` `<thm:power-convergence>` | 证明：对角化 $A = X Lambda X^(-1)$，展开 $A^k v^((0))$；谱隙 $abs(lambda_1)-abs(lambda_2)$ 控制速度 |
 | 算例：幂法求 $mat(4,1;1,3)$ 的主特征值 | `#example` `<ex:power-method>` | 特征值 $(7 plus.minus sqrt(5)) slash 2 approx 4.618, 2.382$，比率 $approx 0.516$ |
 | 反幂法：对 $A^(-1)$ 用幂法，或解 $(A - sigma I) w^((k+1)) = v^((k))$；原点平移 $sigma$ 使目标特征值离 $sigma$ 最近 | `#definition` `<def:inverse-power-method>` + `eq:inverse-iteration` | 每步用 §7.3 LU 分解求解；$sigma=0$ 求最小模特征值；$sigma$ 接近 $lambda_j$ 时快速收敛到该特征向量 |
 | 反幂法收敛定理：若 $abs(lambda_j - sigma) < abs(lambda_i - sigma)$（$i != j$），则收敛到 $lambda_j$ 的特征向量，率 $max_(i != j) abs(lambda_j - sigma)/abs(lambda_i - sigma)$ | `#theorem` `<thm:inverse-power-convergence>` | 证明：对 $B = (A - sigma I)^(-1)$ 应用 `thm:power-convergence` |
 | 算例：反幂法求 $mat(4,1;1,3)$ 的较小特征值 | `#example` `<ex:inverse-power>` | 取 $sigma=2.4$ 靠近 $2.382$ |
 | 位移选择、Rayleigh 商迭代（$sigma_k=mu_k$，对称时三次收敛）与谱隙 | `#note(title: "Choosing the shift")` | 回链 §9.1 Rayleigh 商；不展开完整证明 |
-| 与 Krylov 子空间的关系：幂法生成 $K_k(A, v^((0)))$，Arnoldi/Lanczos 的 Ritz 值加速 | `#note(title: "Power iteration and Krylov subspaces")` | 回链 §8.5 `def:krylov-subspace`、`def:arnoldi-process` |
+| 与 Krylov 子空间的关系：幂法生成 $K_k(A, v^((0)))$，Arnoldi/Lanczos 的 Ritz 值加速 | `#note(title: "Power iteration and Krylov subspaces")` | 回链 §8.4 `def:krylov-subspace`、`def:arnoldi-process` |
 
 ### §9.3 Jacobi Method for Symmetric Matrices // 对称矩阵的 Jacobi 旋转法
 
@@ -156,9 +156,9 @@ Algèbre Linéaire thm:symmetric-diagonalization ──► §9.1 Rayleigh 商 / 
         ──► §9.4 thm:tridiagonal-reduction / §9.5 三对角位移 QR
 本笔记 §7.5 def:qr-factorization + thm:qr-existence + def:householder-reflector + def:givens-rotation + eq:mgs
         ──► §9.3 Jacobi 旋转 / §9.4 Householder 化约 / §9.5 QR 算法 / §9.6 双对角化
-本笔记 §8.1 thm:stationary-iteration-convergence + prop:convergence-rate
+本笔记 §8.3 thm:stationary-iteration-convergence + prop:convergence-rate
         ──► §9.2 幂法作为定常迭代的收敛分析
-本笔记 §8.5 def:krylov-subspace + def:arnoldi-process
+本笔记 §8.4 def:krylov-subspace + def:arnoldi-process
         ──► §9.2 注记（幂法生成 Krylov 子空间、Ritz 值）
 本笔记 §5.5 prop:normal-equation-conditioning + §7.5 prop:qr-least-squares
         ──► §9.6 避免 A^T A 的条件数平方 / 伪逆最小二乘
@@ -213,7 +213,7 @@ Part IV Ch10–Ch12：线性代数基础设施（Hessenberg/QR/SVD 思想）为 
 | 兑现 | §2.3 L1142 | 对称特征值算法比非对称稳定；条件数 $1/abs(y^T x)$ | §9.1 `def:eigenvalue-condition-number`、`thm:eigenvalue-perturbation`、`cor:eigenvalue-conditioning` |
 | 兑现 | §7.5 L3136–L3154 | Householder 变换用于 Ch9 三对角化/Hessenberg 化 | §9.4 `thm:hessenberg-reduction`、`thm:tridiagonal-reduction` |
 | 兑现 | §7.5 L3107–L3120 | QR 分解为 Ch9 QR 算法提供工具 | §9.5 `def:qr-iteration` |
-| 兑现 | §8.1 L3322–L3324 / §8.5 L3907–L3911 | 谱半径判据、Arnoldi 为特征值方法提供语言 | §9.2 幂法收敛率、§9.5 QR 迭代 |
+| 兑现 | §8.3 L3322–L3324 / §8.4 L3907–L3911 | 谱半径判据、Arnoldi 为特征值方法提供语言 | §9.2 幂法收敛率、§9.5 QR 迭代 |
 | 兑现 | §5.5 L2547–L2557 | 正规方程条件数平方；QR 稳定 | §9.6 `note Golub–Kahan` 避免 $A^T A$ |
 | 埋下 | §9.6 `def:pseudoinverse` | 最小二乘/低秩逼近/数据压缩 | 其他笔记（Optimisation Convexe 等）可引用 |
 | 保留 | *Algèbre Linéaire* `thm:gerschgorin-1/2`、`thm:symmetric-diagonalization` | 已有证明 | 本章只复述/引用，不重证 |
