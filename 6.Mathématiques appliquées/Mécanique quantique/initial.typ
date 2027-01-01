@@ -126,10 +126,12 @@
 // --- Chapter 2: Matter Waves and the Uncertainty Principle (物质波与不确定关系) ---
 
 //   Section 2.1: De Broglie Matter Waves (德布罗意物质波)
+//     - === The de Broglie Hypothesis (德布罗意假设)
 //     - de Broglie 关系 λ = h/p、ν = E/h 及其相对论形式
-//     - 电子衍射实验（Davisson–Germer）与双缝干涉
+//     - 电子衍射实验（Davisson–Germer、Thomson）与双缝干涉
 //     - 实物粒子的波粒二象性、互补原理
 //     - Bohr 量子化条件的物质波解释（驻波条件）
+//     - === The Born Interpretation (波恩解释)：概率波、|ψ|² 为概率密度、单值有限连续归一
 //   Section 2.2: Wave Packets and Dispersion (波包与色散)
 //     - 波包构造：平面波的叠加、Fourier 频谱（引用 Analyse Harmonique）
 //     - 相速度与群速度、de Broglie 波的色散关系
@@ -1154,6 +1156,8 @@ The formal status of the wave function is postponed to *Postulates of Quantum Me
 
 == De Broglie Matter Waves // 德布罗意物质波
 
+=== The de Broglie Hypothesis // 德布罗意假设
+
 In *Wave-Particle Duality of Light* the photon was given a momentum $p = h / lambda$ (@eq:photon-momentum), and Compton scattering confirmed that this momentum is exchanged like that of a particle.
 The wave picture of light had become unavoidable through interference and diffraction, and the particle picture through the photoelectric effect and Compton scattering.
 Neither picture can be removed, and neither can be made to contain the other within classical physics.
@@ -1233,7 +1237,7 @@ A beam of particles had produced a diffraction pattern, with the crystal playing
   Here $theta$ is the angle between the incident beam and the detector, as in the experiment, and the relevant grating is the row structure of the surface.
 ] <ex:davisson-germer>
 
-Later experiments sent higher-energy electrons through thin metal foils and produced concentric rings identical to X-ray powder patterns.
+Thomson's electron-diffraction experiment sent higher-energy electrons through thin metal foils and produced concentric rings identical to X-ray powder patterns.
 The same diffraction has since been observed with neutrons, with atoms, and with molecules large enough to carry thousands of atoms, so the wave face is a universal property of matter rather than a peculiarity of the electron.
 For a body of mass $1 "g"$ moving at $1 "m/s"$ the de Broglie wavelength is $6.6 times 10^(-31) "m"$, which is why matter waves are invisible at everyday scales.
 
@@ -1279,8 +1283,43 @@ The hydrogen spectrum itself is recovered from first principles in *The Hydrogen
 
 #note(title: "What the hypothesis does not supply")[
   The de Broglie relations fix the wavelength of a free particle but provide no equation that determines how a matter wave propagates in a potential; that equation is established in *The Schrödinger Equation and Stationary States*.
-  They assign a complex amplitude to the wave but do not say what the amplitude means, nor why a wave spread over two slits should deposit electrons at particular points of a screen; the interpretation is given by the postulates of *Postulates of Quantum Mechanics*, after the linear-algebraic language of *The Mathematical Language of Quantum Mechanics*.
   They also give no rule for superposing waves of different momenta, which is precisely what a localised particle requires; that is the problem taken up in *Wave Packets and Dispersion*.
+  They assign a complex amplitude to the wave but do not say what the amplitude means; that question is taken up next, and its formal answer is the state postulate of *Postulates of Quantum Mechanics*.
+]
+
+=== The Born Interpretation // 波恩解释
+
+The de Broglie relation fixes a wavelength, but a wave needs an interpretation: what is oscillating, and what does the amplitude measure?
+Born's answer is statistical.
+Let $psi(bold(r), t)$ be the complex amplitude that describes the state of the particle at time $t$.
+Its squared modulus is a probability density,
+
+#eq[$
+  rho(bold(r), t) = abs(psi(bold(r), t))^2, quad dif P = rho(bold(r), t) dif^3 r,
+$] <eq:born-probability>
+
+so that $dif P$ is the probability of detecting the particle, at time $t$, in the volume element $dif^3 r$ around the point $bold(r)$.
+Matter waves are therefore *probability waves*: the particle is not smeared out over space, and each detection registers one particle at one place, but the distribution of the arrival points over many identical repetitions is given by $rho$.
+
+Since the particle must be found somewhere, an admissible amplitude can be normalised,
+
+#eq[$
+  integral abs(psi(bold(r), t))^2 dif^3 r = 1.
+$] <eq:born-normalisation>
+
+The amplitude must moreover be single-valued, finite and continuous wherever the potential is finite, and its squared modulus must be integrable; these requirements are gathered and examined in *The State Postulate*.
+
+The Born reading also turns the interference of the de Broglie wave into a statement about amplitudes rather than particles.
+With two open slits the amplitude at a point of the screen is the sum $psi_1 + psi_2$ of the amplitudes from each slit, so
+$
+  abs(psi_1 + psi_2)^2 = abs(psi_1)^2 + abs(psi_2)^2 + 2 Re(overline(psi_1) psi_2),
+$
+and the cross term is the fringe pattern; closing one slit leaves only $abs(psi_j)^2$ and the arrival points fall into a single-slit band.
+When a detector resolves the path, the cross term drops out of the measured distribution, which is the complementarity described above.
+
+#note(title: "Status of the Born rule")[
+  Here the rule is written for the position of a single particle in three-dimensional space, with $rho = abs(psi)^2$ the probability density.
+  The general statement for an arbitrary observable is the Born rule of *Measurement and Probability* in *Postulates of Quantum Mechanics*, and the state it refers to is fixed by *The State Postulate*.
 ]
 
 The next section asks what a localised matter wave looks like when many plane waves of different $k$ are superposed.
@@ -1296,7 +1335,7 @@ The superposition of many plane waves is called a wave packet.
   #eq[$
     psi(x, t) = 1 / (2 pi) integral_(-oo)^(oo) A(k) e^("i"(k x - omega(k) t)) dif k,
   $] <eq:wave-packet>
-  where $A(k)$ is the spectral amplitude and $omega(k)$ is fixed by the de Broglie relations of *De Broglie Matter Waves*.
+  where $A(k)$ is the spectral amplitude and $omega(k)$ is fixed by the de Broglie relations of *The de Broglie Hypothesis*.
 ] <def:wave-packet>
 
 The profile of @eq:wave-packet is the inverse Fourier transform of the harmonic analysis notebook, with the factor $1 / (2 pi)$ on the inverse transform and the direct transform of the initial profile giving the spectral amplitude,
@@ -1313,7 +1352,7 @@ Every component $e^("i"(k x - omega(k) t))$ is a plane wave with a definite wave
 The packet as a whole is carried by the group velocity $v_(g)(k) = (dif omega)/(dif k)$; the definitions of the two velocities in a dispersive medium are those of *Dispersion and Group Velocity* in the optics notebook.
 What distinguishes matter waves is the form of the dispersion relation $omega(k)$, which is nonlinear even for a free particle.
 
-For a free nonrelativistic particle the rest term of *De Broglie Matter Waves* is dropped and the dispersion relation is
+For a free nonrelativistic particle the rest term of *The de Broglie Hypothesis* is dropped and the dispersion relation is
 #eq[$
   omega(k) = (planck k^2)/(2 m).
 $] <eq:matter-dispersion>
@@ -1508,7 +1547,7 @@ The uncertainty relation, the spreading of wave packets and the standing-wave re
 #caution(title: "Why the orbit is abandoned")[
   - *The packet does not stay localised.* A wave packet of width $sigma_0$ spreads on the time scale $tau approx m sigma_0^2 / planck$; for an electron confined to atomic dimensions this is of order $10^(-16) "s"$, so no persistent trajectory exists.
   - *Position and momentum cannot both be sharp.* The inequality above forbids a joint distribution narrow in both variables, so a state cannot be labelled by a point $(x(t), p(t))$ of phase space.
-  - *Stationary states are standing waves.* The quantisation conditions of Bohr's model are replaced by boundary conditions on a wave, as seen in *De Broglie Matter Waves* and carried out in *The Schrödinger Equation and Stationary States*.
+  - *Stationary states are standing waves.* The quantisation conditions of Bohr's model are replaced by boundary conditions on a wave, as seen in *The de Broglie Hypothesis* and carried out in *The Schrödinger Equation and Stationary States*.
 ]
 
 What replaces the orbit is a complex wave function whose superpositions interfere and whose squared modulus gives the probability of a detection.
@@ -2451,7 +2490,7 @@ When the two components belong to orthogonal eigenspaces of the observable being
   $
     abs(psi(x))^2 = 1/2 abs(psi_1(x))^2 + 1/2 abs(psi_2(x))^2 + Re(overline(psi_1(x)) psi_2(x)),
   $
-  whose last term produces the fringes of *De Broglie Matter Waves* and of *Young's Double Slit* in the optics notebook.
+  whose last term produces the fringes of *The de Broglie Hypothesis* and of *Young's Double Slit* in the optics notebook.
   If the path is recorded by orthogonal detector states $|d_1⟩$ and $|d_2⟩$, the cross term vanishes after tracing over the detector and the pattern reduces to the sum of the two single-slit profiles; this is the which-path loss of interference of *Complementarity*.
 ] <ex:double-slit-superposition>
 
@@ -2575,7 +2614,7 @@ Throughout, the potential is real and the state is a function of one coordinate 
 
 == The Time-Independent Schrödinger Equation // 定态薛定谔方程
 
-The plane wave of *De Broglie Matter Waves* already contains the time dependence of a free particle; using it as a guide shows where the spatial eigenvalue equation comes from.
+The plane wave of *The de Broglie Hypothesis* already contains the time dependence of a free particle; using it as a guide shows where the spatial eigenvalue equation comes from.
 
 For a free particle the plane wave $psi(x, t) = A e^("i"(k x - omega t))$ with the dispersion relation @eq:matter-dispersion satisfies
 #eq[$
