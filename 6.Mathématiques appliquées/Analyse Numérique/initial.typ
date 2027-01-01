@@ -348,26 +348,26 @@
 // --- Chapter 11: Numerical Methods for ODEs: One-Step and Multistep (常微分方程数值解：单步法与多步法) ---
 
 //   Section 11.1: One-Step Methods: Euler and Taylor Families (单步法：Euler 族与 Taylor 法)
-//     - 显式/隐式/梯形/改进 Euler 方法
+//     - 显式/隐式/梯形/改进 Euler 方法；梯形隐式迭代及收敛条件 hL/2 < 1
 //     - 局部截断误差与精度阶
 //     - Taylor 方法及其阶
 //   Section 11.2: Runge–Kutta Methods (Runge–Kutta 方法)
-//     - RK 族构造原理、Butcher 表与经典 RK4
-//     - 嵌入式方法（RKF45）与步长控制导论
+//     - RK 族构造原理、二级二阶公式族、Butcher 表与经典 RK4
+//     - 显式 RK 最大阶数表、嵌入式方法（RKF45）与步长控制导论
 //   Section 11.3: Multistep Methods (多步法)
-//     - Adams–Bashforth/Adams–Moulton 公式
+//     - Adams–Bashforth/Adams–Moulton 公式与四阶显式公式
 //     - 预测-校正格式与起步值
 //   Section 11.4: Systems of ODEs and Higher-Order Equations (方程组与高阶方程)
 //     - 高阶方程化为一阶方程组、向量形式的格式
-//     - 刚性现象的出现（动机，详见 Ch 12）
+//     - 隐式系统的 Newton 求解
 //   Section 11.5: Consistency and Convergence (相容性与收敛性)
-//     - 相容性、零稳定性与 Dahlquist 等价定理（相容 + 零稳定 ⟺ 收敛）
-//     - 收敛阶与整体误差的阶条件
+//     - 相容性、零稳定性、初值稳定性与 Dahlquist 等价定理
+//     - 单步法/RK4 收敛估计与整体误差的阶条件
 
 // --- Chapter 12: Stability, Stiff Equations and Boundary Value Problems (稳定性、刚性方程与边值问题) ---
 
 //   Section 12.1: Absolute Stability and Stability Regions (绝对稳定性与稳定域)
-//     - 模型方程 y′ = λy、绝对稳定区域
+//     - 模型方程 y′ = λy、绝对稳定区域与实轴稳定区间
 //     - A-稳定、L-稳定与阶障碍（Dahlquist 第二障碍）
 //   Section 12.2: Stiff Equations and BDF Methods (刚性方程与 BDF 方法)
 //     - 刚性的本质与刚性比
@@ -6918,6 +6918,13 @@ The *improved Euler method* (also called Heun's method) makes the trapezoidal me
 $] <eq:improved-euler>
 The predictor supplies a right endpoint value, and the corrector is one application of the trapezoidal rule; the result is an explicit method of order two, as shown below.
 
+The trapezoidal equation can also be solved by fixed-point iteration:
+#eq[$
+  y_(n+1)^((m+1)) = y_n + (h)/(2)[f(t_n, y_n) + f(t_(n+1), y_(n+1)^((m)))].
+$] <eq:trapezoidal-fixed-point>
+If $f$ is Lipschitz in $y$ with constant $L$, the iteration map is a contraction when $h L slash 2 < 1$.
+The improved Euler method is one step of this iteration started from the explicit Euler prediction.
+
 The accuracy of a method is measured by the residual left when the exact solution is substituted into the formula.
 
 #definition(name: "Local Truncation Error and Order")[
@@ -7080,6 +7087,34 @@ For an explicit method the stages are computed in order, each using only the pre
   The four additional conditions in @eq:rk4-conditions come from the same comparison at order $h^4$.
 ]
 
+#proposition(name: "Two-Stage Runge–Kutta Methods of Order Two")[
+  Consider the two-stage explicit method
+  #eq[$
+    k_1 = f(t_n, y_n), quad k_2 = f(t_n + a_2 h, y_n + a_2 h k_1), quad
+    y_(n+1) = y_n + h(c_1 k_1 + c_2 k_2).
+  $] <eq:two-stage-rk>
+  It has order $2$ if and only if
+  #eq[$
+    c_1 + c_2 = 1, quad c_2 a_2 = 1/2.
+  $] <eq:two-stage-rk-conditions>
+  Two standard choices are:
+  - $c_2 = 1/2$, $a_2 = 1$, $c_1 = 1/2$, which gives the modified trapezoidal method, that is, the improved Euler method;
+  - $c_2 = 1$, $a_2 = 1/2$, $c_1 = 0$, which gives the modified midpoint method $y_(n+1) = y_n + h f(t_n + h/2, y_n + h/2 f(t_n, y_n))$.
+] <prop:two-stage-rk-family>
+
+#proof[
+  Expanding the second stage at $(t_n, y_n)$ gives
+  $
+    k_2 = f + a_2 h (partial_t f + f partial_y f) + O(h^2).
+  $
+  Hence
+  $
+    y_(n+1) = y_n + h(c_1 + c_2) f + h^2 c_2 a_2 (partial_t f + f partial_y f) + O(h^3).
+  $
+  The exact solution satisfies $y(t_n + h) = y_n + h f + (h^2 slash 2)(partial_t f + f partial_y f) + O(h^3)$.
+  Comparing the coefficients of $h f$ and $h^2(partial_t f + f partial_y f)$ gives exactly @eq:two-stage-rk-conditions.
+]
+
 #definition(name: "Classical Fourth-Order Runge–Kutta Method")[
   The *classical fourth-order Runge–Kutta method* (RK4) is the explicit four-stage method with stages
   #eq[$
@@ -7166,6 +7201,13 @@ The Butcher tableau of RK4 is
   Implicit Runge–Kutta methods are not subject to this barrier and can reach high order with few stages, at the cost of solving a system at every step.
 ]
 
+The maximal order of an explicit $s$-stage Runge–Kutta method is summarized as follows:
+
+#tex-table(
+  ([$s$], [$1$], [$2$], [$3$], [$4$], [$5$], [$6$], [$7$], [$8$], [$9$]),
+  ([Maximal order], [$1$], [$2$], [$3$], [$4$], [$4$], [$5$], [$6$], [$6$], [$7$]),
+)
+
 == Multistep Methods // 多步法
 
 A one-step method discards all previous approximations once $y_(n+1)$ is computed.
@@ -7224,6 +7266,17 @@ and those of the first four Adams–Moulton methods are
   ([$3$], [$9 slash 24$], [$19 slash 24$], [$-5 slash 24$], [$1 slash 24$], [ ]),
   ([$4$], [$251 slash 720$], [$646 slash 720$], [$-264 slash 720$], [$106 slash 720$], [$-19 slash 720$]),
 )
+
+The four-step formulas are the ones most often used in practice:
+#eq[$
+  y_(n+1) = y_n + (h)/(24)[55 f_n - 59 f_(n-1) + 37 f_(n-2) - 9 f_(n-3)]
+$] <eq:adams-bashforth-four>
+and
+#eq[$
+  y_(n+1) = y_n + (h)/(24)[9 f_(n+1) + 19 f_n - 5 f_(n-1) + f_(n-2)],
+$] <eq:adams-moulton-four>
+where $f_j = f(t_j, y_j)$.
+The AB4–AM4 predictor–corrector uses @eq:adams-bashforth-four to predict $y_(n+1)^((0))$, evaluates $f_(n+1)^((0))$, and applies @eq:adams-moulton-four once to correct it.
 
 The $k = 1$ Adams–Bashforth method is explicit Euler, and the $k = 1$ Adams–Moulton method is the trapezoidal method.
 
@@ -7354,20 +7407,6 @@ This is the equivalence theorem of *Équation Différentielle Ordinaire*, writte
   This is where the root-finding methods of the previous chapter enter the numerical solution of differential equations.
 ]
 
-#note(title: "Stiffness: a first look")[
-  Consider the linear test equation $y' = lambda y$ with $lambda < 0$.
-  Explicit Euler gives $y_(n+1) = (1 + h lambda) y_n$.
-  If $abs(1 + h lambda) > 1$, the numerical solution grows in magnitude while the exact solution decays: the step size is restricted by stability rather than by accuracy.
-  For $lambda = -100$ the condition is $h < 0.02$.
-  The restriction persists for non-autonomous equations with a smooth solution: for
-  $
-    y' = -100(y - cos t) - sin t, quad y(0) = 1,
-  $
-  the exact solution is $y(t) = cos t$, yet explicit Euler with $h = 0.021$ gives an error $1.7 times 10^(-2)$ at $t = 1$ while $h = 0.02$ gives $4.6 times 10^(-5)$.
-  Such problems are called *stiff*; implicit methods remove the stability restriction at the price of solving an equation at every step.
-  The systematic theory — absolute stability, stability regions, A-stability and the backward differentiation formulas — belongs to the next chapter.
-]
-
 == Consistency and Convergence // 相容性与收敛性
 
 The examples of the previous sections suggest that the global error decreases like $h^p$ when the method has order $p$.
@@ -7380,6 +7419,7 @@ This section states and proves when that happens, and shows that consistency alo
     max_(0 <= n <= N) ||y_n - y(t_n)|| -> 0 quad "as" h -> 0,
   $
   and it has *order* $p$ if the maximum is $O(h^p)$.
+  For a $k$-step method the starting values $y_0, dots.c, y_(k-1)$ are part of the numerical solution; convergence also requires $max_(0 <= n < k) ||y_n - y(t_n)|| -> 0$ as $h -> 0$.
 ] <def:ode-convergence>
 
 #definition(name: "Truncation Error of a Linear Multistep Method")[
@@ -7424,7 +7464,16 @@ For $k = 1$ this is exactly @eq:local-truncation-error with $Phi = beta_0 f(t_n,
 ] <def:zero-stability>
 
 The name refers to the test equation $y' = 0$, for which the method reduces to the homogeneous recurrence $sum_j alpha_j y_(n+j) = 0$; its solutions are combinations of $n^m xi^n$ and remain bounded precisely under the root condition.
-Zero-stability is equivalent to the requirement that perturbations of the starting values produce perturbations of the numerical solution that stay bounded as $h -> 0$.
+
+#definition(name: "Stability with Respect to Initial Values")[
+  A numerical method is *stable with respect to perturbations of the initial values* if for every $T > t_0$ there is a constant $C$ independent of $h$ such that two numerical solutions on $[t_0, T]$ whose initial data (the first $k$ values for a $k$-step method) differ by at most $delta$ satisfy
+  $
+    max_n ||u_n - v_n|| <= C delta
+  $
+  for all sufficiently small $h$.
+] <def:initial-value-stability>
+
+For a linear multistep method, zero-stability is equivalent to stability with respect to initial values; this is the stability half of #link(<thm:dahlquist-equivalence>)[*Dahlquist Equivalence Theorem*].
 
 #theorem(name: "Convergence of One-Step Methods")[
   Let $Phi(t, y, h)$ be continuous and Lipschitz in $y$ with constant $L$, and consider the explicit one-step method $y_(n+1) = y_n + h Phi(t_n, y_n, h)$.
@@ -7454,6 +7503,12 @@ Zero-stability is equivalent to the requirement that perturbations of the starti
   using $1 + x <= e^x$ for $x = h L$.
   If the method has order $p$, then $tau = O(h^p)$ and the right side is $O(h^p)$.
 ]
+
+#example(name: "Convergence of the classical Runge–Kutta method")[
+  Let $f$ be Lipschitz in $y$ with constant $L$ and sufficiently smooth.
+  Each stage of #link(<def:classical-rk4>)[*Classical Fourth-Order Runge–Kutta Method*] is a composition of Lipschitz maps, so the RK4 increment function $Phi$ is Lipschitz in $y$ with a constant $L_Phi = L(1 + O(h L))$, uniformly bounded for small $h$.
+  Its local truncation error is $O(h^4)$ by #link(<thm:rk4-order>)[*Order of the Classical Runge–Kutta Method*], so the one-step convergence theorem applies with $p = 4$ and gives global error $O(h^4)$.
+] <ex:rk4-convergence>
 
 For an implicit method the equation for $y_(n+1)$ can be solved uniquely when $h L$ is small, and the same argument with $L$ replaced by $2 L$ gives the same conclusion.
 
@@ -7557,14 +7612,16 @@ At a fixed positive $h$, the error of a convergent method may still grow from st
 For the methods of *One-Step Methods: Euler and Taylor Families* and *Runge–Kutta Methods* the stability functions are:
 
 #tex-table(
-  ([Method], [$R(z)$], [Stability region]),
-  ([Explicit Euler], [$1 + z$], [$abs(1 + z) <= 1$]),
-  ([Implicit Euler], [$1/(1 - z)$], [$abs(1 - z) >= 1$]),
-  ([Trapezoidal], [$(1 + z/2)/(1 - z/2)$], [$Re z <= 0$]),
-  ([RK4], [$1 + z + z^2/2 + z^3/6 + z^4/24$], [$abs(R(z)) <= 1$]),
+  ([Method], [$R(z)$], [Stability region], [Real interval]),
+  ([Explicit Euler], [$1 + z$], [$abs(1 + z) <= 1$], [$[-2, 0]$]),
+  ([Implicit Euler], [$1/(1 - z)$], [$abs(1 - z) >= 1$], [$(-oo, 0]$]),
+  ([Improved Euler], [$1 + z + z^2/2$], [$abs(R(z)) <= 1$], [$[-2, 0]$]),
+  ([Trapezoidal], [$(1 + z/2)/(1 - z/2)$], [$Re z <= 0$], [$(-oo, 0]$]),
+  ([RK4], [$1 + z + z^2/2 + z^3/6 + z^4/24$], [$abs(R(z)) <= 1$], [$approx [-2.78, 0]$]),
 )
 
 The RK4 stability function is the fourth-degree truncation of $e^z$; for an explicit $s$-stage Runge–Kutta method, $R$ is a polynomial of degree at most $s$.
+The last column gives the real absolute stability intervals; the intervals of the explicit methods are bounded, while implicit Euler and the trapezoidal method are stable on the whole negative real axis.
 
 #definition(name: "Absolute Stability")[
   A one-step method is *absolutely stable* for a given $z = h lambda$ if $abs(R(z)) <= 1$.
