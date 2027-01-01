@@ -116,9 +116,9 @@
 //     - === Wave-Particle Duality of Light (光的波粒二象性)：光子静质量、质量、动量
 //     - === Compton Scattering (康普顿散射)：Compton 偏移公式与推导（引用 Optique §14.2–14.3）
 //   Section 1.3: Atomic Spectra and Bohr's Model (原子光谱与玻尔氢原子理论)
-//     - 氢原子光谱系（Lyman、Balmer、Paschen）与 Rydberg 公式、组合原理
-//     - Rutherford 核式模型与经典电动力学的稳定性困难
-//     - Bohr 三条假设：定态假设、频率条件、角动量量子化
+//     - === The Hydrogen Spectrum (氢光谱规律)：波数、Rydberg 公式、Lyman/Balmer/Paschen/Brackett/Pfund 系
+//     - === The Rutherford Model (卢瑟福模型)：核式模型与经典电动力学的两个困难
+//     - === Bohr's Postulates (玻尔假设)：定态、跃迁频率条件、角动量量子化
 //     - 轨道半径、能级公式、电离能与 Rydberg 常数的导出
 //     - Franck–Hertz 实验：能级分立的直接验证
 //     - 对应原理（大 n 极限）与旧量子论的局限（为何需要波动方程）
@@ -986,36 +986,54 @@ Together the photoelectric effect, the light-quantum hypothesis and Compton scat
 
 == Atomic Spectra and Bohr's Model // 原子光谱与玻尔氢原子理论
 
+=== The Hydrogen Spectrum // 氢光谱规律
+
 A discharge tube filled with hydrogen emits a small number of sharp lines rather than a continuous spectrum.
+Discrete spectra are quoted in *wavenumbers* $tilde(nu) = 1/lambda$, the number of wavelengths per unit length, measured in $"m"^(-1)$.
+
 Balmer reduced the four visible lines to a formula in 1885, and Rydberg generalised it to the whole spectrum.
 
 #eq[$
-  1/lambda = R_"H" (1/n_1^2 - 1/n_2^2), quad n_2 > n_1 = 1, 2, 3, dots
+  tilde(nu) = 1/lambda = R_"H" (1/m^2 - 1/n^2), quad m = 1, 2, 3, dots, quad n > m.
 $] <eq:rydberg>
 
 The same constant $R_"H" = 1.097 times 10^7 "m"^(-1)$ fits every series, which is the striking part of the formula.
+The index $m$ names the series: $m = 1, 2, 3, 4, 5$ are the Lyman, Balmer, Paschen, Brackett and Pfund series.
 
 #tex-table(
-  ([Series], [Lower level $n_1$], [Spectral region], [First line]),
+  ([Series], [Lower level $m$], [Spectral region], [First line]),
   ([Lyman], [$1$], [ultraviolet], [$121.6 "nm"$]),
   ([Balmer], [$2$], [visible], [$656.3 "nm"$]),
   ([Paschen], [$3$], [infrared], [$1875 "nm"$]),
+  ([Brackett], [$4$], [infrared], [$4052 "nm"$]),
+  ([Pfund], [$5$], [infrared], [$7460 "nm"$]),
 )
 
+=== The Rutherford Model // 卢瑟福模型
+
 Nothing in classical physics explains either the discreteness of the lines or the numerical value of $R_"H"$.
-The nuclear model of the atom, which had just been established by Rutherford's scattering experiments, made the difficulty sharper rather than smaller.
+The nuclear model of the atom, established by Rutherford's scattering experiments, made the difficulty sharper rather than smaller.
+In Rutherford's model the positive charge and nearly all the mass of the atom sit in an extremely small nucleus at the centre, while the electrons move in the large space around it; alpha particles fired at a thin foil are deflected through large angles by this nucleus, whereas most pass almost straight through.
 
 #caution(title: "Two failures of the nuclear model")[
   - *Stability.* An electron in a circular orbit is accelerating, so by Larmor's formula it radiates and spirals into the nucleus within about $10^(-11) "s"$; atoms do not collapse.
   - *Spectrum.* Radiation from a shrinking orbit would be continuous and its frequency would sweep upward as the orbit contracts, whereas the observed lines are sharp and fixed.
 ]
 
+=== Bohr's Postulates // 玻尔假设
+
 Bohr's response was to keep the orbit but to forbid radiation on it, and to allow radiation only in the passage between two orbits.
 
 #postulate(name: "Bohr's Postulates")[
-  1. *Stationary states.* An electron can move in certain circular orbits without radiating, each carrying a definite energy $E_n$.
-  2. *Frequency condition.* Radiation is emitted or absorbed only in a transition between two stationary states, with $h nu = E_(n_2) - E_(n_1)$.
-  3. *Quantisation of angular momentum.* The allowed orbits satisfy $m_e v r = n planck$, with $n = 1, 2, 3, dots$.
+  1. *Stationary states.* An electron moves in certain circular orbits without radiating, each carrying a definite energy $E_n$.
+  2. *Transition condition.* The atom changes from a state of energy $E_n$ to a state of energy $E_m$ by emitting or absorbing a photon of definite frequency,
+     $
+       h nu = abs(E_n - E_m).
+     $
+  3. *Quantisation of angular momentum.* The angular momentum $L = m_e v r$ takes only the discrete values
+     $
+       L = m_e v r = n planck, quad n = 1, 2, 3, dots.
+     $
 ]
 
 The postulates are inconsistent with classical electrodynamics by construction: the first denies the radiation that the third makes inevitable for an accelerating charge, and the second restores radiation only at the instants of transition.
@@ -1025,15 +1043,15 @@ For a circular orbit the Coulomb force supplies the centripetal acceleration, $e
 Eliminating $v$ with the third postulate turns the allowed radii into a discrete set.
 
 #eq[$
-  r_n = n^2 a_0, quad a_0 = (4 pi epsilon_0 planck^2)/(m_e e^2) = 5.29 times 10^(-11) "m".
+  r_n = n^2 a_0, quad a_0 = (epsilon_0 h^2)/(pi m_e e^2) = (4 pi epsilon_0 planck^2)/(m_e e^2) = 5.29 times 10^(-11) "m".
 $] <eq:bohr-radius>
 
-The length $a_0$ is the Bohr radius, the radius of the smallest allowed orbit; the allowed orbits grow as $n^2$, so the atom is mostly empty space already at $n = 10$.
+The length $a_0$ is the Bohr radius, the radius of the smallest allowed orbit; writing $r_n = n^2 r_1$ with $r_1 = a_0$, the allowed orbits grow as $n^2$, so the atom is mostly empty space already at $n = 10$.
 
 #theorem(name: "Bohr Energy Levels")[
   The energy of the $n$-th stationary state of hydrogen is
   $
-    E_n = - (m_e e^4)/(8 epsilon_0^2 h^2) dot 1/n^2 = - (13.6 "eV")/n^2.
+    E_n = (E_1)/(n^2), quad E_1 = - (m_e e^4)/(8 epsilon_0^2 h^2) = -13.6 "eV".
   $
 ] <thm:bohr-energy>
 
@@ -1055,10 +1073,10 @@ The empirical formula now follows from the model, which is the test the model ha
 ] <thm:rydberg-constant>
 
 #proof(name: "of the Rydberg constant")[
-  The frequency condition gives $h c/lambda = E_(n_2) - E_(n_1)$.
+  The frequency condition gives $h c/lambda = E_n - E_m$.
   Inserting #link(<thm:bohr-energy>)[*Bohr Energy Levels*] and dividing by $h c$ yields
   $
-    1/lambda = (m_e e^4)/(8 epsilon_0^2 h^3 c)(1/n_1^2 - 1/n_2^2),
+    tilde(nu) = 1/lambda = (m_e e^4)/(8 epsilon_0^2 h^3 c)(1/m^2 - 1/n^2),
   $
   which is @eq:rydberg with the stated coefficient.
   Evaluating the coefficient from the constants gives $1.097 times 10^7 "m"^(-1)$, matching the spectroscopic value to four figures.
@@ -1123,7 +1141,7 @@ That step is taken in *Matter Waves and the Uncertainty Principle* and completed
 The previous chapter ended with a proposal rather than a theory.
 Radiation had been shown to have both a wave face and a particle face, and the old quantum theory had been shown to rest on assumptions imposed from outside mechanics.
 The end of *Compton Scattering* left the question open: if radiation has both faces, why should matter not have both as well?
-The end of *Atomic Spectra and Bohr's Model* left a second question: if the orbit is to be dropped, where does the quantisation condition come from?
+The end of *Bohr's Postulates* left a second question: if the orbit is to be dropped, where does the quantisation condition come from?
 
 This chapter answers both questions in the form in which they were first posed, and stops one step short of a formalism.
 De Broglie's hypothesis assigns a wavelength and a frequency to every free particle, and the standing-wave reading of Bohr's orbits turns a quantisation postulate into a boundary condition.
@@ -1249,7 +1267,7 @@ If the electron is a wave on a circle, the circumference must contain an integer
 
   *Step 2 — insert de Broglie.* With @eq:de-broglie in the form $lambda_n = (2 pi planck)/p_n$, the condition becomes $2 pi r_n = n (2 pi planck)/(p_n)$, hence $p_n r_n = n planck$.
 
-  *Step 3 — identify the momentum.* For the electron $p_n = m_e v_n$, so $m_e v_n r_n = n planck$, which is the third postulate of Bohr's model in *Atomic Spectra and Bohr's Model*.
+  *Step 3 — identify the momentum.* For the electron $p_n = m_e v_n$, so $m_e v_n r_n = n planck$, which is the third postulate of Bohr's model in *Bohr's Postulates*.
 ]
 
 The derivation is a consistency check rather than a proof of Bohr's model: it takes the circular orbit for granted and borrows the wave picture only to fix the quantum number.
