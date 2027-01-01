@@ -110,9 +110,11 @@
 //     - Rayleigh–Jeans 公式与紫外灾难（经典困难的定量表述）
 //     - Planck 能量子假设、Planck 公式及其两个经典极限（推导引用 Optique §14.1）
 //   Section 1.2: The Photoelectric Effect and Light Quanta (光电效应与光量子)
-//     - 光电效应的实验规律：截止电压、红限频率、瞬时性、光强无关性
+//     - === The Photoelectric Effect and the Light Quantum Hypothesis (光电效应与光量子假说)
+//     - 光电效应的实验规律：饱和光电流、截止电压、红限频率、瞬时性
 //     - Einstein 光量子假设与光电方程，逸出功与截止电压的测量
-//     - 光子的能量与动量，Compton 散射（结论与公式引用 Optique §14.2–14.3）
+//     - === Wave-Particle Duality of Light (光的波粒二象性)：光子静质量、质量、动量
+//     - === Compton Scattering (康普顿散射)：Compton 偏移公式与推导（引用 Optique §14.2–14.3）
 //   Section 1.3: Atomic Spectra and Bohr's Model (原子光谱与玻尔氢原子理论)
 //     - 氢原子光谱系（Lyman、Balmer、Paschen）与 Rydberg 公式、组合原理
 //     - Rutherford 核式模型与经典电动力学的稳定性困难
@@ -816,15 +818,17 @@ The next experiment showed that the quantum was not a bookkeeping trick.
 
 == The Photoelectric Effect and Light Quanta // 光电效应与光量子
 
-When ultraviolet light falls on a clean metal surface, electrons are emitted from it.
+=== The Photoelectric Effect and the Light Quantum Hypothesis // 光电效应与光量子假说
+
+When light falls on a clean metal surface, electrons are emitted from it; the emitted electrons are called *photoelectrons*.
 The effect was discovered by Hertz in 1887 and studied systematically by Lenard, and its regularities are simple enough to state in four lines.
 A photocell is operated with a variable retarding voltage $U$: the current saturates at large positive $U$, and vanishes at a stopping voltage $U_0$ that measures the maximum kinetic energy of the emitted electrons.
 
 #law(name: "The Photoelectric Effect: Empirical Laws")[
-  - For fixed frequency, the saturation current is proportional to the light intensity.
-  - The stopping voltage $U_0$ is independent of the intensity.
-  - $U_0$ depends linearly on the frequency $nu$, and vanishes below a threshold frequency $nu_0$ characteristic of the metal.
-  - Emission begins within $10^(-9) "s"$ of illumination, with no measurable delay even at very low intensity.
+  - *Saturation current.* At fixed frequency the photocurrent rises with the accelerating voltage and saturates at a value $I_"m"$ proportional to the light intensity, that is, to the number of photons arriving per unit time.
+  - *Stopping voltage.* The current vanishes at a stopping voltage $U_0$ that depends on the frequency, and $U_0$ is the same for all intensities.
+  - *Linear law.* $U_0$ grows linearly with $nu$ with a slope independent of the metal, and vanishes below a threshold frequency $nu_0$ characteristic of the metal.
+  - *Instantaneity.* Emission begins within $10^(-9) "s"$ of illumination, with no measurable delay even at very low intensity.
 ]
 
 All four statements contradict the wave picture of light, and they do so in different ways.
@@ -864,6 +868,14 @@ $] <eq:stopping-potential>
 @eq:stopping-potential makes a sharp prediction: for every metal the data lie on a straight line whose slope is $h / e$ and whose intercept is $-W / e$.
 The slope is independent of the material, which is what makes the effect a measurement of $h$ rather than a property of metals.
 
+Setting $U_0 = 0$ in @eq:stopping-potential defines the threshold frequency of the metal.
+
+#eq[$
+  nu_0 = W / h.
+$] <eq:threshold-frequency>
+
+Below $nu_0$ a single photon carries less energy than the work function, so no electron can escape however intense the beam; above it the stopping voltage grows with the universal slope $h / e$.
+
 #example(name: "Measuring Planck's constant")[
   For a potassium surface the work function is $W = 2.2 "eV"$.
   Illumination at $lambda_1 = 400 "nm"$ gives $h nu_1 = 3.10 "eV"$ and $U_0 = 0.90 "V"$, while $lambda_2 = 500 "nm"$ gives $h nu_2 = 2.48 "eV"$ and $U_0 = 0.28 "V"$.
@@ -871,20 +883,50 @@ The slope is independent of the material, which is what makes the effect a measu
   Hence $h = e Delta U_0 / Delta nu approx 1.602 times 10^(-19) times 0.62 / (1.50 times 10^(14)) approx 6.6 times 10^(-34) "J" dot "s"$, in agreement with Planck's value.
 ]
 
-A light quantum of energy $h nu$ also carries momentum, since $E = p c$ for a massless particle.
+=== Wave-Particle Duality of Light // 光的波粒二象性
+
+The photoelectric effect is a statement about individual quanta of the radiation field, and it is natural to ask what else a quantum carries.
+A photon travels at the speed of light, has no rest mass, and is characterised by its frequency $nu$ and its momentum $p$.
+
+#eq[$
+  m_0 = 0, quad E^2 = p^2 c^2 + m_0^2 c^4 => E = p c.
+$] <eq:photon-rest-mass>
+
+The vanishing rest mass is what forces $E = p c$, and with the Planck–Einstein relation $E = h nu$ it fixes the momentum of a photon of wavelength $lambda$.
 
 #eq[$
   p = (h nu)/c = h/lambda.
 $] <eq:photon-momentum>
 
+The energy of the photon also defines an equivalent mass,
+
+#eq[$
+  m = (E)/(c^2) = (h nu)/(c^2) = (h)/(lambda c).
+$] <eq:photon-mass>
+
+This $m$ is the relativistic (inertial) mass of the traditional formulation, not a rest mass: $m_0 = 0$, and a particle with zero rest mass has no rest frame.
+Modern usage quotes $E$ and $p$ instead, and the phrase "photon mass" always means $m_0$, which is zero.
+
+The two pairs of quantities are the same two relations read from opposite sides: $E = h nu$ and $p = h/lambda$ turn the wave data $(nu, lambda)$ into the particle data $(E, p)$, and conversely.
+
+#note(title: "Wave-particle duality")[
+  Interference and diffraction require the wave picture, in which light is a field with wavelength $lambda$ and frequency $nu$, while the photoelectric effect and Compton scattering require the quantum picture, in which light is a stream of photons with energy $h nu$ and momentum $h/lambda$.
+  No classical model carries both faces at once, and the resolution offered by quantum mechanics is not a compromise between them but a different kind of description, developed in *Matter Waves and the Uncertainty Principle*.
+]
+
+=== Compton Scattering // 康普顿散射
+
 Compton's experiment sends X-rays of wavelength $lambda$ on graphite and records the radiation scattered at angle $theta$.
-Besides the unshifted line at $lambda$ there is a second line at a longer wavelength $lambda'$, and the shift grows with the angle.
-The wave picture predicts no such shift, because a classical scatterer re-radiates at the frequency it is driven at; the photon picture predicts one from energy and momentum conservation alone.
+The spectrum of the scattered radiation contains two components: an unshifted line at the incident wavelength $lambda$, and a shifted line at a longer wavelength $lambda' > lambda$.
+The increase $Delta lambda = lambda' - lambda$ is the *Compton shift*, and the effect itself is the *Compton effect*.
+
+The photon picture reads the process as a perfectly elastic collision between the photon and an electron that is free and at rest: one photon strikes one electron, transfers part of its energy and momentum, and the electron recoils.
+Energy and momentum conservation then fix the outgoing wavelength, whereas the wave picture predicts no shift at all, because a classical scatterer re-radiates at the frequency it is driven at.
 
 #theorem(name: "Compton Shift")[
-  A photon of wavelength $lambda$ scattered through angle $theta$ by a free electron at rest emerges with wavelength
+  A photon of wavelength $lambda$ scattered through angle $theta$ by a free electron at rest emerges with a longer wavelength $lambda'$, and the shift is
   #eq[$
-    Delta lambda = lambda' - lambda = (h)/(m_e c)(1 - cos theta).
+    Delta lambda = lambda' - lambda = (h)/(m_e c)(1 - cos theta) = 2 lambda_"C" sin^2(theta/2).
   $] <eq:compton-shift>
 ] <thm:compton-shift>
 
@@ -909,13 +951,21 @@ The wave picture predicts no such shift, because a classical scatterer re-radiat
   $
 
   *Step 4 — convert to wavelengths.* Dividing by $nu nu'$ turns the right-hand side into $m_e c^2 (1/nu' - 1/nu) = m_e c (lambda' - lambda)$, hence $Delta lambda = (h(1 - cos theta))/(m_e c)$.
+  Using $1 - cos theta = 2 sin^2(theta/2)$ gives the half-angle form of @eq:compton-shift.
 ]
 
-Three features of the result are what made the experiment decisive, and each of them is a prediction that the wave picture cannot make.
+The scale of the shift is the Compton wavelength of the electron,
 
-- The shift depends on the scattering angle alone, not on the incident wavelength, the material, or the intensity.
+#eq[$
+  lambda_"C" = (h)/(m_e c) = 2.43 times 10^(-12) "m" = 2.43 "pm".
+$] <eq:compton-wavelength>
+
+Four features of the result are what made the experiment decisive, and each of them is a prediction that the wave picture cannot make.
+
+- The shift depends on the scattering angle alone, not on the incident wavelength or the intensity.
 - It rises monotonically from zero at $theta = 0$ to twice the Compton wavelength at $theta = 180 degree$, where the photon is backscattered and the electron recoils forward with the largest energy.
-- Its size is set by the Compton wavelength $lambda_"C" = h/(m_e c) = 2.43 times 10^(-12) "m"$, which is a few percent of the wavelength for X-rays and unobservable in the visible, so the effect had to wait for X-ray sources.
+- It does not depend on the scattering material, while the intensities of the two lines do: light atoms such as carbon, whose electrons are loosely bound, scatter preferentially into the shifted line, and heavy atoms with tightly bound electrons enhance the unshifted line.
+- The size of the shift is set by the Compton wavelength @eq:compton-wavelength, which is a few percent of the wavelength for X-rays and unobservable in the visible, so the effect had to wait for X-ray sources.
 
 #example(name: "Compton scattering of molybdenum $K alpha$ radiation")[
   The $K alpha$ line of molybdenum has $lambda = 71.1 "pm"$, corresponding to a photon energy of $17.4 "keV"$.
@@ -929,16 +979,11 @@ Three features of the result are what made the experiment decisive, and each of 
 ]
 
 #note(title: "Four-momentum shortcut")[
-  The same shift follows in three lines from four-momentum conservation, and that route is taken in *Compton Scattering* in the optics notebook, together with the experimental history.
+  The same shift follows in three lines from four-momentum conservation, and that route is taken in the optics notebook, together with the experimental history.
   The derivation above is kept here because the two conservation laws it uses are the ones this notebook will rely on from start to finish.
 ]
 
-#note(title: "Two faces of one object")[
-  Interference and diffraction require the wave picture, while the photoelectric effect and Compton scattering require the quantum picture.
-  No classical model carries both faces at once, and the resolution offered by quantum mechanics is not a compromise between them but a different kind of description, developed in *Matter Waves and the Uncertainty Principle*.
-]
-
-The question that the next chapter takes up is forced by this one: if radiation has both a wave and a particle face, why should matter not have both as well?
+Together the photoelectric effect, the light-quantum hypothesis and Compton scattering force the question that the next chapter takes up: if radiation has both a wave and a particle face, why should matter not have both as well?
 
 == Atomic Spectra and Bohr's Model // 原子光谱与玻尔氢原子理论
 
@@ -1078,7 +1123,7 @@ That step is taken in *Matter Waves and the Uncertainty Principle* and completed
 
 The previous chapter ended with a proposal rather than a theory.
 Radiation had been shown to have both a wave face and a particle face, and the old quantum theory had been shown to rest on assumptions imposed from outside mechanics.
-The last note of *The Photoelectric Effect and Light Quanta* left the question open: if radiation has both faces, why should matter not have both as well?
+The end of *Compton Scattering* left the question open: if radiation has both faces, why should matter not have both as well?
 The end of *Atomic Spectra and Bohr's Model* left a second question: if the orbit is to be dropped, where does the quantisation condition come from?
 
 This chapter answers both questions in the form in which they were first posed, and stops one step short of a formalism.
@@ -1092,7 +1137,7 @@ The formal status of the wave function is postponed to *Postulates of Quantum Me
 
 == De Broglie Matter Waves // 德布罗意物质波
 
-In *The Photoelectric Effect and Light Quanta* the photon was given a momentum $p = h / lambda$ (@eq:photon-momentum), and Compton scattering confirmed that this momentum is exchanged like that of a particle.
+In *Wave-Particle Duality of Light* the photon was given a momentum $p = h / lambda$ (@eq:photon-momentum), and Compton scattering confirmed that this momentum is exchanged like that of a particle.
 The wave picture of light had become unavoidable through interference and diffraction, and the particle picture through the photoelectric effect and Compton scattering.
 Neither picture can be removed, and neither can be made to contain the other within classical physics.
 
