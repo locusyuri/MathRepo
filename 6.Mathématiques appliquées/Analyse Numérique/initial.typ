@@ -104,8 +104,12 @@
 // --- Chapter 2: Norms, Conditioning and Stability (范数、条件数与稳定性) ---
 
 //   Section 2.1: Vector and Matrix Norms (向量与矩阵范数)
-//     - 向量 p-范数、矩阵诱导范数与 Frobenius 范数
-//     - 相容性、谱半径 ρ(A) 与不等式 ρ(A) ≤ ‖A‖
+//     Subsection 2.1.1: Norms and Inner Products (范数与内积)
+//       - 向量 p-范数、诱导（从属）范数与 Frobenius 范数
+//       - 加权内积；范数等价性（暂置，完成后迁往 Analyse Fonctionnelle）
+//     Subsection 2.1.2: Spectral Radius (谱半径)
+//       - 谱半径 ρ(A)、ρ(A) ≤ ‖A‖、对称矩阵 ‖A‖₂ = ρ(A)、Aᵏ → O ⇔ ρ(A) < 1
+//       - 对角占优、不可约矩阵与不可约非负矩阵谱半径引理
 //   Section 2.2: Forward and Backward Error (前向误差与后向误差)
 //     - 前向/后向误差的定义与联系
 //     - Wilkinson 后向误差分析思想
@@ -171,7 +175,7 @@
 //     - Chebyshev 多项式的性质与极值性质
 //     - 多项式次数压缩（economization）
 //   Section 5.3: Continuous Least-Squares Approximation (连续最小二乘逼近)
-//     - 最佳平方逼近、法方程与 Hilbert 矩阵的病态性（回指 §2.3）
+//     - 最佳平方逼近（加权内积记号见 §2.1）、法方程与 Hilbert 矩阵的病态性（回指 §2.3）
 //   Section 5.4: Orthogonal Polynomials (正交多项式)
 //     - Legendre/Chebyshev/Laguerre/Hermite 多项式系、三项递推
 //     - 正交多项式使法方程对角化；零点分布
@@ -240,6 +244,7 @@
 //     - 松弛因子 ω、最优松弛参数
 //   Section 8.4: Convergence Theorems (收敛定理)
 //     - 严格对角占优、不可约弱对角占优、对称正定条件
+//     - 对角占优、不可约定义与不可约非负矩阵引理见 §2.1
 //   Section 8.5: Krylov Subspace Methods (Krylov 子空间方法)
 //     - 共轭梯度法（CG）、GMRES 导论
 //     - 与正交化思想（§5.4、§7.5）的联系
@@ -838,65 +843,64 @@ Every result of this chapter is a quantitative version of this sentence.
 
 == Vector and Matrix Norms // 向量与矩阵范数
 
+=== Norms and Inner Products // 范数与内积
+
 An error bound for a scalar is a number; an error bound for a vector or a matrix must be a single number that summarizes many components.
-Such a summary is what a norm provides, and the axioms below are exactly the properties needed for the error bounds of the sequel to be provable by the triangle inequality.
+Such a summary is what a norm provides.
+The axioms are those of *Algèbre Linéaire*: a norm is non-negative, vanishes only at the zero vector, is absolutely homogeneous and satisfies the triangle inequality, while an inner product is symmetric, linear in its first argument and positive definite, with $||x|| = sqrt(⟨x, x⟩)$.
+The Cauchy–Schwarz inequality $abs(⟨x, y⟩) <= ||x|| ||y||$ is proved there and will be used freely below.
+The general theory of inner product and Hilbert spaces belongs to *Analyse Fonctionnelle*; the finite-dimensional theory is developed in *Algèbre Linéaire*.
 
-#definition(name: "Norm")[
-  A *norm* on a real vector space $V$ is a map $||dot|| : V -> bb(R)$ such that, for all $x, y in V$ and all $alpha in bb(R)$,
-  - $||x|| >= 0$, with $||x|| = 0$ only for $x = 0$;
-  - $||alpha x|| = abs(alpha) ||x||$;
-  - $||x + y|| <= ||x|| + ||y||$.
-] <def:norm>
+The most used norms on $bb(R)^n$ are the $p$-norms
+#eq[$
+  ||x||_p = (sum_(i=1)^n abs(x_i)^p)^(1 slash p), quad 1 <= p < oo,
+$] <eq:p-norm>
+together with the maximum norm $||x||_oo = max_(1 <= i <= n) abs(x_i)$, obtained as the limiting case $p -> oo$.
+That @eq:p-norm indeed defines a norm is Minkowski's inequality, which belongs to the theory of $L^p$ spaces and is proved there; only the triangle inequality is not immediate.
 
-The Euclidean norm is induced by an inner product, and the geometric language of orthogonal projection rests on the following notions.
+On functions for which the integrals converge, a positive weight $w$ on $(a, b)$ with all moments $integral_a^b w(x) x^k dif x$ finite defines the weighted inner product and square norm
+#eq[$
+  ⟨ f, g ⟩_w = integral_a^b w(x) f(x) g(x) dif x, quad ||f||_(2,w) = sqrt(⟨ f, f ⟩_w).
+$] <eq:weighted-inner-product>
+The unweighted case $w = 1$ is the default, and all constructions of *Continuous Least-Squares Approximation* use this inner product.
 
-#definition(name: "Inner Product Space")[
-  Let $V$ be a real vector space.
-  An *inner product* on $V$ is a map $⟨dot, dot⟩ : V times V -> bb(R)$ such that for all $x, y, z in V$ and $alpha in bb(R)$,
-  - $⟨x, y⟩ = ⟨y, x⟩$;
-  - $⟨alpha x + y, z⟩ = alpha ⟨x, z⟩ + ⟨y, z⟩$;
-  - $⟨x, x⟩ >= 0$, with equality only for $x = 0$.
-  A vector space equipped with an inner product is an *inner product space*, and $||x|| = sqrt(⟨x, x⟩)$ is its induced norm.
-] <def:inner-product-space>
+#definition(name: "Equivalent Norms")[
+  Two norms $||dot||_a$ and $||dot||_b$ on the same vector space $V$ are *equivalent* if there exist constants $c, C > 0$ such that
+  $
+    c ||x||_b <= ||x||_a <= C ||x||_b, quad x in V.
+  $
+] <def:equivalent-norms>
 
-#proposition(name: "Cauchy–Schwarz Inequality")[
-  In an inner product space, for all $x, y$,
-  #eq[$
-    abs(⟨x, y⟩) <= ||x|| ||y||,
-  $] <eq:cauchy-schwarz>
-  with equality if and only if $x$ and $y$ are linearly dependent.
-] <prop:cauchy-schwarz>
+#theorem(name: "Equivalence of Norms in Finite Dimension")[
+  All norms on a finite-dimensional real vector space are equivalent.
+  In particular, on $bb(R)^n$, for every norm $||dot||$ there are constants $c, C > 0$ such that
+  $
+    c ||x||_oo <= ||x|| <= C ||x||_oo, quad x in bb(R)^n.
+  $
+] <thm:finite-dimensional-norm-equivalence>
 
 #proof[
-  If $y = 0$ both sides vanish.
-  Otherwise, for every $t in bb(R)$,
+  Let $e_1, dots, e_n$ be a basis of $bb(R)^n$ and write $x = sum_(i=1)^n x_i e_i$.
+  By the triangle inequality and absolute homogeneity,
   $
-    0 <= ||x - t y||^2 = ||x||^2 - 2 t ⟨x, y⟩ + t^2 ||y||^2.
+    ||x|| <= sum_(i=1)^n abs(x_i) ||e_i|| <= C ||x||_oo, quad C = sum_(i=1)^n ||e_i||.
   $
-  Taking $t = (⟨x, y⟩)/(||y||^2)$ gives $0 <= ||x||^2 - abs(⟨x, y⟩)^2 slash ||y||^2$, which is @eq:cauchy-schwarz.
-  Equality forces $x - t y = 0$, hence linear dependence.
+  Hence the norm is continuous with respect to $||dot||_oo$.
+  On the compact unit sphere $S = {x in bb(R)^n : ||x||_oo = 1}$ it attains a positive minimum $c$, and scaling gives $||x|| >= c ||x||_oo$ for every $x$.
+  Thus every norm is equivalent to $||dot||_oo$, and applying this comparison to any two norms gives the general statement.
 ]
 
-The general theory of inner product and Hilbert spaces belongs to *Analyse Fonctionnelle*; the finite-dimensional theory is developed in *Algèbre Linéaire*.
-The three most used families on $bb(R)^n$ are the following.
+// TODO(migrate): 范数等价性的定义与有限维范数等价定理应放在 Analyse Fonctionnelle
+// 的 Equivalent Norms and Basic Examples 一节；该笔记尚未完成，故暂放此处，完成后迁移。
+The constants in #link(<thm:finite-dimensional-norm-equivalence>)[*Equivalence of Norms in Finite Dimension*] depend on $n$: for instance $||x||_oo <= ||x||_2 <= sqrt(n) ||x||_oo$ and $||x||_2 <= ||x||_1 <= sqrt(n) ||x||_2$.
+In numerical analysis the constants matter, because a bound proved in one norm may deteriorate by a factor $sqrt(n)$ or $n$ when restated in another.
+This is why every error bound below states explicitly which norm is used, and why the choice of norm is part of the design of an algorithm rather than a cosmetic matter.
 
-#definition(name: "$p$-Norms")[
-  For $1 <= p < oo$ and $x = (x_1, dots, x_n) in bb(R)^n$, the *$p$-norm* is
-  #eq[$
-    ||x||_p = (sum_(i=1)^n abs(x_i)^p)^(1 slash p),
-  $] <eq:p-norm>
-  and the limiting case $p -> oo$ gives the *maximum norm*
-  $
-    ||x||_oo = max_(1 <= i <= n) abs(x_i).
-  $
-] <def:p-norm>
-
-That @eq:p-norm indeed defines a norm is Minkowski's inequality, which belongs to the theory of $L^p$ spaces and is proved there; only the triangle inequality is not immediate.
 For matrices the analogous construction takes the norm of the image of a vector.
 
 #definition(name: "Induced Matrix Norm")[
   Let $||dot||$ be a norm on $bb(R)^n$ and on $bb(R)^m$, and let $A in bb(R)^(m times n)$.
-  The *matrix norm induced by* $||dot||$ is
+  The *matrix norm induced by* $||dot||$, also called the *subordinate norm*, is
   #eq[$
     ||A|| = sup_(x != 0) (||A x||)/(||x||) = sup_(||x|| = 1) ||A x||.
   $] <eq:induced-norm>
@@ -938,6 +942,13 @@ A fourth norm is often used because it is cheap to compute, although it is not i
   For the second, apply the first twice: $||A B x|| <= ||A|| ||B x|| <= ||A|| ||B|| ||x||$, and take the supremum over $||x|| = 1$.
 ]
 
+#figure(
+  image("img/unit-balls.svg", width: 54%),
+  caption: [The unit balls of the $1$-, $2$- and $oo$-norms in $bb(R)^2$. The diamond, the disc and the square are all convex and centrally symmetric, and each is the unit ball of some norm. The induced matrix norm @eq:induced-norm is the largest stretch factor of such a ball, which is why $||A||_1$ and $||A||_oo$ are read off from columns and rows.],
+) <fig:unit-balls>
+
+=== Spectral Radius // 谱半径
+
 The quantity that governs the convergence of iterative methods is not a norm but the spectral radius, and the two are linked by an inequality that will be used repeatedly.
 
 #definition(name: "Spectral Radius")[
@@ -961,9 +972,25 @@ The quantity that governs the convergence of iterative methods is not a norm but
   Since $||B||_oo$ is the largest row sum, the norm $||x||_epsilon = ||D_epsilon^(-1) S^(-1) x||_oo$ satisfies the claim.
 ]
 
+#proposition(name: "Properties of the Spectral Radius")[
+  Let $A in bb(R)^(n times n)$.
+  (1) If $A$ is symmetric, then $||A||_2 = rho(A)$.
+  (2) $lim_(k -> oo) A^k = O$ if and only if $rho(A) < 1$, where $O$ denotes the zero matrix.
+] <prop:spectral-radius-properties>
+
+#proof[
+  *Symmetric case.* A symmetric matrix has an orthonormal eigenbasis and real eigenvalues, so $A = Q Lambda Q^"T"$ with $Q$ orthogonal and $Lambda$ diagonal.
+  Then $A^"T" A = A^2 = Q Lambda^2 Q^"T"$, so $rho(A^"T" A) = rho(A)^2$.
+  By #link(<prop:induced-norm-formulas>)[*Formulas for the Induced Norms*], $||A||_2 = sqrt(rho(A^"T" A)) = rho(A)$.
+
+  *Powers.* If $rho(A) < 1$, choose $epsilon > 0$ with $rho(A) + epsilon < 1$; #link(<thm:spectral-radius-norm>)[*Spectral Radius and Norms*] gives an induced norm with $||A|| <= rho(A) + epsilon < 1$.
+  Then $||A^k|| <= ||A||^k -> 0$ by submultiplicativity, so $A^k -> O$.
+  Conversely, if $A^k -> O$ and $lambda$ is an eigenvalue of $A$ with eigenvector $x != 0$, then $A^k x = lambda^k x -> 0$, hence $abs(lambda) < 1$; therefore $rho(A) < 1$.
+]
+
 #caution[
   The spectral radius is not a norm: for $A = mat(0, 1; 0, 0)$ we have $rho(A) = 0$ while $A != 0$.
-  It nevertheless controls the asymptotic behaviour of powers, since $rho(A) < 1$ if and only if $A^k -> 0$, which is why the convergence of the iterative methods of *Ch 8* is stated in terms of $rho$ rather than of $norm(dot)$.
+  It nevertheless controls the asymptotic behaviour of powers, as #link(<prop:spectral-radius-properties>)[*Properties of the Spectral Radius*] records, which is why the convergence of the iterative methods of *Ch 8* is stated in terms of $rho$ rather than of $norm(dot)$.
 ]
 
 #example(name: "Four norms of a small matrix")[
@@ -974,15 +1001,37 @@ The quantity that governs the convergence of iterative methods is not a norm but
   The four numbers differ, and none of the inequalities $rho(A) <= ||A||_2 <= ||A||_"F"$ is an equality here.
 ]
 
-#figure(
-  image("img/unit-balls.svg", width: 54%),
-  caption: [The unit balls of the $1$-, $2$- and $oo$-norms in $bb(R)^2$. The diamond, the disc and the square are all convex and centrally symmetric, and each is the unit ball of some norm. The induced matrix norm @eq:induced-norm is the largest stretch factor of such a ball, which is why $||A||_1$ and $||A||_oo$ are read off from columns and rows.],
-) <fig:unit-balls>
+#definition(name: "Diagonal Dominance")[
+  A matrix $A in bb(R)^(n times n)$ is *strictly diagonally dominant* if
+  $
+    abs(a_(i i)) > sum_(j != i) abs(a_(i j)), quad i = 1, dots.c, n.
+  $
+  It is *weakly diagonally dominant* if the inequalities hold with $>=$, and *irreducibly diagonally dominant* if it is irreducible, weakly diagonally dominant, and strictly dominant in at least one row.
+] <def:diagonal-dominance>
 
-#note(title: "Equivalence of norms")[
-  All norms on $bb(R)^n$ are equivalent, but the constants depend on $n$: for instance $||x||_oo <= ||x||_2 <= sqrt(n) ||x||_oo$ and $||x||_2 <= ||x||_1 <= sqrt(n) ||x||_2$.
-  In numerical analysis the constants matter, because a bound proved in one norm may deteriorate by a factor $sqrt(n)$ or $n$ when restated in another.
-  This is why every error bound below states explicitly which norm is used, and why the choice of norm is part of the design of an algorithm rather than a cosmetic matter.
+#definition(name: "Irreducible Matrix")[
+  A matrix $A in bb(R)^(n times n)$ is *irreducible* if its directed graph, with an edge $i -> j$ whenever $a_(i j) != 0$, is strongly connected: for every pair $i, j$ there is a path of nonzero entries from $i$ to $j$.
+  Equivalently, there is no permutation matrix $P$ for which $P A P^"T"$ is block upper triangular with two nonempty square diagonal blocks.
+] <def:irreducible-matrix>
+
+The key ingredient for the irreducible case is a property of nonnegative matrices.
+
+#lemma(name: "Irreducible Nonnegative Matrix with Row Sums at Most One")[
+  Let $M >= 0$ be irreducible with $M bold(1) <= bold(1)$ and with strict inequality in at least one row.
+  Then $rho(M) < 1$.
+] <lem:irreducible-nonnegative-rho>
+
+#proof[
+  By the Perron–Frobenius theorem, $M$ has a positive eigenvalue $rho(M)$ with a positive eigenvector $v$, so $M v = rho(M) v$.
+  Let $v_k = max_i v_i$.
+  Then
+  $
+    rho(M) v_k = sum_j m_(k j) v_j <= (sum_j m_(k j)) v_k <= v_k,
+  $
+  so $rho(M) <= 1$.
+  If $rho(M) = 1$, equality must hold throughout: row $k$ has sum one and every $j$ with $m_(k j) > 0$ satisfies $v_j = v_k$.
+  The same argument at those $j$ shows that all indices reachable from $k$ have $v_j = v_k$ and row sum one; irreducibility makes every index reachable, contradicting the strict inequality in some row.
+  Hence $rho(M) < 1$.
 ]
 
 == Forward and Backward Error // 前向误差与后向误差
@@ -2453,12 +2502,8 @@ Averaging is the right choice when errors of either sign are equally likely, or 
 The square norm comes from an inner product, and the minimizer is therefore a projection.
 This is the geometry of *Algèbre Linéaire* transported to a function space.
 
-Let $w$ be a positive weight on $(a, b)$, with all moments $integral_a^b w(x) x^k dif x$ finite.
-On the functions for which the integrals below converge, set
-$
-  ⟨ f, g ⟩_w = integral_a^b w(x) f(x) g(x) dif x, quad ||f||_(2,w) = sqrt(⟨ f, f ⟩_w).
-$
-All constructions of this section hold for this inner product; the unweighted case $w = 1$ is the default.
+Throughout this section, $⟨dot, dot⟩_w$ and $||dot||_(2,w)$ are the weighted inner product and square norm of @eq:weighted-inner-product, with a positive weight $w$ on $(a, b)$ whose moments are finite.
+All constructions below hold for this inner product; the unweighted case $w = 1$ is the default.
 
 #definition(name: "Best Square Approximation")[
   Let $f$ be continuous on $[a, b]$ and $n >= 0$.
@@ -4569,38 +4614,8 @@ For the matrices of the previous section the whole spectrum can be located, and 
 The criterion $rho(B) < 1$ is exact but requires the spectrum.
 The theorems of this section give matrix conditions that imply $rho(B) < 1$ without computing eigenvalues; they are sufficient, not necessary, and they cover the matrices that arise from differential equations.
 
-#definition(name: "Diagonal Dominance")[
-  A matrix $A in bb(R)^(n times n)$ is *strictly diagonally dominant* if
-  $
-    abs(a_(i i)) > sum_(j != i) abs(a_(i j)), quad i = 1, dots.c, n.
-  $
-  It is *weakly diagonally dominant* if the inequalities hold with $>=$, and *irreducibly diagonally dominant* if it is irreducible, weakly diagonally dominant, and strictly dominant in at least one row.
-] <def:diagonal-dominance>
-
-#definition(name: "Irreducible Matrix")[
-  A matrix $A in bb(R)^(n times n)$ is *irreducible* if its directed graph, with an edge $i -> j$ whenever $a_(i j) != 0$, is strongly connected: for every pair $i, j$ there is a path of nonzero entries from $i$ to $j$.
-  Equivalently, there is no permutation matrix $P$ for which $P A P^"T"$ is block upper triangular with two nonempty square diagonal blocks.
-] <def:irreducible-matrix>
-
-The key ingredient for the irreducible case is a property of nonnegative matrices.
-
-#lemma(name: "Irreducible Nonnegative Matrix with Row Sums at Most One")[
-  Let $M >= 0$ be irreducible with $M bold(1) <= bold(1)$ and with strict inequality in at least one row.
-  Then $rho(M) < 1$.
-] <lem:irreducible-nonnegative-rho>
-
-#proof[
-  By the Perron–Frobenius theorem, $M$ has a positive eigenvalue $rho(M)$ with a positive eigenvector $v$, so $M v = rho(M) v$.
-  Let $v_k = max_i v_i$.
-  Then
-  $
-    rho(M) v_k = sum_j m_(k j) v_j <= (sum_j m_(k j)) v_k <= v_k,
-  $
-  so $rho(M) <= 1$.
-  If $rho(M) = 1$, equality must hold throughout: row $k$ has sum one and every $j$ with $m_(k j) > 0$ satisfies $v_j = v_k$.
-  The same argument at those $j$ shows that all indices reachable from $k$ have $v_j = v_k$ and row sum one; irreducibility makes every index reachable, contradicting the strict inequality in some row.
-  Hence $rho(M) < 1$.
-]
+Recall from *Vector and Matrix Norms* the notions of #link(<def:diagonal-dominance>)[diagonal dominance] and #link(<def:irreducible-matrix>)[irreducibility]: a matrix is strictly diagonally dominant when $abs(a_(i i)) > sum_(j != i) abs(a_(i j))$ for every $i$, weakly diagonally dominant when the inequalities are weak, and irreducibly diagonally dominant when it is irreducible, weakly dominant and strict in at least one row; it is irreducible when the directed graph with edges $i -> j$ for $a_(i j) != 0$ is strongly connected.
+The key ingredient for the irreducible case is #link(<lem:irreducible-nonnegative-rho>)[*Irreducible Nonnegative Matrix with Row Sums at Most One*].
 
 #theorem(name: "Strict Diagonal Dominance Implies Convergence")[
   If $A$ is strictly diagonally dominant, then the Jacobi and Gauss–Seidel methods converge for every initial value.
@@ -4951,7 +4966,7 @@ For symmetric matrices the eigenvalues have a variational characterization that 
 
 The spectral radius of Chapter 8 gives a first bound for any matrix.
 
-For any induced norm, $rho(A) <= ||A||$ by #link(<thm:spectral-radius-norm>)[*Spectral Radius and Norms*]; for symmetric $A$ the eigenvalues are real and $rho(A) = ||A||_2$ by #link(<prop:induced-norm-formulas>)[*Formulas for the Induced Norms*].
+For any induced norm, $rho(A) <= ||A||$ by #link(<thm:spectral-radius-norm>)[*Spectral Radius and Norms*]; for symmetric $A$ the eigenvalues are real and $rho(A) = ||A||_2$ by #link(<prop:spectral-radius-properties>)[*Properties of the Spectral Radius*].
 The trace and determinant of $A$ give the exact constraints $sum_i lambda_i = "tr" A$ and $product_i lambda_i = "det" A$, which are useful checks on computed eigenvalues but do not locate them individually.
 Gershgorin disks and Rayleigh quotient bounds are the practical a priori estimates.
 
