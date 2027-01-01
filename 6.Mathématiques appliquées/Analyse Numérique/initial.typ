@@ -53,10 +53,10 @@
 // 设计决策：
 //   - Ch 2 独立成章：两本基线教材均无对应章（内容散落在绪论与直接法误差
 //     分析中），集中为统一的精度评判框架供全文复用
-//   - 有限维矩阵范数与谱半径（§2.1）留在本笔记：条件数（§2.3）、迭代法收敛
+//   - 有限维矩阵范数与谱半径（§2.1）留在本笔记：条件数（§2.4）、迭代法收敛
 //     判据 ρ(B) < 1（§8.1）、扰动界（§7.6）均以其为语言；一般赋范空间理论
 //     仍交由 Analyse Fonctionnelle
-//   - 收敛阶（§2.4）前移至 Part I：Richardson 外推（§6.4）、迭代法收敛速度
+//   - 收敛阶（§2.2）前移至 Part I：Richardson 外推（§6.4）、迭代法收敛速度
 //     （§8.1–8.3）、RK 阶与相容性（§11.2、§11.5）均需此概念，留在第 10 章
 //     会造成大量前向引用
 //   - QR 分解（§7.5）与 LU/Cholesky 并列：使离散最小二乘（§5.5）有稳定的
@@ -103,7 +103,7 @@
 
 // --- Chapter 2: Norms, Conditioning and Stability (范数、条件数与稳定性) ---
 
-//   Section 2.1: Vector and Matrix Norms (向量与矩阵范数)
+//   Section 2.1: Matrix Preliminaries (矩阵预备)
 //     Subsection 2.1.1: Norms and Inner Products (范数与内积)
 //       - 向量 p-范数、诱导（从属）范数与 Frobenius 范数
 //       - 加权内积；范数等价性（暂置，完成后迁往 Analyse Fonctionnelle）
@@ -111,15 +111,15 @@
 //       - 谱半径 ρ(A)、ρ(A) ≤ ‖A‖、对称矩阵 ‖A‖₂ = ρ(A)、Aᵏ → O ⇔ ρ(A) < 1
 //     Subsection 2.1.3: Matrix Classes (矩阵类)
 //       - 对角占优、不可约矩阵与不可约非负矩阵谱半径引理
-//   Section 2.2: Forward and Backward Error (前向误差与后向误差)
-//     - 前向/后向误差的定义与联系
-//     - Wilkinson 后向误差分析思想
-//   Section 2.3: Condition Number and Ill-Conditioned Problems (条件数与病态问题)
-//     - 条件数的定义、计算与几何意义
-//     - 矩阵条件数与病态实例（Hilbert 矩阵等）
-//   Section 2.4: Rates of Convergence (收敛阶)
+//   Section 2.2: Rates of Convergence (收敛阶)
 //     - 线性/超线性/二次收敛的定义与误差比刻画
 //     - 收敛阶在迭代法与离散化误差分析中的统一用法
+//   Section 2.3: Forward and Backward Error (前向误差与后向误差)
+//     - 前向/后向误差的定义与联系
+//     - Wilkinson 后向误差分析思想
+//   Section 2.4: Condition Number and Ill-Conditioned Problems (条件数与病态问题)
+//     - 条件数的定义、计算与几何意义
+//     - 矩阵条件数与病态实例（Hilbert 矩阵等）
 //   Section 2.5: Stability of Algorithms (算法的数值稳定性)
 //     - 稳定/不稳定算法的判定、增长因子
 //     - 稳定性与条件数的分工：问题 vs 算法
@@ -133,7 +133,7 @@
 // 整体逼近与拟合（Ch 5）把视角从"插值条件"转为"范数意义下的误差极小化"，
 // 其中正交多项式（§5.4）同时为 Gauss 求积（§6.5）提供节点。数值微积分
 // （Ch 6）是插值多项式的直接应用，Richardson 外推（§6.4）与自适应策略
-// （§6.6）体现"用误差估计驱动算法"的思想，呼应 §2.4 的收敛阶语言。
+// （§6.6）体现"用误差估计驱动算法"的思想，呼应 §2.2 的收敛阶语言。
 // 对应教材：李庆扬 第 2–4 章；Burden & Faires 第 3、4、8 章。
 
 // --- Chapter 3: Polynomial Interpolation (多项式插值) ---
@@ -176,7 +176,7 @@
 //     - Chebyshev 多项式的性质与极值性质
 //     - 多项式次数压缩（economization）
 //   Section 5.3: Continuous Least-Squares Approximation (连续最小二乘逼近)
-//     - 最佳平方逼近（加权内积记号见 §2.1）、法方程与 Hilbert 矩阵的病态性（回指 §2.3）
+//     - 最佳平方逼近（加权内积记号见 §2.1）、法方程与 Hilbert 矩阵的病态性（回指 §2.4）
 //   Section 5.4: Orthogonal Polynomials (正交多项式)
 //     - Legendre/Chebyshev/Laguerre/Hermite 多项式系、三项递推
 //     - 正交多项式使法方程对角化；零点分布
@@ -198,7 +198,7 @@
 //     - 复化梯形与复化 Simpson 的误差阶
 //     - 张量积公式与矩形区域上的多重积分
 //   Section 6.4: Richardson Extrapolation and Romberg Integration (Richardson 外推与 Romberg 积分)
-//     - Richardson 外推原理（收敛阶语言见 §2.4）、Romberg 算法
+//     - Richardson 外推原理（收敛阶语言见 §2.2）、Romberg 算法
 //   Section 6.5: Gaussian Quadrature (Gauss 型求积公式)
 //     - 节点-权重联立、2n−1 次代数精度
 //     - Gauss–Legendre 公式与误差；节点为正交多项式的零点（§5.4）
@@ -254,7 +254,7 @@
 
 //   Section 9.1: Eigenvalue Bounds and Sensitivity (特征值的界与敏感性)
 //     - Gershgorin 圆盘定理、特征值的先验估计
-//     - 特征值的条件数：对称 vs 非对称（回指 §2.3）
+//     - 特征值的条件数：对称 vs 非对称（回指 §2.4）
 //   Section 9.2: Power and Inverse Power Methods (幂法与反幂法)
 //     - 幂法求模最大特征值、收敛速度与谱隙
 //     - 反幂法与原点平移
@@ -273,7 +273,7 @@
 // Part IV — Nonlinear Equations and Numerical ODEs (非线性方程与常微分方程数值解)
 // ==========================================================================
 // 设计思路：本 Part 处理方程与演化系统的求解。Ch 10 从一维的二分/不动点/
-// Newton 出发，经弦截法与抛物线法建立收敛阶对比（定义见 §2.4），再扩展到
+// Newton 出发，经弦截法与抛物线法建立收敛阶对比（定义见 §2.2），再扩展到
 // 非线性方程组与拟 Newton 法。Ch 11 构造 ODE 初值问题的格式：Euler 族与
 // Runge–Kutta 属单步法，Adams 多步法依赖插值技术（呼应 Part II），方程组与
 // 高阶方程降阶使方法可用于实际问题，隐式格式每步内嵌 Newton 迭代（依赖
@@ -296,7 +296,7 @@
 //     - 差商替代导数、超线性收敛阶
 //     - 抛物线法（Müller）与复根情形
 //   Section 10.5: Comparison of Root-Finding Methods (求根方法的收敛阶对比)
-//     - 各方法的收敛阶、每步代价与稳健性比较（定义见 §2.4）
+//     - 各方法的收敛阶、每步代价与稳健性比较（定义见 §2.2）
 //   Section 10.6: Systems of Nonlinear Equations (非线性方程组)
 //     - 多元 Newton 法、Jacobian 与收敛性
 //     - 拟 Newton（Broyden）法与最速下降法导论
@@ -341,7 +341,7 @@
 // ==========================================================================
 // 设计思路：术语表由 violet-glossary-indexer 依据正文标签生成。需特别注意
 // "稳定性"一词在不同 Part 中的含义差异：Part I 指算法的数值稳定性，Ch 8 指
-// 迭代收敛，Ch 12 指数值方法的绝对稳定性；"阶"亦同时用于收敛阶（§2.4）与
+// 迭代收敛，Ch 12 指数值方法的绝对稳定性；"阶"亦同时用于收敛阶（§2.2）与
 // 方法的精度阶（§11.1）。术语表须为这些同名异义给出区分。
 
 // --- Appendix A: Glossary (术语表) ---
@@ -836,9 +836,9 @@ At the same time, a single question must be split into two: how sensitive is the
 
 This chapter supplies four tools that answer it:
 - *norms*, which measure vectors and matrices;
+- *the order of convergence*, which is the language in which iterative methods are compared;
 - *forward and backward error*, which separate the error of the answer from the perturbation of the data;
-- *the condition number*, which is a property of the problem alone;
-- *the order of convergence*, which is the language in which iterative methods are compared.
+- *the condition number*, which is a property of the problem alone.
 
 The chapter closes with the definition of stability, which classifies algorithms once the difficulty of the problem has been factored out.
 
@@ -849,7 +849,7 @@ $
 which says that an algorithm can never be blamed for more than the sensitivity of its problem allows, and that it should never be blamed for less either.
 Every result of this chapter is a quantitative version of this sentence.
 
-== Vector and Matrix Norms // 向量与矩阵范数
+== Matrix Preliminaries // 矩阵预备
 
 === Norms and Inner Products // 范数与内积
 
@@ -1056,6 +1056,63 @@ The key ingredient for the irreducible case is a property of nonnegative matrice
   Hence $rho(M) < 1$.
 ]
 
+== Rates of Convergence // 收敛阶
+
+Most algorithms of the sequel do not compute an answer in finitely many exact steps; they generate a sequence of approximations.
+Comparing such algorithms requires a precise notion of how fast the sequence approaches its limit, and that notion is the order of convergence promised in *Ch 1*.
+
+#definition(name: "Order of Convergence")[
+  Let $x_k -> x^*$ with $x_k != x^*$ for all $k$.
+  The sequence has *order of convergence* $p >= 1$ and *rate* $C$ if
+  $
+    lim_(k -> oo) (||x_(k+1) - x^*||)/(||x_k - x^*||^p) = C,
+  $
+  with $0 < C < oo$ when $p > 1$ and $0 < C < 1$ when $p = 1$.
+  The case $p = 1$ is called *linear* convergence, $1 < p < 2$ *superlinear* convergence, and $p = 2$ *quadratic* convergence.
+] <def:order-of-convergence>
+
+The order is best understood in terms of digits, because that is how accuracy is reported in practice.
+
+#proposition(name: "Digits Gained per Step")[
+  Let $e_k = ||x_k - x^*||$ and suppose $e_(k+1) approx C e_k^p$.
+  Then
+  $
+    log_10 e_(k+1) approx p log_10 e_k + log_10 C,
+  $
+  so that asymptotically the number of correct decimal digits is multiplied by $p$ at each step.
+  For linear convergence the number of digits gained per step is $-log_10 C$.
+] <prop:digits-per-step>
+
+#proof[
+  Take logarithms in $e_(k+1) approx C e_k^p$.
+  The additive term $log_10 C$ is negligible compared with $p log_10 e_k$ when $e_k$ is small and $p > 1$, and it is the whole story when $p = 1$.
+]
+
+#example(name: "Linear versus quadratic")[
+  The sequence $x_k = 2^(-k)$ converges linearly to zero with rate $C = 1 slash 2$, so it gains $log_10 2 approx 0.301$ digits per step: a hundred iterations buy thirty digits.
+
+  Newton's iteration for $sqrt(2)$, started at $x_0 = 1$, gives
+  $x_1 = 1.5$, $x_2 approx 1.41667$, $x_3 approx 1.4142157$, $x_4 approx 1.41421356237$,
+  whose errors are $8.6 times 10^(-2)$, $2.5 times 10^(-3)$, $2.1 times 10^(-6)$ and $1.6 times 10^(-12)$.
+  The number of correct digits is roughly $1$, $3$, $6$, $12$: it doubles at each step, which is the practical meaning of quadratic convergence.
+]
+
+#note(title: "Two meanings of order")[
+  The word *order* is used in two different senses in numerical analysis, and both are powers of a small quantity:
+  - for an iterative method the small quantity is the current error, and the order $p$ introduced in #link(<def:order-of-convergence>)[*Order of Convergence*] controls how fast the iteration converges;
+  - for a discretization the small quantity is the step size $h$, and the order $p$ in a bound of the form $abs("error") <= C h^p$ controls how fine the mesh must be.
+
+  The two are unified by the same question, namely how many digits one unit of extra work buys, and the estimates of *Ch 6* and *Ch 11* are of the second type while those of *Ch 8* and *Ch 10* are of the first.
+]
+
+#caution[
+  Quadratic convergence has two limitations:
+  - it is local: it holds once the iterate is close enough to the root, and says nothing about the first steps;
+  - it degrades in finite precision: once $e_k$ reaches the level $u$ of the roundoff error no iteration can improve it, and further steps may oscillate or diverge away from the root.
+
+  An iteration is therefore stopped when the increment falls below a tolerance related to $u$, not when it becomes as small as possible.
+]
+
 == Forward and Backward Error // 前向误差与后向误差
 
 A computed answer can be described in two ways:
@@ -1173,7 +1230,7 @@ For a differentiable problem the limit is a derivative ratio, namely $kappa(x) =
 Thus the condition number is the ratio between the relative change of the answer and the relative change of the data.
 
 #theorem(name: "The Fundamental Inequality")[
-  Let an algorithm compute $f(x)$ with backward error $||Delta x|| <= c u ||x||$, so that $hat(y) = f(x + Delta x)$.
+  Let $f$ be differentiable at $x$ and let an algorithm compute $f(x)$ with backward error $||Delta x|| <= c u ||x||$, so that $hat(y) = f(x + Delta x)$.
   Then the relative forward error satisfies
   #eq[$
     (||hat(y) - f(x)||)/(||f(x)||) <= kappa(x) c u + O(u^2).
@@ -1259,63 +1316,6 @@ The same analysis applies to linear systems, where the condition number of the m
   A simple eigenvalue $lambda$ of $A$ with right eigenvector $x$ and left eigenvector $y$ has condition number $1 slash abs(y^"T" x)$, which equals one for symmetric matrices and can be enormous for non-symmetric ones.
 
   This explains why symmetric eigenvalue algorithms of *Ch 9* are far better behaved than general ones, and why the eigenvalues of a non-symmetric matrix may be computed accurately even when its eigenvectors are not.
-]
-
-== Rates of Convergence // 收敛阶
-
-Most algorithms of the sequel do not compute an answer in finitely many exact steps; they generate a sequence of approximations.
-Comparing such algorithms requires a precise notion of how fast the sequence approaches its limit, and that notion is the order of convergence promised in *Ch 1*.
-
-#definition(name: "Order of Convergence")[
-  Let $x_k -> x^*$ with $x_k != x^*$ for all $k$.
-  The sequence has *order of convergence* $p >= 1$ and *rate* $C$ if
-  $
-    lim_(k -> oo) (||x_(k+1) - x^*||)/(||x_k - x^*||^p) = C,
-  $
-  with $0 < C < oo$ when $p > 1$ and $0 < C < 1$ when $p = 1$.
-  The case $p = 1$ is called *linear* convergence, $1 < p < 2$ *superlinear* convergence, and $p = 2$ *quadratic* convergence.
-] <def:order-of-convergence>
-
-The order is best understood in terms of digits, because that is how accuracy is reported in practice.
-
-#proposition(name: "Digits Gained per Step")[
-  Let $e_k = ||x_k - x^*||$ and suppose $e_(k+1) approx C e_k^p$.
-  Then
-  $
-    log_10 e_(k+1) approx p log_10 e_k + log_10 C,
-  $
-  so that asymptotically the number of correct decimal digits is multiplied by $p$ at each step.
-  For linear convergence the number of digits gained per step is $-log_10 C$.
-] <prop:digits-per-step>
-
-#proof[
-  Take logarithms in $e_(k+1) approx C e_k^p$.
-  The additive term $log_10 C$ is negligible compared with $p log_10 e_k$ when $e_k$ is small and $p > 1$, and it is the whole story when $p = 1$.
-]
-
-#example(name: "Linear versus quadratic")[
-  The sequence $x_k = 2^(-k)$ converges linearly to zero with rate $C = 1 slash 2$, so it gains $log_10 2 approx 0.301$ digits per step: a hundred iterations buy thirty digits.
-
-  Newton's iteration for $sqrt(2)$, started at $x_0 = 1$, gives
-  $x_1 = 1.5$, $x_2 approx 1.41667$, $x_3 approx 1.4142157$, $x_4 approx 1.41421356237$,
-  whose errors are $8.6 times 10^(-2)$, $2.5 times 10^(-3)$, $2.1 times 10^(-6)$ and $1.6 times 10^(-12)$.
-  The number of correct digits is roughly $1$, $3$, $6$, $12$: it doubles at each step, which is the practical meaning of quadratic convergence.
-]
-
-#note(title: "Two meanings of order")[
-  The word *order* is used in two different senses in numerical analysis, and both are powers of a small quantity:
-  - for an iterative method the small quantity is the current error, and the order $p$ introduced in #link(<def:order-of-convergence>)[*Order of Convergence*] controls how fast the iteration converges;
-  - for a discretization the small quantity is the step size $h$, and the order $p$ in a bound of the form $abs("error") <= C h^p$ controls how fine the mesh must be.
-
-  The two are unified by the same question, namely how many digits one unit of extra work buys, and the estimates of *Ch 6* and *Ch 11* are of the second type while those of *Ch 8* and *Ch 10* are of the first.
-]
-
-#caution[
-  Quadratic convergence has two limitations:
-  - it is local: it holds once the iterate is close enough to the root, and says nothing about the first steps;
-  - it degrades in finite precision: once $e_k$ reaches the level $u$ of the roundoff error no iteration can improve it, and further steps may oscillate or diverge away from the root.
-
-  An iteration is therefore stopped when the increment falls below a tolerance related to $u$, not when it becomes as small as possible.
 ]
 
 == Stability of Algorithms // 算法的数值稳定性
@@ -6640,7 +6640,7 @@ The formulas carry over unchanged to a system, because they only use addition, s
 $] <eq:vector-ivp>
 
 Here $y = (y_1, dots.c, y_m)^"T"$ and $f: [t_0, T] times bb(R)^m -> bb(R)^m$.
-The existence and uniqueness theorem of *Équation Différentielle Ordinaire* applies under a Lipschitz condition $||f(t, y) - f(t, z)|| <= L ||y - z||$, with any norm of *Vector and Matrix Norms*.
+The existence and uniqueness theorem of *Équation Différentielle Ordinaire* applies under a Lipschitz condition $||f(t, y) - f(t, z)|| <= L ||y - z||$, with any norm of *Matrix Preliminaries*.
 The one-step and multistep formulas are applied componentwise; the Runge–Kutta stages $k_i$ are vectors and the Butcher tableau is unchanged.
 The error and order definitions use the norm $||y(t_n) - y_n||$.
 
