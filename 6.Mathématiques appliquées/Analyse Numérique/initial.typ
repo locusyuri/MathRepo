@@ -109,6 +109,7 @@
 //       - 加权内积；范数等价性（暂置，完成后迁往 Analyse Fonctionnelle）
 //     Subsection 2.1.2: Spectral Radius (谱半径)
 //       - 谱半径 ρ(A)、ρ(A) ≤ ‖A‖、对称矩阵 ‖A‖₂ = ρ(A)、Aᵏ → O ⇔ ρ(A) < 1
+//     Subsection 2.1.3: Matrix Classes (矩阵类)
 //       - 对角占优、不可约矩阵与不可约非负矩阵谱半径引理
 //   Section 2.2: Forward and Backward Error (前向误差与后向误差)
 //     - 前向/后向误差的定义与联系
@@ -1019,6 +1020,8 @@ The quantity that governs the convergence of iterative methods is not a norm but
   Finally $A^"T" A = mat(10, 14; 14, 20)$ has eigenvalues $29.866$ and $0.134$, so $||A||_2 = sqrt(29.866) approx 5.465$.
   The four numbers differ, and none of the inequalities $rho(A) <= ||A||_2 <= ||A||_"F"$ is an equality here.
 ]
+
+=== Matrix Classes // 矩阵类
 
 #definition(name: "Diagonal Dominance")[
   A matrix $A in bb(R)^(n times n)$ is *strictly diagonally dominant* if
@@ -4659,7 +4662,7 @@ For the matrices of the previous section the whole spectrum can be located, and 
 The criterion $rho(B) < 1$ is exact but requires the spectrum.
 The theorems of this section give matrix conditions that imply $rho(B) < 1$ without computing eigenvalues; they are sufficient, not necessary, and they cover the matrices that arise from differential equations.
 
-Recall from *Vector and Matrix Norms* the notions of #link(<def:diagonal-dominance>)[diagonal dominance] and #link(<def:irreducible-matrix>)[irreducibility]: a matrix is strictly diagonally dominant when $abs(a_(i i)) > sum_(j != i) abs(a_(i j))$ for every $i$, weakly diagonally dominant when the inequalities are weak, and irreducibly diagonally dominant when it is irreducible, weakly dominant and strict in at least one row; it is irreducible when the directed graph with edges $i -> j$ for $a_(i j) != 0$ is strongly connected.
+Recall from *Matrix Classes* the notions of #link(<def:diagonal-dominance>)[diagonal dominance] and #link(<def:irreducible-matrix>)[irreducibility]: a matrix is strictly diagonally dominant when $abs(a_(i i)) > sum_(j != i) abs(a_(i j))$ for every $i$, weakly diagonally dominant when the inequalities are weak, and irreducibly diagonally dominant when it is irreducible, weakly dominant and strict in at least one row; it is irreducible when the directed graph with edges $i -> j$ for $a_(i j) != 0$ is strongly connected.
 The key ingredient for the irreducible case is #link(<lem:irreducible-nonnegative-rho>)[*Irreducible Nonnegative Matrix with Row Sums at Most One*].
 
 #theorem(name: "Strict Diagonal Dominance Implies Convergence")[
