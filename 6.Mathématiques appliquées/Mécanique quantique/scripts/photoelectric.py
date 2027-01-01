@@ -19,9 +19,9 @@ METALS = [("Cs", 1.9, BLUE), ("Na", 2.3, GREEN), ("Ca", 2.9, RED)]
 
 
 def photocurrent(voltage, u_c, i_sat, width):
-    """Zero slope at the stopping voltage u_c, saturating towards i_sat."""
-    turn_on = np.maximum(voltage - u_c, 0.0)
-    return i_sat * (1.0 - np.exp(-(turn_on / width) ** 1.5))
+    """Smooth S-shaped turn-on from u_c to u_c + width, then a flat saturation plateau."""
+    x = np.clip((voltage - u_c) / width, 0.0, 1.0)
+    return i_sat * x * x * (3.0 - 2.0 * x)
 
 
 def zero_axes(ax):
@@ -40,9 +40,9 @@ def main() -> None:
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.6))
 
     # ---- (a) 伏安特性：蓝光、黄光（强）、黄光（弱） ----
-    u = np.linspace(-2.0, 0.90, 900)
-    uc_blue, isat_blue, w_blue = -1.65, 0.62, 1.20
-    uc_yellow, w_yellow = -0.95, 0.81
+    u = np.linspace(-2.0, 1.70, 900)
+    uc_blue, isat_blue, w_blue = -1.65, 0.62, 1.80
+    uc_yellow, w_yellow = -0.95, 1.30
     curves_a = (
         (uc_yellow, 1.00, w_yellow, "#e0a000", "yellow (strong)"),
         (uc_blue, isat_blue, w_blue, BLUE, "blue"),
@@ -50,21 +50,21 @@ def main() -> None:
     )
     for uc, isat, width, color, label in curves_a:
         ax1.plot(u, photocurrent(u, uc, isat, width), color=color, lw=2.1, zorder=2)
-        y_end = photocurrent(0.90, uc, isat, width)
-        ax1.text(1.02, y_end, label, ha="left", va="center", fontsize=10.5, color=color)
+        y_end = photocurrent(1.70, uc, isat, width)
+        ax1.text(1.84, y_end, label, ha="left", va="center", fontsize=10.5, color=color)
 
-    ax1.set_xlim(-2.05, 2.55)
+    ax1.set_xlim(-2.05, 3.15)
     ax1.set_ylim(0.0, 1.18)
     zero_axes(ax1)
     ax1.set_xticks([])
     ax1.set_yticks([])
-    ax1.annotate("", xy=(2.50, 0.0), xytext=(-1.98, 0.0),
+    ax1.annotate("", xy=(3.10, 0.0), xytext=(-1.98, 0.0),
                  arrowprops=dict(arrowstyle="-|>", color=AXIS, lw=1.1, shrinkA=0, shrinkB=0),
                  zorder=1)
     ax1.annotate("", xy=(0.0, 1.14), xytext=(0.0, 0.02),
                  arrowprops=dict(arrowstyle="-|>", color=AXIS, lw=1.1, shrinkA=0, shrinkB=0),
                  zorder=1)
-    ax1.text(2.38, -0.055, r"$U$", fontsize=12, color=AXIS, ha="left", va="top")
+    ax1.text(2.96, -0.055, r"$U$", fontsize=12, color=AXIS, ha="left", va="top")
     ax1.text(-0.07, 1.12, r"$I$", fontsize=12, color=AXIS, ha="right", va="center")
     ax1.text(-0.06, -0.05, r"$O$", fontsize=11, color=AXIS, ha="right", va="top")
     ax1.text(uc_blue, -0.06, r"$U_{c1}$", fontsize=11, color=AXIS, ha="center", va="top")
