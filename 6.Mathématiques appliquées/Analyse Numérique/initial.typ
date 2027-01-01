@@ -329,19 +329,21 @@
 
 // --- Chapter 10: Nonlinear Equations (非线性方程求根) ---
 
-//   Section 10.1: Bisection Method (二分法)
-//     - 区间收缩、线性收敛与停机准则
+//   Section 10.1: Root Isolation and Bisection (隔根与二分法)
+//     - 求根两阶段、图解法/分析法/搜索法、根的重数
+//     - 区间收缩、线性收敛、误差估计与停机准则
 //   Section 10.2: Fixed-Point Iteration and Acceleration (不动点迭代与加速)
-//     - 压缩条件 |g′(x*)| < 1、收敛性定理
-//     - Aitken Δ² 加速与 Steffensen 迭代
+//     - 压缩条件 |g′(x*)| < 1、局部收敛判据、格式依赖性算例
+//     - Aitken Δ² 加速与 Steffensen 迭代（含发散格式的局部挽救）
 //   Section 10.3: Newton's Method (Newton 法)
-//     - 切线逼近、二次收敛、多重根处理与下山策略
+//     - 切线逼近、局部二次收敛与全局收敛定理
+//     - 重根（已知/未知重数 μ=f/f′）、阻尼 Newton 与反例
 //   Section 10.4: Secant and Muller Methods (弦截法与抛物线法)
-//     - 差商替代导数、超线性收敛阶
+//     - 差商替代导数、割线几何与超线性收敛阶
 //     - 抛物线法（Müller）与复根情形
 //   Section 10.5: Comparison of Root-Finding Methods (求根方法的收敛阶对比)
 //     - 各方法的收敛阶、每步代价与稳健性比较（定义见 §2.2）
-//   Section 10.6: Systems of Nonlinear Equations (非线性方程组)
+//   Section 10.6: Extension: Systems of Nonlinear Equations (扩展：非线性方程组)
 //     - 多元 Newton 法、Jacobian 与收敛性
 //     - 拟 Newton（Broyden）法与最速下降法导论
 
@@ -6345,9 +6347,23 @@ One structural fact unifies the scalar methods: each is a fixed-point iteration 
 Newton's method is the choice $G(x) = x - f(x)/f'(x)$, for which $G'(x^*) = 0$.
 The interpolation methods build $G$ from the last two or three values of $f$.
 
-== Bisection Method // 二分法
+== Root Isolation and Bisection // 隔根与二分法
 
-The only assumption is continuity, and the only information used is the sign of $f$.
+Before refining a root one must locate it.
+The search proceeds in two stages: first isolate each root in an interval on which the sign changes, then refine the interval to the required accuracy.
+- *Graphical method.* Plot $y = f(x)$ and read off the abscissas where the graph crosses the axis.
+- *Analytical method.* Use the intermediate value theorem together with monotonicity: if $f in C[a, b]$, $f(a) f(b) < 0$ and $f'$ does not change sign on $(a, b)$, the root in $(a, b)$ is unique.
+- *Search method.* Evaluate $f$ on a grid; a sign change between consecutive nodes gives a bracket, and a small step detects roots that are not too close together.
+
+#definition(name: "Multiplicity of a Root")[
+  A root $x^*$ of $f$ has *multiplicity* $m >= 1$ if $f$ and its first $m - 1$ derivatives vanish at $x^*$ and $f^((m))(x^*) != 0$.
+  A root of multiplicity one is *simple*.
+  Equivalently, $f(x) = (x - x^*)^m g(x)$ with $g(x^*) != 0$ and $g$ continuous near $x^*$.
+] <def:root-multiplicity>
+
+A root of even multiplicity does not produce a sign change, so a sign-change search cannot detect it.
+
+The only assumption for bisection is continuity, and the only information it uses is the sign of $f$.
 Existence of a root follows from the intermediate value theorem of *Analyse Mathématique*, and the algorithm turns existence into a certified approximation.
 
 #definition(name: "Bisection Method")[
@@ -6431,6 +6447,20 @@ The convergence theory of this iteration is the contraction mapping theorem, whi
   The proofs and the cobweb diagrams that visualize the iteration are in *Iterative Sequences*.
 ]
 
+#example(name: "Different fixed-point forms of the same equation")[
+  For $x^3 - x - 1 = 0$ on $[1, 2]$, the rearrangement
+  $
+    x = phi_1(x) = root(3, x + 1)
+  $
+  maps $[1, 2]$ into $[1, 2]$ and satisfies $abs(phi_1'(x)) = 1 slash (3 (x + 1)^(2 slash 3)) <= 1 slash (3 root(3, 4)) approx 0.21 < 1$, so its iteration converges from every $x_0 in [1, 2]$.
+  The equivalent rearrangement
+  $
+    x = phi_2(x) = x^3 - 1
+  $
+  has $phi_2'(x) = 3 x^2 >= 3 > 1$ on $[1, 2]$, and its iterates from $x_0 = 1.5$ are $2.375, 12.396, dots.c$, diverging.
+  The equation is the same; convergence is a property of the chosen iteration map and is not preserved by rearrangement.
+] <ex:fixed-point-representations>
+
 The theorem says whether the iteration converges, but not how fast.
 The speed is read from the Taylor expansion of $phi$ at the fixed point.
 
@@ -6499,8 +6529,17 @@ $] <eq:steffensen>
 #caution[
   Both accelerations divide by a second difference.
   When $lambda$ is close to $1$ the denominator is small and the accelerated value is dominated by roundoff; when the iterates are not yet in the asymptotic regime the formula can move away from the root.
-  Steffensen's method is still local: it improves a convergent iteration, it does not create one.
+  Steffensen's method is still local: with a smooth $phi$ and $phi'(x^*) != 1$, it can accelerate a convergent iteration and can even recover convergence from a locally divergent fixed-point form, but it still needs an initial guess near $x^*$ and a denominator bounded away from zero.
 ]
+
+#example(name: "Aitken acceleration of a divergent fixed-point form")[
+  For $x^3 - x - 1 = 0$ the form $x = phi(x) = x^3 - 1$ has $phi'(x) >= 3$ near the root, so the plain iteration from $x_0 = 1.5$ diverges: $1.5, 2.375, 12.396, dots.c$.
+  Applying Aitken's formula once to the first three iterates gives $1.41629$, and iterating the resulting Steffensen map gives
+  $
+    1.41629, quad 1.35565, quad 1.32895, quad 1.32480, quad 1.324718,
+  $
+  converging to the root $x^* approx 1.324718$ although the original fixed-point iteration is locally divergent.
+] <ex:aitken-x3>
 
 #example(name: "Accelerating a slowly convergent iteration")[
   The equation $x^2 - 2 = 0$ is equivalent to $x = phi(x) = (x + 2)/(x + 1)$, since
@@ -6537,12 +6576,7 @@ $
 $
 so $phi'(x^*) = 0$ at a simple root: the iteration is at least quadratic there.
 
-The failure of the derivative at a multiple root is best described by separating the multiplicity.
-
-#definition(name: "Multiplicity of a Root")[
-  A root $x^*$ of $f$ has *multiplicity* $m >= 1$ if $f$ and its first $m - 1$ derivatives vanish at $x^*$ and $f^((m))(x^*) != 0$.
-  A root of multiplicity one is *simple*.
-] <def:root-multiplicity>
+The failure of the derivative at a multiple root is best described by separating the multiplicity, defined in *Root Isolation and Bisection*.
 
 #theorem(name: "Local Quadratic Convergence of Newton's Method")[
   Let $f in C^2$ on a neighbourhood of a simple root $x^*$, so that $f(x^*) = 0$ and $f'(x^*) != 0$.
@@ -6585,6 +6619,11 @@ The failure of the derivative at a multiple root is best described by separating
     x_(k+1) = x_k - m (f(x_k))/(f'(x_k))
   $] <eq:modified-newton>
   converges quadratically.
+  If $m$ is not known, set $mu(x) = f(x) slash f'(x)$; then $x^*$ is a simple zero of $mu$, and Newton's method applied to $mu$ is
+  #eq[$
+    x_(k+1) = x_k - (f(x_k) f'(x_k))/([f'(x_k)]^2 - f(x_k) f''(x_k)),
+  $] <eq:newton-mu>
+  which converges quadratically near $x^*$ when $f''$ is continuous there.
 ] <prop:newton-multiple-root>
 
 #proof[
@@ -6595,7 +6634,61 @@ The failure of the derivative at a multiple root is best described by separating
   $
   Hence $x_(k+1) - x^* = (x_k - x^*) - f slash f' = (1 - 1 slash m)(x_k - x^*) + o(x_k - x^*)$, which is the stated ratio.
   Replacing $f slash f'$ by $m f slash f'$ removes the factor and leaves $x_(k+1) - x^* = O((x_k - x^*)^2)$.
+
+  For $mu = f slash f'$, the same factorization gives
+  $
+    mu(x) = (x - x^*) (g(x))/(m g(x) + (x - x^*) g'(x)),
+  $
+  so $mu(x^*) = 0$ and $mu'(x^*) = 1 slash m != 0$: the root $x^*$ is simple for $mu$.
+  Newton's method applied to $mu$ is exactly @eq:newton-mu, and its local quadratic convergence follows from #link(<thm:newton-convergence>)[*Local Quadratic Convergence of Newton's Method*].
 ]
+
+Since the error ratio tends to $1 - 1 slash m$, the observable ratio of increments tends to the same limit, and for large $k$ the multiplicity can be estimated by
+$$
+  m approx (1)/(1 - (x_(k+1) - x_k)/(x_k - x_(k-1))).
+$$
+
+#example(name: "Newton's method on a double root")[
+  For $f(x) = (x^3 - 2)^2$ the root $x^* = root(3, 2)$ has multiplicity $m = 2$.
+  Starting from $x_0 = 1.5$, Newton's method gives
+  $
+    1.398148, quad 1.335642, quad 1.299888, quad 1.280512,
+  $
+  with errors about $0.1382, 0.0757, 0.0400, 0.0206$: each step halves the error, as the linear rate $1 - 1 slash 2 = 1 slash 2$ predicts.
+  The modified iteration @eq:modified-newton with $m = 2$ gives
+  $
+    1.296296, quad 1.260932, quad 1.25992186,
+  $
+  recovering quadratic convergence.
+] <ex:newton-multiple-root>
+
+#theorem(name: "Global Convergence of Newton's Method")[
+  Let $f in C^2[a, b]$ satisfy $f(a) f(b) < 0$, and suppose $f'$ and $f''$ have constant nonzero signs on $[a, b]$.
+  Choose $x_0 in [a, b]$ with $f(x_0) f''(x_0) > 0$.
+  Then the Newton iterates remain in $[a, b]$ and converge monotonically to the unique root $x^* in (a, b)$ of $f$.
+] <thm:newton-global-convergence>
+
+#proof[
+  Replacing $f$ by $-f$ if necessary, assume $f' > 0$ on $[a, b]$.
+  Then $f$ is strictly increasing and has a unique zero $x^* in (a, b)$.
+  If $f'' > 0$, then $f$ is convex; choose $x_0$ with $f(x_0) > 0$, so $x_0 > x^*$.
+  Taylor's formula at $x_0$ gives
+  $
+    0 = f(x^*) = f(x_0) + f'(x_0)(x^* - x_0) + (1)/(2) f''(xi)(x^* - x_0)^2 > f(x_0) + f'(x_0)(x^* - x_0),
+  $
+  hence $x_1 = x_0 - f(x_0) slash f'(x_0) > x^*$.
+  Also $f(x_0) > 0$ and $f'(x_0) > 0$ give $x_1 < x_0$.
+  Applying the same argument at $x_1$ gives $x^* < x_2 < x_1$, and induction produces a decreasing sequence bounded below by $x^*$.
+  Its limit $L$ satisfies $f(L) = 0$ by continuity, so $L = x^*$.
+  The case $f'' < 0$ gives an increasing sequence, and the sign changes of $f'$ and $f''$ are handled symmetrically.
+]
+
+#example(name: "Global convergence for $sin x = x slash 2$")[
+  Let $f(x) = sin x - x slash 2$ on $[pi slash 2, pi]$.
+  There $f(pi slash 2) = 1 - pi slash 4 > 0$ and $f(pi) = -pi slash 2 < 0$, while $f'(x) = cos x - 1 slash 2 < 0$ and $f''(x) = -sin x < 0$ on the interval.
+  Taking $x_0 = 2.5$ gives $f(x_0) < 0$ and $f''(x_0) < 0$, so the hypotheses of #link(<thm:newton-global-convergence>)[*Global Convergence of Newton's Method*] hold.
+  The Newton iterates decrease monotonically to the unique root $x^* approx 1.895494$.
+] <ex:newton-global>
 
 #note(title: "Damped Newton and line search")[
   Quadratic convergence is local, and a full Newton step can leave the basin of attraction; the second example below cycles between two points.
@@ -6608,6 +6701,16 @@ The failure of the derivative at a multiple root is best described by separating
 
   The same word denotes a different algorithm in optimization, where one solves $nabla g = 0$ with the Hessian of $g$ instead of $f'$; that version is developed in *Optimisation Convexe*.
 ]
+
+#example(name: "Damped Newton on $x^3 - x - 1 = 0$")[
+  Starting from $x_0 = 0.6$, the full Newton step gives $x_1 approx 17.9$, far from the root $x^* approx 1.324718$.
+  Damped Newton tries $lambda = 1, 1/2, 1/4, dots.c$ until $abs(f(x_(k+1))) < abs(f(x_k))$.
+  The accepted steps give
+  $
+    x_1 = 1.14063 quad (lambda = 1 slash 32), quad x_2 = 1.36681, quad x_3 = 1.32628, quad x_4 = 1.32472,
+  $
+  approaching the root monotonically where the undamped step diverged.
+] <ex:damped-newton>
 
 #example(name: "Newton's method for $root(3, 2)$")[
   For $f(x) = x^3 - 2$ and $x_0 = 3 slash 2$,
@@ -6643,6 +6746,7 @@ Replacing the chord by a parabola through the last three iterates gives Müller'
 ] <def:secant-method>
 
 The quotient is the divided difference $f[x_(k-1), x_k]$ of *Newton Interpolation and Divided Differences*, so the step is Newton's step with $f'(x_k)$ replaced by the slope of the chord.
+Geometrically, $x_(k+1)$ is the intersection of the secant through $(x_(k-1), f(x_(k-1)))$ and $(x_k, f(x_k))$ with the $x$-axis.
 Only one new function value is needed per step, because the previous value is reused.
 
 #theorem(name: "Local Convergence of the Secant Method")[
@@ -6762,7 +6866,7 @@ If a bracket is available and robustness matters, a hybrid such as Brent's metho
 If the derivative is available and the initial guess is good, Newton's method is usually the fastest.
 If the derivative is unavailable, the secant method is the simplest superlinear choice, and Müller's method adds the ability to reach complex roots.
 
-== Systems of Nonlinear Equations // 非线性方程组
+== Extension: Systems of Nonlinear Equations // 扩展：非线性方程组
 
 The scalar methods extend to $F(x) = 0$ with $F: bb(R)^n -> bb(R)^n$, provided the derivative is replaced by the Jacobian matrix.
 The Jacobian is the matrix of partial derivatives of *Analyse Mathématique*, and the Newton step is again the root of the linearization.
