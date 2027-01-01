@@ -143,7 +143,9 @@
 //   Section 3.2: Lagrange Interpolation (Lagrange 插值)
 //     - 基函数构造、插值公式与算法
 //   Section 3.3: Newton Interpolation and Divided Differences (Newton 插值与差商)
-//     - 差商表、Newton 插值公式的递推结构与新增节点
+//     Subsection 3.3.1: Divided Differences and Newton Form (差商与 Newton 形式)
+//       - 差商表、Newton 插值公式的递推结构与新增节点
+//     Subsection 3.3.2: Finite Differences and Equidistant Nodes (差分与等距节点牛顿插值)
 //   Section 3.4: Hermite Interpolation (Hermite 插值)
 //     - 带导数值条件的插值、基函数与余项
 //     - 重节点差商形式
@@ -153,8 +155,11 @@
 
 // --- Chapter 4: Piecewise Interpolation and Splines (分段插值与样条) ---
 
-//   Section 4.1: Piecewise Linear Interpolation (分段线性插值)
-//     - 分段低次插值的构造与收敛性
+//   Section 4.1: Piecewise Polynomial Interpolation (分段多项式插值)
+//     Subsection 4.1.1: Piecewise Linear Interpolation (分段线性插值)
+//       - 分段低次插值的构造与收敛性
+//     Subsection 4.1.2: Piecewise Cubic Hermite Interpolation (分段三次 Hermite 插值)
+//       - 分段三次 Hermite 的构造、误差与导数数据代价
 //   Section 4.2: Cubic Splines (三次样条)
 //     Subsection 4.2.1: Definition and Degrees of Freedom (定义与自由度)
 //       - 三条件式定义、4N-2 自由度计数、固支/简支/周期三类边界、not-a-knot 补充
@@ -193,7 +198,10 @@
 //     - 前向/后向/中心差商、误差阶
 //     - 舍入误差与最优步长、外推思想
 //   Section 6.2: Newton–Cotes Formulas (Newton–Cotes 公式)
-//     - 梯形公式、Simpson 公式、代数精度
+//     Subsection 6.2.1: Quadrature Rules and Newton–Cotes Formulas (求积公式与 Newton–Cotes 公式)
+//       - 梯形公式、Simpson 公式、代数精度
+//     Subsection 6.2.2: Convergence and Stability of Quadrature Rules (求积公式的收敛性与稳定性)
+//       - 求积公式的收敛性与稳定性
 //   Section 6.3: Composite Quadrature and Multiple Integrals (复化求积与多重积分)
 //     - 复化梯形与复化 Simpson 的误差阶
 //     - 张量积公式与矩形区域上的多重积分
@@ -303,9 +311,10 @@
 
 // --- Chapter 11: Numerical Methods for ODEs: One-Step and Multistep (常微分方程数值解：单步法与多步法) ---
 
-//   Section 11.1: One-Step Methods: Euler Family (单步法：Euler 族)
+//   Section 11.1: One-Step Methods: Euler and Taylor Families (单步法：Euler 族与 Taylor 法)
 //     - 显式/隐式/梯形/改进 Euler 方法
 //     - 局部截断误差与精度阶
+//     - Taylor 方法及其阶
 //   Section 11.2: Runge–Kutta Methods (Runge–Kutta 方法)
 //     - RK 族构造原理、Butcher 表与经典 RK4
 //     - 嵌入式方法（RKF45）与步长控制导论
@@ -1561,6 +1570,8 @@ Neither form escapes the difficulty of high degree with equispaced nodes, and th
 
 == Newton Interpolation and Divided Differences // Newton 插值与差商
 
+=== Divided Differences and Newton Form // 差商与 Newton 形式
+
 The Lagrange form treats the data as one object.
 In practice data arrive one point at a time, and a representation that extends in a single step is worth more than one that must be rebuilt.
 The Newton form achieves this by expressing the interpolant in a basis that depends on the order in which the nodes are added.
@@ -1937,7 +1948,9 @@ A single polynomial of degree $n$ is infinitely differentiable but has global su
 A piecewise polynomial is only finitely differentiable, but each piece depends on a bounded number of data, so the Lebesgue constant stays bounded and the interpolation converges at a rate fixed by the degree rather than by the number of nodes.
 Everything in this chapter is an instance of that trade: piecewise linear interpolation buys locality at the price of a discontinuous derivative, and the cubic spline buys back two continuous derivatives at the price of a global tridiagonal system.
 
-== Piecewise Linear Interpolation // 分段线性插值
+== Piecewise Polynomial Interpolation // 分段多项式插值
+
+=== Piecewise Linear Interpolation // 分段线性插值
 
 The simplest way to avoid a global polynomial is to join the data points by straight lines.
 
@@ -3055,6 +3068,8 @@ $
 which is the simplest instance of the extrapolation developed in *Richardson Extrapolation and Romberg Integration*.
 
 == Newton–Cotes Formulas // Newton–Cotes 公式
+
+=== Quadrature Rules and Newton–Cotes Formulas // 求积公式与 Newton–Cotes 公式
 
 A quadrature rule replaces the integral by a weighted sum of values of $f$ at chosen nodes.
 When the weights are obtained by integrating the interpolant, the rule inherits the accuracy of the interpolant on polynomials.
@@ -6202,7 +6217,9 @@ Both families rely on the tools of Part II, and both are analysed with the secon
 The chapter closes with the convergence theory of *Consistency and Convergence*: a method converges as $h -> 0$ precisely when it is consistent and zero-stable, and its order is then the order of its local truncation error.
 The absolute stability of a method at a fixed step size, the stiffness phenomenon and boundary value problems belong to the next chapter.
 
-== One-Step Methods: Euler Family // 单步法：Euler 族
+== One-Step Methods: Euler and Taylor Families // 单步法：Euler 族与 Taylor 法
+
+=== Euler Family // Euler 族
 
 Fix a step $h = (T - t_0) slash N$ and set $t_n = t_0 + n h$ for $n = 0, 1, dots.c, N$.
 The approximations are $y_n approx y(t_n)$.
@@ -6881,7 +6898,7 @@ At a fixed positive $h$, the error of a convergent method may still grow from st
   where the function $R$ is the *stability function* of the method.
 ] <def:stability-function>
 
-For the methods of *One-Step Methods: Euler Family* and *Runge–Kutta Methods* the stability functions are:
+For the methods of *One-Step Methods: Euler and Taylor Families* and *Runge–Kutta Methods* the stability functions are:
 
 #tex-table(
   ([Method], [$R(z)$], [Stability region]),
