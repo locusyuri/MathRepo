@@ -203,6 +203,7 @@ Later, we refer to *#link(<def:continuous>)[Continuous Function]*.
 - 图片文件放在 `img/` 目录下
 - 使用相对路径引用
 - SVG 注意事项：保持文件自包含（无外部引用）；Typst 通过 usvg 渲染，SVG 内的文本会被转为路径，不支持滤镜与动画
+- 坐标轴与边框：默认不画四边框实线，只在 `x = 0` / `y = 0` 处画实线零轴（详见 math-make-outline 技能 `ref/image-planning.md` §2.3「坐标轴与边框」）
 
 ### 图片生成工作流（scripts + uv）
 

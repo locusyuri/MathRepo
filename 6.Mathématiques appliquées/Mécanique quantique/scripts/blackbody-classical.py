@@ -59,6 +59,8 @@ def main() -> None:
     ax.legend(loc="upper right", fontsize=10.5, frameon=False)
     ax.grid(alpha=0.22)
     ax.tick_params(labelsize=11)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
 
     fig.tight_layout()
     OUT.parent.mkdir(parents=True, exist_ok=True)

@@ -14,9 +14,22 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 BLUE, ORANGE, RED, GREEN, GRAY = "#3b6fb6", "#e07b00", "#c74440", "#2f9e44", "#6b7280"
+AXIS = "#374151"
 OUT = Path(__file__).resolve().parent.parent / "img" / "wave-packet-dispersion.svg"
 
 K0_SIGMA0 = 4.0  # carrier wavenumber in units of 1/sigma_0; centre moves 4 sigma_0 in one tau
+
+
+def zero_axes(ax):
+    """Solid lines only on the zero axes; the frame itself is hidden."""
+    for side in ("top", "right", "left", "bottom"):
+        ax.spines[side].set_visible(False)
+    xmin, xmax = ax.get_xlim()
+    ymin, ymax = ax.get_ylim()
+    if xmin <= 0.0 <= xmax:
+        ax.axvline(0.0, color=AXIS, lw=1.0, zorder=1)
+    if ymin <= 0.0 <= ymax:
+        ax.axhline(0.0, color=AXIS, lw=1.0, zorder=1)
 
 
 def sigma(s: float) -> float:
@@ -66,6 +79,7 @@ def main() -> None:
     ax1.set_title("(a) wave packet in real space", fontsize=12)
     ax1.grid(alpha=0.22)
     ax1.tick_params(labelsize=10)
+    zero_axes(ax1)
 
     # ---- (b) wavenumber space: Gaussian spectrum and width ----
     q = np.linspace(-3.2, 3.2, 1000)
@@ -90,6 +104,7 @@ def main() -> None:
     ax2.set_title("(b) spectrum in wavenumber space", fontsize=12)
     ax2.grid(alpha=0.22)
     ax2.tick_params(labelsize=10)
+    zero_axes(ax2)
 
     fig.tight_layout()
     OUT.parent.mkdir(parents=True, exist_ok=True)

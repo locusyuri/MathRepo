@@ -841,7 +841,7 @@ Einstein's proposal was to take Planck's quantum literally and apply it to the r
 
 #figure(
   image("img/photoelectric.svg", width: 100%),
-  caption: [Photoelectric effect. (a) Curves of one frequency but two intensities share the stopping voltage $U_0$ and differ in saturation current; raising the frequency shifts $U_0$ without changing the shape. (b) $U_0$ grows linearly with $nu$, the slope $h/e$ is the same for every metal, and the threshold is $nu_0 = W/h$.],
+  caption: [Photoelectric effect. (a) Photocurrent against voltage for yellow light at two intensities and for blue light: the two yellow curves share the stopping voltage $U_(c 2)$ and differ only in saturation current, while the higher-frequency blue light starts at the more negative stopping voltage $U_(c 1)$ and saturates between the two yellow curves. (b) $U_0$ grows linearly with $nu$, the slope $h/e$ is the same for every metal, and the threshold is $nu_0 = W/h$.],
   supplement: [Fig.],
 ) <fig:photoelectric>
 

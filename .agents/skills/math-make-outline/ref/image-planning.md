@@ -100,6 +100,30 @@ if __name__ == "__main__":
 - **箭头**：起点、终点、颜色（`arrowprops=dict(arrowstyle=...)`）
 - **填充区域**：顶点坐标、颜色、alpha（通常 0.08–0.3）
 
+#### 坐标轴与边框（默认样式）
+
+- **不画四边框实线**：默认隐藏全部边框（`ax.spines[...].set_visible(False)`），实线只用于 `x = 0` 与 `y = 0` 两条零轴（`axvline(0)` / `axhline(0)`），让坐标轴随原点出现在图面内部，而不是贴图的外沿当边框。
+- 零点不在可视范围内时（例如频率轴从 3.5 起），该方向不画零轴实线，只保留刻度与网格；不得把边框实线当作坐标轴。
+- 原点恰在左下角且 `xlim`/`ylim` 从 0 开始时，保留 `left`/`bottom` 两条零轴即可，隐藏 `top`/`right`。
+- 需要强调原点与轴方向时（如伏安特性图），可关闭默认刻度，只保留零轴、轴端箭头和端点标注（$x$、$y$、$O$、截距）。
+- **例外**：纯几何示意图（光路、势垒/狭缝、能级图等）按构图需要自行决定边框，不受此限。
+- 参考实现（函数图通用）：
+
+```python
+AXIS = "#374151"
+
+def zero_axes(ax):
+    """Solid lines only on the zero axes; the frame is hidden."""
+    for side in ("top", "right", "left", "bottom"):
+        ax.spines[side].set_visible(False)
+    xmin, xmax = ax.get_xlim()
+    ymin, ymax = ax.get_ylim()
+    if xmin <= 0.0 <= xmax:
+        ax.axvline(0.0, color=AXIS, lw=1.0, zorder=1)
+    if ymin <= 0.0 <= ymax:
+        ax.axhline(0.0, color=AXIS, lw=1.0, zorder=1)
+```
+
 #### 文字标注
 - 标注用 mathtext（`r"$\varphi$"` 等）；**注意 mathtext 不支持 `\bigl`/`\bigr`**，用 `\left(\right)` 代替
 - `ax.annotate` 带箭头的引出标注，文字位置与箭头终点都显式给出
@@ -196,6 +220,7 @@ if __name__ == "__main__":
 - [ ] **标注语言**：图内标注用英文，与全书风格一致，不得出现中文
 - [ ] **无冗余**：图中每个元素都传递信息，没有纯装饰元素
 - [ ] **尺寸合理**：面板布局适合内容（几何图用 equal aspect，双面板横向排列）
+- [ ] **坐标轴**：函数图默认无边框，实线只在 `x = 0` / `y = 0` 处（见 §2.3「坐标轴与边框」）
 
 发现问题回到脚本修改后重新运行，不要手工修图。
 
