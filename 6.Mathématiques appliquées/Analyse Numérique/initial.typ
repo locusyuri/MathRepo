@@ -146,6 +146,7 @@
 //     Subsection 3.3.1: Divided Differences and Newton Form (差商与 Newton 形式)
 //       - 差商表、Newton 插值公式的递推结构与新增节点
 //     Subsection 3.3.2: Finite Differences and Equidistant Nodes (差分与等距节点牛顿插值)
+//       - 前向/后向/中心差分、单位与移位算子、差分表与等距节点公式
 //   Section 3.4: Hermite Interpolation (Hermite 插值)
 //     - 带导数值条件的插值、基函数与余项
 //     - 重节点差商形式
@@ -186,7 +187,7 @@
 //     - Legendre/Chebyshev/Laguerre/Hermite 多项式系、三项递推
 //     - 正交多项式使法方程对角化；零点分布
 //   Section 5.5: Discrete Least-Squares Fitting (离散最小二乘拟合)
-//     - 超定方程组与正规方程 AᵀAx = Aᵀb
+//     - 矛盾（不相容）超定方程组、最小二乘与正规方程 AᵀAx = Aᵀb
 //     - 正规方程的条件数平方恶化；稳定实现参见 §7.5（QR 分解）
 //   Section 5.6: Trigonometric Interpolation and DFT (三角插值与离散 Fourier 变换)
 //     - 三角插值、混叠与 DFT 作为逼近工具
@@ -389,6 +390,7 @@
 
 Numerical analysis studies how to approximate the solution of a mathematical problem with finitely many arithmetic operations, and how large the resulting deviation can be.
 Four distinct sources of error enter this process, and only two of them are under the control of the algorithm designer.
+
 This chapter builds the language for measuring error, locates the physical origin of rounding error in floating-point arithmetic, and derives the first quantitative consequence: the catastrophic loss of accuracy caused by subtracting nearly equal numbers.
 The closing section turns these observations into design principles, and explains why accuracy cannot be pushed to its limit: truncation and rounding errors respond in opposite directions to the same parameter.
 
@@ -429,8 +431,10 @@ The next two definitions isolate them.
   The difference $z - "fl"(z)$ is called the *roundoff error* of the representation.
 ] <def:roundoff-error>
 
-Truncation error is a property of the method alone: it is present even in exact arithmetic, and it vanishes only if the finite process is allowed infinitely many steps.
-Roundoff error is a property of the arithmetic alone: it is present even when the method is exact, and it never vanishes because the real numbers involved usually require infinitely many digits.
+Truncation error and roundoff error obey different rules:
+- *truncation error* is a property of the method alone: it is present even in exact arithmetic, and it vanishes only if the finite process is allowed infinitely many steps;
+- *roundoff error* is a property of the arithmetic alone: it is present even when the method is exact, and it never vanishes because the real numbers involved usually require infinitely many digits.
+
 A numerical method is therefore judged by two independent questions, namely how fast the truncation error decays and how the roundoff error accumulates.
 
 #example(name: "Truncating the geometric series")[
@@ -718,6 +722,7 @@ With @eq:fl-model at hand, the size of the amplification can be computed exactly
 
 The factor $K$ is the ratio between the size of the operands and the size of their difference.
 When $x$ and $y$ agree in their first $k$ decimal digits, $K$ is of the order of $10^k$, and every one of those digits is destroyed: the computed difference carries only the digits that were never trustworthy in the first place.
+
 The subtraction is not the culprit, and in fact it can be shown to be exact in floating point whenever $y slash 2 <= x <= 2 y$; the damage is done by the representation of the inputs, which the subtraction merely exposes.
 
 #example(name: "A quadratic equation with a badly cancelled root")[
@@ -1383,6 +1388,7 @@ The interplay between the two factors gives a complete classification of the sou
 
 Part I supplied the tools for judging a computation; this part uses them to build one.
 Interpolation is the first construction of the notebook: a finite table of values is replaced by a polynomial that agrees with it, and everything later in the part — piecewise interpolation, best approximation, quadrature — is a variation on it.
+
 The algebraic facts are elementary and complete: the interpolating polynomial exists, is unique, and can be written in several equivalent ways.
 The numerical facts are not: the natural way to compute it is hopelessly ill conditioned, and the ways that work are the subject of this chapter.
 
@@ -1713,9 +1719,9 @@ Evaluating @eq:newton-horner costs $n$ multiplications and $n$ additions, the sa
 
 When the nodes are equally spaced, the divided differences reduce to finite differences, and the Newton formula becomes a sum of binomial coefficients multiplied by successive differences.
 
-#definition(name: "Forward and Backward Differences")[
+#definition(name: "Forward, Backward and Central Differences")[
   Let $x_i = x_0 + i h$ be equally spaced nodes and $f_i = f(x_i)$.
-  The *forward difference* is $Delta f_i = f_(i+1) - f_i$, and the *backward difference* is $nabla f_i = f_i - f_(i-1)$.
+  The *forward difference* is $Delta f_i = f_(i+1) - f_i$, the *backward difference* is $nabla f_i = f_i - f_(i-1)$, and the *central difference* is $delta f_i = f(x_i + h slash 2) - f(x_i - h slash 2)$.
   Higher differences are defined recursively by
   #eq[$
     Delta^k f_i = Delta^(k-1) f_(i+1) - Delta^(k-1) f_i, quad nabla^k f_i = nabla^(k-1) f_i - nabla^(k-1) f_(i-1),
@@ -1723,9 +1729,19 @@ When the nodes are equally spaced, the divided differences reduce to finite diff
   with $Delta^0 f_i = nabla^0 f_i = f_i$.
 ] <def:finite-differences>
 
+#definition(name: "Identity and Shift Operators")[
+  On a grid with step $h$, the *shift operator* $E$ is defined by $E f_i = f_(i+1)$, so that $E^k f_i = f_(i+k)$ for every integer $k$.
+  The *identity operator* $I$ leaves every grid function unchanged, $I f_i = f_i$.
+  In terms of these operators, the three differences are
+  #eq[$
+    Delta = E - I, quad nabla = I - E^(-1), quad delta = E^(1 slash 2) - E^(-1 slash 2),
+  $] <eq:difference-operator-forms>
+  where $E^(1 slash 2)$ denotes the half-step shift.
+] <def:shift-operators>
+
 #proposition(name: "Properties of Finite Differences")[
   For equally spaced nodes $x_i = x_0 + i h$ with $h != 0$:
-  - the operators $Delta$ and $nabla$ are linear;
+  - the operators $Delta$, $nabla$ and $delta$ are linear;
   - the explicit form of the $k$-th forward difference is
     $
       Delta^k f_i = sum_(j=0)^k (-1)^(k-j) binom(k, j) f_(i+j),
@@ -1934,6 +1950,7 @@ The Runge function has a small best approximation error, since it is analytic in
 
 The first cure is the subject of the next chapter, where the interval is cut into pieces and the degree is kept fixed, so that the Lebesgue constant stays bounded by a constant independent of the number of nodes.
 The second is developed in *Function Approximation and Curve Fitting*, where the Chebyshev nodes are shown to be optimal in a precise sense and the interpolation error is compared with the best possible error $E_n^* (f)$.
+
 Until then, the practical rule is the one stated in the caution: for tables of many equispaced values, interpolate locally, not globally.
 
 = Piecewise Interpolation and Splines // 分段插值与样条
@@ -1944,8 +1961,10 @@ The last section of the previous chapter diagnosed the failure of high degree in
 This chapter develops the first of them: instead of one polynomial of high degree, use many polynomials of low degree, glued together so that the result is still smooth enough to be useful.
 
 The idea can be stated as an exchange rate.
+
 A single polynomial of degree $n$ is infinitely differentiable but has global support, and its Lebesgue constant grows exponentially with $n$ when the nodes are equispaced.
 A piecewise polynomial is only finitely differentiable, but each piece depends on a bounded number of data, so the Lebesgue constant stays bounded and the interpolation converges at a rate fixed by the degree rather than by the number of nodes.
+
 Everything in this chapter is an instance of that trade: piecewise linear interpolation buys locality at the price of a discontinuous derivative, and the cubic spline buys back two continuous derivatives at the price of a global tridiagonal system.
 
 == Piecewise Polynomial Interpolation // 分段多项式插值
@@ -2084,9 +2103,10 @@ The name comes from the calculus of variations: when the bending energy of the c
 
 === The Moment Equations // 三弯矩方程
 
-Two frameworks are used to compute a cubic spline, and they differ only in the unknowns.
-The *moment* (or *three-moment*) equations take the second derivatives $M_i = S''(x_i)$ as unknowns.
-The *rotation* (or *three-slope*) equations take the first derivatives $m_i = S'(x_i)$ as unknowns, and are the classical form in structural analysis, where they express the equilibrium of the end rotations of each beam.
+Two frameworks are used to compute a cubic spline, and they differ only in the unknowns:
+- the *moment* (or *three-moment*) equations take the second derivatives $M_i = S''(x_i)$ as unknowns;
+- the *rotation* (or *three-slope*) equations take the first derivatives $m_i = S'(x_i)$ as unknowns, and are the classical form in structural analysis, where they express the equilibrium of the end rotations of each beam.
+
 Both lead to a tridiagonal system of the same size and are related by a diagonal scaling, so the choice is a matter of taste; this notebook develops the moment equations, because the second derivatives enter the error estimates directly.
 
 Writing the spline through its moments is immediate.
@@ -2117,6 +2137,7 @@ $
   (h_(i-1))/6 M_(i-1) + (h_(i-1) + h_i)/3 M_i + (h_i)/6 M_(i+1) = (y_(i+1) - y_i)/(h_i) - (y_i - y_(i-1))/(h_(i-1)),
 $
 and dividing by $(h_(i-1) + h_i) slash 6$ produces @eq:moment-equations, the right-hand side being six times the second divided difference.
+
 The natural conditions simply set $M_0 = M_N = 0$, while the clamped conditions are the two additional equations
 $
   2 M_0 + M_1 = 6/h_0 ((y_1 - y_0)/(h_0) - f'(a)), quad M_(N-1) + 2 M_N = 6/(h_(N-1)) (f'(b) - (y_N - y_(N-1))/(h_(N-1))).
@@ -2196,13 +2217,14 @@ The balance sheet of the cubic spline is therefore short.
 - *Advantages.* It is $C^2$, hence differentiable twice and usable in differential equations; it attains fourth order accuracy when the end conditions are correct; and it is computed by a banded, well-conditioned system in $O(N)$ operations.
 - *Drawbacks.* It needs two boundary conditions that the data may not provide; it is only $C^2$, so the third derivative jumps at every node; it does not preserve shape, since a monotone or positive data set can produce a spline that overshoots and oscillates mildly; and a change of one value alters the whole spline in principle, although its influence decays geometrically with distance from the changed node.
 
-Two qualifications belong to the drawbacks just listed.
-The estimates @eq:spline-error refer to the global maximum on $[a, b]$ and presuppose the correct end conditions: a wrong boundary condition contaminates the first and last few subintervals and reduces the global order, as the comparison between the clamped and the natural spline in the example above shows, while the interior of the interval remains far more accurate than the maximum error suggests.
-When the end slopes are themselves estimated numerically, their error enters the spline with weight of order one near the boundary, in the sense of the discussion in *Hermite Interpolation*, and can dominate the fourth order estimate even when the conditions are formally correct.
+Two qualifications belong to the drawbacks just listed:
+- The estimates @eq:spline-error refer to the global maximum on $[a, b]$ and presuppose the correct end conditions. A wrong boundary condition contaminates the first and last few subintervals and reduces the global order, as the comparison between the clamped and the natural spline in the example above shows, while the interior of the interval remains far more accurate than the maximum error suggests.
+- When the end slopes are themselves estimated numerically, their error enters the spline with weight of order one near the boundary, in the sense of the discussion in *Hermite Interpolation*, and can dominate the fourth order estimate even when the conditions are formally correct.
 
 == B-Splines and Local Bases // B 样条与局部基
 
 The moment form of the previous section is the right tool for theory: it turns the spline problem into a tridiagonal system whose entries are divided differences.
+
 It is not the right tool for computation, because it presupposes a particular degree and a particular boundary condition, and because the formula @eq:spline-moment-form mixes the data $y_i$ with the unknowns $M_i$.
 A basis that depends only on the knots, and in which every spline has a simple coordinate vector, is what is needed, and it is provided by the B-splines.
 
@@ -2284,6 +2306,7 @@ The criterion is a norm, and the choice of norm organizes the chapter.
 
 One algebraic structure underlies all four: the minimizer is the orthogonal projection of $f$ onto a finite-dimensional subspace.
 Only the inner product changes, and with it the computational difficulty.
+
 Existence is not the issue — the Weierstrass theorems of *Analyse Mathématique* guarantee arbitrarily accurate polynomial approximation, and linear algebra guarantees a least-squares solution.
 The numerical questions are which element attains the minimum, how sensitive it is to perturbations, and which basis makes the computation stable.
 
@@ -2771,10 +2794,21 @@ They are the nodes at which Gaussian quadrature attains its maximal algebraic ac
 == Discrete Least-Squares Fitting // 离散最小二乘拟合
 
 Interpolation and continuous approximation both assume that the data determine the function: values at nodes, or an integrable function.
-Measured data are different. There are more observations than parameters, the values are noisy, and the model is chosen in advance.
+Measured data are different.
+There are more observations than parameters, the values are noisy, and the model is chosen in advance.
 
-The problem is to minimize a weighted sum of squared residuals.
-In matrix form it is an overdetermined linear system, and its algebraic solution is already known.
+In matrix form the data give an overdetermined linear system $A c = y$ with more equations than unknowns.
+Such a system usually has no exact solution: when no vector $c$ satisfies $A c = y$, it is called *inconsistent*.
+The least-squares problem replaces the unsolvable system by the minimization of a weighted sum of squared residuals.
+
+#note(title: "Overdetermined and inconsistent systems")[
+  Let $A in bb(R)^(m times n)$ with $m > n$ and $b in bb(R)^m$.
+  - If $b = A x$ for some $x$, the overdetermined system is consistent and has an exact solution.
+  - If no such $x$ exists, the system is inconsistent; one then minimizes $||A x - b||_2^2$ instead.
+  - Inconsistency is equivalent to $"rank"(A) < "rank"(A | b)$; the normal equations $A^"T" A x = A^"T" b$ always have a solution, unique when $A$ has full column rank.
+
+  The algebraic theorem is stated in *Algèbre Linéaire*; the numerical questions are conditioning and stable computation.
+]
 
 #definition(name: "Discrete Least-Squares Fit")[
   Let $(x_i, y_i)$, $i = 1, dots, m$, be data with distinct nodes and let $omega_i > 0$ be weights.
@@ -2830,6 +2864,7 @@ If $A$ itself has condition number $10^8$, the normal equations have condition n
 
 #example(name: "A straight-line fit")[
   Fit $y = c_0 + c_1 x$ to $(0, 1)$, $(1, 2)$, $(2, 4)$, $(3, 5)$ with unit weights.
+  The four equations are inconsistent, so the fit minimizes the sum of squared residuals instead of solving them exactly.
   The normal equations are
   $
     mat(4, 6; 6, 14) mat(c_0; c_1) = mat(12; 25),
@@ -2966,6 +3001,7 @@ Orthogonal polynomials do this for the square norm, orthogonal matrices do it fo
 The second part of the notes began with interpolation: a finite table of values is replaced by a polynomial that reproduces it.
 The present chapter takes the next step and differentiates or integrates the interpolating polynomial.
 A difference quotient is the derivative of the linear interpolant through two nearby points; a quadrature rule is the integral of the interpolant through its nodes.
+
 This single idea unifies the whole chapter: the truncation error of a differentiation formula is the derivative of the interpolation remainder, and the truncation error of a quadrature rule is the integral of that remainder.
 
 Two features distinguish the two operations.
@@ -3025,6 +3061,7 @@ $] <eq:five-point-derivative>
 #eq[$
   (f(x + h) - 2 f(x) + f(x - h))/(h^2) = f''(x) + (h^2)/(12) f^((4))(x) + O(h^4).
 $] <eq:second-derivative>
+
 These formulas are the derivatives of the interpolating polynomial through the corresponding nodes; their error is the derivative of the interpolation remainder of #link(<thm:interpolation-error>)[*Interpolation Error*].
 The price is a larger stencil and a larger constant, and for equally spaced nodes the high-order derivative formulas become unstable as the order grows.
 
@@ -3681,14 +3718,14 @@ This part uses them on matrices.
 The problem is the linear system $A x = b$ with $A in bb(R)^(n times n)$ invertible, and a *direct method* is one that reaches the answer in finitely many operations, in contrast with the iterative methods of the next chapter.
 
 Every direct method of this chapter has the same shape: factor the matrix once, then solve two triangular systems.
-Gauss elimination produces the factorization $A = L U$ as a by-product of the elimination.
-For a symmetric positive definite matrix the same idea yields the Cholesky factorization $A = L L^"T"$ at half the cost and without pivoting.
-For a tridiagonal matrix the factorization has a one-dimensional shape and costs $O(n)$ operations, which is the Thomas algorithm.
-For least-squares problems and for ill-conditioned systems, orthogonal transformations give the QR factorization $A = Q R$, which never amplifies the $2$-norm error.
+- *Gauss elimination* produces the factorization $A = L U$ as a by-product of the elimination.
+- *Cholesky factorization* applies to a symmetric positive definite matrix and gives $A = L L^"T"$ at half the cost and without pivoting.
+- *Thomas algorithm* handles a tridiagonal matrix, whose factorization has a one-dimensional shape and costs $O(n)$ operations.
+- *QR factorization* uses orthogonal transformations for least-squares problems and ill-conditioned systems, and never amplifies the $2$-norm error.
 
-The chapter is organized around two questions.
-The first is *which factorization*: the answer is dictated by the structure of the matrix, and the comparison is the object of the section on tridiagonal systems and of the summary table of costs.
-The second is *how stable the computation is*: the elimination can blow up when a pivot is small, pivoting controls the growth, and the error analysis of the last section ties the computed solution to the condition number and to the growth factor, exactly as announced in *Stability of Algorithms*.
+The chapter is organized around two questions:
+- *Which factorization?* The answer is dictated by the structure of the matrix, and the comparison is the object of the section on tridiagonal systems and of the summary table of costs.
+- *How stable is the computation?* The elimination can blow up when a pivot is small, pivoting controls the growth, and the error analysis of the last section ties the computed solution to the condition number and to the growth factor, exactly as announced in *Stability of Algorithms*.
 
 == Gaussian Elimination // Gauss 消去法
 
@@ -4136,6 +4173,7 @@ The classical Gram–Schmidt (CGS) process computes the coefficients against the
 #eq[$
   v = a_j, quad r_(i j) = q_i^"T" v, quad v = v - r_(i j) q_i quad (i = 1, dots.c, j - 1), quad r_(j j) = ||v||_2, quad q_j = v / r_(j j).
 $] <eq:mgs>
+
 The two processes are equivalent in exact arithmetic, but MGS loses orthogonality at a rate proportional to $u kappa_2(A)$, whereas CGS loses it at a rate proportional to $u kappa_2(A)^2$.
 When $A$ is ill-conditioned, a second pass of orthogonalization against the computed columns restores orthogonality to machine precision; this is called reorthogonalization and is cheap compared with the original factorization.
 
@@ -4151,6 +4189,7 @@ Householder reflections produce the same factorization without forming $Q_1$ col
 
 To zero the entries below a given position in a column $x$, one chooses $v = x + sigma ||x||_2 e_1$, where $sigma = "sign"(x_1)$ (or $sigma = 1$ if $x_1 = 0$); then $H x = -sigma ||x||_2 e_1$.
 The choice of sign avoids cancellation in forming $v$.
+
 Applying Householder reflectors successively to the columns of $A$ gives the upper triangular $R$, and the product of the reflectors is $Q^"T"$; the reflectors are stored as the vectors $v$ together with their norms, so $Q$ is never formed explicitly.
 The cost for a square matrix is about $4 n^3 slash 3$ operations, roughly twice that of an LU factorization.
 
@@ -4251,7 +4290,8 @@ By #link(<thm:fundamental-inequality>)[*The Fundamental Inequality*], if a compu
 $
   (||hat(x) - x||)/(||x||) <= kappa(A) c u + O(u^2),
 $
-so the forward error is the product of the condition number and the backward error.
+
+Thus the forward error is the product of the condition number and the backward error.
 The task is therefore to bound the backward error of Gaussian elimination, and the bound turns out to involve one new quantity, the growth factor of @eq:growth-factor.
 
 #theorem(name: "Backward Error of Gaussian Elimination")[
@@ -4283,6 +4323,7 @@ The task is therefore to bound the backward error of Gaussian elimination, and t
 
 The theorem separates the two factors cleanly: $kappa(A)$ belongs to the problem and $rho_n$ belongs to the algorithm.
 A large $kappa(A)$ cannot be repaired by any elimination, while a large $rho_n$ is a defect of the pivoting strategy and can be reduced by exchanging rows.
+
 The Cholesky factorization of a symmetric positive definite matrix needs no pivoting and has no growth factor beyond the size of the entries of $A$; the Householder QR factorization has a backward error of the form $||Delta A||_2 <= c u ||A||_2$ with $c$ independent of $kappa_2(A)$, because orthogonal transformations preserve the $2$-norm.
 
 When the backward error is small but the condition number is large, the computed solution can still be improved by removing the rounding error of the factorization.
@@ -4677,7 +4718,11 @@ For the matrices of the previous section the whole spectrum can be located, and 
 The criterion $rho(B) < 1$ is exact but requires the spectrum.
 The theorems of this section give matrix conditions that imply $rho(B) < 1$ without computing eigenvalues; they are sufficient, not necessary, and they cover the matrices that arise from differential equations.
 
-Recall from *Matrix Classes* the notions of #link(<def:diagonal-dominance>)[diagonal dominance] and #link(<def:irreducible-matrix>)[irreducibility]: a matrix is strictly diagonally dominant when $abs(a_(i i)) > sum_(j != i) abs(a_(i j))$ for every $i$, weakly diagonally dominant when the inequalities are weak, and irreducibly diagonally dominant when it is irreducible, weakly dominant and strict in at least one row; it is irreducible when the directed graph with edges $i -> j$ for $a_(i j) != 0$ is strongly connected.
+Recall from *Matrix Classes* the notions of #link(<def:diagonal-dominance>)[diagonal dominance] and #link(<def:irreducible-matrix>)[irreducibility]:
+- a matrix is *strictly diagonally dominant* when $abs(a_(i i)) > sum_(j != i) abs(a_(i j))$ for every $i$;
+- it is *weakly diagonally dominant* when the inequalities are weak, and *irreducibly diagonally dominant* when it is irreducible, weakly dominant and strict in at least one row;
+- it is *irreducible* when the directed graph with edges $i -> j$ for $a_(i j) != 0$ is strongly connected.
+
 The key ingredient for the irreducible case is #link(<lem:irreducible-nonnegative-rho>)[*Irreducible Nonnegative Matrix with Row Sums at Most One*].
 
 #theorem(name: "Strict Diagonal Dominance Implies Convergence")[
@@ -4943,6 +4988,7 @@ Large sparse systems are rarely solved without preconditioning.
 
 The preconditioner is where the factorizations of Chapter 7 reappear.
 Taking $M = D$ gives the Jacobi preconditioner; taking $M = D - omega L$ gives the symmetric Gauss–Seidel (SSOR) preconditioner for symmetric $A$; taking $M$ to be an incomplete LU or incomplete Cholesky factorization gives a sparse approximation of $A$ whose triangular solves are cheap.
+
 The closer $M$ is to $A$, the smaller $kappa(M^(-1) A)$ and the fewer iterations are needed; the extreme choice $M = A$ gives one iteration at the cost of a direct factorization, which is exactly the trade-off between the direct methods of Chapter 7 and the iterative methods of this chapter.
 
 #note(title: "Krylov methods and orthogonalization")[
@@ -4968,9 +5014,11 @@ The closer $M$ is to $A$, the smaller $kappa(M^(-1) A)$ and the fewer iterations
 #counter(math.equation).update(0)
 
 The two previous chapters solved linear systems by factorization and by iteration. This chapter computes the eigenvalues and eigenvectors of a square matrix, and it uses both ideas: orthogonal similarities reduce the matrix to a simple form, and an iteration extracts the eigenvalues from that form.
+
 The algebraic theory — eigenvalues, eigenvectors, diagonalization, the spectral theorem and the Gershgorin disks — is in *Algèbre Linéaire*. Here the questions are numerical: where are the eigenvalues, how sensitive are they, and how can they be computed accurately.
 
 The difficulty is different from that of a linear system. Eigenvalues are roots of the characteristic polynomial, and the coefficients of that polynomial are much more sensitive than the eigenvalues themselves; computing the characteristic polynomial and then its roots is therefore a bad algorithm.
+
 The right approach uses transformations that preserve eigenvalues exactly: orthogonal similarity $A -> Q^"T" A Q$ for symmetric matrices, and similarity $A -> S^(-1) A S$ for general matrices.
 For a symmetric matrix the spectral theorem guarantees real eigenvalues, an orthonormal eigenbasis, and a condition number equal to one; for a general matrix the eigenvalues may be complex and extremely sensitive.
 
@@ -6201,6 +6249,7 @@ $
   y'(t) = f(t, y(t)), quad y(t_0) = y_0.
 $
 This is the initial value problem of *Équation Différentielle Ordinaire*, where the Picard–Lindelöf theorem guarantees a unique solution under a Lipschitz condition on $f$.
+
 That theory is quoted here; the numerical problem is to construct approximations $y_n$ to $y(t_n)$ on a grid $t_n = t_0 + n h$.
 
 The construction always starts from the same identity: integrating the differential equation over one step gives
@@ -6212,6 +6261,7 @@ A numerical method replaces the integral by a quadrature rule, or the differenti
 Two families organize the chapter.
 *One-step methods* compute $y_(n+1)$ from $y_n$ alone: the Euler family in the next section and the Runge–Kutta methods after it.
 *Multistep methods* use several previous approximations and are obtained by integrating an interpolating polynomial through past values of $f$; the Adams methods are their prototype.
+
 Both families rely on the tools of Part II, and both are analysed with the second meaning of order distinguished in *Rates of Convergence*, where the small quantity is the step size $h$.
 
 The chapter closes with the convergence theory of *Consistency and Convergence*: a method converges as $h -> 0$ precisely when it is consistent and zero-stable, and its order is then the order of its local truncation error.
@@ -6879,10 +6929,10 @@ On the model equation $y' = lambda y$ the numerical solution is multiplied by a 
 The set of admissible $z = h lambda$ is the stability region of the method.
 For a stiff equation the eigenvalues of the problem have very different magnitudes, and the step size of an explicit method is restricted by the largest one; the backward differentiation formulas are designed for this situation.
 
-The second question leads to boundary value problems.
-The shooting method turns a boundary condition at $b$ into an equation for the missing initial slope, solved by Newton's method of *Nonlinear Equations* while each trial integration is done by the Runge–Kutta method of *Runge–Kutta Methods*.
-The finite difference method replaces the derivatives by central differences and produces a tridiagonal linear system, solved by the Thomas algorithm of *Tridiagonal Systems and Thomas Algorithm*, or a nonlinear system solved by Newton's method.
-The chapter closes with cubic spline collocation, which returns to *Cubic Splines*, and with Sturm–Liouville eigenvalue problems, discretized into symmetric tridiagonal eigenvalue problems of *Eigenvalue Problems*.
+The second question leads to boundary value problems:
+- *Shooting methods* turn a boundary condition at $b$ into an equation for the missing initial slope, solved by Newton's method of *Nonlinear Equations* while each trial integration is done by the Runge–Kutta method of *Runge–Kutta Methods*.
+- *Finite difference methods* replace the derivatives by central differences and produce a tridiagonal linear system, solved by the Thomas algorithm of *Tridiagonal Systems and Thomas Algorithm*, or a nonlinear system solved by Newton's method.
+- *Spline collocation* returns to *Cubic Splines*; the chapter closes with Sturm–Liouville eigenvalue problems, discretized into symmetric tridiagonal eigenvalue problems of *Eigenvalue Problems*.
 
 == Absolute Stability and Stability Regions // 绝对稳定性与稳定域
 
