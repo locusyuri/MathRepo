@@ -20,12 +20,12 @@
 | 条件数与扰动界 | 本笔记 §2.3（`def:condition-number`、`thm:fundamental-inequality`） | §8.1/§8.5 引用；不重推 |
 | 收敛阶与每步有效数字 | 本笔记 §2.4（`def:order-of-convergence`、`prop:digits-per-step`） | §8.1 定义平均收敛率，衔接线性收敛 |
 | LU/Cholesky 分解 | 本笔记 §7.3（`def:lu-factorization`、`def:cholesky-factorization`、`prop:lu-solve`） | §8.5 作为预条件子（不完全分解、SSOR）回指 |
-| 三对角/Thomas | 本笔记 §7.4（`def:tridiagonal-system`、`def:thomas-algorithm`） | §8.2/§8.3 的三对角模型问题 |
+| 三对角/Thomas | 本笔记 §7.3.2（`def:tridiagonal-system`、`def:thomas-algorithm`） | §8.2/§8.3 的三对角模型问题 |
 | QR/Householder/MGS | 本笔记 §7.5（`def:qr-factorization`、`eq:mgs`、`def:householder-reflector`） | §8.5 Arnoldi 过程 = MGS 应用于 Krylov 矩阵 |
-| 迭代改进 | 本笔记 §7.6（`prop:iterative-refinement`） | 在章首注记中与迭代法区分：前者修正一次直接分解的舍入误差，后者从零逼近解 |
+| 迭代改进 | 本笔记 §7.3.2（`prop:iterative-refinement`） | 在章首注记中与迭代法区分：前者修正一次直接分解的舍入误差，后者从零逼近解 |
 | 正交多项式与三项递推 | 本笔记 §5.4（`def:orthogonal-polynomials`、`thm:three-term-recurrence`） | §8.5 CG 的三项递推与正交多项式/Lanczos 的联系 |
 | Chebyshev 多项式 | 本笔记 §5.2（`def:chebyshev-polynomial`、`prop:chebyshev-properties`） | §8.5 CG 收敛界用 Chebyshev 多项式证明 |
-| 严格对角占优 | 本笔记 §7.4 `thm:thomas-stability` 已用于三对角 | §8.4 推广到一般矩阵的 Jacobi/GS 收敛定理 |
+| 严格对角占优 | 本笔记 §7.3.2 `thm:thomas-stability` 已用于三对角 | §8.4 推广到一般矩阵的 Jacobi/GS 收敛定理 |
 | 最优化中的共轭方向 | `Optimisation Convexe`（尚未写入） | §8.5 CG 的二次函数极小化视角可交叉引用，但本章自足 |
 
 **规模**：正文约 950–1050 行，5 节，约 30 个新标签，2 张图，约 16 个编号公式。
@@ -39,7 +39,7 @@
 | §8.3 | Successive Over-Relaxation // SOR 松弛法 | ~130 | 松弛因子、Kahan 必要条件 $0<\omega<2$、SPD 收敛（Ostrowski–Reich）、最优 $\omega$ 与模型算例 |
 | §8.4 | Convergence Theorems // 收敛定理 | ~150 | 对角占优（严格/不可约弱）、SPD 的 GS 收敛、SPD 下 Jacobi 的充要条件与反例 |
 | §8.5 | Krylov Subspace Methods // Krylov 子空间方法 | ~240 | Krylov 子空间、CG 算法与正交性、Chebyshev 收敛界、Arnoldi/GMRES 导论、预条件 |
-| — | 章首导言 | ~30 | 直接法 vs 迭代法、统一模板、与 §7.6 迭代改进的区分 |
+| — | 章首导言 | ~30 | 直接法 vs 迭代法、统一模板、与 §7.4 迭代改进的区分 |
 
 **组织主线**：先抽象出「分裂 $A=M-N$ + 谱半径判据」的统一理论（§8.1），再依次具体化 $M$ 的选择：对角 → Jacobi、下三角 → Gauss–Seidel（§8.2）、松弛下三角 → SOR（§8.3）；随后给出保证收敛的矩阵条件（§8.4）；最后跳出定常分裂，进入 Krylov 子空间加速（§8.5）。
 
@@ -72,7 +72,7 @@
 | 平均收敛率 $R(B)=-ln rho(B)$、每步有效数字 $-log_10 rho(B)$ 与步数估计 | `#proposition` `<prop:convergence-rate>` + `#proposition` `<prop:iterations-for-digits>` | 回链 §2.4 `def:order-of-convergence`、`prop:digits-per-step`；兑现 §2.4 L1189 承诺 |
 | 停机准则：残量 $||b-A x^((k))||$ 与增量；残量小不等于误差小 | `#caution`（无标签） | 回链 §2.2 `def:residual`、§2.3 `def:condition-number`；误差界 $||x-x^((k))||<=||A^(-1)|| ||r^((k))||$ |
 | 算例：2×2 矩阵的迭代矩阵与谱半径（收敛与发散各一） | `#example` `<ex:iteration-matrix>` | 例如 $A=mat(4,1;1,3)$ 与 $A=mat(1,2;2,1)$ |
-| 与 §7.6 迭代改进的区分 | `#note`（章首或本节） | 迭代改进修正一次直接分解的舍入误差；本章迭代法从初值逼近解 |
+| 与 §7.4 迭代改进的区分 | `#note`（章首或本节） | 迭代改进修正一次直接分解的舍入误差；本章迭代法从初值逼近解 |
 
 ### §8.2 Jacobi and Gauss–Seidel Methods // Jacobi 与 Gauss–Seidel 迭代
 
@@ -102,7 +102,7 @@
 
 | 内容 | 组件/标签 | 备注 |
 |---|---|---|
-| 对角占优定义：严格/弱/不可约弱对角占优 | `#definition` `<def:diagonal-dominance>` | 回链 §7.4 `thm:thomas-stability`；`abs(a_(i i)) > sum_(j != i) abs(a_(i j))` |
+| 对角占优定义：严格/弱/不可约弱对角占优 | `#definition` `<def:diagonal-dominance>` | 回链 §7.3.2 `thm:thomas-stability`；`abs(a_(i i)) > sum_(j != i) abs(a_(i j))` |
 | 不可约矩阵：有向图强连通 / 不存在非平凡块上三角置换 | `#definition` `<def:irreducible-matrix>` | 仅作定义，不展开图论 |
 | 非负不可约矩阵引理：$M>=0$ 不可约，$M bold(1)<=bold(1)$ 且至少一行严格，则 $rho(M)<1$ | `#lemma` `<lem:irreducible-nonnegative-rho>` | 证明：Perron–Frobenius 正特征向量 + 极值分量传播 |
 | 严格对角占优 ⇒ Jacobi 与 GS 收敛 | `#theorem` `<thm:sdd-convergence>` | 证明：Jacobi 用 $||B_J||_oo<1$；GS 用最大模分量反证 |
@@ -146,11 +146,11 @@
         ──► §8.5 CG 三项递推与正交多项式注记
 本笔记 §7.3 def:lu-factorization + def:cholesky-factorization + prop:lu-solve
         ──► §8.5 def:preconditioner（不完全分解/SSOR，兑现 Ch7 L3315）
-本笔记 §7.4 thm:thomas-stability（严格对角占优）
+本笔记 §7.3.2 thm:thomas-stability（严格对角占优）
         ──► §8.4 def:diagonal-dominance / thm:sdd-convergence
 本笔记 §7.5 def:qr-factorization + eq:mgs + thm:qr-existence
         ──► §8.5 def:arnoldi-process（Arnoldi = MGS on Krylov matrix）
-本笔记 §7.6 prop:iterative-refinement
+本笔记 §7.4 prop:iterative-refinement
         ──► 章首注记：与本章迭代法的区别
 ```
 
@@ -205,7 +205,7 @@ Ch12 == Stiff Equations and BDF Methods：隐式格式每步解线性系统，§
 | 兑现 | §2.1 L936 | 迭代法收敛判据 $\rho(B)<1$ 以谱半径表述 | §8.1 `thm:stationary-iteration-convergence` |
 | 兑现 | §2.4 L1189 | Ch8 的误差估计属「迭代收敛阶」第一类 | §8.1 `prop:convergence-rate`、`prop:iterations-for-digits` |
 | 兑现 | Ch7 L3315 | 直接法分解在下一章作预条件子 | §8.5 `def:preconditioner`、`prop:preconditioned-cg` |
-| 兑现 | §7.4 `thm:thomas-stability` 的严格对角占优 | 对角占优的进一步收敛结论 | §8.4 `thm:sdd-convergence` |
+| 兑现 | §7.3.2 `thm:thomas-stability` 的严格对角占优 | 对角占优的进一步收敛结论 | §8.4 `thm:sdd-convergence` |
 | 埋下 | §8.1 `thm:stationary-iteration-convergence` | 幂法与谱半径估计 | Ch9 §9.2 写入时兑现 |
 | 埋下 | §8.5 `def:arnoldi-process` | Hessenberg 化与隐式 QR | Ch9 §9.4/§9.5 写入时兑现 |
 | 保留 | §2.1 `thm:spectral-radius-norm`、§2.3 `thm:fundamental-inequality` | 已完整证明 | 本章只引用 |

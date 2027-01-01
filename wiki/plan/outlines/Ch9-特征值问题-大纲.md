@@ -21,7 +21,7 @@
 | 范数、谱半径与诱导范数 | 本笔记 §2.1（`def:spectral-radius`、`thm:spectral-radius-norm`、`prop:induced-norm-formulas`） | §9.1 谱半径界、§9.2 幂法收敛率 |
 | 特征值条件数 $1/abs(y^T x)$ | 本笔记 §2.3 `#note(title: "Conditioning of eigenvalues")`（L1139–L1143） | §9.1 正式定义并证明扰动界；兑现 L1142 承诺 |
 | QR 分解、Householder、Givens、MGS | 本笔记 §7.5（`def:qr-factorization`、`def:householder-reflector`、`def:givens-rotation`、`eq:mgs`、`thm:qr-existence`） | §9.3 用 Givens 旋转；§9.4 用 Householder；§9.5 用 QR；不重定义变换 |
-| 三对角矩阵与 Thomas | 本笔记 §7.4（`def:tridiagonal-system`、`def:thomas-algorithm`） | §9.4/§9.5 三对角存储与位移 QR 的成本 |
+| 三对角矩阵与 Thomas | 本笔记 §7.3.2（`def:tridiagonal-system`、`def:thomas-algorithm`） | §9.4/§9.5 三对角存储与位移 QR 的成本 |
 | 定常迭代、谱半径判据、收敛率 | 本笔记 §8.1（`def:stationary-iteration`、`thm:stationary-iteration-convergence`、`prop:convergence-rate`） | §9.2 幂法视作定常迭代；收敛率用谱隙 |
 | Krylov 子空间、Arnoldi | 本笔记 §8.5（`def:krylov-subspace`、`def:arnoldi-process`） | §9.2 注记幂法生成 Krylov 子空间；Arnoldi 的 Ritz 值改进幂法 |
 | 正规方程条件数平方、QR 最小二乘 | 本笔记 §5.5 `prop:normal-equation-conditioning`、§7.5 `prop:qr-least-squares`、`cor:qr-condition-number` | §9.6 说明 SVD 计算避免形成 $A^T A$ |
@@ -103,7 +103,7 @@
 
 | 内容 | 组件/标签 | 备注 |
 |---|---|---|
-| Hessenberg 形式定义（次对角线以下为零） | `#definition` `<def:hessenberg-form>` + `eq:hessenberg-form` | 回链 §7.4 三对角作为对称特例 |
+| Hessenberg 形式定义（次对角线以下为零） | `#definition` `<def:hessenberg-form>` + `eq:hessenberg-form` | 回链 §7.3.2 三对角作为对称特例 |
 | Householder 相似化约：$k=1,dots.c,n-2$ 选 $H_k$ 消去第 $k$ 列次对角线以下元素，$A <- H_k A H_k$ | `#definition` `<def:hessenberg-reduction>` + `eq:hessenberg-similarity` | 回链 §7.5 `def:householder-reflector`、`eq:householder-matrix`；$H_k$ 对称正交 |
 | Hessenberg 化存在定理：任意 $n times n$ 矩阵正交相似于上 Hessenberg 矩阵；成本约 $10/3 n^3$ | `#theorem` `<thm:hessenberg-reduction>` | 证明：归纳构造 Householder 反射；正交相似保特征值 |
 | 对称三对角化：对称矩阵经 Householder 相似化为对称三对角矩阵；成本约 $4/3 n^3$ | `#theorem` `<thm:tridiagonal-reduction>` | 证明：对称性保持；只需处理下三角；结构为 `def:tridiagonal-system` |
@@ -152,7 +152,7 @@ Algèbre Linéaire thm:symmetric-diagonalization ──► §9.1 Rayleigh 商 / 
         ──► §9.1 谱半径界 / §9.2 幂法收敛率
 本笔记 §2.3 note Conditioning of eigenvalues（L1139–L1143）
         ──► §9.1 def:eigenvalue-condition-number / thm:eigenvalue-perturbation（兑现 L1142）
-本笔记 §7.4 def:tridiagonal-system / def:thomas-algorithm
+本笔记 §7.3.2 def:tridiagonal-system / def:thomas-algorithm
         ──► §9.4 thm:tridiagonal-reduction / §9.5 三对角位移 QR
 本笔记 §7.5 def:qr-factorization + thm:qr-existence + def:householder-reflector + def:givens-rotation + eq:mgs
         ──► §9.3 Jacobi 旋转 / §9.4 Householder 化约 / §9.5 QR 算法 / §9.6 双对角化
