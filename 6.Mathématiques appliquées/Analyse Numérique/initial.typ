@@ -830,8 +830,15 @@ A further technique, extrapolation, cancels the leading truncation term instead 
 #counter(math.equation).update(0)
 
 The error analysis of the previous chapter measured the deviation of a single computed number from its exact value.
-To compare vectors and matrices, and above all to compare whole computations, that notion of distance must be replaced by a norm, and a single question must be split into two: how sensitive is the problem, and how good is the algorithm.
-This chapter supplies the four tools that answer it: norms, which measure vectors and matrices; the pair forward and backward error, which separates the error of the answer from the perturbation of the data; the condition number, which is a property of the problem alone; and the order of convergence, which is the language in which iterative methods are compared.
+To compare vectors and matrices, and above all to compare whole computations, that notion of distance must be replaced by a norm.
+At the same time, a single question must be split into two: how sensitive is the problem, and how good is the algorithm.
+
+This chapter supplies four tools that answer it:
+- *norms*, which measure vectors and matrices;
+- *forward and backward error*, which separate the error of the answer from the perturbation of the data;
+- *the condition number*, which is a property of the problem alone;
+- *the order of convergence*, which is the language in which iterative methods are compared.
+
 The chapter closes with the definition of stability, which classifies algorithms once the difficulty of the problem has been factored out.
 
 The single idea behind all four tools is the inequality
@@ -847,22 +854,30 @@ Every result of this chapter is a quantitative version of this sentence.
 
 An error bound for a scalar is a number; an error bound for a vector or a matrix must be a single number that summarizes many components.
 Such a summary is what a norm provides.
-The axioms are those of *Algèbre Linéaire*: a norm is non-negative, vanishes only at the zero vector, is absolutely homogeneous and satisfies the triangle inequality, while an inner product is symmetric, linear in its first argument and positive definite, with $||x|| = sqrt(⟨x, x⟩)$.
-The Cauchy–Schwarz inequality $abs(⟨x, y⟩) <= ||x|| ||y||$ is proved there and will be used freely below.
+
+The basic definitions belong to *Algèbre Linéaire*:
+- a *norm* is non-negative, vanishes only at the zero vector, is absolutely homogeneous and satisfies the triangle inequality;
+- an *inner product* is symmetric, linear in its first argument, positive definite, and induces $||x|| = sqrt(⟨x, x⟩)$;
+- the *Cauchy–Schwarz inequality* $abs(⟨x, y⟩) <= ||x|| ||y||$ is proved there and will be used freely below.
+
 The general theory of inner product and Hilbert spaces belongs to *Analyse Fonctionnelle*; the finite-dimensional theory is developed in *Algèbre Linéaire*.
 
 The most used norms on $bb(R)^n$ are the $p$-norms
 #eq[$
   ||x||_p = (sum_(i=1)^n abs(x_i)^p)^(1 slash p), quad 1 <= p < oo,
 $] <eq:p-norm>
-together with the maximum norm $||x||_oo = max_(1 <= i <= n) abs(x_i)$, obtained as the limiting case $p -> oo$.
+
+The limiting case $p -> oo$ gives the maximum norm $||x||_oo = max_(1 <= i <= n) abs(x_i)$.
+
 That @eq:p-norm indeed defines a norm is Minkowski's inequality, which belongs to the theory of $L^p$ spaces and is proved there; only the triangle inequality is not immediate.
 
 On functions for which the integrals converge, a positive weight $w$ on $(a, b)$ with all moments $integral_a^b w(x) x^k dif x$ finite defines the weighted inner product and square norm
 #eq[$
   ⟨ f, g ⟩_w = integral_a^b w(x) f(x) g(x) dif x, quad ||f||_(2,w) = sqrt(⟨ f, f ⟩_w).
 $] <eq:weighted-inner-product>
-The unweighted case $w = 1$ is the default, and all constructions of *Continuous Least-Squares Approximation* use this inner product.
+
+The unweighted case $w = 1$ is the default.
+All constructions of *Continuous Least-Squares Approximation* use this inner product.
 
 #definition(name: "Equivalent Norms")[
   Two norms $||dot||_a$ and $||dot||_b$ on the same vector space $V$ are *equivalent* if there exist constants $c, C > 0$ such that
@@ -892,7 +907,11 @@ The unweighted case $w = 1$ is the default, and all constructions of *Continuous
 
 // TODO(migrate): 范数等价性的定义与有限维范数等价定理应放在 Analyse Fonctionnelle
 // 的 Equivalent Norms and Basic Examples 一节；该笔记尚未完成，故暂放此处，完成后迁移。
-The constants in #link(<thm:finite-dimensional-norm-equivalence>)[*Equivalence of Norms in Finite Dimension*] depend on $n$: for instance $||x||_oo <= ||x||_2 <= sqrt(n) ||x||_oo$ and $||x||_2 <= ||x||_1 <= sqrt(n) ||x||_2$.
+The constants in #link(<thm:finite-dimensional-norm-equivalence>)[*Equivalence of Norms in Finite Dimension*] depend on $n$.
+For the standard norms, for instance,
+- $||x||_oo <= ||x||_2 <= sqrt(n) ||x||_oo$;
+- $||x||_2 <= ||x||_1 <= sqrt(n) ||x||_2$.
+
 In numerical analysis the constants matter, because a bound proved in one norm may deteriorate by a factor $sqrt(n)$ or $n$ when restated in another.
 This is why every error bound below states explicitly which norm is used, and why the choice of norm is part of the design of an algorithm rather than a cosmetic matter.
 
@@ -1036,8 +1055,10 @@ The key ingredient for the irreducible case is a property of nonnegative matrice
 
 == Forward and Backward Error // 前向误差与后向误差
 
-A computed answer can be described in two ways.
-One may say how far it is from the exact answer, or one may say which slightly different problem it solves exactly.
+A computed answer can be described in two ways:
+- how far it is from the exact answer;
+- which slightly different problem it solves exactly.
+
 The first description is the forward error, the second the backward error, and the second is the one that can be measured without knowing the exact answer.
 
 #definition(name: "Forward Error")[
@@ -1078,7 +1099,9 @@ The standard model of Chapter 1 is exactly a statement of backward stability for
   In each case the computed value is the exact value of the operation applied to the perturbed operands.
 ]
 
-Backward stability is therefore a property of the arithmetic, not of the algorithm, and it is inherited by any finite sequence of operations: the whole computation is the exact computation for slightly perturbed input data.
+Backward stability is therefore a property of the arithmetic, not of the algorithm.
+It is inherited by any finite sequence of operations: the whole computation is the exact computation for slightly perturbed input data.
+
 The error analysis of an algorithm then reduces to bounding the size of that perturbation.
 
 #example(name: "Backward error of a dot product")[
@@ -1089,6 +1112,7 @@ The error analysis of an algorithm then reduces to bounding the size of that per
     abs(s - hat(s)) <= n u sum_(i=1)^n abs(x_i y_i),
   $
   whose right-hand side involves the sum of absolute values and not $abs(s)$.
+
   When the terms cancel, this bound is enormous compared with $abs(s)$: the algorithm is backward stable and still inaccurate.
 ]
 
@@ -1104,7 +1128,8 @@ The distinction is sharpest for linear systems, where two different measures of 
 ] <def:residual>
 
 For a linear system the residual measures how far $hat(x)$ is from solving the given system, which is precisely a backward error: $A hat(x) = b + Delta b$ with $Delta b = -r$.
-The error $x - hat(x)$, by contrast, is a forward error, and the two can differ by a factor as large as the condition number of $A$.
+The error $x - hat(x)$, by contrast, is a forward error.
+The two can differ by a factor as large as the condition number of $A$.
 
 #example(name: "A small residual does not imply a small error")[
   Let
@@ -1115,11 +1140,13 @@ The error $x - hat(x)$, by contrast, is a forward error, and the two can differ 
   Take $hat(x) = (1 + delta, 1 - delta)$ with $delta = 1 slash 2$.
   Then $A hat(x) = (2, 2 + 10^(-3) - 10^(-3) delta)$, so $r = (0, 10^(-3) delta) = (0, 5 times 10^(-4))$ and the relative residual is $||r||_oo slash ||b||_oo approx 1.8 times 10^(-4)$.
   The relative error, however, is $||x - hat(x)||_oo slash ||x||_oo = 0.5$, more than three orders of magnitude larger.
+
   The perturbation of the data that explains the answer is tiny, but the problem amplifies it.
 ]
 
 #note(title: "Wilkinson's programme")[
   Backward error analysis converts a question about the accuracy of an algorithm into a question about the size of an equivalent perturbation.
+
   This is what makes Gaussian elimination analysable despite its notorious growth of intermediate quantities: it is backward stable with a modest constant, so any inaccuracy in the computed solution is attributable to the sensitivity of the system.
   That sensitivity is measured by the condition number, which is the subject of the next section.
 ]
@@ -1127,6 +1154,7 @@ The error $x - hat(x)$, by contrast, is a forward error, and the two can differ 
 == Condition Number and Ill-Conditioned Problems // 条件数与病态问题
 
 The backward error of the previous section measures the algorithm; the condition number measures the problem.
+
 The two combine into a single inequality, which is the reason for introducing either of them.
 
 #definition(name: "Condition Number of a Problem")[
@@ -1138,7 +1166,8 @@ The two combine into a single inequality, which is the reason for introducing ei
   A problem with a small condition number is called *well conditioned*, one with a large condition number *ill conditioned*.
 ] <def:condition-number>
 
-For a differentiable problem the limit is a derivative ratio, namely $kappa(x) = ||f'(x)|| ||x|| slash ||f(x)||$, so the condition number is the ratio between the relative change of the answer and the relative change of the data.
+For a differentiable problem the limit is a derivative ratio, namely $kappa(x) = ||f'(x)|| ||x|| slash ||f(x)||$.
+Thus the condition number is the ratio between the relative change of the answer and the relative change of the data.
 
 #theorem(name: "The Fundamental Inequality")[
   Let an algorithm compute $f(x)$ with backward error $||Delta x|| <= c u ||x||$, so that $hat(y) = f(x + Delta x)$.
@@ -1157,6 +1186,7 @@ For a differentiable problem the limit is a derivative ratio, namely $kappa(x) =
 ]
 
 @eq:fundamental-inequality is the sentence announced in the introduction: the forward error is bounded by the product of the sensitivity of the problem and the backward error of the algorithm.
+
 A backward stable algorithm is therefore optimal up to the constant $c$; nothing better can be achieved in the same arithmetic, and the remaining error belongs to the problem.
 
 #example(name: "The square root is perfectly conditioned")[
@@ -1174,6 +1204,7 @@ A backward stable algorithm is therefore optimal up to the constant $c$; nothing
     kappa(x) = (abs(x_1) + abs(x_2))/(abs(x_1 - x_2)).
   $
   This is exactly the amplification factor $K$ of *Catastrophic Cancellation*, now identified as a property of the map $f$ rather than of any particular formula.
+
   The condition number is small when the two numbers are far apart and unbounded when they are close, which confirms the conclusion reached there: no rearrangement can rescue a genuinely ill-conditioned subtraction, and a rearrangement is needed precisely when the cancellation is avoidable.
 ]
 
@@ -1201,6 +1232,7 @@ The same analysis applies to linear systems, where the condition number of the m
 #example(name: "Hilbert matrices")[
   The Hilbert matrix $H_n$ with entries $1 slash (i + j - 1)$ is the classical example of an ill-conditioned matrix that arises naturally from least squares fitting.
   In the $2$-norm, $kappa(H_5) approx 4.8 times 10^5$ and $kappa(H_(10)) approx 1.6 times 10^13$.
+
   With $u approx 1.1 times 10^(-16)$ the fundamental inequality only guarantees about ten correct digits for $H_5$, and none at all for $H_(10)$: the computed solution of a Hilbert system of order ten can be entirely wrong although the elimination is backward stable.
 ]
 
@@ -1212,12 +1244,17 @@ The same analysis applies to linear systems, where the condition number of the m
 #caution[
   An ill-conditioned problem cannot be repaired by a better algorithm.
   If $kappa(A) u >= 1$, the fundamental inequality permits a relative error of order one, and no backward stable method can avoid it; what can be changed is the problem, not the solver.
-  The remedies are of a different nature: reformulate the model, rescale the unknowns, or regularize the problem by adding information.
+
+  The remedies are of a different nature:
+  - reformulate the model;
+  - rescale the unknowns;
+  - regularize the problem by adding information.
 ]
 
 #note(title: "Conditioning of eigenvalues")[
   The same idea applies to eigenproblems, with a different formula.
   A simple eigenvalue $lambda$ of $A$ with right eigenvector $x$ and left eigenvector $y$ has condition number $1 slash abs(y^"T" x)$, which equals one for symmetric matrices and can be enormous for non-symmetric ones.
+
   This explains why symmetric eigenvalue algorithms of *Ch 9* are far better behaved than general ones, and why the eigenvalues of a non-symmetric matrix may be computed accurately even when its eigenvectors are not.
 ]
 
@@ -1255,6 +1292,7 @@ The order is best understood in terms of digits, because that is how accuracy is
 
 #example(name: "Linear versus quadratic")[
   The sequence $x_k = 2^(-k)$ converges linearly to zero with rate $C = 1 slash 2$, so it gains $log_10 2 approx 0.301$ digits per step: a hundred iterations buy thirty digits.
+
   Newton's iteration for $sqrt(2)$, started at $x_0 = 1$, gives
   $x_1 = 1.5$, $x_2 approx 1.41667$, $x_3 approx 1.4142157$, $x_4 approx 1.41421356237$,
   whose errors are $8.6 times 10^(-2)$, $2.5 times 10^(-3)$, $2.1 times 10^(-6)$ and $1.6 times 10^(-12)$.
@@ -1262,15 +1300,18 @@ The order is best understood in terms of digits, because that is how accuracy is
 ]
 
 #note(title: "Two meanings of order")[
-  The word *order* is used in two different senses in numerical analysis, and both are powers of a small quantity.
-  For an iterative method the small quantity is the current error, and the order $p$ introduced in #link(<def:order-of-convergence>)[*Order of Convergence*] controls how fast the iteration converges.
-  For a discretization the small quantity is the step size $h$, and the order $p$ in a bound of the form $abs("error") <= C h^p$ controls how fine the mesh must be.
+  The word *order* is used in two different senses in numerical analysis, and both are powers of a small quantity:
+  - for an iterative method the small quantity is the current error, and the order $p$ introduced in #link(<def:order-of-convergence>)[*Order of Convergence*] controls how fast the iteration converges;
+  - for a discretization the small quantity is the step size $h$, and the order $p$ in a bound of the form $abs("error") <= C h^p$ controls how fine the mesh must be.
+
   The two are unified by the same question, namely how many digits one unit of extra work buys, and the estimates of *Ch 6* and *Ch 11* are of the second type while those of *Ch 8* and *Ch 10* are of the first.
 ]
 
 #caution[
-  Quadratic convergence is a local property: it holds once the iterate is close enough to the root, and says nothing about the first steps.
-  It also degrades in finite precision, because once $e_k$ reaches the level $u$ of the roundoff error no iteration can improve it, and further steps may oscillate or diverge away from the root.
+  Quadratic convergence has two limitations:
+  - it is local: it holds once the iterate is close enough to the root, and says nothing about the first steps;
+  - it degrades in finite precision: once $e_k$ reaches the level $u$ of the roundoff error no iteration can improve it, and further steps may oscillate or diverge away from the root.
+
   An iteration is therefore stopped when the increment falls below a tolerance related to $u$, not when it becomes as small as possible.
 ]
 
@@ -1289,6 +1330,7 @@ The second factor deserves a name, and it is the notion announced in *Algorithm 
 ] <def:numerical-stability>
 
 Backward stability is the stronger property: by @eq:fundamental-inequality a backward stable algorithm is stable with $c$ equal to the constant of its backward error.
+
 The converse fails, and the distinction matters when the problem is itself sensitive, since then a stable algorithm is all that can be asked for.
 
 #example(name: "An unstable recurrence")[
@@ -1298,7 +1340,9 @@ The converse fails, and the distinction matters when the problem is itself sensi
     I_n + 5 I_(n-1) = 1/n.
   $
   Computing upwards, $I_n = 1 slash n - 5 I_(n-1)$, multiplies whatever error $I_(n-1)$ carries by $5$, so an initial error $delta$ becomes $5^n delta$ after $n$ steps; with $n = 10$ the amplification is $5^(10) approx 9.8 times 10^6$ and the computed values, which should decrease monotonically to zero, turn negative.
+
   Computing downwards, $I_(n-1) = (1 slash n - I_n) slash 5$, divides the error by $5$ at each step and is perfectly stable, but it needs a starting value $I_N$, which can be obtained by a quadrature rule.
+
   The problem of evaluating $I_n$ is well conditioned; only the direction of the recurrence decides whether the computation succeeds.
 ]
 
@@ -1314,6 +1358,7 @@ The interplay between the two factors gives a complete classification of the sou
 
 #note(title: "Growth factors")[
   Stability is usually proved by exhibiting a quantity whose growth controls the error, and Gaussian elimination is the standard case.
+
   With partial pivoting the computed solution is the exact solution of a perturbed system, so the method is backward stable, and the size of the perturbation is governed by the growth factor, namely the largest entry appearing during elimination divided by the largest entry of $A$.
   Partial pivoting keeps this factor below $2^(n-1)$ in the worst case, a bound that is almost never approached in practice; the details belong to *Direct Methods for Linear Systems*, where the same factorization is used to solve the systems of *Ch 7*.
 ]
